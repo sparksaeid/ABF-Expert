@@ -8,8 +8,8 @@
 
 #include "CaptureDump.mqh"
 
-input string InpSessionId = "CAP-20261210-001";
-input string InpCaptureId = "CAP-20261210-001-C001";
+input string InpSessionId = "CAP-20261210-002";
+input string InpCaptureId = "CAP-20261210-002-C001";
 input int    InpBarsCount = 5000;
 
 void OnStart()

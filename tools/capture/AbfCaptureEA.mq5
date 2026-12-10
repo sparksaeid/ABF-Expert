@@ -9,7 +9,7 @@
 
 #include "CaptureDump.mqh"
 
-input string InpSessionId  = "CAP-20261210-001";
+input string InpSessionId  = "CAP-20261210-002";
 input int    InpBarsCount  = 5000;
 input string InpTriggerFile = "ABF_Capture\\trigger.txt";
 

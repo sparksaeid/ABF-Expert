@@ -107,3 +107,48 @@ manifest carries this redaction note.
 
 Phase A panel experiments complete. Next: Phase B chart tools, isolated,
 one tool at a time (baseline OFF -> ON -> OFF per tool).
+
+## CAP-20261210-002 — Phase B chart tools C025–C097 (2026-12-10, paused)
+
+Per tool: toggle ON -> capture -> toggle OFF -> capture (dump diff vs the
+C024 baseline must return to ~zero, license-countdown text aside).
+Multi-timeframe tools were captured for the group button (current
+timeframe) and each M5/M15/M30/H1 sub-button. All evidence in the private
+vault session folder with a manifest (73 captures, SHA-256 per file).
+
+Completed and verified clean ON/OFF cycles: Trendlines (group/M5/M15/M30/
+H1: 2 lines + touch-count row labels), EMA (group = 5 periods as segment
+objects, 1888 chart objects total; sub-buttons draw only EMA1 of that
+timeframe), Fibonacci (7 levels + texts + legend, golden zone), POC
+(single line + label), Candles (group label is not a button — clicking it
+is a no-op; sub-buttons draw 30 higher-TF candles x 3 objects), FVG
+(M5-based `FVGQS_` objects), IFVG, BOS/CHOCH (shared `ABFSTR_` pool split
+by index), Order Block (`FM_OB_MT5_` zones with MID/TEXT).
+
+No-draw observations: RSI 3-Push drew nothing (button toggles only; no
+divergence found in this data / RSI window input is off). KEY LEVELS
+button toggles (with lag) but drew no line objects in this context.
+SESSIONS never drew session bands despite repeated clicks/waits.
+ICHIMOKU button state changed only in this attempt (no cloud/lines drawn).
+
+Toggle lag quirk (bottom panel rows): SUPPLY/DEMAND, CANDLE TIMER,
+KEY LEVELS and SESSIONS respond laggy/inconsistently to synthetic clicks —
+extra clicks and 65–70 s waits were sometimes needed, and the first
+CANDLE TIMER click turned SUPPLY/DEMAND on instead (C089), the second
+turned the timer on (C090, relabeled), the third turned it off (C091
+clean). Long mouse holds (450–700 ms) worked more reliably than the
+default 90 ms clicks for these buttons.
+
+Safety incident: from C093 onward the shared live account shows external
+activity (2 positions, orders fluctuating 0/2) — not caused by our clicks
+(no trade controls were ever clicked; verified by screenshots and dump
+diffs). During the LEVELS attempts the persisted PROFIT LIMIT toggle
+fired its daily-profit alert once (no positions existed then) and the
+chart view scrolled to the series start once (restored with End). GUI
+automation was paused at C097 pending the owner's decision; CANDLE TIMER
+is still ON in the panel, everything else tool-wise is off.
+
+Remaining for Phase B completion: SESSIONS/ICHIMOKU successful ON captures
+(retry with long-hold clicks + waits or manual clicks), final restore
+capture (timer off, diff vs C024 ~zero), then input-variation captures per
+tool under named presets.
