@@ -251,4 +251,7 @@ Raw captures are not a specification. After each phase:
       with file trigger, one-shot script) compiles 0 errors / 0 warnings.
       Deployment into the terminal MQL5 folders happens at the first
       session.
-- [ ] First session (Phase A baseline + calibration) with the owner present.
+- [x] First session (calibration) with the owner present: capture pipeline
+      and GUI click calibration proven (2026-12-10, see
+      `docs/capture-log.md`). The formal Phase A baseline still requires
+      the frozen environment and a fresh default preset.
