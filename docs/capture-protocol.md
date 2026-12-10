@@ -246,6 +246,9 @@ Raw captures are not a specification. After each phase:
 - [x] Create the new workspace/repository with the same project name and
       move this protocol in as its first document. New remote is private;
       visibility can be changed by the owner later.
-- [ ] Write the capture tool from scratch (section 4) and compile it with
-      the MetaEditor CLI.
+- [x] Write the capture tool from scratch (section 4) and compile it with
+      the MetaEditor CLI. `tools/capture/` (CaptureDump core, timer EA
+      with file trigger, one-shot script) compiles 0 errors / 0 warnings.
+      Deployment into the terminal MQL5 folders happens at the first
+      session.
 - [ ] First session (Phase A baseline + calibration) with the owner present.
