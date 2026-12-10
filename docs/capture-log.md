@@ -38,3 +38,34 @@ found (formal sessions must record and gate this explicitly, section 6).
 
 Result: capture + GUI automation loop proven. Formal Phase A (frozen
 environment, default preset) is next.
+
+## CAP-20261210-001 — Phase A freeze + baseline C001 (2026-12-10)
+
+Same terminal/chart as above. Steps executed under owner supervision:
+
+- Closed all extra chart tabs (tester leftovers and one H1 chart); only
+  `XAUUSD_l` M1 remains.
+- Hid Market Watch (Ctrl+M) and Toolbox (Ctrl+T). Navigator stays visible
+  (needed to run the capture script; `ChartScreenShot` is unaffected).
+- Saved the attach-time inputs from Expert Properties as preset
+  `CAP-20261210-asfound.set` (3704 bytes, in the private vault; SHA-256 in
+  the vault manifest). Note: with the Persian keyboard layout active the
+  typed filename was garbled; renamed cleanly from the shell afterwards.
+  Future dialog typing should use clipboard paste (Ctrl+V) instead of
+  synthetic keystrokes.
+- Removed the reference expert (Experts dialog) and re-attached it fresh
+  from the Navigator. Finding: the panel objects remain on the chart after
+  removal, and on re-attach the expert restores the previous panel state
+  (field values and armed toggles) from terminal global variables — a
+  fresh attach is therefore **not** a return to compiled panel defaults.
+- Baseline capture `CAP-20261210-001-C001` via the capture script:
+  376 objects, bar CSVs for M1/M5/M15/M30/H1 (5000 bars each), chart
+  screenshot, chartinfo with positions_total=0 and orders_total=0,
+  terminal_trade_allowed=1, account_trade_allowed=1 (AlgoTrading was ON as
+  found; the OFF state's tool responsiveness is a separate later test).
+- Evidence in private vault `CAP-20261210-001\` (baseline-C001\, presets\,
+  manifest.json with SHA-256 of every file).
+
+Result: frozen Phase A baseline recorded. Next: Phase A panel experiments
+(section collapse/expand, zoom steps, OBJECTS/HIDE PANEL, shortcuts
+button), one variable at a time, each verified by dump diff.

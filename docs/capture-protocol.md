@@ -253,5 +253,8 @@ Raw captures are not a specification. After each phase:
       session.
 - [x] First session (calibration) with the owner present: capture pipeline
       and GUI click calibration proven (2026-12-10, see
-      `docs/capture-log.md`). The formal Phase A baseline still requires
-      the frozen environment and a fresh default preset.
+      `docs/capture-log.md`).
+- [x] Phase A freeze + baseline `CAP-20261210-001-C001` captured under the
+      frozen layout (single chart, Market Watch/Toolbox hidden, fresh
+      attach with the as-found preset). Deviations recorded in the vault
+      manifest and capture log.
