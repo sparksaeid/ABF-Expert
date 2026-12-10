@@ -154,6 +154,33 @@ bool CapWriteChartInfo(const long chart_id, const string path)
       TerminalInfoInteger(TERMINAL_TRADE_ALLOWED),
       AccountInfoInteger(ACCOUNT_TRADE_ALLOWED),
       PositionsTotal(), OrdersTotal(), ObjectsTotal(chart_id, -1, -1)));
+   FileWriteString(handle, StringFormat(
+      "color_background=%I64d\n"
+      "color_foreground=%I64d\n"
+      "color_chart_line=%I64d\n"
+      "color_chart_up=%I64d\n"
+      "color_chart_down=%I64d\n"
+      "color_grid=%I64d\n"
+      "color_volume=%I64d\n"
+      "color_bid=%I64d\n"
+      "color_ask=%I64d\n"
+      "color_last=%I64d\n"
+      "chart_scale_fix=%I64d\n"
+      "chart_fixed_min=%.5f\n"
+      "chart_fixed_max=%.5f\n",
+      ChartGetInteger(chart_id, CHART_COLOR_BACKGROUND),
+      ChartGetInteger(chart_id, CHART_COLOR_FOREGROUND),
+      ChartGetInteger(chart_id, CHART_COLOR_CHART_LINE),
+      ChartGetInteger(chart_id, CHART_COLOR_CHART_UP),
+      ChartGetInteger(chart_id, CHART_COLOR_CHART_DOWN),
+      ChartGetInteger(chart_id, CHART_COLOR_GRID),
+      ChartGetInteger(chart_id, CHART_COLOR_VOLUME),
+      ChartGetInteger(chart_id, CHART_COLOR_BID),
+      ChartGetInteger(chart_id, CHART_COLOR_ASK),
+      ChartGetInteger(chart_id, CHART_COLOR_LAST),
+      ChartGetInteger(chart_id, CHART_SCALEFIX),
+      ChartGetDouble(chart_id, CHART_PRICE_MIN),
+      ChartGetDouble(chart_id, CHART_PRICE_MAX)));
    FileClose(handle);
    return true;
 }

@@ -178,7 +178,7 @@ removes that row entirely by owner decision (title, OBJECTS and HIDE PANEL
 remain). Deferred Phase A items: DD-overlay drag, global-variable reset
 behavior, AlgoTrading-OFF responsiveness test.
 
-### Phase B — Chart tools, isolated
+### Phase B — Chart tools, isolated — default inputs DONE 2026-12-10 (C025–C108)
 
 For each tool (trendlines, EMA, Fibonacci, POC, candles, FVG, IFVG, BOS,
 CHOCH, order block, RSI 3-push divergence, supply/demand, candle timer,
@@ -188,6 +188,13 @@ OFF -> capture. Minimum per tool: one isolated capture, one capture with a
 changed input (named preset), one capture in a different market context
 (different visible range/symbol/timeframe). The bars CSVs anchor the
 algorithm; the visible range anchors screenshot parity.
+
+Still pending from Phase B: input-variation captures per tool (named
+presets), different-context captures (other symbol/timeframe windows),
+and a KEY LEVELS dump on H1 (lines were seen in screenshots there but no
+objects on M1). Bottom-row toggles (SUPPLY/DEMAND, CANDLE TIMER, KEY
+LEVELS, SESSIONS, ICHIMOKU) lag synthetic clicks by one cycle — use
+450–700 ms mouse holds and verify by screenshot before capturing.
 
 ### Phase C — Themes, news, screenshot
 

@@ -152,3 +152,44 @@ Remaining for Phase B completion: SESSIONS/ICHIMOKU successful ON captures
 (retry with long-hold clicks + waits or manual clicks), final restore
 capture (timer off, diff vs C024 ~zero), then input-variation captures per
 tool under named presets.
+
+### Phase B retries after terminal restart (C098–C108)
+
+The owner restarted MT5 after expert lag. Persisted tool states
+(ICHIMOKU, SESSIONS, KEY LEVELS, CANDLE TIMER on) rendered after restart;
+C098 captures that all-on state (652 `ABFICH_` objects; SESSIONS/LEVELS
+drew no objects on M1 in that state). Panel geometry had shifted (zoom -1
+step, OBJECTS hidden, panel offset) and was restored stepwise: OBJECTS
+visible (C100), zoom `+` back to 312x800 (C101), panel dragged back to
+(-1, 8) (C108). Retries with long-hold clicks (450–700 ms) worked where
+90 ms clicks were swallowed:
+
+- **ICHIMOKU** on (C102: the same 652 `ABFICH_` segment objects isolated),
+  off (C103 clean).
+- **SESSIONS** on (C104: 39 `PP_SESS_<day>_<idx>` rectangles; the mint
+  chart tint is those rectangles), off (C105 clean).
+- **RSI 3-Push** retry on (C106: 3 `PP_RSIDIV_BULL_` objects — L1/L2/LBL),
+  off (C107 clean). The earlier no-draw result was a swallowed click /
+  lag, not absence of the feature.
+- **KEY LEVELS**: still no line objects on M1 in any capture (button
+  toggles with lag; C092/C099). On the H1 chart after restart, dashed
+  level lines with `Asia L` / `NY L | PDL` labels were visible in
+  screenshots but no dump was captured there (menu switching lagged);
+  retry in the input-variation session.
+- CANDLE TIMER was left ON from the C090 lag episode; it is off in the
+  final state (C103–C108 buttons grey, no `DDH_CTIMER`).
+- Final restore C108 vs Phase A baseline C024: panel geometry identical
+  (-1, 8, 312x800); remaining diffs are the absent zero-size `PP_RGRID_*`/
+  `PP_ZONE_*`/`PP_PFLOCK` objects, PROFIT LIMIT now latched `LOCKED`
+  (fired during the session), DD overlay values, license countdown text
+  and the scroll-shift mark position.
+- External account activity appeared intermittently from C093 onward
+  (positions 0–3, orders 0–2 in chartinfo; shared live account, employer
+  trading) — never caused by our clicks (no trade controls clicked).
+  Repeated PROFIT LIMIT alerts fired during volatile gold moves and were
+  dismissed with the dialog Close button.
+
+Phase B default-input captures complete (C025–C108, 84 captures in the
+vault manifest). Next: input-variation captures per tool under named
+presets, then Phase C (themes/news/screenshot), then the Phase D trading
+protocol amendment.
