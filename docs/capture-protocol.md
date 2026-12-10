@@ -165,15 +165,18 @@ capture list with hashes, exceptions encountered.
 
 ## 8. Capture phases
 
-### Phase A — Panel inventory (no trading controls clicked)
+### Phase A — Panel inventory (no trading controls clicked) — DONE 2026-12-10
 
-Fresh attach with the default preset; baseline capture. Then, one variable
-at a time: enumerate every control's geometry, colors, fonts and tooltip
-(from the dump); section collapse/expand; panel zoom steps; OBJECTS and
-HIDE PANEL buttons; keyboard-shortcut and free-scroll toggles if present.
+Fresh attach with the as-found preset; baseline capture C001. Then, one
+variable at a time (C002–C024, see capture log): every control's geometry,
+colors, fonts and tooltip (from the dump); section collapse/expand
+(`- ALL`/`+ ALL` and the SIZE header); panel zoom steps (`-`/`+` through
+312x800 -> 284x727 -> 256x654 and back); OBJECTS and HIDE PANEL buttons;
+keyboard-shortcuts, sound and free-scroll toggles; panel drag by title.
 The license line is recorded as-is in the reference dump; the clone design
 removes that row entirely by owner decision (title, OBJECTS and HIDE PANEL
-remain).
+remain). Deferred Phase A items: DD-overlay drag, global-variable reset
+behavior, AlgoTrading-OFF responsiveness test.
 
 ### Phase B — Chart tools, isolated
 
