@@ -1,0 +1,19 @@
+# Compiled MT5 artifacts — never commit (project rule)
+*.ex5
+*.ex4
+
+# Private reference material and raw evidence vault
+reference/private/
+evidence/
+
+# Capture presets may contain account-bound settings; keep them private.
+# Only their SHA-256 hashes are recorded in session manifests.
+*.set
+
+# Build outputs and logs
+build/
+*.log
+
+# OS / editor noise
+Thumbs.db
+.vscode/
