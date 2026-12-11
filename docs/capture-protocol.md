@@ -189,19 +189,25 @@ changed input (named preset), one capture in a different market context
 (different visible range/symbol/timeframe). The bars CSVs anchor the
 algorithm; the visible range anchors screenshot parity.
 
-Still pending from Phase B: input-variation captures per tool (named
-presets), different-context captures (other symbol/timeframe windows),
-and a KEY LEVELS dump on H1 (lines were seen in screenshots there but no
-objects on M1). Bottom-row toggles (SUPPLY/DEMAND, CANDLE TIMER, KEY
-LEVELS, SESSIONS, ICHIMOKU) lag synthetic clicks by one cycle — use
-450–700 ms mouse holds and verify by screenshot before capturing.
+Still pending from Phase B: different-context captures (other
+symbol/timeframe windows) for the tools without inputs. Done since:
+input variations for EMA/Fibonacci/Candles/POC/Trendlines/Sessions/
+Ichimoku (C109–C122) and the KEY LEVELS dump on H1 (C130). Bottom-row
+toggles (SUPPLY/DEMAND, CANDLE TIMER, KEY LEVELS, SESSIONS, ICHIMOKU)
+lag synthetic clicks by one cycle — use 450–700 ms mouse holds and
+verify by screenshot before capturing.
 
-### Phase C — Themes, news, screenshot
+### Phase C — Themes, news, screenshot — DONE 2026-12-11 (except screenshot file)
 
-TV dark/light: capture chart color properties (`CHART_COLOR_*`) plus
-screenshot. Screenshot button: record files created and naming. FF News:
-record observable behavior and any logged endpoint/error — the premium
-endpoint is a declared exception until/unless the dataset proves otherwise.
+TV dark/light: chart color properties recorded in chartinfo (C123–C125;
+terminal default equals the TV Light set). FF News: endpoint recovered
+from the expert journal —
+`https://nfs.faireconomy.media/ff_calendar_thisweek.json` — after
+allowlisting it in Tools > Options > Expert Advisors the fetch succeeds
+(23 events, 36 `PP_NEWS_*` objects, C127). Screenshot button: four
+synthetic clicks produced no file/log in this session (C129); retry with
+a manual click. The exception for the news endpoint is closed; the
+robot-sound exception stands.
 
 ### Phase D — Trading behavior (separate amendment)
 
@@ -215,9 +221,9 @@ improvised inside Phases A-C.
 - **Robot sound:** trigger moments may be recorded; the audio assets are
   inside the EX5 and are not capturable. No clone or simulation of the
   sound is in scope unless the dataset proves a recoverable source.
-- **FF News endpoint:** the premium endpoint was not recovered in the
-  previous attempt. Phase C records whatever is observable; anything else
-  stays `OPEN`.
+- **FF News endpoint:** recovered in Phase C (see above). Remaining
+  unknown: the exact request headers/query beyond the path; the fetched
+  JSON itself was not captured (only the plotted objects).
 - **License row:** removed by design in the clone (owner decision). All
   other panel geometry is captured exactly as-is.
 

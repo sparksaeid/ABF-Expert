@@ -193,3 +193,55 @@ Phase B default-input captures complete (C025–C108, 84 captures in the
 vault manifest). Next: input-variation captures per tool under named
 presets, then Phase C (themes/news/screenshot), then the Phase D trading
 protocol amendment.
+
+### Phase B input variations + Phase C (C109–C132, 2026-12-10/11)
+
+Input edits were made in the Expert Properties dialog (clipboard paste;
+the Persian keyboard layout garbles synthetic keystrokes), each restored
+to its default after capture:
+
+- **EMA** `InpEMA1` 20->50 (C109/C110): box + line labels show 50.
+- **Fibonacci** `InpFibExtendBars` 25->100 (C111/C112): level lines extend
+  to ~100 bars past the swing end.
+- **Candles** `InpTFCandleCount` 30->10 (C113/C114): 10 candles (30
+  objects) instead of 30.
+- **POC** `InpPOCBars` 100->300 (C115/C116): POC price moves to the
+  300-bar volume peak.
+- **Trendlines** `InpTLShowTouches` true->false (C117/C118): lines only,
+  no touch-count row labels (2 objects vs 4).
+- **Sessions** `InpTokyoOpen` 9->7 (C119/C120): session rectangles shift.
+- **Ichimoku** `InpIchiTenkan` 9->20 (C121/C122): cloud/lines change.
+- **KEY LEVELS on H1** (C130/C131): 5 dashed level lines + labels
+  (`ABFKL_L_*`/`ABFKL_T_*`; PDH/NY H/Lon H/Lon L/PDL family). On M1 the
+  same toggle draws no objects (C092/C099) — levels are outside the
+  visible price range there, but no objects are created either.
+
+Phase C:
+
+- **TV Dark** (C123): chart colors recorded in chartinfo (background
+  2234131, up 10135078, down 5264367, grid 2957854, ...).
+- **TV Light** (C124) and back (C125): the pre-existing default chart
+  colors are exactly the TV Light set (verified equal in chartinfo).
+- **FF News** (C126–C128): with the URL not allowlisted, the expert logs
+  `news WebRequest failed (error 4014)` every ~5 minutes and names the
+  expected URL. After adding `https://nfs.faireconomy.media` in
+  Tools > Options > Expert Advisors, the next fetch succeeded:
+  `news loaded - 23 event(s) plotted from
+  https://nfs.faireconomy.media/ff_calendar_thisweek.json` and 36
+  `PP_NEWS_*` objects were drawn. The endpoint exception is closed.
+- **Screenshot button** (C129): four long-hold clicks produced no file
+  and no journal line in this session (an older reference screenshot
+  exists in the terminal Files folder from a previous session, not
+  captured by us). Retry with a manual click.
+- Final restore C132 on M1: diff vs C108 is only DD overlay values,
+  license countdown text and the scroll-shift mark. Panel geometry
+  identical (-1, 8, 312x800). External positions/orders fluctuated
+  during the session (shared live account); none were caused by our
+  clicks (no trade controls clicked).
+
+Dataset status: Phase A complete, Phase B default + variations complete
+for the tools above (tools without inputs — FVG/IFVG/BOS/CHOCH/OB/RSI/
+SUPPLY-DEMAND/CANDLE TIMER — have default captures only; context
+variations on other timeframes/symbols remain), Phase C complete except
+the Screenshot file. Phase D (trading) is not captured yet and needs its
+own protocol amendment with the owner present.
