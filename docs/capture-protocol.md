@@ -209,12 +209,41 @@ synthetic clicks produced no file/log in this session (C129); retry with
 a manual click. The exception for the news endpoint is closed; the
 robot-sound exception stands.
 
-### Phase D — Trading behavior (separate amendment)
+### Phase D — Trading behavior (amendment authorized 2026-12-12)
 
-Not authorized by this protocol. Requires its own amendment: test
-account/profile decision, market-open checks, per-action authorization,
-tiny-lot rules, and cleanup verification. No trading capture may be
-improvised inside Phases A-C.
+Authorized by the owner on 2026-12-12. Scope and safety rules:
+
+- The reference expert manages only magic 990011; employer magic-0
+  positions/orders are never touched by our clicks (panel CANCEL/CLOSE
+  controls act on the EA's own magic only — verified via tooltips).
+- Lot mode stays LOT 0.01 for every test. Every test ends with cleanup
+  (CANCEL pendings / close expert positions) and a verification capture
+  showing positions/orders back at the pre-test counts.
+- SCREENSHOT journal toggle is ON: every entry/exit is expected to drop
+  a chart PNG into `MQL5\Files\ABF_Journal\`; each new file is copied
+  into the vault capture folder (filename/timing recorded).
+- Sequence: pre-state capture -> P.BUY line setup -> line drag -> SL/TP
+  edit-box edits -> SET (pending) -> CANCEL -> P.SELL cycle -> MARKET
+  mode + SET attempt -> (if market open) RISK FREE / TRAIL STOP /
+  AUTO CLOSE / partial closes on the test position -> close all ->
+  final restore capture vs the C108 baseline.
+- If the market is closed (weekend), market-order attempts are still
+  captured (failure mode + journal), pending-order paths are captured
+  and cancelled same-session, and open-market behaviors are deferred to
+  the next open session as `OPEN` items.
+- Journal excerpts per test are saved redacted (digit runs >= 6 chars
+  masked) next to the captures; raw logs stay in the terminal folder.
+- Stop conditions: any expert-magic position/order left after cleanup,
+  any unexpected dialog that is not the known profit-limit alert, or
+  positions/orders counts changing *during* a single test step in a way
+  not explained by that step's own order.
+
+Status 2026-12-12 (weekend session, C133–C141): setup lines, line drag,
+edit-box semantics and both SET failure modes (pending + market, broker
+10018 market closed) captured; no order was placed (market closed).
+Successful order lifecycle captures (placement, fills, exits, trailing,
+auto-close, partials, SCALP DRAG live, entry/exit screenshot files)
+remain for the next open-market session.
 
 ## 9. Declared exceptions
 

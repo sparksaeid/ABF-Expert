@@ -245,3 +245,44 @@ SUPPLY-DEMAND/CANDLE TIMER — have default captures only; context
 variations on other timeframes/symbols remain), Phase C complete except
 the Screenshot file. Phase D (trading) is not captured yet and needs its
 own protocol amendment with the owner present.
+
+### Phase D (weekend session, C133–C141, 2026-12-12)
+
+Authorized by the owner (protocol amendment above). Saturday — the gold
+market is closed, which shaped the session:
+
+- Pre-state (C133): 1 external (employer) position, 0 orders; our panel
+  state untouched by it. SCREENSHOT toggle is ON (journal semantics from
+  its tooltip: screenshot at every ENTRY and EXIT into
+  `MQL5\Files\ABF_Journal` — hence no file when merely toggling it).
+- **P.BUY setup** (C134): entry/SL/TP lines, R-grid labels, RR label and
+  zones drawn; MARKET button state changes with the mode.
+- **Line drag** (C135): dragging the SL line moves its price and updates
+  the RR label; the SL edit box still shows the typed value (100), i.e.
+  drag does not rewrite the edit box.
+- **Edit box** (C136): typing 200 into SL updates the box but does not
+  move the already-drawn line (applies to future setups).
+- **SET pending** (C137): broker rejects with retcode 10018
+  "market closed" (journal + Alert captured); setup lines remain.
+- **Setup cancel** (C138): clicking P.BUY again removes all setup lines;
+  the edited SL value (200) persists in the panel.
+- **MARKET mode** (C139–C140): SL/TP lines + PFLOCK around live price;
+  SET market attempt fails identically (10018, journal saved).
+- **Final restore** (C141): SL edit back to 100; diff vs pre-state is
+  only the MARKET button state, DD/license texts. Positions/orders back
+  at pre-test counts (1 external position, 0 orders) throughout — no
+  expert-magic order was ever placed (market closed).
+
+Deferred to the next open-market session (`OPEN`): successful pending
+placement + cancel, market entry, entry/exit screenshot files, RISK
+FREE, TRAIL STOP/PROFIT TRAIL dynamics, AUTO CLOSE ladder, partial
+closes, SCALP DRAG live drag, dialog flows (high-risk warning), and
+drawdown/profit-limit/RISK GUARD live triggers on the test position.
+
+Tooltips: the dump's `tooltip` column holds every object's tooltip
+(103 objects in C132), including edit-field tooltips that only appear
+on hover over the input box in the UI (e.g. `PPUI_EDIT_SL`,
+`PPUI_EDIT_PLIMIT`) — dataset-complete without hover tours.
+
+Redacted dataset copy regenerated after C141
+(`ABF-Expert-Evidence-Redacted`, verification clean).
