@@ -286,3 +286,47 @@ on hover over the input box in the UI (e.g. `PPUI_EDIT_SL`,
 
 Redacted dataset copy regenerated after C141
 (`ABF-Expert-Evidence-Redacted`, verification clean).
+
+### Phase D open-market session (C142–C154, 2026-12-12/14)
+
+Monday open-market trading captures (LOT 0.04 for the market tests,
+SL/TP edits restored afterwards; every test cleaned up and verified):
+
+- Pre-state C142: 1 external position. PROFIT LIMIT was latched LOCKED
+  (daily profit over the limit) — toggled off for the tests (C143),
+  back on at the end (re-latched immediately, C154 final restore diff
+  vs C142 is only DD/license/shiftmark texts).
+- **Pending BUY STOP** (C144/C145): setup lines at ask+SL distance;
+  SET filled immediately because price was already above entry in the
+  volatile open; SL hit ~17 s later. Journal screenshots copied:
+  `ENTRY_BUY` and `EXIT_LOSS` PNGs (naming
+  `<Symbol>_<TF>_<YYYYMMDD_HHMMSS>_ENTRY|EXIT_<SIDE|WIN|LOSS>_<ticket>.png`).
+- **MARKET BUY** (C148): filled, SL hit ~68 s later (EXIT_LOSS).
+- **RISK FREE** click after that SL close (C149) was a no-op state; the
+  Experts journal shows earlier risk-free/modify attempts on the
+  external position being skipped as not owned / too close to market —
+  the expert filters by its own magic.
+- **High-Risk Warning dialog** (C150 entry): with SL 500 at 0.04 lot the
+  order risks 2.32% > 2.00% threshold; SET blocks on a Yes/No dialog
+  (`Open it anyway?`). Yes proceeded.
+- **MARKET SELL + AUTO CLOSE/TRAIL STOP on** (C150/C151): price ran to
+  TP (1000 pt) in ~3 min; journal: `trade closed - Trail Stop and
+  Profit Trail switched OFF` + EXIT_WIN screenshot. No trail/auto-close
+  modify lines were observed before TP, so trailing dynamics and the
+  at-R partial ladder remain `OPEN` (needs a slower tape or wider TP).
+- **Partial + full close** (C152/C153, SL 500 / TP 3000): 50% button
+  closed half (`closed 50% on 1 position(s)`, EXIT_LOSS screenshot for
+  the partial), 100% button closed the remainder (`closed 100%`,
+  EXIT_LOSS screenshot). Entry/exit screenshots copied to the vault.
+- Restore (C154): LOT 0.01, SL 100, TP 1000, AUTO CLOSE off, PROFIT
+  LIMIT on/locked — diff vs C142 prestate is only DD/license/
+  shiftmark texts. No expert-magic order/position remains; external
+  activity on the shared account fluctuated independently throughout.
+
+Deferred `OPEN` from Phase D: pending-order rest-and-cancel (filled
+immediately here), trailing-stop step dynamics, AUTO CLOSE at-R ladder
+with partials, CLOSE PROFIT/LOSS selective behavior with mixed
+win/loss positions, SCALP DRAG live drag, and PROFIT LIMIT / RISK GUARD
+/ DD-auto-close live triggers on the test position (their locked/alert
+states and tooltips are captured; live trigger timing needs a dedicated
+session). Redacted dataset regenerated after C154 (verification clean).
