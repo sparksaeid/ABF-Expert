@@ -330,3 +330,43 @@ win/loss positions, SCALP DRAG live drag, and PROFIT LIMIT / RISK GUARD
 / DD-auto-close live triggers on the test position (their locked/alert
 states and tooltips are captured; live trigger timing needs a dedicated
 session). Redacted dataset regenerated after C154 (verification clean).
+
+### Phase D completion cycles (C155–C166, 2026-12-14)
+
+Continued until the dataset was complete, per owner instruction:
+
+- **Mixed hedge pair** (C155/C156): MARKET BUY + MARKET SELL (0.01,
+  SL 1000 / TP 3000). After price separated them (BUY losing, SELL
+  winning): CLOSE PROFIT first closed 0 (none in profit at click
+  instant, journal `closed 0 position(s) in profit, 2 left open`),
+  then after SELL turned profitable closed exactly the SELL
+  (`closed 1 position(s) in profit, 1 left open`, C158). CLOSE LOSS
+  then closed the BUY loser (C159, journal `closed 1 position(s) in
+  loss`). Selective-close semantics proven live.
+- **AUTO CLOSE ladder level 1** (C160/C161): with AUTO CLOSE on (45%)
+  and TRAIL STOP on, a SELL 0.04 (SL 500/TP 10000) auto-closed at 1R:
+  journal `auto close: 45% x 1 level(s) -> 0.01 lots closed` (45% of
+  0.04 rounds down to the 0.01 step), partial EXIT_WIN screenshot,
+  remainder later exited with `trade closed - Trail Stop and Profit
+  Trail switched OFF` + EXIT_WIN. No CTrade modify lines for trail
+  steps appear in the Experts log, so step-by-step SL trailing is
+  evidenced by the profit-locked exit, not per-step logs (`OPEN` for
+  exact trail step cadence). Level 2+ of the ladder not observed.
+- **RISK FREE**: journal shows `1 position(s) set risk-free (SL moved
+  to spread-safe breakeven)` in the messy multi-position window and
+  `skipped - too close to market/broker stop level` when clicked right
+  at entry (BE level inside stop distance). Clean single-position RF
+  timing remains partially `OPEN`.
+- **SCALP DRAG** (C162/C163): two chart drags placed two resting
+  pending orders (orders_total=2, no PP_LINE objects — broker-side
+  pendings with the Quick comment family); CANCEL removed both
+  (journal `2 pending order(s) cancelled by the CANCEL button`).
+- **Restore** (C164/C166): SL 100 / TP 1000 / LOT 0.01, AUTO CLOSE off,
+  PROFIT LIMIT on (re-latched LOCKED), DIR SELL. Final diff vs the
+  C146 prestate is only DD/license texts and the DIR button state bit.
+  Positions/orders 0 at the end; no expert-magic order remains.
+
+Phase D is complete except the noted `OPEN` dynamics (trail step
+cadence, auto-close levels 2+, clean RF timing, live DD/RISK GUARD
+triggers on a test position). Redacted dataset regenerated after C166
+(verification clean).

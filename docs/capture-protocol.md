@@ -245,13 +245,15 @@ Successful order lifecycle captures (placement, fills, exits, trailing,
 auto-close, partials, SCALP DRAG live, entry/exit screenshot files)
 remain for the next open-market session.
 
-Status 2026-12-14 (open-market session, C142–C154): pending fill +
+Status 2026-12-14 (open-market sessions, C142–C166): pending fill +
 SL exit, market BUY/SELL entries, High-Risk Warning dialog (Yes),
-50% partial close, 100% close, entry/exit journal screenshots, and
-final restore captured. Still `OPEN`: resting pending + cancel,
-trailing-stop dynamics, AUTO CLOSE at-R ladder, CLOSE PROFIT/LOSS
-selective behavior, SCALP DRAG live drag, and live DD/profit-limit/
-risk-guard triggers on a test position.
+50% partial close, 100% close, entry/exit journal screenshots,
+CLOSE PROFIT/CLOSE LOSS selective closes on a mixed hedge pair,
+AUTO CLOSE level-1 partial (45% -> 0.01 lot step), trailed profit
+exit, SCALP DRAG resting pendings + CANCEL, and final restore
+captured. Still `OPEN`: trailing-stop step cadence (no per-step logs),
+AUTO CLOSE levels 2+, clean single-position RISK FREE timing, and
+live DD/RISK GUARD triggers on a test position.
 
 ## 9. Declared exceptions
 
