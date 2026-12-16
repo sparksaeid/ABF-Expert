@@ -179,10 +179,9 @@ void RtToolDrawSupplyDemand(const long chartId)
          continue;
       int lastClosed = n - 2;
       int drawn = 0;
-      for(int i = lastClosed - 2; i >= 0 && drawn < 24; i--)
+      int start = MathMax(0, lastClosed - 2400);
+      for(int i = start; i <= lastClosed - 2 && drawn < 100; i++)
       {
-         if(lastClosed - i > 2400)
-            break;
          bool demand = bars[i].close > bars[i].open && bars[i + 1].close < bars[i + 1].open &&
                        bars[i + 2].close > bars[i + 2].open && bars[i + 2].close > bars[i].close;
          bool supply = bars[i].close < bars[i].open && bars[i + 1].close > bars[i + 1].open &&
