@@ -97,6 +97,23 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         for needle in ("T0–T3", "Ponytail", "Anti-fabrication", "REA", "FR-PRC-009"):
             self.assertIn(needle, agents)
 
+    def test_git_github_and_status_consistency_evidence(self):
+        """FR-PRC-013, FR-PRC-014, FR-PRC-015, FR-PRC-017: git/PR/CI and status record are consistent."""
+        state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
+        evidence = state["evidence"]
+        self.assertEqual(state["repository"]["default_branch"], "main")
+        self.assertEqual(state["release_status"], "unreleased")
+        self.assertEqual(evidence.get("merge_commit"), "2c8061d")
+        self.assertIn("/pull/1", evidence.get("pr", ""))
+        self.assertIn("actions/runs/49734757150", evidence.get("main_ci_run", ""))
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        for needle in ("Conventional Commit", "PR + green CI", "Force-push", "status"):
+            self.assertIn(needle.lower(), agents.lower())
+        verification = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
+        self.assertIn("merged", verification.lower())
+        tags = subprocess.run(["git", "tag", "--list", "v1.0.0"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(tags.stdout.strip(), "")
+
     def test_spec_kit_scaffold_and_ci_wiring(self):
         """FR-PRC-011, FR-PRC-012, FR-PRC-015: Spec Kit scaffold, AGENTS and CI wiring exist."""
         for rel in ("AGENTS.md", ".specify/integration.json", ".specify/memory/constitution.md",
