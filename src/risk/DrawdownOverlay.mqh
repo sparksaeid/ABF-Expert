@@ -1,0 +1,92 @@
+// ABF Expert - drawdown overlay text, colors, drag offsets and DAYBAL rollover (FR-029).
+#ifndef ABF_DRAWDOWN_OVERLAY_MQH
+#define ABF_DRAWDOWN_OVERLAY_MQH
+
+#include "../core/Inputs.mqh"
+#include "../core/MoneyMath.mqh"
+#include "../core/State.mqh"
+
+string DdSignedPercent(const double pct)
+{
+   string sign = pct >= 0.0 ? "+" : "-";
+   return sign + DoubleToString(MathAbs(pct), 2) + "%";
+}
+
+string DdDailyText(const double dailyPct)
+{
+   return "Daily DD:  " + DdSignedPercent(dailyPct);
+}
+
+string DdTotalText(const double totalPct)
+{
+   return "Total DD:  " + DdSignedPercent(totalPct);
+}
+
+long DdTextColor(const double pct)
+{
+   if(pct >= 0.0)
+      return 7457838;
+   return 3951847;
+}
+
+bool DdShouldRollover(const long storedDayKey, const long currentDayKey)
+{
+   return storedDayKey != currentDayKey;
+}
+
+void DdUpdateDayBalance(const long account, const long currentDayKey, const double balance,
+                        double &dayBalance, long &storedDayKey)
+{
+   storedDayKey = StateGetLong(StateAccountKey(account, "DAYKEY"), 0);
+   dayBalance = StateGetDouble(StateAccountKey(account, "DAYBAL"), balance);
+   if(DdShouldRollover(storedDayKey, currentDayKey))
+   {
+      dayBalance = balance;
+      storedDayKey = currentDayKey;
+      StateSetLong(StateAccountKey(account, "DAYKEY"), currentDayKey);
+      StateSetDouble(StateAccountKey(account, "DAYBAL"), dayBalance);
+   }
+}
+
+void DdOverlayShiftOffsets(int &offsetX, int &offsetY, const int dx, const int dy)
+{
+   offsetX += dx;
+   offsetY += dy;
+}
+
+void DdOverlayApplyObject(const long chartId, const string name, const ENUM_OBJECT type, const int x, const int y,
+                          const int width, const int height, const string text, const string tooltip,
+                          const string font, const int fontSize, const long textColor, const long bgColor)
+{
+   if(ObjectFind(chartId, name) < 0)
+      ObjectCreate(chartId, name, type, 0, 0, 0);
+   ObjectSetInteger(chartId, name, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(chartId, name, OBJPROP_XDISTANCE, x);
+   ObjectSetInteger(chartId, name, OBJPROP_YDISTANCE, y);
+   if(type != OBJ_LABEL)
+   {
+      ObjectSetInteger(chartId, name, OBJPROP_XSIZE, width);
+      ObjectSetInteger(chartId, name, OBJPROP_YSIZE, height);
+      ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bgColor);
+   }
+   ObjectSetString(chartId, name, OBJPROP_FONT, font);
+   ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, fontSize);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, textColor);
+   ObjectSetString(chartId, name, OBJPROP_TEXT, text);
+   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
+}
+
+void DdOverlayRender(const long chartId, const double dailyPct, const double totalPct,
+                     const int offsetX, const int offsetY)
+{
+   DdOverlayApplyObject(chartId, "DDH_BOX", OBJ_RECTANGLE_LABEL, 1442 + offsetX, 819 + offsetY, 170, 62, "",
+      "Drag with the mouse to move this box (and the lines above it) anywhere on the chart", "", 0, 4997180, 2169368);
+   DdOverlayApplyObject(chartId, "DDH_GRIP", OBJ_LABEL, 1594 + offsetX, 823 + offsetY, 6, 15, "::", "",
+      "Segoe UI Semibold", 9, 12828350, 0);
+   DdOverlayApplyObject(chartId, "DDH_DAILY", OBJ_LABEL, 1456 + offsetX, 829 + offsetY, 99, 15, DdDailyText(dailyPct), "",
+      "Segoe UI Semibold", 9, DdTextColor(dailyPct), 0);
+   DdOverlayApplyObject(chartId, "DDH_TOTAL", OBJ_LABEL, 1456 + offsetX, 853 + offsetY, 94, 15, DdTotalText(totalPct), "",
+      "Segoe UI Semibold", 9, DdTextColor(totalPct), 0);
+}
+
+#endif // ABF_DRAWDOWN_OVERLAY_MQH

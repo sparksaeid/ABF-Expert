@@ -1,11 +1,11 @@
 {
   "phase": 2,
-  "current_feature": "007-trade-exit-management",
+  "current_feature": "008-drawdown-and-risk-protection",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-007 PR; then start feature 008 T-008-01 DD formulas/overlay on branch T-008-01-risk.",
+  "next_action": "Merge T-008 PR; then start feature 009 T-009-01 chart-tool common rules on branch T-009-01-tools-common.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-007-01-exits",
+  "branch": "T-008-01-risk",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

@@ -12,6 +12,11 @@ string StateAccountInitBalanceKey(const long account, const long magic)
    return "ABF_ACC_" + IntegerToString(account) + "_" + IntegerToString(magic) + "_initbal";
 }
 
+string StateAccountKey(const long account, const string suffix)
+{
+   return "ABF_" + IntegerToString(account) + "_" + suffix;
+}
+
 double StateGetDouble(const string key, const double fallback)
 {
    if(!GlobalVariableCheck(key))
