@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Recapture reference/clone to verify EMA/trendline/POC/Fib/session/timer fixes; then fix FVG DASH/selection, IFVG/BOS/OB selection, RSI recency, Ichimoku naming; generate parity fixtures, contact sheet, independent verification and live smoke. Raw captures local outside Git; no tag.",
+  "next_action": "Recapture reference/clone after parity fixes (POC/Fib/TFC/sessions/timer/EMA/trendlines/Ichimoku/OB/RSI); then fix remaining FVG/IFVG/BOS/ZONES diffs, build fixtures/diff, contact sheet, independent verification and live smoke. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-tool-parity-2",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -396,6 +396,12 @@
         "merge_commit": "6edee86",
         "title": "fix(runtime): EMA box/history parity and trendline row labels",
         "merged_at": "2026-12-16T21:40:00Z"
+      },
+      {
+        "number": 48,
+        "merge_commit": "4edbdc2",
+        "title": "fix(runtime): Ichimoku epoch names, OB cap and RSI multi-pattern",
+        "merged_at": "2026-12-16T21:55:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
