@@ -33,7 +33,8 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "DdOverlayRender", "CandleTimerRender", "SessionWindowText",
                       "RtHandleTradeTransaction", "DEAL_ENTRY_IN", "DEAL_ENTRY_OUT",
                       "HistoryDealSelect", "ScreenshotCapture", "ScreenshotLogLine",
-                      "FfNewsSelectedEvents", "FfNewsLoadedFreshLog"):
+                      "FfNewsLoadedFreshLog", "FfNewsPlotSelected",
+                      "RtToolEngineSync"):
             self.assertIn(token, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)

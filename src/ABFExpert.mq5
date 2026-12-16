@@ -67,6 +67,7 @@
 #include "objects/ObjectVisibility.mqh"
 #include "diag/Hotkeys.mqh"
 #include "diag/Sound.mqh"
+#include "engine/ToolEngine.mqh"
 #include "engine/Runtime.mqh"
 
 int OnInit()
