@@ -57,6 +57,26 @@ class ParityIngestTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.select_objects(rows_loaded, [], [], [])
 
+    def test_compare_capture_pair_shares_fixture_schema(self):
+        """FR-TST-001/004: capture diff uses converter + tolerances and reports counts/diffs."""
+        spec = importlib.util.spec_from_file_location(
+            "compare_capture_pair", ROOT / "tools" / "parity" / "compare_capture_pair.py")
+        compare = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(compare)
+        row = {"name": "FVGQS_MT5_DASH", "type": "102", "anchor": "6", "time1": "0",
+               "price1": "0", "time2": "0", "price2": "0", "color": "16777215",
+               "bgcolor": "0", "style": "0", "width": "1", "font": "Consolas",
+               "fontsize": "9", "text": "? 4.84 away", "tooltip": "",
+               "xdistance": "1645", "ydistance": "12", "xsize": "84", "ysize": "14"}
+        same = compare.compare_captures([row], [dict(row)], ["FVGQS"], ["PPUI"])
+        self.assertEqual((same["expected"], same["actual"], same["diffs"]), (1, 1, []))
+        other = dict(row, text="? 9.99 away")
+        diff = compare.compare_captures([row], [other], ["FVGQS"])
+        self.assertEqual(len(diff["diffs"]), 1)
+        self.assertIn("text expected", diff["diffs"][0])
+        excluded = compare.compare_captures([row], [], ["FVGQS"], ["FVGQS"])
+        self.assertEqual((excluded["expected"], excluded["actual"]), (0, 0))
+
     def test_absolute_paths_stay_in_derived_output(self):
         """FR-TST-001: tool writes sanitized fixture JSON only; no raw capture paths embedded."""
         src = TOOL.read_text(encoding="utf-8")
