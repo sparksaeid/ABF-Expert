@@ -31,6 +31,52 @@ class ToolEngineTest(unittest.TestCase):
         self.assertIn("FVGQS_", (ROOT / "src" / "tools" / "Fvg.mqh").read_text(encoding="utf-8"))
         self.assertIn("ABFIFVG_", (ROOT / "src" / "tools" / "Ifvg.mqh").read_text(encoding="utf-8"))
 
+    def test_remaining_tool_families_render_through_contracts(self):
+        """FR-039/045..052: trendlines, structure, OB, S/D, RSI div, Ichimoku, key levels, sessions."""
+        root = ROOT / "src" / "engine"
+        files = {
+            "ToolEngineOverlay.mqh": ("RtToolDrawTrendlines", "RtToolDrawKeyLevels",
+                                      "ToolTrendlinePriceAt", "ToolTrendlineTolerance",
+                                      "KeyLevelsLineName", "KeyLevelsTextName",
+                                      "KeyLevelsColor", "KeyLevelsStyle"),
+            "ToolEnginePrice.mqh": ("RtToolDrawStructure", "RtToolDrawOrderBlocks",
+                                    "StructureFindBreakBar", "StructureClassify",
+                                    "StructureLineName", "StructureTextName",
+                                    "ObMemberInvariants", "ObZoneName", "ObMidName",
+                                    "ObTextName", "ObTextPattern", "ObStateText",
+                                    "ObBoundedScoreCandidate", "ObBoundedGradeCandidate"),
+            "ToolEngineRsiSd.mqh": ("RtToolDrawRsiDivergence", "RtToolDrawSupplyDemand",
+                                    "RsiWilder14", "RsiBullTriplet", "RsiBearTriplet",
+                                    "RsiDivLineName", "RsiDivLabelName", "RsiDivColor",
+                                    "RsiWindowLabelName", "RsiWindowLineName",
+                                    "SdStrongMother", "SdGradeA", "SdGradeB",
+                                    "SdConfirmationStrong", "SdZoneName", "SdRectName",
+                                    "SdLabelName", "SdLabelPattern", "SdTooltip"),
+            "ToolEngineIchimoku.mqh": ("RtToolDrawIchimoku", "RtToolDrawSessions",
+                                       "IchimokuMidPrice", "IchimokuSpanA", "IchimokuBlendColor",
+                                       "IchimokuTenkanName", "IchimokuKijunName",
+                                       "IchimokuCloudAName", "IchimokuCloudBName",
+                                       "IchimokuChikouName", "SessionServerOpenMinutes",
+                                       "SessionServerCloseMinutes", "SessionBandName",
+                                       "SessionBandColor"),
+        }
+        for filename, tokens in files.items():
+            path = root / filename
+            src = path.read_text(encoding="utf-8")
+            self.assertLessEqual(len(src.splitlines()), 300, filename)
+            for token in tokens:
+                self.assertIn(token, src, f"{filename}: {token}")
+            for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
+                self.assertNotIn(forbidden, src)
+        engine = ENGINE.read_text(encoding="utf-8")
+        for token in ("ToolEngineOverlay.mqh", "ToolEngineIchimoku.mqh",
+                      "ToolEnginePrice.mqh", "ToolEngineRsiSd.mqh",
+                      "RtToolDrawTrendlines(chartId)", "RtToolDrawStructure(chartId)",
+                      "RtToolDrawOrderBlocks(chartId)", "RtToolDrawSupplyDemand(chartId)",
+                      "RtToolDrawRsiDivergence(chartId)", "RtToolDrawIchimoku(chartId)",
+                      "RtToolDrawKeyLevels(chartId)", "RtToolDrawSessions(chartId)"):
+            self.assertIn(token, engine)
+
     def test_tool_engine_is_wired_and_delegates_toggle_cleanup(self):
         """FR-038: runtime router syncs rendering on toggle-on and relies on registry delete."""
         panel = PANEL.read_text(encoding="utf-8")

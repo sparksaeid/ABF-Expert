@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 blocked at qualification gates: wire remaining runtime tool families (trendlines, structure/BOS/CHoCH, order blocks, supply/demand, RSI divergence, Ichimoku, key levels, sessions), MT5 golden-fixture parity/contact sheet, independent verification, owner-present live smoke, Q-005 history decision and bounded residual acceptance; see docs/verification/release-candidate-1.0.0.md. No tag exists.",
+  "next_action": "Release 1.0.0 blocked at qualification gates: execute MT5 golden-fixture parity/contact sheet from captured fixtures, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording/bounded residual acceptance; candidate runtime has all tool-family renderers wired but unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-tools-remaining",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -318,7 +318,7 @@
       },
       {
         "number": 38,
-        "merge_commit": "PENDING",
+        "merge_commit": "c08c81e",
         "title": "feat(runtime): render EMA/POC/FIB/FVG/IFVG/TFC tools and plot news events",
         "merged_at": "2026-12-16T15:25:00Z"
       }
@@ -407,9 +407,9 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 141,
+    "pure_tests": 142,
     "process_tests": 15,
-    "source_policy": "pass (69 MQL5 files)",
+    "source_policy": "pass (73 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
       "file": "src/ABFExpert.mq5",
@@ -423,7 +423,11 @@
         "src/engine/Runtime.mqh",
         "src/engine/RuntimeState.mqh",
         "src/engine/RuntimePanel.mqh",
-        "src/engine/ToolEngine.mqh"
+        "src/engine/ToolEngine.mqh",
+        "src/engine/ToolEngineOverlay.mqh",
+        "src/engine/ToolEnginePrice.mqh",
+        "src/engine/ToolEngineRsiSd.mqh",
+        "src/engine/ToolEngineIchimoku.mqh"
       ]
     },
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
