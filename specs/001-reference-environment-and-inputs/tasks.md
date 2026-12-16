@@ -1,9 +1,9 @@
 # Tasks 001 — Reference environment and 88 expert inputs
 
-**Spec:** `specs/001-reference-environment-and-inputs/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/001-reference-environment-and-inputs/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
 
 ### T-001-01 - Declare the 88 inputs in exact order and defaults
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create `src/core/Inputs.mqh` with all Appendix A inputs in declaration order and identical defaults.
 - **Files**: `src/core/Inputs.mqh`, `src/core/Types.mqh`, `tests/fixtures/inputs/asfound-inputs.json`
 - **Acceptance**: Fixture has 88 ordered entries; declarations match name/default/order exactly; no extras.

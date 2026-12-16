@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-000-09 PR; then start T-001-01 (88-input contract) on a short-lived branch after Codebase Memory coverage check.",
+  "next_action": "Merge T-001-01 PR; then complete T-001-02 environment/input contract and phase1 verification evidence.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-09-phase0-process-audit",
+  "branch": "T-001-01-inputs-contract",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

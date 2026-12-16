@@ -1,0 +1,622 @@
+{
+  "source": "docs/source/SRS.md Appendix A (CAP-20261210-asfound.set, 88 inputs)",
+  "input_count": 88,
+  "inputs": [
+    {
+      "order": 1,
+      "group": "Identity/limits",
+      "name": "InpMagic",
+      "default": "990011",
+      "mql_type": "long"
+    },
+    {
+      "order": 2,
+      "group": "Identity/limits",
+      "name": "InpShowLiveRR",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 3,
+      "group": "Identity/limits",
+      "name": "InpDailyProfitLimit",
+      "default": "3.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 4,
+      "group": "EMA",
+      "name": "InpEMA1",
+      "default": "20",
+      "mql_type": "int"
+    },
+    {
+      "order": 5,
+      "group": "EMA",
+      "name": "InpEMA2",
+      "default": "60",
+      "mql_type": "int"
+    },
+    {
+      "order": 6,
+      "group": "EMA",
+      "name": "InpEMA3",
+      "default": "100",
+      "mql_type": "int"
+    },
+    {
+      "order": 7,
+      "group": "EMA",
+      "name": "InpEMA4",
+      "default": "200",
+      "mql_type": "int"
+    },
+    {
+      "order": 8,
+      "group": "EMA",
+      "name": "InpEMA5",
+      "default": "400",
+      "mql_type": "int"
+    },
+    {
+      "order": 9,
+      "group": "EMA",
+      "name": "InpEMABars",
+      "default": "300",
+      "mql_type": "int"
+    },
+    {
+      "order": 10,
+      "group": "EMA",
+      "name": "InpEMALabels",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 11,
+      "group": "EMA",
+      "name": "InpTFStyle",
+      "default": "1",
+      "mql_type": "int"
+    },
+    {
+      "order": 12,
+      "group": "Screenshot/candles",
+      "name": "InpShotFolder",
+      "default": "ABF_Journal",
+      "mql_type": "string"
+    },
+    {
+      "order": 13,
+      "group": "Screenshot/candles",
+      "name": "InpShotDelayMs",
+      "default": "1200",
+      "mql_type": "int"
+    },
+    {
+      "order": 14,
+      "group": "Screenshot/candles",
+      "name": "InpTFCandleCount",
+      "default": "30",
+      "mql_type": "int"
+    },
+    {
+      "order": 15,
+      "group": "Screenshot/candles",
+      "name": "InpTFCandleOpacity",
+      "default": "50",
+      "mql_type": "int"
+    },
+    {
+      "order": 16,
+      "group": "Screenshot/candles",
+      "name": "InpTFCandleGapPct",
+      "default": "4",
+      "mql_type": "int"
+    },
+    {
+      "order": 17,
+      "group": "Fibonacci",
+      "name": "InpFibSwing",
+      "default": "8",
+      "mql_type": "int"
+    },
+    {
+      "order": 18,
+      "group": "Fibonacci",
+      "name": "InpFibGoldenFrom",
+      "default": "0.618",
+      "mql_type": "double"
+    },
+    {
+      "order": 19,
+      "group": "Fibonacci",
+      "name": "InpFibGoldenTo",
+      "default": "0.786",
+      "mql_type": "double"
+    },
+    {
+      "order": 20,
+      "group": "Fibonacci",
+      "name": "InpFibExtendBars",
+      "default": "25",
+      "mql_type": "int"
+    },
+    {
+      "order": 21,
+      "group": "Lines",
+      "name": "InpLineSoftPct",
+      "default": "35",
+      "mql_type": "int"
+    },
+    {
+      "order": 22,
+      "group": "Lines",
+      "name": "InpSLTPDotted",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 23,
+      "group": "Lines",
+      "name": "InpLineColEntry",
+      "default": "4294967295",
+      "mql_type": "color"
+    },
+    {
+      "order": 24,
+      "group": "Lines",
+      "name": "InpLineColSL",
+      "default": "4294967295",
+      "mql_type": "color"
+    },
+    {
+      "order": 25,
+      "group": "Lines",
+      "name": "InpLineColTP",
+      "default": "4294967295",
+      "mql_type": "color"
+    },
+    {
+      "order": 26,
+      "group": "Lines",
+      "name": "InpLineWidth",
+      "default": "1",
+      "mql_type": "int"
+    },
+    {
+      "order": 27,
+      "group": "Lines",
+      "name": "InpRRBasis",
+      "default": "1",
+      "mql_type": "int"
+    },
+    {
+      "order": 28,
+      "group": "Costs",
+      "name": "InpCommissionPerLot",
+      "default": "0.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 29,
+      "group": "Costs",
+      "name": "InpExtraCostPoints",
+      "default": "0.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 30,
+      "group": "Hotkeys",
+      "name": "InpHotkeyMod",
+      "default": "3",
+      "mql_type": "int"
+    },
+    {
+      "order": 31,
+      "group": "Hotkeys",
+      "name": "InpHotkeys",
+      "default": "B,S,M,D,E,1,2,3,4,R,T,P,A,Q,C,W,L",
+      "mql_type": "string"
+    },
+    {
+      "order": 32,
+      "group": "Hotkeys",
+      "name": "InpKeysDefaultOn",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 33,
+      "group": "Hotkeys",
+      "name": "InpIconButtons",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 34,
+      "group": "Hotkeys",
+      "name": "InpTradeOkSec",
+      "default": "30",
+      "mql_type": "int"
+    },
+    {
+      "order": 35,
+      "group": "Panel/misc",
+      "name": "InpAutoPartialPct",
+      "default": "50.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 36,
+      "group": "Panel/misc",
+      "name": "InpFontScalePct",
+      "default": "0",
+      "mql_type": "int"
+    },
+    {
+      "order": 37,
+      "group": "Panel/misc",
+      "name": "InpLineFontSize",
+      "default": "9",
+      "mql_type": "int"
+    },
+    {
+      "order": 38,
+      "group": "Panel/misc",
+      "name": "InpShowTradeSLTP",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 39,
+      "group": "Sessions",
+      "name": "InpSessionStyle",
+      "default": "0",
+      "mql_type": "int"
+    },
+    {
+      "order": 40,
+      "group": "Sessions",
+      "name": "InpTLShowTouches",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 41,
+      "group": "Sessions",
+      "name": "InpSoundOnSessions",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 42,
+      "group": "Sessions",
+      "name": "InpSessionCountdown",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 43,
+      "group": "Sessions",
+      "name": "InpSessionCountdownMin",
+      "default": "5",
+      "mql_type": "int"
+    },
+    {
+      "order": 44,
+      "group": "Sessions",
+      "name": "InpSessionLocalDST",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 45,
+      "group": "Sessions",
+      "name": "InpTokyoOpen",
+      "default": "9",
+      "mql_type": "int"
+    },
+    {
+      "order": 46,
+      "group": "Sessions",
+      "name": "InpTokyoClose",
+      "default": "18",
+      "mql_type": "int"
+    },
+    {
+      "order": 47,
+      "group": "Sessions",
+      "name": "InpLondonOpen",
+      "default": "8",
+      "mql_type": "int"
+    },
+    {
+      "order": 48,
+      "group": "Sessions",
+      "name": "InpLondonClose",
+      "default": "17",
+      "mql_type": "int"
+    },
+    {
+      "order": 49,
+      "group": "Sessions",
+      "name": "InpNYOpen",
+      "default": "8",
+      "mql_type": "int"
+    },
+    {
+      "order": 50,
+      "group": "Sessions",
+      "name": "InpNYClose",
+      "default": "17",
+      "mql_type": "int"
+    },
+    {
+      "order": 51,
+      "group": "Scalp drag",
+      "name": "InpQuickDefaultR",
+      "default": "2.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 52,
+      "group": "Scalp drag",
+      "name": "InpQuickSnapPx",
+      "default": "8",
+      "mql_type": "int"
+    },
+    {
+      "order": 53,
+      "group": "Scalp drag",
+      "name": "InpQuickMinPx",
+      "default": "6",
+      "mql_type": "int"
+    },
+    {
+      "order": 54,
+      "group": "Free scroll",
+      "name": "InpFreeScrollMax",
+      "default": "6000.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 55,
+      "group": "Free scroll",
+      "name": "InpFreeScrollMin",
+      "default": "1.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 56,
+      "group": "Free scroll",
+      "name": "InpAutoScrollOffInPast",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 57,
+      "group": "Ichimoku",
+      "name": "InpIchiTenkan",
+      "default": "9",
+      "mql_type": "int"
+    },
+    {
+      "order": 58,
+      "group": "Ichimoku",
+      "name": "InpIchiKijun",
+      "default": "26",
+      "mql_type": "int"
+    },
+    {
+      "order": 59,
+      "group": "Ichimoku",
+      "name": "InpIchiSenkouB",
+      "default": "52",
+      "mql_type": "int"
+    },
+    {
+      "order": 60,
+      "group": "Ichimoku",
+      "name": "InpIchiShowTenkan",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 61,
+      "group": "Ichimoku",
+      "name": "InpIchiShowKijun",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 62,
+      "group": "Ichimoku",
+      "name": "InpIchiShowCloud",
+      "default": "true",
+      "mql_type": "bool"
+    },
+    {
+      "order": 63,
+      "group": "Ichimoku",
+      "name": "InpIchiShowSpans",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 64,
+      "group": "Ichimoku",
+      "name": "InpIchiShowChikou",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 65,
+      "group": "Ichimoku",
+      "name": "InpIchiBars",
+      "default": "150",
+      "mql_type": "int"
+    },
+    {
+      "order": 66,
+      "group": "Ichimoku",
+      "name": "InpIchiCloudOpacity",
+      "default": "28",
+      "mql_type": "int"
+    },
+    {
+      "order": 67,
+      "group": "Ichimoku",
+      "name": "InpIchiColTenkan",
+      "default": "5264367",
+      "mql_type": "color"
+    },
+    {
+      "order": 68,
+      "group": "Ichimoku",
+      "name": "InpIchiColKijun",
+      "default": "16736809",
+      "mql_type": "color"
+    },
+    {
+      "order": 69,
+      "group": "Ichimoku",
+      "name": "InpIchiColChikou",
+      "default": "4694083",
+      "mql_type": "color"
+    },
+    {
+      "order": 70,
+      "group": "Ichimoku",
+      "name": "InpIchiColBull",
+      "default": "6318103",
+      "mql_type": "color"
+    },
+    {
+      "order": 71,
+      "group": "Ichimoku",
+      "name": "InpIchiColBear",
+      "default": "856200",
+      "mql_type": "color"
+    },
+    {
+      "order": 72,
+      "group": "POC",
+      "name": "InpPOCBars",
+      "default": "100",
+      "mql_type": "int"
+    },
+    {
+      "order": 73,
+      "group": "POC",
+      "name": "InpPOCBins",
+      "default": "120",
+      "mql_type": "int"
+    },
+    {
+      "order": 74,
+      "group": "Defaults/risk",
+      "name": "InpDefaultLot",
+      "default": "0.01",
+      "mql_type": "double"
+    },
+    {
+      "order": 75,
+      "group": "Defaults/risk",
+      "name": "InpDefaultRiskPct",
+      "default": "0.5",
+      "mql_type": "double"
+    },
+    {
+      "order": 76,
+      "group": "Defaults/risk",
+      "name": "InpDefaultRiskUSD",
+      "default": "10.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 77,
+      "group": "Defaults/risk",
+      "name": "InpDefaultSL",
+      "default": "500",
+      "mql_type": "int"
+    },
+    {
+      "order": 78,
+      "group": "Defaults/risk",
+      "name": "InpDefaultTP",
+      "default": "500",
+      "mql_type": "int"
+    },
+    {
+      "order": 79,
+      "group": "Defaults/risk",
+      "name": "InpPendingOffset",
+      "default": "0",
+      "mql_type": "int"
+    },
+    {
+      "order": 80,
+      "group": "Defaults/risk",
+      "name": "InpRiskWarnPct",
+      "default": "2.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 81,
+      "group": "Defaults/risk",
+      "name": "InpLockSLAfterEntry",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 82,
+      "group": "Defaults/risk",
+      "name": "InpShowRSIWindow",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 83,
+      "group": "Defaults/risk",
+      "name": "InpInitialBalance",
+      "default": "0.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 84,
+      "group": "Defaults/risk",
+      "name": "InpDailyDDLimit",
+      "default": "5.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 85,
+      "group": "Defaults/risk",
+      "name": "InpMaxDDLimit",
+      "default": "12.0",
+      "mql_type": "double"
+    },
+    {
+      "order": 86,
+      "group": "Defaults/risk",
+      "name": "InpAutoCloseDailyPct",
+      "default": "4.8",
+      "mql_type": "double"
+    },
+    {
+      "order": 87,
+      "group": "Defaults/risk",
+      "name": "InpNewsIncludeMedium",
+      "default": "false",
+      "mql_type": "bool"
+    },
+    {
+      "order": 88,
+      "group": "Defaults/risk",
+      "name": "InpMaxLossPct",
+      "default": "3.0",
+      "mql_type": "double"
+    }
+  ]
+}

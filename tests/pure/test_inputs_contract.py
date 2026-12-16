@@ -1,0 +1,66 @@
+"""Input contract tests for the 88 expert inputs (FR-ENV-002).
+
+The sanctioned fixture holds only names/defaults/order/types derived from SRS Appendix A;
+no preset file or account-bound data is copied into the repository.
+"""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+INPUTS = ROOT / "src" / "core" / "Inputs.mqh"
+FIXTURE = ROOT / "tests" / "fixtures" / "inputs" / "asfound-inputs.json"
+SRS = ROOT / "docs" / "source" / "SRS.md"
+DECL = re.compile(r"^input\s+(int|long|double|bool|string|color)\s+(Inp\w+)\s*=\s*(.+?);\s*$")
+
+
+def appendix_a_entries():
+    text = SRS.read_text(encoding="utf-8")
+    section = text[text.index("## Appendix A"):text.index("## Appendix B")]
+    entries = []
+    for line in section.splitlines():
+        m = re.match(r"^\|\s*([^|]+?)\s*\|\s*(.*?)\s*\|$", line)
+        if not m or "Inp" not in m.group(2) or m.group(1).strip() == "Group":
+            continue
+        for token in m.group(2).split("·"):
+            token = token.strip().strip("`").strip()
+            if not token or "=" not in token:
+                continue
+            name, default = token.split("=", 1)
+            entries.append((name.strip(), default.strip()))
+    return entries
+
+
+def declared_inputs():
+    return [m.groups() for line in INPUTS.read_text(encoding="utf-8").splitlines()
+            if (m := DECL.match(line))]
+
+
+class InputsContractTest(unittest.TestCase):
+    def test_fixture_matches_srs_appendix_a(self):
+        """FR-ENV-002: 88 names/defaults/order match the archived SRS Appendix A."""
+        expected = appendix_a_entries()
+        self.assertEqual(len(expected), 88)
+        data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        self.assertEqual(data["input_count"], 88)
+        got = [(item["name"], item["default"]) for item in data["inputs"]]
+        self.assertEqual(got, expected)
+        self.assertEqual([item["order"] for item in data["inputs"]], list(range(1, 89)))
+        self.assertEqual(len({name for name, _ in got}), 88)
+
+    def test_mql5_declarations_match_fixture_order_and_defaults(self):
+        """FR-ENV-002: Inputs.mqh declares every input once, in order, with identical defaults."""
+        data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        declared = declared_inputs()
+        self.assertEqual(len(declared), 88)
+        for item, (mql_type, name, literal) in zip(data["inputs"], declared):
+            self.assertEqual(name, item["name"])
+            self.assertEqual(mql_type, item["mql_type"])
+            expected_literal = f'"{item["default"]}"' if mql_type == "string" else item["default"]
+            self.assertEqual(literal, expected_literal)
+        self.assertLessEqual(len(INPUTS.read_text(encoding="utf-8").splitlines()), 300)
+
+
+if __name__ == "__main__":
+    unittest.main()
