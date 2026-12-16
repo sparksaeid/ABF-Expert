@@ -101,6 +101,12 @@
 - MetaEditor temp-wrapper compile of entry/gateway modules: `Result: 0 errors, 0 warnings`; source policy scans 17 MQL5 files clean (trade APIs only inside `OrderGateway.mqh`).
 - Evidence limit: contract/compile only; runtime fixture traces C134–C145/C162/C163/C166/R-01/R-02/R-10 and broker execution/Alert behavior remain pending MT5 release-gate capture evidence. Pending order type uses SRS FR-015 wording (STOP orders).
 
+## Feature 006 — T-006-01…T-006-05 live R:R and scalp modules (2026-12-16)
+
+- Added `src/entry/RrControls.mqh` (live BUY/SELL R:R, lock toggle/persist/retarget/clear, locked new-setup TP, InpShowLiveRR label visibility/name) and `src/entry/ScalpDrag.mqh` (min-pixel threshold, spread-cost TP formula, QR=0 fallback, one-shot auto-off, resting entry/SL line drag, comment passthrough); extended `OrderGateway.mqh` with `OrderGatewayModifyPending`.
+- Added 5 pure contract test files (`test_rr_controls/quick_rr/live_rr_visibility/scalp_tp/resting_pending.py`); total pure tests 56 pass; MetaEditor wrapper compile 0/0; source policy scans 19 MQL5 files clean.
+- Evidence limit: contract/compile only; runtime fixture captures C112/C113/C134/C135/C139/C162/C163/C186/C189/R-02/R-03/R-11/R-32 and actual drag gestures remain pending MT5 release-gate capture evidence.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).

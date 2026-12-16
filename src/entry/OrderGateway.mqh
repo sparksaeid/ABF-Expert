@@ -71,6 +71,25 @@ bool OrderGatewaySend(const bool isBuy, const bool market, const double lots, co
    return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
 }
 
+// Pending order modify for resting scalp lines; comment suffix is passed through unchanged.
+bool OrderGatewayModifyPending(const ulong ticket, const double price, const double sl, const double tp,
+                               const string comment, int &retcode)
+{
+   MqlTradeRequest req;
+   MqlTradeResult res;
+   ZeroMemory(req);
+   ZeroMemory(res);
+   req.action = TRADE_ACTION_MODIFY;
+   req.order = ticket;
+   req.price = price;
+   req.sl = sl;
+   req.tp = tp;
+   req.comment = comment;
+   bool sent = OrderSend(req, res);
+   retcode = (int)res.retcode;
+   return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
+}
+
 int OrderGatewayCancelAllPending(const string symbol, const long magic, ulong &cancelled[])
 {
    ArrayResize(cancelled, 0);
