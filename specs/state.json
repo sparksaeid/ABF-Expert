@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-news-tools-render",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -315,6 +315,12 @@
         "merge_commit": "642f31b",
         "title": "feat(runtime): wire trade-transaction screenshot capture and news impact counting",
         "merged_at": "2026-12-16T12:10:00Z"
+      },
+      {
+        "number": 38,
+        "merge_commit": "PENDING",
+        "title": "feat(runtime): render EMA/POC/FIB/FVG/IFVG/TFC tools and plot news events",
+        "merged_at": "2026-12-16T15:25:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
