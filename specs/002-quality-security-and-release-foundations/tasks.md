@@ -23,7 +23,7 @@
 - **Parallel**: no
 
 ### T-002-03 - Build pure money-math tests without MT5
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create pure-logic test harness and derivation-noted cases for sizing, partial volume rounding, RR label, DD % and time conversion.
 - **Files**: `tests/pure/README.md`, `tests/pure/test_money_math.py`, `src/core/MoneyMath.mqh`, `src/core/TimeMath.mqh`
 - **Acceptance**: Tests run with Python stdlib only and fail if formulas/rounding deviate; derivation notes cite SRS sections.
