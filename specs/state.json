@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge FVG DASH label distance approximation; verify via recapture and fix remaining FVG IDs/filters, IFVG display residual, SD/structure; fixtures/contact sheet/verifier/live smoke. No tag.",
+  "next_action": "Continue parity: recapture latest runtime with compare_capture_pair.py, fix FVG IDs/filter, IFVG display filter, SD/structure selection; then sanitized fixtures, contact sheet, independent verification, live smoke. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-fvg-dash-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -444,6 +444,18 @@
         "merge_commit": "3067988",
         "title": "docs(verification): record live capture parity iteration and bounded residuals",
         "merged_at": "2026-12-17T00:00:00Z"
+      },
+      {
+        "number": 56,
+        "merge_commit": "35dea75",
+        "title": "test(parity): add raw capture pair comparison CLI sharing fixture schema",
+        "merged_at": "2026-12-17T00:20:00Z"
+      },
+      {
+        "number": 57,
+        "merge_commit": "85afe19",
+        "title": "feat(runtime): add FVG DASH distance label approximation",
+        "merged_at": "2026-12-17T00:20:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -530,7 +542,7 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 146,
+    "pure_tests": 147,
     "process_tests": 15,
     "source_policy": "pass (80 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
