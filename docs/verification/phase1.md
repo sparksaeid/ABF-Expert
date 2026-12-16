@@ -61,6 +61,12 @@
 - Added planted `direct-trade-api` contract test in `tests/pure/test_policy_contract.py`; single URL/WebRequest tests remain green.
 - `python scripts/check_source_policy.py` — pass (3 MQL5 files); policy tests 6 pass.
 
+## Quality foundation — T-002-08 MetaEditor compile gate (2026-12-16)
+
+- Added `scripts/compile_mql5.ps1` (requires `METAEDITOR` or default MetaTrader 5 install on Windows; parses `Result: X errors, Y warnings`; fails unless 0/0) and CI conditional step when `METAEDITOR` is configured; hosted runners without MetaEditor print an honest skip/limitation message.
+- Local verification with temporary MQL5 wrappers: valid Inputs+MoneyMath+TimeMath wrapper log `Result: 0 errors, 0 warnings` -> script exit 0; intentional broken source fails gate (nonzero exit, log errors >0). Temporary files/logs stay outside repo (`build/` ignored).
+- OPS-001 release qualification still requires running the gate on a MetaEditor-equipped Windows host for final `src/ABFExpert.mq5`.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
