@@ -11,6 +11,8 @@ void RtToolDrawFvg(const long chartId)
    if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
       return;
    int id = 0;
+   double current = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double nearestAbove = 0.0;
    for(int i = 2; i < ArraySize(bars) - 1 && id < 200; i++)
    {
       FvgZone zone;
@@ -19,11 +21,31 @@ void RtToolDrawFvg(const long chartId)
       double fill = FvgFillRatio(bars, i, zone);
       if(FvgStateFromFill(fill) == ABF_FVG_REMOVED)
          continue;
+      if(zone.bottom > current &&
+         (nearestAbove == 0.0 || zone.bottom - current < nearestAbove))
+         nearestAbove = zone.bottom - current;
       RtDrawRectObj(chartId, FvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
                     zone.isBull ? 49151 : 255, false);
       RtDrawTextObj(chartId, FvgLabelName(id), zone.time1, zone.top, "FVG", 12828350);
       id++;
    }
+   string dashName = FvgDashName();
+   if(nearestAbove > 0.0)
+   {
+      if(ObjectFind(chartId, dashName) < 0)
+         ObjectCreate(chartId, dashName, OBJ_LABEL, 0, 0, 0);
+      ObjectSetInteger(chartId, dashName, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+      ObjectSetInteger(chartId, dashName, OBJPROP_XDISTANCE, 1645);
+      ObjectSetInteger(chartId, dashName, OBJPROP_YDISTANCE, 12);
+      ObjectSetInteger(chartId, dashName, OBJPROP_ANCHOR, 6);
+      ObjectSetString(chartId, dashName, OBJPROP_FONT, "Consolas");
+      ObjectSetInteger(chartId, dashName, OBJPROP_FONTSIZE, 9);
+      ObjectSetInteger(chartId, dashName, OBJPROP_COLOR, 16777215);
+      ObjectSetString(chartId, dashName, OBJPROP_TEXT, FvgDashText(nearestAbove));
+      ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, "");
+   }
+   else if(ObjectFind(chartId, dashName) >= 0)
+      ObjectDelete(chartId, dashName);
 }
 
 int RtIfvgFindBar(ToolBar &bars[], const int lastClosed, const datetime target)
