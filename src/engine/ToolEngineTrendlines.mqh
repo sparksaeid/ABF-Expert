@@ -63,11 +63,11 @@ bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resista
    bestP2 = 0.0;
    for(int a = 0; a < nPiv; a++)
    {
-      if(!ToolTrendlineAgeValid(lastClosed, pivIdx[a]))
+      if(lastClosed - pivIdx[a] >= RT_TL_MAX_ANCHOR_AGE)
          continue;
       for(int b = a + 1; b < nPiv; b++)
       {
-         if(!ToolTrendlineAgeValid(lastClosed, pivIdx[b]))
+         if(lastClosed - pivIdx[b] >= RT_TL_MAX_ANCHOR_AGE)
             continue;
          double p1 = pivPrice[a];
          double p2 = pivPrice[b];
@@ -94,6 +94,10 @@ bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resista
    bestTouches = bestTouch;
    return true;
 }
+
+// Live reference capture 2026-12-16 selected a 147-bar-old pivot (resistance line);
+// runtime accepts anchors younger than 150 closed bars.
+const int RT_TL_MAX_ANCHOR_AGE = 150;
 
 int RtTfRole(const ENUM_TIMEFRAMES tf)
 {
