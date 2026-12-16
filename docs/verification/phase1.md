@@ -72,6 +72,14 @@
 - CI workflow runs constitution mirror, traceability `--check`, state check, source policy, MetaEditor compile step when `METAEDITOR` configured, pure/process unit tests, redaction tree scan, fixture-parity self-test and `--all` on every push/PR.
 - `python -m unittest tests.process.test_phase0_gates` — pass (15 tests after adding full-gate assertion); feature 002 tasks 01–09 complete.
 
+## Feature 003 — T-003-01 R-36 panel layout data (2026-12-16)
+
+- Copied sanitized R-36 fixture to `tests/fixtures/panel/R-36-layout.tsv` (139 surviving panel + DD objects; no license objects).
+- Added `src/panel/PanelLayout.mqh` (`PanelObject`, `PanelLayoutCount`, `AddPanelObject`, `BuildPanelLayout`) encoding all 139 rows; MQL5 `color` keyword avoided via `textColor`/`bgColor` field names; MetaEditor temp-wrapper compile `Result: 0 errors, 0 warnings`.
+- `python -m unittest tests.pure.test_panel_layout -v` — pass (2 tests: Appendix B -> R-36 transform/coords exact, 139/139 MQL5 rows match fixture exactly).
+- R-36 remains owner-decision-derived, not reference-observed post-removal; contact-sheet release gate still pending.
+- Source policy guard found the observed `ABF_TELEGRAM_TAG` UI label URL (`https://t.me/abf_expert`); policy now allowlists it as a non-network UI literal alongside the FR-054 WebRequest URL and tests it.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).

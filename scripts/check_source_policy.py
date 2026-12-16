@@ -3,7 +3,7 @@
 
 Rules enforced for .mq5/.mqh files under src/:
   dll-import            no #import / DllImport / LoadLibrary / GetProcAddress (no DLL imports)
-  unauthorized-url      only the FR-054 allowlisted URL literal may appear
+  unauthorized-url      only the FR-054 allowlisted URL or observed UI label URL (Telegram tag) may appear
   unauthorized-webrequest  WebRequest calls only in src/news/FfNews.mqh, with the allowlisted URL present
   magic-zero            no literal magic=0/foreign-magic assignment in order/trade paths
   direct-trade-api      order/position mutation APIs only in src/entry/OrderGateway.mqh (own magic filter gate)
@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 
 ALLOWED_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+# Observed panel label/tooltip text (FR-001, Appendix B: ABF_TELEGRAM_TAG), not a network call.
+ALLOWED_UI_URLS = {"https://t.me/abf_expert"}
 ALLOWED_WEBREQUEST_FILE = "src/news/FfNews.mqh"
 ALLOWED_TRADE_GATEWAY = "src/entry/OrderGateway.mqh"
 FORBIDDEN_IMPORT = re.compile(r"(?i)(^\s*#import\b|\b(?:DllImport|LoadLibrary|GetProcAddress)\b)")
@@ -41,7 +43,7 @@ def scan_text(rel: str, text: str):
         if FORBIDDEN_IMPORT.search(code):
             findings.append((rel_norm, line_no, "dll-import"))
         for url in URL_RE.findall(code):
-            if url != ALLOWED_URL:
+            if url != ALLOWED_URL and url not in ALLOWED_UI_URLS:
                 findings.append((rel_norm, line_no, "unauthorized-url"))
         if WEBREQUEST_RE.search(code):
             if rel_norm != ALLOWED_WEBREQUEST_FILE:

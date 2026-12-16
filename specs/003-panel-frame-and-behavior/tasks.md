@@ -1,9 +1,9 @@
 # Tasks 003 — Panel frame, sections, zoom, visibility, drag, persistence and free scroll
 
-**Spec:** `specs/003-panel-frame-and-behavior/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/003-panel-frame-and-behavior/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
 
 ### T-003-01 - Encode R-36 post-license panel object table
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create layout data for the 139-object post-license panel fixture and verify object counts/transforms against R-36 TSV.
 - **Files**: `src/panel/PanelLayout.mqh`, `tests/pure/test_panel_layout.py`, `tests/fixtures/panel/R-36-layout.tsv`
 - **Acceptance**: Table omits three license objects, resizes PPUI_BG to 312×785, shifts PPUI_* y>42 up 15px, keeps header/DDH unchanged.
