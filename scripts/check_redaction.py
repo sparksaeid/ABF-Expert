@@ -18,7 +18,7 @@ from pathlib import Path
 
 FORBIDDEN_SUFFIX = {".ex5", ".ex4", ".set", ".pem", ".key", ".p12", ".pfx"}
 FORBIDDEN_PREFIXES = ("reference/private/", "evidence/")
-SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip", ".exe", ".dll"}
+SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip", ".exe", ".dll", ".pyc", ".pyo"}
 RULES = [
     ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("github-token", re.compile(r"\b(?:ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,})\b")),
@@ -50,7 +50,7 @@ def scan_tree(root: Path):
     scanned = 0
     for rel in files:
         p = root / rel
-        if not p.is_file():
+        if not p.is_file() or "__pycache__" in p.parts:
             continue
         low = rel.lower()
         if rel.startswith(FORBIDDEN_PREFIXES):
