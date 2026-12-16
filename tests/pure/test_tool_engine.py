@@ -59,7 +59,7 @@ class ToolEngineTest(unittest.TestCase):
                                     "RsiWilder14", "RsiBullTriplet", "RsiBearTriplet",
                                     "RsiDivLineName", "RsiDivLabelName", "RsiDivColor",
                                     "RsiWindowLabelName", "RsiWindowLineName",
-                                    "SdStrongMother", "SdGradeA", "SdGradeB",
+                                    "SdStrongMother", "SdGradeA", "SdGradeB", "SdOppositeRangeOk",
                                     "SdConfirmationStrong", "SdZoneName", "SdRectName",
                                     "SdLabelName", "SdLabelPattern", "SdTooltip"),
             "ToolEngineIchimoku.mqh": ("RtToolDrawIchimoku", "RtToolDrawSessions",
