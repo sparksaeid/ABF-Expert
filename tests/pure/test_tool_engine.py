@@ -12,6 +12,8 @@ class ToolEngineTest(unittest.TestCase):
     def test_tool_engine_renders_existing_named_objects(self):
         """FR-038/040..044: runtime draws tools through existing names/math helpers."""
         src = ENGINE.read_text(encoding="utf-8")
+        src += (ROOT / "src" / "engine" / "ToolEngineEma.mqh").read_text(encoding="utf-8")
+        src += (ROOT / "src" / "engine" / "ToolEngineTrendlines.mqh").read_text(encoding="utf-8")
         for token in ("RtLoadBars", "CopyRates", "RtDrawTrendLine", "RtDrawTextObj",
                       "RtDrawRectObj", "RtToolDrawEma", "RtToolDrawPoc", "RtToolDrawFib",
                       "RtToolDrawFvg", "RtToolDrawIfvg", "RtToolDrawTfc", "RtToolEngineSync",
@@ -24,7 +26,8 @@ class ToolEngineTest(unittest.TestCase):
                       "ToolTfcObjectName", "OBJ_TREND", "OBJ_TEXT", "OBJ_RECTANGLE",
                       "OBJPROP_RAY_RIGHT", "OBJPROP_FILL"):
             self.assertIn(token, src)
-        self.assertLessEqual(len(src.splitlines()), 300)
+        self.assertLessEqual(len(ENGINE.read_text(encoding="utf-8").splitlines()), 300)
+        self.assertLessEqual(len(src.splitlines()), 900)
         naming = (ROOT / "src" / "tools" / "ToolNaming.mqh").read_text(encoding="utf-8")
         for prefix in ("ABFEMA_", "ABFPOC_", "ABFFIB_", "ABFTFC_"):
             self.assertIn(prefix, naming)
@@ -35,10 +38,15 @@ class ToolEngineTest(unittest.TestCase):
         """FR-039/045..052: trendlines, structure, OB, S/D, RSI div, Ichimoku, key levels, sessions."""
         root = ROOT / "src" / "engine"
         files = {
-            "ToolEngineOverlay.mqh": ("RtToolDrawTrendlines", "RtToolDrawKeyLevels",
-                                      "ToolTrendlinePriceAt", "ToolTrendlineTolerance",
-                                      "KeyLevelsLineName", "KeyLevelsTextName",
-                                      "KeyLevelsColor", "KeyLevelsStyle"),
+            "ToolEngineOverlay.mqh": ("RtToolDrawKeyLevels", "KeyLevelsLineName",
+                                      "KeyLevelsTextName", "KeyLevelsColor", "KeyLevelsStyle"),
+            "ToolEngineTrendlines.mqh": ("RtToolDrawTrendlines", "ToolTrendlinePriceAt",
+                                         "ToolTrendlineTolerance", "ThemeActiveTimeframeColor",
+                                         "ABFTL_ROW_", "ToolTrendlinesRowLabel"),
+            "ToolEngineEma.mqh": ("RtToolDrawEma", "ToolEmaPeriod", "ToolEmaSegmentName",
+                                  "ToolEmaEndLabelName", "ToolEmaBoxName",
+                                  'ToolEmaBoxName("BG")',
+                                  "ThemeActiveTimeframeColor"),
             "ToolEnginePrice.mqh": ("RtToolDrawStructure", "RtToolDrawOrderBlocks",
                                     "StructureFindBreakBar", "StructureClassify",
                                     "StructureLineName", "StructureTextName",
@@ -69,9 +77,10 @@ class ToolEngineTest(unittest.TestCase):
             for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
                 self.assertNotIn(forbidden, src)
         engine = ENGINE.read_text(encoding="utf-8")
-        for token in ("ToolEngineOverlay.mqh", "ToolEngineIchimoku.mqh",
-                      "ToolEnginePrice.mqh", "ToolEngineRsiSd.mqh",
-                      "RtToolDrawTrendlines(chartId)", "RtToolDrawStructure(chartId)",
+        for token in ("ToolEngineOverlay.mqh", "ToolEngineTrendlines.mqh", "ToolEngineEma.mqh",
+                      "ToolEngineIchimoku.mqh", "ToolEnginePrice.mqh", "ToolEngineRsiSd.mqh",
+                      "RtToolDrawTrendlines(chartId)", "RtToolDrawEma(chartId)",
+                      "RtToolDrawStructure(chartId)",
                       "RtToolDrawOrderBlocks(chartId)", "RtToolDrawSupplyDemand(chartId)",
                       "RtToolDrawRsiDivergence(chartId)", "RtToolDrawIchimoku(chartId)",
                       "RtToolDrawKeyLevels(chartId)", "RtToolDrawSessions(chartId)"):
