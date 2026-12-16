@@ -1,0 +1,18 @@
+{
+  "source": "docs/source/SRS.md v3.13 bounded residuals; never claimed as exact parity",
+  "fvg": {
+    "D_component_formula": {"status": "bounded", "evidence": "R-27/R-27b"},
+    "C_component_formula": {"status": "bounded", "evidence": "R-27"},
+    "S_component_formula": {"status": "bounded", "evidence": "R-27"},
+    "residual_display_filter": {"status": "bounded", "evidence": "R-27"},
+    "dash_numeric_value": {"status": "bounded", "evidence": "R-27"}
+  },
+  "orderblock": {
+    "exact_score_formula": {"status": "bounded", "evidence": "R-29/R-35"},
+    "dynamic_grade_thresholds": {"status": "bounded", "evidence": "R-29/R-35"},
+    "residual_selection_filter": {"status": "bounded", "evidence": "R-29/R-35"}
+  },
+  "trendlines": {"atr_tolerance_factor_intervals": {"status": "bounded", "evidence": "R-25"}},
+  "rsi_divergence": {"recency_lookback_constant": {"status": "bounded", "evidence": "R-22"}},
+  "r36_panel_layout": {"owner_derived_post_license_fixture": {"status": "owner-derived", "evidence": "R-36"}}
+}
