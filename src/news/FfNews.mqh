@@ -96,6 +96,76 @@ string FfNewsLoadedCacheLog(const int events, const int ageMinutes)
 
 bool FfNewsIncludeMediumInput() { return InpNewsIncludeMedium; }
 
+string FfNewsGetField(const string json, const int fromPos, const string field)
+{
+   int key = StringFind(json, "\"" + field + "\"", fromPos);
+   if(key < 0)
+      return "";
+   int colon = StringFind(json, ":", key);
+   if(colon < 0)
+      return "";
+   int q1 = StringFind(json, "\"", colon + 1);
+   int q2 = q1 >= 0 ? StringFind(json, "\"", q1 + 1) : -1;
+   if(q1 < 0 || q2 < 0)
+      return "";
+   return StringSubstr(json, q1 + 1, q2 - q1 - 1);
+}
+
+datetime FfNewsParseDate(const string iso)
+{
+   if(StringLen(iso) < 19)
+      return 0;
+   string dateText = StringSubstr(iso, 0, 4) + "." + StringSubstr(iso, 5, 2) + "." +
+                     StringSubstr(iso, 8, 2) + " " + StringSubstr(iso, 11, 2) + ":" +
+                     StringSubstr(iso, 14, 2) + ":" + StringSubstr(iso, 17, 2);
+   return StringToTime(dateText);
+}
+
+// Plot PP_NEWS_T_<i> per selected event and PP_NEWS_L_<i> per unique event time.
+int FfNewsPlotSelected(const long chartId, const string json, const bool includeMedium,
+                       int &eventsPlotted, int &uniqueLines)
+{
+   eventsPlotted = 0;
+   uniqueLines = 0;
+   datetime uniqueTimes[128];
+   int search = 0;
+   double textPrice = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   while(true)
+   {
+      int titlePos = StringFind(json, "\"title\"", search);
+      if(titlePos < 0)
+         break;
+      string impact = FfNewsGetField(json, titlePos, "impact");
+      if(FfNewsIncludeImpact(impact, includeMedium))
+      {
+         string title = FfNewsGetField(json, titlePos, "title");
+         string dateText = FfNewsGetField(json, titlePos, "date");
+         datetime eventTime = FfNewsParseDate(dateText);
+         string textName = FfNewsTextName(eventsPlotted);
+         if(ObjectFind(chartId, textName) < 0)
+            ObjectCreate(chartId, textName, OBJ_TEXT, 0, eventTime, textPrice);
+         ObjectSetString(chartId, textName, OBJPROP_TEXT, title);
+         ObjectSetInteger(chartId, textName, OBJPROP_COLOR, 15871);
+         eventsPlotted++;
+         bool seen = false;
+         for(int k = 0; k < uniqueLines; k++)
+            if(uniqueTimes[k] == eventTime)
+               seen = true;
+         if(!seen && uniqueLines < 128)
+         {
+            uniqueTimes[uniqueLines] = eventTime;
+            string lineName = FfNewsLineName(uniqueLines);
+            if(ObjectFind(chartId, lineName) < 0)
+               ObjectCreate(chartId, lineName, OBJ_VLINE, 0, eventTime, 0);
+            ObjectSetInteger(chartId, lineName, OBJPROP_COLOR, 15871);
+            uniqueLines++;
+         }
+      }
+      search = titlePos + 7;
+   }
+   return eventsPlotted + uniqueLines;
+}
+
 int FfNewsRequest(string &body, string &resultHeaders)
 {
    uchar data[];

@@ -1,0 +1,46 @@
+"""Integrated chart-tool rendering subset contract tests (FR-038..FR-044, FR-054, OPS-001)."""
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ENGINE = ROOT / "src" / "engine" / "ToolEngine.mqh"
+PANEL = ROOT / "src" / "engine" / "RuntimePanel.mqh"
+EA = ROOT / "src" / "ABFExpert.mq5"
+
+
+class ToolEngineTest(unittest.TestCase):
+    def test_tool_engine_renders_existing_named_objects(self):
+        """FR-038/040..044: runtime draws tools through existing names/math helpers."""
+        src = ENGINE.read_text(encoding="utf-8")
+        for token in ("RtLoadBars", "CopyRates", "RtDrawTrendLine", "RtDrawTextObj",
+                      "RtDrawRectObj", "RtToolDrawEma", "RtToolDrawPoc", "RtToolDrawFib",
+                      "RtToolDrawFvg", "RtToolDrawIfvg", "RtToolDrawTfc", "RtToolEngineSync",
+                      "ToolEmaPeriod", "ToolEmaSegmentName", "ToolEmaEndLabelName",
+                      "PocComputePrice", "ToolPocLineName", "ToolPocLabelText",
+                      "ToolFibLevelPrice", "ToolFibLevelLineName", "ToolFibLevelTextName",
+                      "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
+                      "FvgStateFromFill", "FvgZoneName", "FvgLabelName", "IfvgDetect",
+                      "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgLabelText",
+                      "ToolTfcObjectName", "OBJ_TREND", "OBJ_TEXT", "OBJ_RECTANGLE",
+                      "OBJPROP_RAY_RIGHT", "OBJPROP_FILL"):
+            self.assertIn(token, src)
+        self.assertLessEqual(len(src.splitlines()), 300)
+        naming = (ROOT / "src" / "tools" / "ToolNaming.mqh").read_text(encoding="utf-8")
+        for prefix in ("ABFEMA_", "ABFPOC_", "ABFFIB_", "ABFTFC_"):
+            self.assertIn(prefix, naming)
+        self.assertIn("FVGQS_", (ROOT / "src" / "tools" / "Fvg.mqh").read_text(encoding="utf-8"))
+        self.assertIn("ABFIFVG_", (ROOT / "src" / "tools" / "Ifvg.mqh").read_text(encoding="utf-8"))
+
+    def test_tool_engine_is_wired_and_delegates_toggle_cleanup(self):
+        """FR-038: runtime router syncs rendering on toggle-on and relies on registry delete."""
+        panel = PANEL.read_text(encoding="utf-8")
+        ea = EA.read_text(encoding="utf-8")
+        self.assertIn('#include "ToolEngine.mqh"', panel)
+        self.assertIn("RtToolEngineSync(ChartID(), toolId, state == 1);", panel)
+        self.assertIn('#include "engine/ToolEngine.mqh"', ea)
+        for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
+            self.assertNotIn(forbidden, ENGINE.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

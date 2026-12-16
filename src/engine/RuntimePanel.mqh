@@ -3,6 +3,7 @@
 #define ABF_RUNTIME_PANEL_MQH
 
 #include "RuntimeState.mqh"
+#include "ToolEngine.mqh"
 
 void RtHandleToolButton(const string name)
 {
@@ -26,6 +27,7 @@ void RtHandleToolButton(const string name)
    if(toolId == "")
       return;
    int state = ToolRegistryOnButtonClick(ChartID(), toolId);
+   RtToolEngineSync(ChartID(), toolId, state == 1);
    PanelSetButtonActiveColor(ChartID(), name, state == 1);
 }
 
@@ -180,7 +182,12 @@ void RtHandlePanelClick(const string name)
          if(code <= 0)
             Print(FfNewsFailureLog(4014));
          else
-            Print(FfNewsLoadedFreshLog(FfNewsSelectedEvents(body, InpNewsIncludeMedium)));
+         {
+            int events = 0;
+            int lines = 0;
+            FfNewsPlotSelected(ChartID(), body, InpNewsIncludeMedium, events, lines);
+            Print(FfNewsLoadedFreshLog(events));
+         }
       }
       PanelSetButtonActiveColor(ChartID(), name, state == 1);
       return;

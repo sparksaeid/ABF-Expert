@@ -1,0 +1,210 @@
+// ABF Expert - runtime chart-tool rendering subset (EMA, POC, Fibonacci, FVG, IFVG, TFC).
+// Contract helpers provide exact names/math; full parity against all golden fixtures remains a release gate.
+#ifndef ABF_TOOL_ENGINE_MQH
+#define ABF_TOOL_ENGINE_MQH
+
+#include "../tools/ToolBase.mqh"
+#include "../tools/Ema.mqh"
+#include "../tools/Fibonacci.mqh"
+#include "../tools/Poc.mqh"
+#include "../tools/Fvg.mqh"
+#include "../tools/Ifvg.mqh"
+#include "../tools/HigherTfCandles.mqh"
+#include "../core/Inputs.mqh"
+
+bool RtLoadBars(const string symbol, const ENUM_TIMEFRAMES tf, const int count, ToolBar &bars[])
+{
+   MqlRates rates[];
+   int copied = CopyRates(symbol, tf, 0, count, rates);
+   if(copied <= 0)
+      return false;
+   ArraySetAsSeries(rates, false);
+   ArrayResize(bars, copied);
+   for(int i = 0; i < copied; i++)
+   {
+      bars[i].time = rates[i].time;
+      bars[i].open = rates[i].open;
+      bars[i].high = rates[i].high;
+      bars[i].low = rates[i].low;
+      bars[i].close = rates[i].close;
+      bars[i].tick_volume = rates[i].tick_volume;
+   }
+   return true;
+}
+
+void RtDrawTrendLine(const long chartId, const string name, const datetime t1, const double p1,
+                     const datetime t2, const double p2, const long lineColor)
+{
+   if(ObjectFind(chartId, name) < 0)
+      ObjectCreate(chartId, name, OBJ_TREND, 0, t1, p1, t2, p2);
+   ObjectSetInteger(chartId, name, OBJPROP_RAY_RIGHT, false);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
+   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+}
+
+void RtDrawTextObj(const long chartId, const string name, const datetime t, const double p,
+                   const string text, const long lineColor)
+{
+   if(ObjectFind(chartId, name) < 0)
+      ObjectCreate(chartId, name, OBJ_TEXT, 0, t, p);
+   ObjectSetString(chartId, name, OBJPROP_TEXT, text);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
+   ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 8);
+}
+
+void RtDrawRectObj(const long chartId, const string name, const datetime t1, const double p1,
+                   const datetime t2, const double p2, const long lineColor, const bool fill)
+{
+   if(ObjectFind(chartId, name) < 0)
+      ObjectCreate(chartId, name, OBJ_RECTANGLE, 0, t1, p1, t2, p2);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
+   ObjectSetInteger(chartId, name, OBJPROP_FILL, fill);
+   ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
+}
+
+void RtToolDrawEma(const long chartId)
+{
+   ToolBar bars[];
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, InpEMABars + 1, bars))
+      return;
+   for(int p = 0; p < 5; p++)
+   {
+      double period = ToolEmaPeriod(p);
+      double alpha = 2.0 / (period + 1.0);
+      double ema = bars[0].close;
+      for(int i = 1; i < ArraySize(bars); i++)
+      {
+         double prevEma = ema;
+         ema = alpha * bars[i].close + (1.0 - alpha) * ema;
+         RtDrawTrendLine(chartId, ToolEmaSegmentName(0, p, i), bars[i - 1].time, prevEma,
+                         bars[i].time, ema, 5264367 + p);
+      }
+      RtDrawTextObj(chartId, ToolEmaEndLabelName(0, p), bars[ArraySize(bars) - 1].time, ema,
+                    DoubleToString(period, 0), 5264367 + p);
+   }
+}
+
+void RtToolDrawPoc(const long chartId)
+{
+   ToolBar bars[];
+   int count = InpPOCBars > 0 ? InpPOCBars : 1;
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
+      return;
+   double poc = PocComputePrice(bars, 0, ArraySize(bars), InpPOCBins);
+   RtDrawTrendLine(chartId, ToolPocLineName(0), bars[0].time, poc, bars[ArraySize(bars) - 1].time, poc,
+                   ToolPocSlotColor(0, false));
+   RtDrawTextObj(chartId, "ABFPOC_0_T", bars[ArraySize(bars) - 1].time, poc, ToolPocLabelText(0),
+                 ToolPocSlotColor(0, false));
+}
+
+void RtToolDrawFib(const long chartId)
+{
+   ToolBar bars[];
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 500, bars))
+      return;
+   int wing = MathMax(1, ToolFibSwingWing());
+   int highIdx = -1, lowIdx = -1;
+   for(int i = ArraySize(bars) - 1; i >= wing; i--)
+   {
+      if(highIdx < 0 && ToolStrictFractalHigh(bars, i, wing))
+         highIdx = i;
+      if(lowIdx < 0 && ToolStrictFractalLow(bars, i, wing))
+         lowIdx = i;
+      if(highIdx >= 0 && lowIdx >= 0)
+         break;
+   }
+   if(highIdx < 0 || lowIdx < 0)
+      return;
+   double high = bars[highIdx].high;
+   double low = bars[lowIdx].low;
+   datetime t1 = bars[MathMin(highIdx, lowIdx)].time;
+   datetime t2 = bars[MathMax(highIdx, lowIdx)].time;
+   for(int idx = 0; idx < 7; idx++)
+   {
+      double price = ToolFibLevelPrice(high, low, idx);
+      RtDrawTrendLine(chartId, ToolFibLevelLineName(0, idx), t1, price, t2, price, 3309568);
+      RtDrawTextObj(chartId, ToolFibLevelTextName(0, idx), t2, price,
+                    DoubleToString(ToolFibLevelRatio(idx), 3), 3309568);
+   }
+   RtDrawRectObj(chartId, ToolFibZoneName(0), t1, ToolFibGoldenZoneUpper(high, low),
+                 t2, ToolFibGoldenZoneLower(high, low), 5490688, true);
+   RtDrawTextObj(chartId, ToolFibLegendName(0), t2, high, "FIBO", 3309568);
+}
+
+void RtToolDrawFvg(const long chartId)
+{
+   ToolBar bars[];
+   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
+      return;
+   int id = 0;
+   for(int i = 2; i < ArraySize(bars) - 1 && id < 200; i++)
+   {
+      FvgZone zone;
+      if(!FvgDetectAt(bars, i, ArraySize(bars) - 1, zone))
+         continue;
+      double fill = FvgFillRatio(bars, i, zone);
+      if(FvgStateFromFill(fill) == ABF_FVG_REMOVED)
+         continue;
+      RtDrawRectObj(chartId, FvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
+                    zone.isBull ? 49151 : 255, false);
+      RtDrawTextObj(chartId, FvgLabelName(id), zone.time1, zone.top, "FVG", 12828350);
+      id++;
+   }
+}
+
+void RtToolDrawIfvg(const long chartId)
+{
+   ToolBar bars[];
+   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
+      return;
+   int id = 0;
+   for(int i = 2; i < ArraySize(bars) - 1 && id < 100; i++)
+   {
+      IfvgZone zone;
+      if(!IfvgDetect(bars, i, ArraySize(bars) - 1, zone))
+         continue;
+      RtDrawRectObj(chartId, IfvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
+                    zone.isBull ? 49151 : 255, false);
+      RtDrawTextObj(chartId, IfvgLabelName(id), zone.time1, zone.top,
+                    IfvgLabelText(zone.isBull, zone.retests), 12828350);
+      RtDrawTrendLine(chartId, IfvgMidName(id), zone.time1, zone.mid, zone.time2, zone.mid, 12828350);
+      id++;
+   }
+}
+
+void RtToolDrawTfc(const long chartId)
+{
+   ToolBar bars[];
+   int count = InpTFCandleCount > 0 ? InpTFCandleCount : 1;
+   if(!RtLoadBars(_Symbol, PERIOD_M5, count, bars))
+      return;
+   for(int i = 0; i < ArraySize(bars); i++)
+   {
+      RtDrawRectObj(chartId, ToolTfcObjectName(0, i, "U"), bars[i].time, bars[i].high,
+                    bars[i].time, bars[i].low, 5264367, false);
+      RtDrawRectObj(chartId, ToolTfcObjectName(0, i, "B"), bars[i].time, bars[i].open,
+                    bars[i].time, bars[i].close, 5264367, true);
+      RtDrawTrendLine(chartId, ToolTfcObjectName(0, i, "L"), bars[i].time, bars[i].low,
+                      bars[i].time, bars[i].open, 5264367);
+   }
+}
+
+void RtToolEngineSync(const long chartId, const string toolId, const bool enabled)
+{
+   if(!enabled)
+      return; // ToolRegistryToggle already deleted this tool's prefix objects
+   if(toolId == "ema")
+      RtToolDrawEma(chartId);
+   else if(toolId == "poc")
+      RtToolDrawPoc(chartId);
+   else if(toolId == "fibonacci")
+      RtToolDrawFib(chartId);
+   else if(toolId == "fvg")
+      RtToolDrawFvg(chartId);
+   else if(toolId == "ifvg")
+      RtToolDrawIfvg(chartId);
+   else if(toolId == "tfc")
+      RtToolDrawTfc(chartId);
+}
+
+#endif // ABF_TOOL_ENGINE_MQH
