@@ -36,4 +36,25 @@ string SessionCountdownText(string sessionName, int remainingSeconds)
    return StringFormat("%s closes in  %02d:%02d", sessionName, minutes, seconds);
 }
 
+// R-23 observed December/server UTC+2 offsets: Tokyo -7h, London +2h, NY +7h.
+int SessionLocalOffsetMinutes(const int sessionIndex)
+{
+   if(sessionIndex == 0)
+      return -420;
+   if(sessionIndex == 1)
+      return 120;
+   return 420;
+}
+
+int SessionServerOpenMinutes(const int sessionIndex, const int openInputHour)
+{
+   return LocalToServerMinutes(openInputHour * 60, SessionLocalOffsetMinutes(sessionIndex));
+}
+
+int SessionServerCloseMinutes(const int sessionIndex, const int closeInputHour, const bool localDst)
+{
+   int server = LocalToServerMinutes(closeInputHour * 60, SessionLocalOffsetMinutes(sessionIndex));
+   return AdjustCloseForLocalDst(server, localDst);
+}
+
 #endif // ABF_TIME_MATH_MQH

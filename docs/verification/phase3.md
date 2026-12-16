@@ -31,3 +31,10 @@
 - Added `RsiMath.mqh`/`RsiDivergence.mqh` (Wilder RSI14, strict ±5 pivots, bear/bull triplets, 3 base + optional 5 window objects, exact names/text/colors, bounded recency window).
 - Added 5 pure test files (`test_structure_rules/ob_rules/sd_rules/rsi_math` plus existing names); total pure tests now 115 pass; compile wrapper 0/0; source policy 53 MQL5 files clean.
 - Evidence limit: contract/compile only + bounded residual register; runtime fixture parity R-20/R-22/R-29/R-30/R-35 and captures C079–C088/C106/C107 remain pending owner-present MT5 evidence.
+
+## Features 016–017 — overlays: timer, key levels, sessions, Ichimoku (T-016-01…T-017-03)
+
+- Added `CandleTimer.mqh` (`DDH_CTIMER`, `Candle MM:SS`, x1456/y800, per-second text helper, create/delete toggle), `KeyLevelsData.mqh`/`KeyLevels.mqh` (M1 0; H1 5+5; H4 8+6 merged; D1 8+5 merged; styles/colors 31671/8222311/9456261/11564591; ABFKL names, no ABFKA), `Sessions.mqh` + `TimeMath.mqh` (39 bands offsets -3..+9, 3 colors, December offsets -420/+120/+420, DST close -60, Tokyo open shift, countdown threshold/format).
+- Added `IchimokuMath.mqh`/`Ichimoku.mqh` (Ichimoku mid/span A/chikou, per-channel rounded cloud color blend, base 652 / spans 176/76 / chikou 124/24 counts, exact object names, hide/option inputs, malformed C102 CB exclusion note).
+- Added 5 pure test files (`test_candle_timer/key_levels/sessions/session_countdown/ichimoku.py`); total pure tests now 123 pass; compile wrapper 0/0; source policy scans 59 MQL5 files clean.
+- Evidence limit: contract/compile only; runtime fixture parity R-19/R-23/R-24 and captures C089–C105/C119–C122/C130/C131 remain pending owner-present MT5 evidence.

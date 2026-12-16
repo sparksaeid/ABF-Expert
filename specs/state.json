@@ -1,11 +1,11 @@
 {
   "phase": 3,
-  "current_feature": "015-chart-tools-rsi-divergence",
+  "current_feature": "017-chart-tools-sessions-ichimoku",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-012 PR; then implement features 016-017 overlays (timer/key levels/sessions/Ichimoku) on branch T-016-01-overlays.",
+  "next_action": "Merge T-016 PR; then implement features 018-019 themes/news/screenshot/objects on branch T-018-01-themes-news.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-012-01-price-action",
+  "branch": "T-016-01-overlays",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
