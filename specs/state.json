@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-parity-status-report",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
