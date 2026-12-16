@@ -91,6 +91,7 @@ void RtToolDrawRsiDivergence(const long chartId)
    for(int side = 0; side < 2; side++)
    {
       bool bull = side == 1;
+      int drawnSide = 0;
       int count = bull ? nPl : nPh;
       if(count < 3)
          continue;
@@ -121,7 +122,9 @@ void RtToolDrawRsiDivergence(const long chartId)
                continue;
          }
          RtDrawRsiPattern(chartId, bars, i0, i1, i2, p3[0], p3[1], p3[2], r0, r1, r2, bull);
-         break;
+         drawnSide++;
+         if(drawnSide >= 2)
+            break;
       }
    }
 }
