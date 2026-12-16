@@ -23,7 +23,7 @@
 - **Parallel**: no
 
 ### T-000-03 - Keep feature specs/plans/tasks small and requirement-linked
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Maintain <=150-line feature artifacts with one concern per file and unchanged requirement IDs.
 - **Files**: `specs/**/spec.md`, `specs/**/plan.md`, `specs/**/tasks.md`, `docs/adr/0001-phase0-feature-split.md`
 - **Acceptance**: Every requirement ID is defined in exactly one spec, mapped to a task and every file stays within line target.
