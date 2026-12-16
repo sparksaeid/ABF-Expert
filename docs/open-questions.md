@@ -1,0 +1,33 @@
+# Open questions and assumptions
+
+**Active `OPEN-nnn` / `ASM-nnn` blockers: none.** SRS v3.13 §17 records 0 of 34 former open/assumed items active; all are closed by capture/runtime/fixture evidence or the R-36 owner layout ADR. There are no `[NEEDS CLARIFICATION]` items blocking Phase 0 or implementation start.
+
+| ID | Question / assumption | Safe default applied | Blocks | Owner | Status |
+|---|---|---|---|---|---|
+| Q-001 | D-09 module layout is `ASSUMED` in SRS §4: mirror observed object families, files <300 lines, pure math separated; NFR-002 is SHOULD until ratified | Plans target `src/<module>/...` files <300 lines and pure math modules; SRS §16.2/§16.3 | none for Phase 0; ratify before Phase 1 product code / ADR | owner | assumed |
+| Q-002 | D-11 performance budgets are `ASSUMED`: tool toggle <200 ms warm, heavy redraw <1 s | Measure during implementation and tighten by ADR; NFR-001 | none for Phase 0 | owner | assumed |
+| Q-003 | FR-038 immediate toggling is `ASSUMED` (synthetic-click lag in 002 captures is a harness artifact; not proven reference behavior) | Clone toggles immediately; record lag artifact in plan/verification | none for Phase 0; verify on implementation | owner | assumed |
+| Q-004 | Pre-existing `docs/dataset-handoff.md` referenced local vault paths (tree sanitized in Phase 0 commit); earlier git history still contains those path strings (no secrets/credentials found) | Do not copy machine paths into new artifacts; owner may decide on history rewrite (force-push forbidden without explicit authorization) | none | owner | noted |
+| Q-005 | SEC-003 history scan found one old commit (`1b1c4e5`) whose `docs/product/SRS.md` contained a license-row countdown text (license text value omitted per SEC-001); current SRS/tree uses `<redacted>` and scans clean | Owner authorized recording the deviation and proceeding with branch/PR without history rewrite on 2026-12-16; no new private data added; full SEC-003 clean-history gate still requires owner acceptance/visibility decision before `1.0.0` | none for Phase 0 PR; release publication gate | owner | accepted deviation |
+
+## Bounded residuals carried from SRS v3.13 (not parity-proven; must stay bounded)
+
+These are **not** active OPEN blockers; they are known limitations copied into the relevant feature specs and plans. Any parity/deviation decision at release needs owner acceptance in `specs/state.json` (SRS §16.3).
+
+| Area | Requirement | Bounded residual (SRS reference) |
+|---|---|---|
+| Trendlines | FR-039 | ATR tolerance factor intervals and C003 closed-bar race (R-25) |
+| RSI 3-push | FR-048 | Exact recency/lookback constant partially bounded; latest qualifying triplet observed (R-22) |
+| FVG / IFVG | FR-044 | D/C/S component formulas, residual FVG display filter, DASH snapshot numeric value not exact; source/detection/bounds/grade/V/state/IFVG core proven (R-27/R-27b/R-28) |
+| Order Block | FR-046 | Exact score formula, dynamic grade thresholds and selection filter bounded; geometry/bounds/state/member invariants/combined aggregation proven (R-29/R-35) |
+| Supply/Demand | FR-047 | Active lookback bounded in (2334, 2489] bars; all 142 instances and 90/90 touch checks proven (R-30) |
+| Key Levels | FR-050 | M1/H1/H4/D1 captured; MN1 and future D1 transitions not captured (R-19) |
+| Line soft color / font scale | FR-057 | `InpLineSoftPct` sampled curve/saturation; `InpFontScalePct` showed no host effect at tested values (R-31) |
+| Hotkey modifier | FR-057 | Tested `InpHotkeyMod` values 0,1,2,3,4,5,6,7,8,16,17,31 proven; values outside tested set unclaimed (R-31) |
+| Panel layout | FR-001 | R-36 139-object post-license layout is an owner-layout ADR derived fixture, explicitly not reference-observed post-removal; visual contact-sheet release gate remains (R-36) |
+
+## Provenance limitations to retain
+
+- Reference `.ex5` is recorded **unsupported** by REA; no source/decompilation exists or may be claimed (FR-PRC-007).
+- Codebase Memory index project `abf-expert` is ready (indexed 2026-12-14, 2 nodes/1 edge) but excludes `docs/` and `tools/`; MQL5 symbols are not exposed by the parser — source reads are the documented fallback (FR-PRC-006).
+- Strategy Tester is not a valid oracle for the reference (R-09, ASM-025 closed); live smoke/fixture parity are the acceptance paths (FR-TST-003).

@@ -1,0 +1,59 @@
+# Verification — Phase 0 Spec Kit conversion (`000-process-and-toolchain`)
+
+- Date: 2026-12-16 · Branch: `phase0/spec-kit-conversion` · Commit: pending at creation
+- Environment: Windows host, Python 3.14.5, GitHub Spec Kit CLI `specify 1.2.3` (generic integration, commands dir `.specify/agent-commands/`)
+- Tier: T3 (FR-PRC-001) — Phase 0 contract conversion before product code. No product code (`src/`) was created.
+
+## Codebase Memory evidence (FR-PRC-004/005/006)
+
+Commands used via Codebase Memory MCP before structural work:
+
+- `list_projects`: returned 6 projects including `abf-expert` with `root_path = D:/SF/Projects/ABF Expert` (matching workspace root).
+- `index_status(project="abf-expert")`: `status: ready`, `indexed_at: 2026-12-14T14:41:18Z`, `generation: 2026-12-14T14:41:18Z`, `generation_matches: true`, `nodes: 2`, `edges: 1` (Project + Branch), `parse_partial/parse_unusable/skipped: 0`.
+- `search_graph`/`get_architecture`/`get_graph_schema`: only Project/Branch nodes; no source symbols (no product source exists yet).
+- `check_index_coverage` on `docs/product/SRS.md`, `docs/verification/runtime-evidence-2026-12-14.md`, `tools/capture/AbfCaptureEA.mq5`, `tools/capture/CaptureDump.mqh`, `tools/capture/AbfCaptureScript.mq5`: all 5 paths reported `excluded` (ancestor `docs`/`tools` excluded subtrees, `read_source_and_reindex`), generation matches.
+- Limitation recorded: docs/tools are excluded from the index and the MQL5 parser does not expose `.mq5/.mqh` structure (FR-PRC-006). Source/doc reads were used only for these flagged exclusions and literals. Toolchain availability was verified, so the FR-PRC-005 STOP rule did not trigger.
+
+## REA record (FR-PRC-007)
+
+REA was not invoked for this repository-document conversion (per REA skill: ordinary analysis of a complete source repository does not run REA diagnostics). SRS records the reference `.ex5` as **unsupported** by REA; no recovered/decompiled source is claimed. Runtime observation remains the evidence fallback.
+
+## Spec Kit and artifact checks
+
+| Command / check | Result |
+|---|---|
+| `specify init --here --force --non-interactive --integration generic --integration-options="--commands-dir .specify/agent-commands/"` | pass — `.specify/` scaffold created (templates, scripts, memory, agent-commands, workflows) |
+| `Copy-Item docs/product/SRS.md docs/source/SRS.md` + SHA-256 | pass — both hash `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d` |
+| `python scripts/sync_constitution.py --write` / `--check` | pass — `.specify/memory/constitution.md` generated mirror matches `docs/constitution.md` |
+| `python scripts/check_traceability.py --write` | pass — wrote `specs/traceability.md`; 97/97 requirement IDs defined and mapped to tasks |
+| `python scripts/check_traceability.py --check` | pass — traceability OK |
+| `python scripts/check_state.py` | pass — state OK (source SHA-256 matches, release `1.0.0` unreleased, no tag) |
+| File size check over `specs/*/{spec,plan,tasks}.md` | pass — all 63 feature files <=150 lines (max 135: `000-process-and-toolchain/spec.md`); 21 feature folders per ADR-0001 |
+| `python scripts/check_redaction.py --tree` | pass — 140+ tracked/untracked text files scanned, clean (no forbidden extension/private path, private key/token, `autotrade<id>`, license-text, machine-path finding) |
+| `gitleaks detect --source .` (history, 14 commits) | pass — 0 leaks found |
+| `python scripts/check_redaction.py --history` | **known deviation (owner-accepted)** — 1 finding: commit `1b1c4e5` old `docs/product/SRS.md` added a license-row countdown text (value omitted per SEC-001); current tree has `<redacted>`; see Q-005 |
+| Git history scan for private material (SEC-003) | **not clean for historical license-row text only** — no credentials/account numbers/balances/tickets found; owner authorized recording the deviation and proceeding with branch/PR without history rewrite (2026-12-16); force-push/history rewrite not performed |
+
+## Owner decisions recorded
+
+- Public repository visibility explicitly authorized by owner on 2026-12-16 and stored in `specs/state.json` (`repository.visibility=public`, `owner_decisions.public_visibility`), satisfying FR-PRC-014's state-record requirement.
+- Finer 21-folder feature split approved by owner on 2026-12-16 (`docs/adr/0001-phase0-feature-split.md`).
+- Owner accepted recording the historical license-row-text deviation and continuing branch push/PR on 2026-12-16 (`specs/state.json` `owner_decisions.history_redaction_deviation`; `docs/open-questions.md` Q-005).
+- Pre-existing local vault paths in `docs/dataset-handoff.md` were replaced with relative references in this commit (tree redaction hygiene; earlier commits in public history still contain those path strings — Q-004).
+
+## Acceptance evidence
+
+- SRS archived verbatim with SHA-256 in `specs/state.json`; constitution canonical/mirror checks pass; all 97 requirement IDs mapped to 21 feature folders and tasks; traceability generated; redaction tree clean; owner decisions and bounded residuals/open assumptions documented; AGENTS.md and CI gates present.
+- Artifacts created: `docs/source/SRS.md`, `docs/constitution.md`, `.specify/memory/constitution.md`, `specs/state.json`, `specs/traceability.md`, `specs/000…020/{spec,plan,tasks}.md` (63 files), `docs/adr/0001-phase0-feature-split.md`, `docs/open-questions.md`, `scripts/{check_traceability,check_state,sync_constitution,check_redaction}.py`, `.github/workflows/ci.yml`, `AGENTS.md`.
+
+## Not tested / limitations
+
+- No product source, MetaEditor compile, fixture-parity harness, pure tests or live smoke tests exist yet (Phase 0 only; tasks are planned in feature folders 001–020).
+- CI workflow runs Phase 0 gates (mirror, traceability, state, tree redaction, Python compile check) and honestly notes fixture-parity harness absence until implemented; OPS-001/002 product release gates are not yet satisfied.
+- Codebase Memory does not index docs/tools or MQL5 symbols by design/parser limitation; any future product structural discovery must re-check freshness/coverage and stop if unavailable.
+- Historical license-row text in commit `1b1c4e5` remains in public git history (owner-accepted deviation; SEC-003 full release gate still needs owner acceptance/visibility decision before `1.0.0`).
+- No GitHub PR/CI result recorded yet at initial write; update after push/PR.
+
+## Independent verification
+
+- Phase 0 conversion authored by implementing agent; independent review of the PR diff and verification evidence is required before merge/release (FR-PRC-016). No parity/release claim is made by this document.

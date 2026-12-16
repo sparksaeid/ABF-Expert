@@ -1,0 +1,93 @@
+# Tasks 000 — Process and owner toolchain
+
+**Spec:** `specs/000-process-and-toolchain/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+
+### T-000-01 - Confirm toolchain and record graph/REA limitations
+- **Status**: planned
+- **Goal**: Confirm Codebase Memory project/freshness/coverage and record REA `.ex5` support limitation before structural edits.
+- **Files**: `specs/state.json`, `docs/verification/phase0.md`
+- **Acceptance**: Evidence records project `abf-expert`, index ready/generation, coverage exclusions and REA limitation; STOP rule is stated.
+- **Test**: Evidence review: docs/verification/phase0.md contains list_projects/index_status/coverage outputs summary.
+- **Requirements**: FR-PRC-004, FR-PRC-005, FR-PRC-006, FR-PRC-007
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-02 - Archive SRS and generate the constitution mirror with hash
+- **Status**: planned
+- **Goal**: Keep docs/source/SRS.md byte-identical to docs/product/SRS.md and state SHA-256; generate mirror from docs/constitution.md.
+- **Files**: `docs/source/SRS.md`, `docs/constitution.md`, `.specify/memory/constitution.md`, `scripts/sync_constitution.py`, `specs/state.json`
+- **Acceptance**: Hashes match; mirror check passes; state source hash matches archive.
+- **Test**: `python scripts/sync_constitution.py --check && python scripts/check_state.py`
+- **Requirements**: FR-PRC-010
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-03 - Keep feature specs/plans/tasks small and requirement-linked
+- **Status**: planned
+- **Goal**: Maintain <=150-line feature artifacts with one concern per file and unchanged requirement IDs.
+- **Files**: `specs/**/spec.md`, `specs/**/plan.md`, `specs/**/tasks.md`, `docs/adr/0001-phase0-feature-split.md`
+- **Acceptance**: Every requirement ID is defined in exactly one spec, mapped to a task and every file stays within line target.
+- **Test**: `python scripts/check_traceability.py --check` + `scripts/line_count_check` helper review
+- **Requirements**: FR-PRC-003, FR-PRC-010, FR-PRC-011
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-04 - Run Spec Kit lifecycle with mechanical traceability and state gates
+- **Status**: planned
+- **Goal**: Apply specify→clarify→plan→tasks→analyze→implement and regenerate/check traceability and state before each merge.
+- **Files**: `specs/traceability.md`, `scripts/check_traceability.py`, `scripts/check_state.py`, `.github/workflows/ci.yml`
+- **Acceptance**: traceability --check and state checks pass; task `Status` updates only with evidence.
+- **Test**: `python scripts/check_traceability.py --check && python scripts/check_state.py`
+- **Requirements**: FR-PRC-011, FR-PRC-012, FR-PRC-015
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-05 - Apply tiering, Ponytail and anti-fabrication in task/PR
+- **Status**: planned
+- **Goal**: Classify change tier, choose the smallest complete change reusing existing mechanisms, and record OPEN for undetermined rules.
+- **Files**: `specs/<feature>/plan.md`, `docs/open-questions.md`, `docs/verification/p<phase>.md`
+- **Acceptance**: Task/PR states tier and smallest-change choice; any undetermined rule is OPEN with evidence needed, not guessed.
+- **Test**: Reviewer checklist against task acceptance and constitution principles 1, 4, 5.
+- **Requirements**: FR-PRC-001, FR-PRC-002, FR-PRC-003, FR-PRC-008, FR-PRC-009
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-06 - Follow Git/GitHub branch, PR, CI and status-consistency gates
+- **Status**: planned
+- **Goal**: Use short-lived branches, Conventional Commits with requirement IDs, PRs, green CI and state update; keep commit/merge/release/deploy/publication separate.
+- **Files**: `specs/state.json`, `.github/workflows/ci.yml`, `docs/verification/phase0.md`
+- **Acceptance**: Branch/PR/CI links recorded; state/board/README/CHANGELOG/tag agree before any release tag; no force-push/direct feature commits to main.
+- **Test**: GitHub PR checks green + `python scripts/check_state.py`
+- **Requirements**: FR-PRC-013, FR-PRC-014, FR-PRC-015, FR-PRC-017
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-07 - Apply independent verification / separation of duties
+- **Status**: planned
+- **Goal**: Accept parity/release only via machine fixture diff against frozen golden captures or a non-implementer verifier.
+- **Files**: `tests/parity/run_fixture_diff.py`, `docs/verification/phase0.md`, `specs/traceability.md`
+- **Acceptance**: Verification record names independent verifier or fixture diff; self-authored tests are not sole parity proof.
+- **Test**: Fixture-diff report or signed non-implementer review attached to evidence.
+- **Requirements**: FR-PRC-016
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-08 - Apply UI-automation, live-test and redaction safety gates
+- **Status**: planned
+- **Goal**: Verify foreground window/process and each action effect, use clipboard paste under non-Latin layouts, restrict live tests to owner authorization/allowlist/tiny sizes/own magic and redact shared evidence.
+- **Files**: `docs/verification/phase0.md`, `tools/capture/Redact-Dataset.ps1`, `scripts/check_redaction.py`, `docs/verification/evidence/`
+- **Acceptance**: Live/automation sessions have authorization, allowlist, before/after counts and cleanup; tree/history redaction scans are clean (no secrets).
+- **Test**: `python scripts/check_redaction.py --tree` and `--history`; live smoke evidence in docs/verification/
+- **Requirements**: FR-PRC-018, FR-PRC-019, FR-PRC-020
+- **Depends**: none
+- **Parallel**: no
+
+### T-000-09 - Audit process compliance each phase and record evidence
+- **Status**: planned
+- **Goal**: Re-verify all FR-PRC rules at each phase gate and record commands/results/limitations in verification records.
+- **Files**: `docs/verification/phase0.md`, `specs/state.json`, `specs/traceability.md`
+- **Acceptance**: Phase gate evidence confirms tier, graph coverage, gates, safety/redaction, no open blockers and exact next action.
+- **Test**: `python scripts/check_traceability.py --check && python scripts/check_state.py && python scripts/check_redaction.py --tree`
+- **Requirements**: FR-PRC-001, FR-PRC-002, FR-PRC-004, FR-PRC-012, FR-PRC-016, FR-PRC-020
+- **Depends**: none
+- **Parallel**: no

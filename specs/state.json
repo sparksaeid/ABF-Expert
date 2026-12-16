@@ -1,0 +1,87 @@
+{
+  "phase": 0,
+  "current_feature": "000-process-and-toolchain",
+  "phase_status": "phase0_artifacts_ready_for_review",
+  "release": "1.0.0",
+  "release_status": "unreleased",
+  "deployment_status": "not_deployed",
+  "next_action": "Review and merge the Phase 0 spec-kit conversion PR; after merge start T-000-01 with Codebase Memory graph check and record evidence.",
+  "repository": {
+    "remote": "origin",
+    "url": "https://github.com/sparksaeid/ABF-Expert",
+    "default_branch": "main",
+    "visibility": "public",
+    "visibility_authorized_by": "owner",
+    "visibility_authorized_date": "2026-12-16"
+  },
+  "branch": "phase0/spec-kit-conversion",
+  "source": {
+    "path": "docs/source/SRS.md",
+    "origin": "docs/product/SRS.md",
+    "version": "3.13",
+    "sha256": "a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d"
+  },
+  "owner_decisions": {
+    "public_visibility": {
+      "decision": "keep public repository with explicit owner authorization recorded",
+      "authorized_by": "owner",
+      "date": "2026-12-16",
+      "context": "SRS FR-PRC-014 requires owner authorization for public visibility; user selected option to keep public and record authorization."
+    },
+    "phase0_feature_split": {
+      "decision": "refine SRS §16.2 proposed 9 feature folders into 21 small feature folders with unchanged requirement IDs",
+      "adr": "docs/adr/0001-phase0-feature-split.md",
+      "authorized_by": "owner",
+      "date": "2026-12-16"
+    },
+    "phase0_github_flow": {
+      "decision": "redaction scan before branch push and pull request",
+      "authorized_by": "owner",
+      "date": "2026-12-16"
+    },
+    "d09_module_layout": {
+      "decision": "apply SRS D-09 module layout as assumed safe default until owner ratification",
+      "status": "assumed",
+      "open_question": "Q-001"
+    },
+    "d11_performance_budgets": {
+      "decision": "apply SRS D-11 budgets as assumed safe default until measured/ratified by ADR",
+      "status": "assumed",
+      "open_question": "Q-002"
+    },
+    "history_redaction_deviation": {
+      "decision": "record known historical license-row text in old commit 1b1c4e5 (current tree redacted) and continue branch push/PR without history rewrite",
+      "authorized_by": "owner",
+      "date": "2026-12-16",
+      "detail": "History scan found a license-row countdown text (value omitted per SEC-001) in old docs/product/SRS.md (commit 1b1c4e5). Current tree uses <redacted> and tree scan is clean; gitleaks 0 leaks. Per owner choice, recorded as accepted deviation Q-005; no force-push/history rewrite performed; SEC-003 release gate still requires owner decision before 1.0.0.",
+      "open_question": "Q-005"
+    },
+    "sound_emulation": {
+      "decision": "no robot sound emulation shipped; button/state only",
+      "source": "SRS D-04"
+    }
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.5",
+    "specify_cli": "1.2.3",
+    "specify_integration": "generic",
+    "codebase_memory_project": "abf-expert",
+    "codebase_memory_status": "ready",
+    "codebase_memory_indexed_at": "2026-12-14T14:41:18Z",
+    "codebase_memory_generation": "2026-12-14T14:41:18Z",
+    "codebase_memory_nodes": 2,
+    "codebase_memory_edges": 1,
+    "codebase_memory_limitations": "docs/ and tools/ excluded; MQL5 parser limitation documented; source read fallback required."
+  },
+  "evidence": {
+    "phase0": "docs/verification/phase0.md",
+    "constitution_canonical": "docs/constitution.md",
+    "constitution_mirror": ".specify/memory/constitution.md",
+    "traceability": "specs/traceability.md",
+    "redaction_tree": "clean (140+ files; docs/verification/phase0.md)",
+    "redaction_history": "1 known owner-accepted historical license-row text finding (commit 1b1c4e5; Q-005; gitleaks 0 leaks)",
+    "pr": null,
+    "ci_run": null
+  }
+}

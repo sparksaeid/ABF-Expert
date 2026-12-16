@@ -9,8 +9,8 @@ plan (see `docs/capture-protocol.md`).
 
 | Copy | Location (this machine) | Use |
 |---|---|---|
-| Private vault (raw) | `D:\SF\Projects\ABF-Expert-Evidence\` | Canonical evidence. Contains screenshots with the license row and trade-history label objects. **Never publish as-is.** |
-| Redacted copy | `D:\SF\Projects\ABF-Expert-Evidence-Redacted\` | Shareable with external models. Produced by `tools/capture/Redact-Dataset.ps1`: drops all `autotrade*` rows (30,027 dropped), replaces license texts with `<redacted>`, skips all `.png` screenshots. Verified clean. |
+| Private vault (raw) | `../ABF-Expert-Evidence/` | Canonical evidence. Contains screenshots with the license row and trade-history label objects. **Never publish as-is.** |
+| Redacted copy | `../ABF-Expert-Evidence-Redacted/` | Shareable with external models. Produced by `tools/capture/Redact-Dataset.ps1`: drops all `autotrade*` rows (30,027 dropped), replaces license texts with `<redacted>`, skips all `.png` screenshots. Verified clean. |
 
 Vault layout:
 

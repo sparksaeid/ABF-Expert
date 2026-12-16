@@ -1,0 +1,71 @@
+# Spec 003 — Panel frame, sections, zoom, visibility, drag, persistence and free scroll
+
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **SRS sections:** §5, Appendix B, Appendix B.2; D-03/D-13/R-36/R-17/R-31/R-32/R-05
+- **Requirements (7):** FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-061
+- **Tier:** T3 (FR-PRC-001) · **Status:** planned
+- **Feature split:** `docs/adr/0001-phase0-feature-split.md`
+
+## Why
+Recreates the reference panel geometry/behavior at zoom 1.0 with the owner D-03 post-license layout, collapsible sections, six-level zoom, hide/show, dragging, terminal-global persistence and free-scroll controls.
+
+## Scope
+- 139-object post-license panel fixture and 142-object reference inventory mapping; chart-label panel anchored top-left.
+- Section collapse/delete semantics, zoom ladder/no-op/restore, hide/show (4 remaining objects), drag shift, global state persistence and FREE button auto-scroll behavior.
+
+## Requirements
+### **FR-001** Panel frame
+The panel is made of chart label objects anchored top-left. Reference geometry, labels, colors and tooltips MUST match Appendix B at zoom 1.0, with the D-03 license-row exception resolved by the R-36 owner layout ADR/fixture: omit `PPUI_LIC`, `PPUI_LIC_BIG`, `PPUI_LIC_DIM` (3 objects), shorten `PPUI_BG` to 312x785, and shift every remaining `PPUI_*` object with ydistance >42 up by 15 px (`PPUI_SPREAD` at y=42 stays; `DDH_*` overlay and header controls unchanged). The derived 139-object clone fixture is `docs/verification/evidence/R-36-panel-post-license-layout.tsv`; this is an owner-decision-derived fixture, not reference-observed post-removal behavior. The panel MUST render background `PPUI_BG`, title row `PPUI_TITLE` "ABF EXPERT"; zoom `-`/`+` (`PPUI_BTN_ZM/ZP`); `ABF_OBJ_BTN` OBJECTS; `ABF_TOGGLE_BTN` HIDE PANEL; plus `ABF_SHIFTMARK` and `ABF_TELEGRAM_TAG`; visibility survives hide/show and re-attach (FR-006).
+- **Acceptance:** reference dump diff against Appendix B, excluding the three license objects, matches at zoom 1.0; clone dump matches the 139-object R-36 fixture; visual contact sheet (license data absent) reviewed at release gate.
+- **Source:** 001-C001, 001-C024, 002-C108, D-03/D-13, runtime evidence R-05/R-17/R-36. **Status:** proven reference panel inventory / ASM-034 closed by owner layout ADR + derived fixture (not reference-proven post-removal; contact-sheet gate remains).
+
+### **FR-002** Collapsible sections
+Sections, in order: SIZE + SL/TP + ORDER ENTRY, TRADE EXIT, DRAWDOWN PROTECTION, CHART TOOLS; each collapses via its header (`PPUI_SEC_0..3`). Collapsing MUST **delete** (not hide) the section's objects and shift everything below up. All-collapsed `PPUI_BG` height is 193. `- ALL` collapses all, `+ ALL` expands all and restores the captured geometry.
+- **Acceptance:** C004/C006 collapse diffs reproduced; `+ ALL` restores geometry (C007 has a transient blank TRAIL STOP text, not a geometry change).
+- **Source:** 001-C004–C007. **Status:** proven.
+
+### **FR-003** Zoom
+`-`/`+` MUST step the whole panel (fonts and every control) through scales; the three dumps C008–C011 captured `312×800 → 284×727 → 256×654`, and live R-12 shows further `-` clicks continue shrinking the panel through at least five additional steps (no no-op after the third scale). Restoring with the same number of `+` clicks returns exactly to the starting panel interior bbox.
+- **Acceptance:** object dumps show the exact scale ladder `312×800 → 284×727 → 256×654 → 227×582 → 199×509 → 170×436`; a further `-` at 170×436 is a no-op (minimum); five `+` clicks restore `312×800` exactly. This extends C008–C011 and closes R-12. R-17 lists every level and object count.
+- **Source:** 001-C008–C011, runtime evidence R-12/R-17. **Status:** proven (all six levels + minimum + restore).
+
+### **FR-004** Hide / show panel
+HIDE PANEL MUST remove all panel objects except four (`ABF_OBJ_BTN`, `ABF_SHIFTMARK`, `ABF_TELEGRAM_TAG`, `ABF_TOGGLE_BTN`; 138 → 4) and leave the DD overlay (4 `DDH_*` objects) untouched. SHOW PANEL MUST restore the panel exactly.
+- **Note:** the 155-row redacted C001 dump = 138 panel + 4 DDH + 13 transient `PP_*` setup objects; Appendix B lists the 142 static panel/overlay objects.
+- **Acceptance:** hide/show diffs match. **Source:** 001-C012/C013, 001-C001. **Status:** proven.
+
+### **FR-005** Drag
+The panel MUST be draggable by its title/head; every panel object shifts by the drag delta (anchor stays top-left).
+- **Acceptance:** staged drag shifts all objects by the delta. Fast synthetic drags lose final mouse-move steps, so capture automation uses slow staged drags. C020 is a two-variable capture (drag crossed the SIZE header and collapsed it).
+- **Source:** 001-C020–C024. **Status:** proven.
+
+### **FR-006** State persistence of the panel
+Field values, armed toggles, zoom, position and collapsed sections MUST survive expert re-attach and terminal restart. A fresh attach is **not** a return to compiled defaults. Mechanism (D-10, observed): terminal global variables keyed by `ABF_<symbol>_<account>_<state>`; no chart id; account-scoped initial balance uses `ABF_ACC_<account>_<magic>_initbal`.
+- **Acceptance:** re-attach and restart restore the captured state; the reference global-state dump shows the panel/tool state suffixes; OBJECTS returns visible after restart (C098), is manually hideable (C099) and restores via C100.
+- **Source:** capture-log (fresh attach), 002-C098–C100/C108, runtime evidence R-05. **Status:** proven.
+
+### **FR-061** Free scroll
+Button `PPUI_BTN_FREE` (text `=`) MUST toggle chart *Scale fix* ON with Fixed maximum/minimum from `InpFreeScrollMax=6000.0` / `InpFreeScrollMin=1.0`. Tooltip: "FREE SCROLL: switches Scale fix ON with the Fixed maximum / Fixed minimum from the EA inputs (6000 / 1), the same as doing it by hand in the chart properties."
+`InpAutoScrollOffInPast=true` (default) turns chart auto-scroll OFF when the chart is scrolled into past: live helper set `CHART_AUTOSCROLL=1`, PageUp?20 moved the visible window to prior day and `chart_auto_scroll` became 0, and the past window stayed after waiting (C223?C225). With `InpAutoScrollOffInPast=false`, `chart_auto_scroll` stayed 1 and the visible window remained at the latest bars after PageUp?20 (C226?C228). The helper/probe scripts and captures are summarized in R-31/R-32.
+- **Acceptance:** button state/color and price-axis compression match C016?C017; true clears auto-scroll when scrolled into past and stays there; false keeps auto-scroll on/current.
+- **Source:** 001-C016/C017, tooltip, preset, runtime evidence R-31/R-32. **Status:** proven.
+
+## Acceptance scenarios
+1. Given zoom 1.0 reference dump, when the panel is rendered with the D-03 license-row exception, then the clone dump matches the 139-object R-36 fixture (known owner-derived caveat recorded).
+2. Given +/- clicks, when the ladder is traversed, then the six exact panel dimensions occur, further `-` at 170×436 is a no-op and five `+` clicks restore 312×800.
+3. Given panel edits/toggles/drag/collapse, when the EA is detached/reattached or terminal restarts, then values, zoom, position and section states restore from `ABF_<symbol>_<account>_<state>` globals.
+
+## Success criteria
+- Fixture diff matches captured hits/restore behavior; R-36 derived fixture deviation recorded; contact-sheet release gate remains.
+- Free-scroll button state/compression and auto-scroll-off-in-past behavior match C016/C017 and R-31/R-32.
+
+## Out of scope
+- License row/countdown emulation (NG2, D-03 removed entirely).
+- Robot sound (FR-060).
+- Reference-observer proof of post-removal layout (R-36 is owner-derived, not captured).
+
+## Assumptions, residuals and verification notes
+- R-36 Derived layout is owner-decision-derived, not reference-observed post-removal; visual contact sheet at release must be reviewed within tolerances.
+- Panel state keys/mechanism follow D-10 (`ABF_<symbol>_<account>_<state>`, account init balance `ABF_ACC_<account>_<magic>_initbal`); OBJECTS visibility resets visible on restart (FR-056).
+- FR-061 auto-scroll behavior proven by R-31/R-32 for tested true/false values; `InpLineSoftPct`/other inputs are rendered elsewhere per feature 020/004.
+- Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
