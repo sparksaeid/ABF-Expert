@@ -88,6 +88,16 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_architecture_and_budget_assumptions_recorded(self):
+        """NFR-001, NFR-002: D-09 module layout and D-11 budgets recorded as assumed safe defaults."""
+        adr = (ROOT / "docs" / "adr" / "0002-module-layout.md").read_text(encoding="utf-8")
+        for needle in ("D-09", "D-11", "<300", "200 ms", "1 s", "ratification", "pure"):
+            self.assertIn(needle, adr)
+        open_q = (ROOT / "docs" / "open-questions.md").read_text(encoding="utf-8")
+        self.assertIn("docs/adr/0002-module-layout.md", open_q)
+        self.assertIn("Q-001", open_q)
+        self.assertIn("Q-002", open_q)
+
     def test_tier_ponytail_and_antifabrication_rules_recorded(self):
         """FR-PRC-001, FR-PRC-002, FR-PRC-003, FR-PRC-008, FR-PRC-009: process rules are canonical."""
         constitution = (ROOT / "docs" / "constitution.md").read_text(encoding="utf-8")
