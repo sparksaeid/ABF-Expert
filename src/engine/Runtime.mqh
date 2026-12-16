@@ -4,6 +4,7 @@
 
 #include "RuntimeState.mqh"
 #include "RuntimePanel.mqh"
+#include "RuntimeAutoClose.mqh"
 
 void RtRuntimeInit()
 {
@@ -14,6 +15,7 @@ void RtRuntimeInit()
    PanelLoadState(_Symbol, RtAccount(), InpMagic, g_rtPanelState);
    PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState);
    RtSetupDeleteAll(ChartID());
+   RtAutoCloseReset();
    g_rtPriceLockOn = false;
    g_rtQuickRrActive = 0;
    g_rtProfitLimitOn = StateGetBool(RtKey("plon"), false);
@@ -82,6 +84,8 @@ void RtRuntimeTick()
       double ptrailPts = RtBoxPoints("PPUI_EDIT_PTRAIL", 300.0);
       TrailingApply(_Symbol, InpMagic, RtPoint(), trailPts, ptrailPts, g_rtTrailOn, g_rtPtrailOn);
    }
+   if(g_rtAutoCloseOn)
+      RtAutoCloseTick();
 }
 
 void RtRuntimeTimer()
