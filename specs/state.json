@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge FVG/IFVG parity renderer; verify via capture diff; then fix IFVG display-filter residual and FVG DASH/filter, BOS/ZONES selection; fixtures/diff, contact sheet, independent verification, live smoke. No tag.",
+  "next_action": "Continue tool parity: verify IFVG/Fib/TFC/TLINES/POC/EMA/Sessions/Timer via diff/recapture; fix BOS/ZONES/FVG DASH/residual selection; fixtures/diff, contact sheet, independent verification, live smoke. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-fvg-ifvg-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -414,6 +414,12 @@
         "merge_commit": "b1c119d",
         "title": "fix(runtime): TFC candle body/wick geometry and colors parity",
         "merged_at": "2026-12-16T22:40:00Z"
+      },
+      {
+        "number": 51,
+        "merge_commit": "3a852a3",
+        "title": "fix(runtime): IFVG active zone renderer and Fibonacci golden zone",
+        "merged_at": "2026-12-16T23:00:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
