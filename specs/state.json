@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-003-01 PR; then implement T-003-02 panel frame/header/control rendering with exact tooltips.",
+  "next_action": "Start T-003-02 panel frame/header/control rendering with exact tooltips on branch T-003-02-panel-render.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-003-01-panel-layout",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -213,6 +213,12 @@
         "merge_commit": "49ede97",
         "title": "ci(qa): complete T-002-09 full traceability/state/fixture CI gate audit",
         "merged_at": "2026-12-16T07:17:29Z"
+      },
+      {
+        "number": 21,
+        "merge_commit": "9f525d7",
+        "title": "feat(panel): complete T-003-01 R-36 post-license panel layout table",
+        "merged_at": "2026-12-16T08:00:12Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -243,6 +249,18 @@
       "compile_gate": "0 errors, 0 warnings via temp wrapper; script fact-checked valid/broken"
     },
     "ci_run_pr20": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49742260217 (success, spec-gates, PR head bd670e2)",
-    "merge_commit_pr20": "49ede97"
+    "merge_commit_pr20": "49ede97",
+    "feature_003": {
+      "status": "in_progress",
+      "done_tasks": [
+        "T-003-01"
+      ],
+      "verification": "docs/verification/phase1.md",
+      "pure_tests": 18,
+      "process_tests": 15,
+      "compile": "0 errors, 0 warnings (PanelLayout wrapper)"
+    },
+    "ci_run_pr21": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49748326787 (success, spec-gates, PR head adefead)",
+    "merge_commit_pr21": "9f525d7"
   }
 }
