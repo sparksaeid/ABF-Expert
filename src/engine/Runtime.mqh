@@ -13,6 +13,8 @@ void RtRuntimeInit()
    ToolRegistryInitBuiltins();
    BuildPanelLayout(g_rtPanelBase);
    PanelLoadState(_Symbol, RtAccount(), InpMagic, g_rtPanelState);
+   ThemeApplyChart(ChartID(), g_rtDarkTheme);
+   PanelDeletePanelObjects(ChartID());
    PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState);
    RtSetupDeleteAll(ChartID());
    RtAutoCloseReset();

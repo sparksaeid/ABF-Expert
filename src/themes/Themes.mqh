@@ -81,6 +81,7 @@ void ThemeApplyChart(const long chartId, const bool dark)
    ChartSetInteger(chartId, CHART_COLOR_ASK, ThemeChartColor("ask", dark));
    ChartSetInteger(chartId, CHART_COLOR_LAST, ThemeChartColor("last", dark));
    ChartSetInteger(chartId, CHART_COLOR_STOP_LEVEL, ThemeChartColor("stop_level", dark));
+   ChartRedraw(chartId);
 }
 
 #endif // ABF_THEMES_MQH

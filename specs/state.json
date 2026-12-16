@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 owner decisions recorded (Q-001/Q-002/Q-005/Q-006/bounded residuals accepted); remaining hard blockers: execute MT5 golden-fixture parity/contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist; see docs/verification/release-candidate-1.0.0.md. No tag exists.",
+  "next_action": "Release 1.0.0 blocked at qualification gates: fix runtime tool mismatches from 2026-12-16 local capture (TFC button mapping, trendline names/colors/widths/row labels, POC width/font/time2/tooltip, IFVG/BOS/OB selection caps, session offset/time/global price styling, candle timer properties, Ichimoku naming, EMA offsets/colors), generate actual/expected fixtures and rerun diff; then contact sheet, independent verification, owner-present live smoke. Raw capture stays local; no tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-owner-decisions",
+  "branch": "T-000-07-runtime-theme-init",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -372,6 +372,12 @@
         "merge_commit": "02f50b7",
         "title": "test(parity): add capture CSV to fixture ingestion converter and docs",
         "merged_at": "2026-12-16T17:10:00Z"
+      },
+      {
+        "number": 44,
+        "merge_commit": "a3fc3a9",
+        "title": "docs(release): record owner acceptance of open decisions and bounded residuals",
+        "merged_at": "2026-12-16T19:50:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -647,6 +653,28 @@
       "tool": "tools/parity/objects_to_fixture.py",
       "readme": "tools/parity/README.md",
       "golden_pairs": 0
+    },
+    "live_capture_2026_12_16": {
+      "status": "in_progress_raw_local",
+      "captures": "reference+clone M1 baseline and tool dumps collected locally; raw files outside Git due autotrade/ticket data",
+      "positions_orders_verified": "0/0 on all charts during baseline/tool capture",
+      "tool_object_counts_observed": {
+        "EMA": "1512 vs 1490",
+        "FIBO": "16 vs 16",
+        "POC": "2 vs 2",
+        "TFC": "90 vs 0 (button mapping missing)",
+        "FVG": "33 vs 34",
+        "IFVG": "28 vs 300",
+        "BOS": "28 vs 120",
+        "OB": "12 vs 18",
+        "RSIDIV": "6 vs 3",
+        "ZONES": "90 vs 102",
+        "CTIMER": "1 vs 1",
+        "SESS": "39 vs 39",
+        "ICHI": "652 vs 652"
+      },
+      "parity_fixtures_committed": 0,
+      "note": "Draft diffs show tool naming/format/selection mismatches; bounded residuals accepted; no release parity claim."
     }
   }
 }

@@ -46,8 +46,8 @@ void RtHandlePanelClick(const string name)
       ObjectVisibilitySetAll(ChartID(), g_rtObjectsVisible);
       return;
    }
-   if(name == "PPUI_BTN_ZM") { PanelZoomStep(g_rtPanelState, -1); PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
-   if(name == "PPUI_BTN_ZP") { PanelZoomStep(g_rtPanelState, 1); PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
+   if(name == "PPUI_BTN_ZM") { PanelZoomStep(g_rtPanelState, 1); PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
+   if(name == "PPUI_BTN_ZP") { PanelZoomStep(g_rtPanelState, -1); PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
    if(StringFind(name, "PPUI_SECB_") == 0 || StringFind(name, "PPUI_SEC_") == 0)
    {
       int section = (int)StringGetCharacter(name, StringLen(name) - 1) - (int)'0';
