@@ -53,7 +53,7 @@
 - **Parallel**: no
 
 ### T-002-06 - Enforce tree and history redaction scans
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Run and maintain redaction checks covering forbidden extensions/paths, secret patterns, autotrade ids, license text and machine paths; add history scan before publication.
 - **Files**: `scripts/check_redaction.py`, `docs/verification/phase0.md`, `docs/open-questions.md`
 - **Acceptance**: Tree/history scans clean for high-confidence leaks; history pre-existing path note recorded in Q-004; gitleaks result recorded.

@@ -88,6 +88,20 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_redaction_tree_and_history_gate_evidence(self):
+        """SEC-001, SEC-003: tree scan is clean and history deviation is recorded/detected."""
+        tree = run_script("check_redaction.py", "--tree")
+        self.assertEqual(tree.returncode, 0, tree.stderr)
+        history = run_script("check_redaction.py", "--history")
+        if history.returncode != 0:
+            self.assertIn("license-text", history.stderr)
+        open_q = (ROOT / "docs" / "open-questions.md").read_text(encoding="utf-8")
+        for needle in ("Q-004", "Q-005", "accepted deviation"):
+            self.assertIn(needle, open_q)
+        phase0 = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
+        self.assertIn("gitleaks", phase0.lower())
+        self.assertIn("0 leaks", phase0.lower())
+
     def test_live_smoke_protocol_and_tester_limitation(self):
         """FR-TST-003: live smoke protocol and R-09 Strategy Tester limitation are recorded."""
         doc = (ROOT / "docs" / "verification" / "live-smoke-protocol.md").read_text(encoding="utf-8")

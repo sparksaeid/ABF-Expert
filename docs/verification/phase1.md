@@ -50,6 +50,11 @@
 - `python tests/parity/run_fixture_diff.py --all` — 0 fixture pairs committed yet (honest message, exit 0); per-feature directories `tests/fixtures/parity/<NNN>/` will populate as features implement.
 - `python tests/parity/run_fixture_diff.py --feature 003` — accepts feature selector, reports 0 pairs currently.
 
+## Quality foundation — T-002-06 redaction gate closure (2026-12-16)
+
+- Tree scan `python scripts/check_redaction.py --tree` pass; history scan detects the known owner-accepted historical license-row text finding (`Q-005`) and records it honestly; gitleaks history scan 0 leaks; pre-existing path hygiene note Q-004 recorded.
+- Process test `test_redaction_tree_and_history_gate_evidence` guards these evidence links (SEC-001, SEC-003).
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
