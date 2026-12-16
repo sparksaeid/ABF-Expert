@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-zones-order-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -432,6 +432,12 @@
         "merge_commit": "746edac",
         "title": "fix(runtime): separate BOS/CHoCH toggles and structure styling",
         "merged_at": "2026-12-16T23:35:00Z"
+      },
+      {
+        "number": 54,
+        "merge_commit": "15a77fb",
+        "title": "fix(runtime): chronological Supply/Demand zone ordering",
+        "merged_at": "2026-12-16T23:50:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
