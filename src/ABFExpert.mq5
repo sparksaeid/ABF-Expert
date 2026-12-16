@@ -1,6 +1,6 @@
 // ABF Expert - clean-room MQL5 clone integration entry (release target 1.0.0).
-// Integrates the phase-0..4 contract modules; runtime parity/qualification evidence is tracked in
-// docs/verification/release-candidate-1.0.0.md before any 1.0.0 release tag.
+// Thin lifecycle entry: modules are wired through src/engine/Runtime.mqh.
+// Release qualification evidence remains pending: docs/verification/release-candidate-1.0.0.md.
 #property description "ABF Expert clean-room clone (contract integration candidate; release qualification pending)"
 
 #include "core/Inputs.mqh"
@@ -67,84 +67,30 @@
 #include "objects/ObjectVisibility.mqh"
 #include "diag/Hotkeys.mqh"
 #include "diag/Sound.mqh"
-
-PanelObject g_panelBase[];
-PanelState g_panelState;
-EntrySetup g_setup;
-RrControlsState g_rrState;
-bool g_objectsVisible = true;
-bool g_darkTheme = false;
-bool g_keysOn = false;
+#include "engine/Runtime.mqh"
 
 int OnInit()
 {
-   LineSetupClear(g_setup);
-   RrControlsReset(g_rrState);
-   ToolRegistryInitBuiltins();
-   BuildPanelLayout(g_panelBase);
-   PanelLoadState(_Symbol, AccountInfoInteger(ACCOUNT_LOGIN), InpMagic, g_panelState);
-   PanelRender(ChartID(), g_panelBase, g_panelState);
-   EventSetTimer(1);
+   RtRuntimeInit();
    return INIT_SUCCEEDED;
 }
 
 void OnDeinit(const int reason)
 {
-   EventKillTimer();
-   PanelSaveState(_Symbol, AccountInfoInteger(ACCOUNT_LOGIN), g_panelState);
+   RtRuntimeDeinit();
 }
 
 void OnTick()
 {
-   // Runtime engine wiring is deferred until golden fixture parity is executable (release gate).
+   RtRuntimeTick();
 }
 
 void OnTimer()
 {
-   // Per-second overlays (candle timer/session countdown) are contract helpers in this candidate.
+   RtRuntimeTimer();
 }
 
 void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
 {
-   if(id != CHARTEVENT_OBJECT_CLICK)
-      return;
-   if(sparam == "ABF_TOGGLE_BTN")
-   {
-      PanelToggleHidden(ChartID(), g_panelBase, g_panelState);
-   }
-   else if(sparam == "ABF_OBJ_BTN")
-   {
-      g_objectsVisible = !g_objectsVisible;
-      ObjectVisibilitySetAll(ChartID(), g_objectsVisible);
-   }
-   else if(sparam == "PPUI_BTN_ZM")
-   {
-      PanelZoomStep(g_panelState, -1);
-      PanelRender(ChartID(), g_panelBase, g_panelState);
-   }
-   else if(sparam == "PPUI_BTN_ZP")
-   {
-      PanelZoomStep(g_panelState, 1);
-      PanelRender(ChartID(), g_panelBase, g_panelState);
-   }
-   else if(sparam == "PPUI_BTN_TVDARK")
-   {
-      g_darkTheme = true;
-      ThemeApplyChart(ChartID(), true);
-   }
-   else if(sparam == "PPUI_BTN_TVLIGHT")
-   {
-      g_darkTheme = false;
-      ThemeApplyChart(ChartID(), false);
-   }
-   else if(sparam == "PPUI_BTN_SOUND")
-   {
-      bool enabled = SoundToggleEnabled(_Symbol, AccountInfoInteger(ACCOUNT_LOGIN));
-      SoundSetEnabled(_Symbol, AccountInfoInteger(ACCOUNT_LOGIN), !enabled);
-   }
-   else if(sparam == "PPUI_BTN_KEYS")
-   {
-      g_keysOn = !g_keysOn;
-      PanelSetButtonActiveColor(ChartID(), "PPUI_BTN_KEYS", g_keysOn);
-   }
+   RtRuntimeChartEvent(id, lparam, dparam, sparam);
 }
