@@ -1,11 +1,11 @@
 {
   "phase": 1,
-  "current_feature": "002-quality-security-and-release-foundations",
+  "current_feature": "003-panel-frame-and-behavior",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-002-09 PR (feature 002 complete); then start feature 003 T-003-01 panel layout data on branch T-003-01-panel-layout.",
+  "next_action": "Start feature 003 T-003-01 R-36 post-license panel layout data on branch T-003-01-panel-layout; feature 002 is complete.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-002-09-ci-full-gates",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -165,6 +165,54 @@
         "merge_commit": "78e4861",
         "title": "docs(adr): complete T-002-01 layout and budget assumption ADR",
         "merged_at": "2026-12-16T06:54:00Z"
+      },
+      {
+        "number": 13,
+        "merge_commit": "373c842",
+        "title": "feat(policy): complete T-002-02 source policy guard",
+        "merged_at": "2026-12-16T07:03:00Z"
+      },
+      {
+        "number": 14,
+        "merge_commit": "4f03ad7",
+        "title": "feat(math): complete T-002-03 pure money and time math contracts",
+        "merged_at": "2026-12-16T07:05:24Z"
+      },
+      {
+        "number": 15,
+        "merge_commit": "efc434a",
+        "title": "feat(parity): complete T-002-04 fixture diff harness skeleton",
+        "merged_at": "2026-12-16T07:07:57Z"
+      },
+      {
+        "number": 16,
+        "merge_commit": "e121a1c",
+        "title": "docs(qa): complete T-002-05 live smoke protocol and tester limitation",
+        "merged_at": "2026-12-16T07:10:02Z"
+      },
+      {
+        "number": 17,
+        "merge_commit": "df43ff3",
+        "title": "test(security): complete T-002-06 redaction tree/history gate closure",
+        "merged_at": "2026-12-16T07:11:27Z"
+      },
+      {
+        "number": 18,
+        "merge_commit": "a959567",
+        "title": "feat(policy): complete T-002-07 single-network and own-positions gate",
+        "merged_at": "2026-12-16T07:13:21Z"
+      },
+      {
+        "number": 19,
+        "merge_commit": "9b126ce",
+        "title": "ci(build): complete T-002-08 MetaEditor compile gate script",
+        "merged_at": "2026-12-16T07:15:20Z"
+      },
+      {
+        "number": 20,
+        "merge_commit": "49ede97",
+        "title": "ci(qa): complete T-002-09 full traceability/state/fixture CI gate audit",
+        "merged_at": "2026-12-16T07:17:29Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -175,11 +223,26 @@
       "metaeditor_compile": "0 errors, 0 warnings (temporary wrapper including src/core/Inputs.mqh)"
     },
     "feature_002": {
-      "status": "in_progress",
+      "status": "done",
       "done_tasks": [
-        "T-002-01"
+        "T-002-01",
+        "T-002-02",
+        "T-002-03",
+        "T-002-04",
+        "T-002-05",
+        "T-002-06",
+        "T-002-07",
+        "T-002-08",
+        "T-002-09"
       ],
-      "adr": "docs/adr/0002-module-layout.md"
-    }
+      "verification": "docs/verification/phase1.md",
+      "pure_tests": 16,
+      "process_tests": 15,
+      "source_policy": "pass (3 MQL5 files)",
+      "fixture_parity_selftest": "pass (0 fixture pairs yet)",
+      "compile_gate": "0 errors, 0 warnings via temp wrapper; script fact-checked valid/broken"
+    },
+    "ci_run_pr20": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49742260217 (success, spec-gates, PR head bd670e2)",
+    "merge_commit_pr20": "49ede97"
   }
 }
