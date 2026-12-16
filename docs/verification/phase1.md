@@ -30,6 +30,12 @@
 - `tests/pure/test_inputs_contract.py` guards both contracts; environment metadata recorded in this file; redaction tree scan clean.
 - CI workflow runs pure and process Python tests in addition to mirror/traceability/state/redaction gates.
 
+## Quality foundation — T-002-02 source policy guard (2026-12-16)
+
+- `python scripts/check_source_policy.py` — pass (1 MQL5 file scanned, clean tree)
+- `python -m unittest tests.pure.test_policy_contract -v` — pass (5 tests: clean tree, planted DLL import, unauthorized URL, unauthorized WebRequest, allowlisted FfNews WebRequest, magic-zero order path)
+- CI step `Source policy guard` added before pure/process tests; NFR-003 entry-test clause moved to T-005-04 in `specs/005-order-entry-modes/tasks.md` (plan refinement before implementation).
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).

@@ -13,12 +13,12 @@
 - **Parallel**: no
 
 ### T-002-02 - Add no-DLL/network/own-magic source policy guard
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create a static policy script that rejects DLL imports, unauthorized network calls and foreign/magic-0 order paths, and wire it into CI.
 - **Files**: `scripts/check_source_policy.py`, `.github/workflows/ci.yml`, `tests/pure/test_policy_contract.py`
-- **Acceptance**: Guard fails on a planted forbidden import/URL/magic and passes clean source tree; no-order-on-ambiguity is enforced by entry tests.
+- **Acceptance**: Guard fails on a planted forbidden import/URL/magic and passes clean source tree; no-order-on-ambiguity entry tests are tracked in T-005-04.
 - **Test**: `python scripts/check_source_policy.py && python -m unittest tests.pure.test_policy_contract`
-- **Requirements**: NFR-002, NFR-003, SEC-002, SEC-004
+- **Requirements**: NFR-002, SEC-002, SEC-004
 - **Depends**: none
 - **Parallel**: no
 
