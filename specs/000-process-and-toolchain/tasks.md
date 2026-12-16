@@ -53,7 +53,7 @@
 - **Parallel**: no
 
 ### T-000-06 - Follow Git/GitHub branch, PR, CI and status-consistency gates
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Use short-lived branches, Conventional Commits with requirement IDs, PRs, green CI and state update; keep commit/merge/release/deploy/publication separate.
 - **Files**: `specs/state.json`, `.github/workflows/ci.yml`, `docs/verification/phase0.md`
 - **Acceptance**: Branch/PR/CI links recorded; state/board/README/CHANGELOG/tag agree before any release tag; no force-push/direct feature commits to main.
