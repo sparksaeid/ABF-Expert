@@ -1,0 +1,37 @@
+name: phase0-and-spec-gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile-check Python helpers
+        run: python -m py_compile scripts/check_traceability.py scripts/check_state.py scripts/sync_constitution.py scripts/check_redaction.py
+      - name: Constitution mirror check
+        run: python scripts/sync_constitution.py --check
+      - name: Traceability check
+        run: python scripts/check_traceability.py --check
+      - name: State and release consistency
+        run: python scripts/check_state.py
+      - name: Redaction tree scan
+        run: python scripts/check_redaction.py --tree
+      - name: Fixture-parity suite (when implemented)
+        run: |
+          if [ -f tests/parity/run_fixture_diff.py ]; then
+            python tests/parity/run_fixture_diff.py --all
+          else
+            echo "Fixture-parity harness not implemented yet (Phase 0); required by OPS-002/FR-TST-001 once tests/parity exists."
+          fi

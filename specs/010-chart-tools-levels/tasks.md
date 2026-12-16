@@ -1,0 +1,53 @@
+# Tasks 010 — Core chart tools: Trendlines, EMA, Fibonacci, POC and higher-TF candles
+
+**Spec:** `specs/010-chart-tools-levels/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+
+### T-010-01 - Implement strict ±3 pivot trendlines and ATR tolerance selection
+- **Status**: planned
+- **Goal**: Fit resistance/support lines with closed bars, pivot age/anchors, bar-index linear evaluation, wick/close overshoot bounds, ATR14 touch counting and selection/tie rules; render rays and optional row labels.
+- **Files**: `src/tools/Trendlines.mqh`, `src/tools/TrendlineFit.mqh`, `tests/pure/test_trendlines_fit.py`, `docs/verification/evidence/R-25-trendlines-fit.tsv`
+- **Acceptance**: R-25 50/50 touch counts/anchors (C003 race noted), 48/48 labels; InpTLShowTouches=false omits row labels (C117/C118); styles TF names exact.
+- **Test**: `python -m unittest tests.pure.test_trendlines_fit` + fixture diff C025–C034/C117/C118
+- **Requirements**: FR-039
+- **Depends**: none
+- **Parallel**: no
+
+### T-010-02 - Implement EMA group/sub-button segments, labels and movable box
+- **Status**: planned
+- **Goal**: Draw five EMA segment series + labels + 7-object movable box on current TF; sub-button draws all five EMAs of chosen TF; honor EMA1 changes and bar count.
+- **Files**: `src/tools/Ema.mqh`, `tests/pure/test_ema_names.py`, `tests/fixtures/levels/`
+- **Acceptance**: C035 1505 objects and C037 M5 all-five series match; C109/C110 EMA1 20→50 label update; colors from fixtures.
+- **Test**: `python -m unittest tests.pure.test_ema_names` + fixture diff C035–C044/C109/C110
+- **Requirements**: FR-040
+- **Depends**: none
+- **Parallel**: no
+
+### T-010-03 - Implement Fibonacci levels, golden zone and ±8-bar swing
+- **Status**: planned
+- **Goal**: Select last confirmed opposite strict ±8-bar fractal pair, interpolate seven levels, golden zone .618–.786, legend and extend-bars behavior.
+- **Files**: `src/tools/Fibonacci.mqh`, `src/tools/FibonacciLevels.mqh`, `tests/pure/test_fib_swing.py`
+- **Acceptance**: 16 objects per slot; endpoints match R-18 across M1/M5/M15/M30/H1; C111 extend 25→100 changes extension only.
+- **Test**: `python -m unittest tests.pure.test_fib_swing` + fixture diff C045–C054/C111/C112 + R-18 TSV
+- **Requirements**: FR-041
+- **Depends**: none
+- **Parallel**: no
+
+### T-010-04 - Implement POC volume-bin attribution and rendering
+- **Status**: planned
+- **Goal**: Compute window min/max/step, equal tick-volume split among covered integer bins, argmax POC price rounded to 2 decimals; render line+label per slot with exact styles/colors.
+- **Files**: `src/tools/Poc.mqh`, `src/tools/PocBins.mqh`, `tests/pure/test_poc_bins.py`
+- **Acceptance**: R-26 30/30 prices/objects/geometry/colors match; C115/C116 bars/bins variation changes POC correctly; slots 0..4 names/colors exact.
+- **Test**: `python -m unittest tests.pure.test_poc_bins` + fixture diff C055–C064/C115/C116 + R-26 TSV
+- **Requirements**: FR-042
+- **Depends**: none
+- **Parallel**: no
+
+### T-010-05 - Implement higher-TF candle triplets overlays
+- **Status**: planned
+- **Goal**: Render last `InpTFCandleCount` candles of selected TF as B/L/U triplets with gap/opacity from inputs; keep group row label a no-op; no current-TF slot.
+- **Files**: `src/tools/HigherTfCandles.mqh`, `tests/pure/test_tfc_objects.py`
+- **Acceptance**: C065–C074 objects match; C113 count 30→10 yields 30 objects; slots 0..3 map M5/M15/M30/H1; label click no-op.
+- **Test**: `python -m unittest tests.pure.test_tfc_objects` + fixture diff C065–C074/C113/C114
+- **Requirements**: FR-043
+- **Depends**: none
+- **Parallel**: no
