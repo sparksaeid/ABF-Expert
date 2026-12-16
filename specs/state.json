@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-sd-style-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -420,6 +420,12 @@
         "merge_commit": "3a852a3",
         "title": "fix(runtime): IFVG active zone renderer and Fibonacci golden zone",
         "merged_at": "2026-12-16T23:00:00Z"
+      },
+      {
+        "number": 52,
+        "merge_commit": "36ef75b",
+        "title": "fix(runtime): supply/demand state palette, styles, fresh labels and forming-bar end time",
+        "merged_at": "2026-12-16T23:20:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
