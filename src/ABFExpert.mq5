@@ -94,3 +94,9 @@ void OnChartEvent(const int id, const long &lparam, const double &dparam, const 
 {
    RtRuntimeChartEvent(id, lparam, dparam, sparam);
 }
+
+void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest &request,
+                        const MqlTradeResult &result)
+{
+   RtHandleTradeTransaction(trans);
+}

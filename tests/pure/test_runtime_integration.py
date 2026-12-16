@@ -14,7 +14,8 @@ class RuntimeIntegrationTest(unittest.TestCase):
         """OPS-001, FR-PRC-016: ABFExpert delegates to runtime; lifecycle hooks call router."""
         ea = EA.read_text(encoding="utf-8")
         for token in ('#include "engine/Runtime.mqh"', "RtRuntimeInit();", "RtRuntimeDeinit();",
-                      "RtRuntimeTick();", "RtRuntimeTimer();", "RtRuntimeChartEvent("):
+                      "RtRuntimeTick();", "RtRuntimeTimer();", "RtRuntimeChartEvent(",
+                      "OnTradeTransaction", "RtHandleTradeTransaction(trans)"):
             self.assertIn(token, ea)
         self.assertLessEqual(len(ea.splitlines()), 300)
         rt = RT.read_text(encoding="utf-8") + RT_STATE.read_text(encoding="utf-8") + RT_PANEL.read_text(encoding="utf-8")
@@ -29,7 +30,10 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "OrderGatewayValidateRequest", "OrderGatewayRiskLockAllows",
                       "PartialCloseApply", "SelectiveCloseApply", "RiskFreeApply",
                       "ProfitLimitEvaluate", "AutoCloseDdEvaluate", "RiskGuardEvaluate",
-                      "DdOverlayRender", "CandleTimerRender", "SessionWindowText"):
+                      "DdOverlayRender", "CandleTimerRender", "SessionWindowText",
+                      "RtHandleTradeTransaction", "DEAL_ENTRY_IN", "DEAL_ENTRY_OUT",
+                      "HistoryDealSelect", "ScreenshotCapture", "ScreenshotLogLine",
+                      "FfNewsSelectedEvents", "FfNewsLoadedFreshLog"):
             self.assertIn(token, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)

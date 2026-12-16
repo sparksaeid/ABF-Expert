@@ -90,6 +90,28 @@ void RtRuntimeTimer()
    }
 }
 
+void RtHandleTradeTransaction(const MqlTradeTransaction &trans)
+{
+   if(!g_rtShotOn || trans.type != TRADE_TRANSACTION_DEAL_ADD || trans.deal == 0)
+      return;
+   if(!HistoryDealSelect(trans.deal))
+      return;
+   if(HistoryDealGetString(trans.deal, DEAL_SYMBOL) != _Symbol)
+      return;
+   long dealEntry = HistoryDealGetInteger(trans.deal, DEAL_ENTRY);
+   string eventKind = dealEntry == DEAL_ENTRY_IN ? "ENTRY" : "EXIT";
+   string sideOutcome = "";
+   if(dealEntry == DEAL_ENTRY_IN)
+      sideOutcome = HistoryDealGetInteger(trans.deal, DEAL_TYPE) == DEAL_TYPE_BUY ? "BUY" : "SELL";
+   else if(dealEntry == DEAL_ENTRY_OUT || dealEntry == DEAL_ENTRY_OUT_BY)
+      sideOutcome = HistoryDealGetDouble(trans.deal, DEAL_PROFIT) >= 0.0 ? "WIN" : "LOSS";
+   string tf = ToolTfName((ENUM_TIMEFRAMES)Period());
+   string fileName = ScreenshotFileName(_Symbol, tf, TimeCurrent(), eventKind, sideOutcome, (ulong)trans.deal);
+   Sleep(InpShotDelayMs);
+   if(ScreenshotCapture(ChartID(), fileName))
+      Print(ScreenshotLogLine(ScreenshotFolder(), fileName));
+}
+
 void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
 {
    if(id == CHARTEVENT_OBJECT_CLICK)
