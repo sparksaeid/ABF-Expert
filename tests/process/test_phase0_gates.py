@@ -88,6 +88,14 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_ci_runs_full_traceability_state_fixture_gates(self):
+        """FR-TST-001, FR-TST-004, OPS-002: every PR runs traceability, state, fixture and security gates."""
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        for needle in ("sync_constitution.py --check", "check_traceability.py --check", "check_state.py",
+                       "check_redaction.py --tree", "run_fixture_diff.py --self-test",
+                       "run_fixture_diff.py --all", "check_source_policy.py", "tests/pure", "tests/process"):
+            self.assertIn(needle, ci)
+
     def test_metaeditor_compile_gate_script_recorded(self):
         """OPS-001: compile gate script requires 0 errors / 0 warnings and documents runner limits."""
         script = (ROOT / "scripts" / "compile_mql5.ps1").read_text(encoding="utf-8")

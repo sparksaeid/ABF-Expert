@@ -1,6 +1,6 @@
 # Tasks 002 — Quality, security and release foundations
 
-**Spec:** `specs/002-quality-security-and-release-foundations/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/002-quality-security-and-release-foundations/spec.md` · **Plan:** `plan.md` · **Status:** done (all tasks 01–09 closed 2026-12-16)
 
 ### T-002-01 - Record module-layout and performance-budget ADR assumptions
 - **Status**: done 2026-12-16
@@ -83,7 +83,7 @@
 - **Parallel**: no
 
 ### T-002-09 - Wire full traceability, state and fixture-parity gates in CI
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Ensure every PR runs check_traceability --check, check_state, redaction and fixture-parity suite as soon as harness exists.
 - **Files**: `.github/workflows/ci.yml`, `scripts/check_traceability.py`, `scripts/check_state.py`, `scripts/check_redaction.py`
 - **Acceptance**: Workflow runs same commands locally and in CI; fixture step runs when harness exists and reports honest Phase 0 absence before.
