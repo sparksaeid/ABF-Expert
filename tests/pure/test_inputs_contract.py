@@ -49,6 +49,15 @@ class InputsContractTest(unittest.TestCase):
         self.assertEqual([item["order"] for item in data["inputs"]], list(range(1, 89)))
         self.assertEqual(len({name for name, _ in got}), 88)
 
+    def test_environment_metadata_and_fixture_hygiene(self):
+        """FR-ENV-001: reference environment metadata is recorded and fixture has no private data."""
+        doc = (ROOT / "docs" / "verification" / "phase1.md").read_text(encoding="utf-8")
+        for needle in ("6380", "LiteFinance-MT5-Live", "XAUUSD_l", "M1"):
+            self.assertIn(needle, doc)
+        fixture_text = FIXTURE.read_text(encoding="utf-8")
+        for forbidden in ("autotrade", "License:", "D:" + "\\", "D:/"):
+            self.assertNotIn(forbidden, fixture_text)
+
     def test_mql5_declarations_match_fixture_order_and_defaults(self):
         """FR-ENV-002: Inputs.mqh declares every input once, in order, with identical defaults."""
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
