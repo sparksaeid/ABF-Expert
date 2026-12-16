@@ -43,6 +43,13 @@
 - `python -m unittest tests.pure.test_money_math -v` — pass (7 tests); MetaEditor temp-wrapper compile of Inputs + MoneyMath + TimeMath — log `Result: 0 errors, 0 warnings`.
 - Pure tests guard derived contracts only; fixture-parity remains the primary acceptance (FR-TST-001).
 
+## Quality foundation — T-002-04 fixture-parity harness (2026-12-16)
+
+- Added `tests/parity/tolerances.py`, `tests/parity/run_fixture_diff.py`, `tests/fixtures/README.md`; wired self-test and `--all` into CI fixture-parity step.
+- `python tests/parity/run_fixture_diff.py --self-test` — pass (names/types/times/styles exact, price within 1 tick, price beyond 1 tick fails, countdown masked, other text exact).
+- `python tests/parity/run_fixture_diff.py --all` — 0 fixture pairs committed yet (honest message, exit 0); per-feature directories `tests/fixtures/parity/<NNN>/` will populate as features implement.
+- `python tests/parity/run_fixture_diff.py --feature 003` — accepts feature selector, reports 0 pairs currently.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
