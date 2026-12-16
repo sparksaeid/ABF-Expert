@@ -36,6 +36,18 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         self.assertEqual(state["repository"]["url"], "https://github.com/sparksaeid/ABF-Expert")
         self.assertEqual(state["release_status"], "unreleased")
 
+    def test_archive_and_constitution_mirror_match(self):
+        """FR-PRC-010: archived SRS is byte-identical with recorded SHA-256 and constitution mirror generated."""
+        state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
+        archive = (ROOT / "docs" / "source" / "SRS.md").read_bytes()
+        product = (ROOT / "docs" / "product" / "SRS.md").read_bytes()
+        self.assertEqual(archive, product)
+        self.assertEqual(hashlib.sha256(archive).hexdigest(), state["source"]["sha256"])
+        constitution = (ROOT / "docs" / "constitution.md").read_text(encoding="utf-8")
+        for principle in ("Evidence before parity", "STOP RULE", "No self-certification", "Smallest complete change"):
+            self.assertIn(principle, constitution)
+        self.assertEqual(run_script("sync_constitution.py", "--check").returncode, 0)
+
     def test_toolchain_evidence_records_graph_and_rea_limits(self):
         """FR-PRC-005/006/007: evidence records project/freshness/coverage and STOP/REA limits."""
         text = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
