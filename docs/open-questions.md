@@ -4,11 +4,11 @@
 
 | ID | Question / assumption | Safe default applied | Blocks | Owner | Status |
 |---|---|---|---|---|---|
-| Q-001 | D-09 module layout is `ASSUMED` in SRS §4: mirror observed object families, files <300 lines, pure math separated; NFR-002 is SHOULD until ratified | Applied in `docs/adr/0002-module-layout.md`; target `src/<module>/...` files <300 lines and pure math modules | none for Phase 0/Phase 1 execution; owner ratification required before `1.0.0` parity claim / ADR change | owner | assumed |
-| Q-002 | D-11 performance budgets are `ASSUMED`: tool toggle <200 ms warm, heavy redraw <1 s | Applied in `docs/adr/0002-module-layout.md`; measure during implementation and tighten by ADR; NFR-001 | none for Phase 0; owner ratification/thresholds before release | owner | assumed |
+| Q-001 | D-09 module layout was `ASSUMED` in SRS §4: mirror observed object families, files <300 lines, pure math separated; NFR-002 is SHOULD until ratified | Applied in `docs/adr/0002-module-layout.md`; target `src/<module>/...` files <300 lines and pure math modules | none for Phase 0/Phase 1 execution; owner ratification required before `1.0.0` parity claim / ADR change | owner | accepted 2026-12-16 |
+| Q-002 | D-11 performance budgets were `ASSUMED`: tool toggle <200 ms warm, heavy redraw <1 s | Applied in `docs/adr/0002-module-layout.md`; measure during implementation and tighten by ADR; NFR-001 | none for Phase 0; owner ratification/thresholds before release | owner | accepted 2026-12-16 |
 | Q-003 | FR-038 immediate toggling is `ASSUMED` (synthetic-click lag in 002 captures is a harness artifact; not proven reference behavior) | Clone toggles immediately; record lag artifact in plan/verification | none for Phase 0; verify on implementation | owner | assumed |
 | Q-004 | Pre-existing `docs/dataset-handoff.md` referenced local vault paths (tree sanitized in Phase 0 commit); earlier git history still contains those path strings (no secrets/credentials found) | Do not copy machine paths into new artifacts; owner may decide on history rewrite (force-push forbidden without explicit authorization) | none | owner | noted |
-| Q-005 | SEC-003 history scan found one old commit (`1b1c4e5`) whose `docs/product/SRS.md` contained a license-row countdown text (license text value omitted per SEC-001); current SRS/tree uses `<redacted>` and scans clean | Owner authorized recording the deviation and proceeding with branch/PR without history rewrite on 2026-12-16; no new private data added; full SEC-003 clean-history gate still requires owner acceptance/visibility decision before `1.0.0` | none for Phase 0 PR; release publication gate | owner | accepted deviation |
+| Q-005 | SEC-003 history scan found one old commit (`1b1c4e5`) whose `docs/product/SRS.md` contained a license-row countdown text (license text value omitted per SEC-001); current SRS/tree uses `<redacted>` and scans clean | Owner authorized recording the deviation and proceeding with branch/PR without history rewrite on 2026-12-16; no new private data added; owner accepted this historical deviation as an accepted deviation for `1.0.0` on 2026-12-16 (public history retains old commit, no rewrite) | none | owner | accepted for 1.0.0 |
 
 ## Bounded residuals carried from SRS v3.13 (not parity-proven; must stay bounded)
 
@@ -30,7 +30,7 @@ These are **not** active OPEN blockers; they are known limitations copied into t
 
 | ID | Finding | Handling | Status |
 |---|---|---|---|
-| Q-006 | FR-039 text says R-25 50/50 anchor pairs and 48/48 labels; actual `R-25-trendlines-fit.tsv` has 49/50 exact anchors (LIVE-C003 race explained) and 50/50 non-empty `expected_row_label` values | Test asserts actual TSV: 49/50 + C003 race; labels 50; trendline implementation stays bounded per R-25/SRS; owner may reconcile SRS wording at next SRS revision (immutable archive untouched) | noted |
+| Q-006 | FR-039 text says R-25 50/50 anchor pairs and 48/48 labels; actual `R-25-trendlines-fit.tsv` has 49/50 exact anchors (LIVE-C003 race explained) and 50/50 non-empty `expected_row_label` values | Test asserts actual TSV: 49/50 + C003 race; labels 50; trendline implementation stays bounded per R-25/SRS; owner accepted actual TSV as authoritative evidence on 2026-12-16; SRS archive untouched | resolved (owner accepted TSV) |
 
 ## Provenance limitations to retain
 

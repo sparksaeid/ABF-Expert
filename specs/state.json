@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 blocked at qualification gates: capture reference vs clone object dumps and run parity ingestion/diff (0 golden fixture pairs currently), contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording and bounded residual acceptance. Candidate runtime/setup/AUTO CLOSE compiled 0/0 but unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
+  "next_action": "Release 1.0.0 owner decisions recorded (Q-001/Q-002/Q-005/Q-006/bounded residuals accepted); remaining hard blockers: execute MT5 golden-fixture parity/contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist; see docs/verification/release-candidate-1.0.0.md. No tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-owner-decisions",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -40,25 +40,46 @@
       "date": "2026-12-16"
     },
     "d09_module_layout": {
-      "decision": "apply SRS D-09 module layout as assumed safe default until owner ratification",
-      "status": "assumed",
-      "open_question": "Q-001"
+      "decision": "owner accepted D-09 module layout as release baseline (assumed safe default ratified)",
+      "status": "accepted",
+      "open_question": "Q-001",
+      "accepted_date": "2026-12-16"
     },
     "d11_performance_budgets": {
-      "decision": "apply SRS D-11 budgets as assumed safe default until measured/ratified by ADR",
-      "status": "assumed",
-      "open_question": "Q-002"
+      "decision": "owner accepted D-11 performance budgets as release baseline; measure during qualification",
+      "status": "accepted",
+      "open_question": "Q-002",
+      "accepted_date": "2026-12-16"
     },
     "history_redaction_deviation": {
-      "decision": "record known historical license-row text in old commit 1b1c4e5 (current tree redacted) and continue branch push/PR without history rewrite",
+      "decision": "owner accepted known historical license-row text deviation in old commit 1b1c4e5 for 1.0.0; public history retains it, no history rewrite, current tree redacted",
       "authorized_by": "owner",
       "date": "2026-12-16",
       "detail": "History scan found a license-row countdown text (value omitted per SEC-001) in old docs/product/SRS.md (commit 1b1c4e5). Current tree uses <redacted> and tree scan is clean; gitleaks 0 leaks. Per owner choice, recorded as accepted deviation Q-005; no force-push/history rewrite performed; SEC-003 release gate still requires owner decision before 1.0.0.",
-      "open_question": "Q-005"
+      "open_question": "Q-005",
+      "status": "accepted for 1.0.0",
+      "release_acceptance_date": "2026-12-16"
     },
     "sound_emulation": {
       "decision": "no robot sound emulation shipped; button/state only",
       "source": "SRS D-04"
+    },
+    "q006_r25_tsv_basis": {
+      "decision": "owner accepted actual R-25 TSV as authoritative evidence (49/50 exact anchor pairs plus C003 capture race explanation; 50 non-empty labels) while SRS v3.13 archive wording stays untouched",
+      "status": "accepted",
+      "accepted_date": "2026-12-16",
+      "open_question": "Q-006"
+    },
+    "bounded_residuals": {
+      "decision": "owner accepted declared bounded residuals in tests/parity/bounded_residuals.json for 1.0.0 as explicitly bounded/non-parity disclosures",
+      "status": "accepted",
+      "accepted_date": "2026-12-16",
+      "source": "tests/parity/bounded_residuals.json"
+    },
+    "capture_parity_authorization": {
+      "decision": "owner authorized local MT5 reference/clone capture and parity/contact-sheet work under repository safety, privacy and redaction rules",
+      "authorized_by": "owner",
+      "date": "2026-12-16"
     }
   },
   "environment": {

@@ -21,8 +21,8 @@
 2. **Contact sheet:** reference vs clone visual contact sheet not produced/reviewed (R-36 derived panel caveat remains).
 3. **Independent verification (FR-PRC-016/017):** no non-implementer verifier sign-off; self-tests/compile cannot certify parity or release.
 4. **Live smoke tests (FR-TST-003/FR-PRC-019):** owner-present open-market 0.01–0.04-lot fills, broker SL/TP, partial deals, screenshot files, cleanup counts not executed; MT5 and reference are available per owner but live ordering requires per-session owner authorization/allowlist.
-5. **Redaction history gate (SEC-003):** `check_redaction.py --history` still reports the owner-accepted Phase 0 historical license-row text deviation (Q-005); SEC-003 requires clean history or explicit owner acceptance/visibility decision before `1.0.0`.
-6. **Bounded residuals / evidence discrepancies:** FVG D/C/S/filter/DASH, OB score/grade/selection, trendline tolerance intervals, RSI recency, R-36 owner layout caveat, Q-006 R-25 TSV wording discrepancy are tracked in `tests/parity/bounded_residuals.json` / `docs/open-questions.md`; owner acceptance is required at release.
+5. **Redaction history gate (SEC-003) ? owner decision recorded 2026-12-16:** the historical license-row text deviation in old commit `1b1c4e5` (Q-005) remains in public history and was explicitly accepted for `1.0.0` by the owner; no history rewrite was performed, current tree is clean, and this accepted deviation must be disclosed in release notes.
+6. **Bounded residuals / evidence discrepancies ? owner decision recorded 2026-12-16:** owner accepted Q-006 actual R-25 TSV basis and the declared bounded residuals (FVG D/C/S/filter/DASH, OB score/grade/selection, trendline tolerance intervals, RSI recency, R-36 owner layout caveat) as explicitly bounded/non-parity disclosures; they remain declared and must not be claimed exact.
 7. **Status consistency (FR-PRC-017):** `specs/state.json` remains `release_status: candidate`, no `v1.0.0` tag; VERSION/CHANGELOG/README/board/tag have not been released because the qualification gates above fail.
 
 ## Decision
