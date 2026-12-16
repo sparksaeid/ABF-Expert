@@ -1,9 +1,9 @@
 # Tasks 016 — Candle Timer and Key Levels overlays
 
-**Spec:** `specs/016-chart-tools-candle-timer-key-levels/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/016-chart-tools-candle-timer-key-levels/spec.md` · **Plan:** `plan.md` · **Status:** done (all tasks closed 2026-12-16; runtime MT5 parity capture pending as noted in verification)
 
 ### T-016-01 - Implement Candle Timer overlay toggle and MM:SS updates
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create/remove `DDH_CTIMER` above DD overlay with `Candle MM:SS` text at captured position, updating per second.
 - **Files**: `src/tools/CandleTimer.mqh`, `tests/pure/test_candle_timer.py`
 - **Acceptance**: C090 present with exact text/position, C091 absent; toggle state immediate; per-second refresh implemented.
@@ -13,7 +13,7 @@
 - **Parallel**: no
 
 ### T-016-02 - Implement timeframe-gated Key Levels lines and merged labels
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Build previous day/week/month and session levels with M1 none, H1 five-level, H4/D1 eight-level sets, exact colors/styles/merged labels and ABFKL prefix cleanup.
 - **Files**: `src/tools/KeyLevels.mqh`, `src/tools/KeyLevelsData.mqh`, `tests/pure/test_key_levels.py`
 - **Acceptance**: R-19 rows match; C130 H1 ten objects; C017/C018 H4/D1 eight lines and 6/5 labels; no ABFKL on M1; no ABFKA.

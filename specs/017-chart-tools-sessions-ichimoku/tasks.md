@@ -1,9 +1,9 @@
 # Tasks 017 — Sessions bands/countdown and Ichimoku overlays
 
-**Spec:** `specs/017-chart-tools-sessions-ichimoku/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/017-chart-tools-sessions-ichimoku/spec.md` · **Plan:** `plan.md` · **Status:** done (all tasks closed 2026-12-16; runtime MT5 parity capture pending as noted in verification)
 
 ### T-017-01 - Implement server-time session bands, DST and input shifts
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Compute session day offsets -3..+9 and windows with `InpSessionLocalDST`/open-close inputs; render 39 via PP_SESS_<day>_<0..2> colors; handle Tokyo open shift.
 - **Files**: `src/core/TimeMath.mqh`, `src/tools/Sessions.mqh`, `tests/pure/test_sessions.py`
 - **Acceptance**: 39 bands/colors and DST false close shifts match R-23/C119/C120; Tokyo 9→7 shifts open 02:00→00:00; SESSIONS OFF removes all.
@@ -13,7 +13,7 @@
 - **Parallel**: no
 
 ### T-017-02 - Implement session countdown DDH_SESS rules
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Show `DDH_SESS` only when enabled and remaining minutes <= threshold; exact `<Session> closes in  MM:SS` format, two spaces, uncapped minutes, per-second updates.
 - **Files**: `src/tools/Sessions.mqh`, `src/core/TimeMath.mqh`, `tests/pure/test_session_countdown.py`
 - **Acceptance**: R-23 47-row threshold/format/per-second cases pass; min5 hides ~73min, min600 shows, min70/80 boundaries match; countdown false removes only DDH_SESS.
@@ -23,7 +23,7 @@
 - **Parallel**: no
 
 ### T-017-03 - Implement full Ichimoku formulas, cloud displacement/opacity and options
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Implement Tenkan/Kijun/SenkouB/cloud A/B displacement by Kijun, blend rounding, spans/chikou layers, period/bar/color inputs, hide flags and exact object families/counts.
 - **Files**: `src/tools/Ichimoku.mqh`, `src/tools/IchimokuMath.mqh`, `tests/pure/test_ichimoku.py`, `tests/fixtures/overlays/`
 - **Acceptance**: Default 652 objects and R-24 74 variant rows match; spans true adds 176/76 objects; chikou 124/24; custom colors/blends exact; C102 malformed CB rows excluded note present.
