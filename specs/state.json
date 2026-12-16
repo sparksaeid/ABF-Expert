@@ -1,11 +1,11 @@
 {
   "phase": 3,
-  "current_feature": "011-chart-tools-fvg-ifvg",
+  "current_feature": "012-chart-tools-structure",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-011 PR; then start feature 012 T-012-01 BOS/CHoCH structure rules on branch T-012-01-structure.",
+  "next_action": "Start feature 012 T-012-01 BOS/CHoCH structure rules on branch T-012-01-structure.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-011-01-fvg-ifvg",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -255,6 +255,24 @@
         "merge_commit": "fee2338",
         "title": "feat(risk): complete feature 008 drawdown overlay and risk protection",
         "merged_at": "2026-12-16T08:47:00Z"
+      },
+      {
+        "number": 28,
+        "merge_commit": "ea32c61",
+        "title": "feat(tools): complete feature 009 chart-tools common rules",
+        "merged_at": "2026-12-16T10:04:00Z"
+      },
+      {
+        "number": 29,
+        "merge_commit": "28f17b1",
+        "title": "feat(tools): complete feature 010 core chart tools contracts",
+        "merged_at": "2026-12-16T10:14:00Z"
+      },
+      {
+        "number": 30,
+        "merge_commit": "d56e94b",
+        "title": "feat(tools): complete feature 011 FVG and IFVG modules",
+        "merged_at": "2026-12-16T10:24:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -341,9 +359,9 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 86,
+    "pure_tests": 107,
     "process_tests": 15,
-    "source_policy": "pass (30 MQL5 files)",
+    "source_policy": "pass (45 MQL5 files)",
     "compile": "0 errors, 0 warnings via temp wrappers for all modules",
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
     "merge_commit_pr25": "418df9a",
@@ -377,6 +395,43 @@
       "note": "contract/compile evidence closed; runtime MT5 fixture/probe evidence pending"
     },
     "ci_run_pr27": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49769808667 (success, spec-gates)",
-    "merge_commit_pr27": "fee2338"
+    "merge_commit_pr27": "fee2338",
+    "feature_009": {
+      "status": "done",
+      "done_tasks": [
+        "T-009-01",
+        "T-009-02",
+        "T-009-03",
+        "T-009-04"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 fixture parity pending (MT5/reference available per owner); bounded residuals tracked in tests/parity/bounded_residuals.json"
+    },
+    "feature_010": {
+      "status": "done",
+      "done_tasks": [
+        "T-010-01",
+        "T-010-02",
+        "T-010-03",
+        "T-010-04",
+        "T-010-05"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 fixture parity pending (MT5/reference available per owner); bounded residuals tracked in tests/parity/bounded_residuals.json"
+    },
+    "feature_011": {
+      "status": "done",
+      "done_tasks": [
+        "T-011-01",
+        "T-011-02",
+        "T-011-03",
+        "T-011-04"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 fixture parity pending (MT5/reference available per owner); bounded residuals tracked in tests/parity/bounded_residuals.json"
+    },
+    "open_evidence_discrepancy": "Q-006 R-25 TSV 49/50 anchors + C003 race, 50 labels vs SRS wording; recorded in docs/open-questions.md",
+    "ci_run_pr30": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49773484220 (success, spec-gates)",
+    "merge_commit_pr30": "d56e94b"
   }
 }
