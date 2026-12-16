@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-002-04 PR; then complete T-002-05 live smoke protocol / tester limitation record.",
+  "next_action": "Merge T-002-05 PR; then complete T-002-06 redaction tree/history gate evidence and T-002-07 policy completion.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-002-04-fixture-parity-harness",
+  "branch": "T-002-05-live-smoke-protocol",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

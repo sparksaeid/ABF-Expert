@@ -43,7 +43,7 @@
 - **Parallel**: no
 
 ### T-002-05 - Document live smoke-test procedure and tester limitation
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Record owner-present open-market smoke protocol (0.01–0.04 lots, cleanup, before/after counts) and the R-09 Strategy Tester limitation.
 - **Files**: `docs/verification/live-smoke-protocol.md`, `docs/verification/phase0.md`
 - **Acceptance**: Checklist covers fills, broker SL/TP, partial deals, screenshot file creation, cleanup verification and owner authorization.

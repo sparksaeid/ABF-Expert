@@ -58,7 +58,7 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 
 ## Not tested / limitations
 
-- No product source, MetaEditor compile, fixture-parity harness, pure tests or live smoke tests exist yet (Phase 0 only; tasks are planned in feature folders 001–020).
+- Phase 0 only: no product behavior, fixture-parity harness or live smoke tests existed at Phase 0 close (these are tracked later in feature folders 001–020; live smoke protocol is `docs/verification/live-smoke-protocol.md`, execution still pending owner-present session).
 - CI workflow runs Phase 0 gates (mirror, traceability, state, tree redaction, Python compile check) and honestly notes fixture-parity harness absence until implemented; OPS-001/002 product release gates are not yet satisfied.
 - Codebase Memory does not index docs/tools or MQL5 symbols by design/parser limitation; any future product structural discovery must re-check freshness/coverage and stop if unavailable.
 - Historical license-row text in commit `1b1c4e5` remains in public git history (owner-accepted deviation; SEC-003 full release gate still needs owner acceptance/visibility decision before `1.0.0`).
