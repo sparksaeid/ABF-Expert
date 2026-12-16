@@ -73,6 +73,24 @@ class RuntimeIntegrationTest(unittest.TestCase):
         self.assertNotIn("OrderSend(", setup)
         self.assertNotIn("WebRequest(", setup)
 
+    def test_auto_close_runtime_only_touches_owned_positions(self):
+        """FR-027/028 + SEC-004: R-level partial/stop via gateway, own magic/symbol filter."""
+        src = (ROOT / "src" / "engine" / "RuntimeAutoClose.mqh").read_text(encoding="utf-8")
+        rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
+        for token in ("RtAutoCloseTick", "RtAutoCloseReset", "RtAutoClosePrune",
+                      "PositionGetString(POSITION_SYMBOL) != _Symbol",
+                      "PositionGetInteger(POSITION_MAGIC) != InpMagic",
+                      "AutoCloseBreakEven", "AutoCloseStopForTrigger",
+                      "AutoCloseLevelVolume", "AutoClosePartialLog", "AutoCloseStopLog",
+                      "OrderGatewayClosePartial", "OrderGatewayModifyPosition",
+                      "TrailingIsFavorable"):
+            self.assertIn(token, src)
+        for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
+            self.assertNotIn(forbidden, src)
+        self.assertLessEqual(len(src.splitlines()), 300)
+        self.assertIn("RtAutoCloseTick();", rt)
+        self.assertIn("RtAutoCloseReset();", rt)
+
     def test_runtime_has_no_direct_trade_api_or_extra_network_outside_gateway(self):
         """FR-PRC-016/OPS-001: runtime delegates trade sends to OrderGateway, WebRequest only in FfNews."""
         rt = runtime_text()
