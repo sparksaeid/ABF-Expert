@@ -45,6 +45,17 @@ bool RsiShowWindowInput()
    return InpShowRSIWindow;
 }
 
+double RtRsiLabelPrice(const long chartId, const datetime t, const double price, const bool bull)
+{
+   int x = 0, y = 0, sub = 0;
+   datetime outT = t;
+   double outP = price;
+   if(!ChartTimePriceToXY(chartId, 0, t, price, x, y) ||
+      !ChartXYToTimePrice(chartId, x, y + (bull ? 12 : -12), sub, outT, outP))
+      return price;
+   return outP;
+}
+
 int RsiBaseObjectCount() { return 3; }
 int RsiWindowObjectCount() { return 5; }
 
