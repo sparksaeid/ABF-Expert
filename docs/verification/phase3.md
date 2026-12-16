@@ -15,3 +15,10 @@
 - Added 5 pure contract test files (`test_trendlines_fit/ema_names/fib_swing/poc_bins/tfc_objects.py`); total pure tests now 100 pass; compile wrapper 0 errors/0 warnings; source policy 42 MQL5 files clean.
 - Evidence discrepancy Q-006 recorded: R-25 TSV has 49/50 exact anchors (C003 race explained) and 50 non-empty labels vs SRS 50/50 & 48/48 wording; tests assert actual TSV and SRS archive stays immutable.
 - Evidence limit: contract/compile only; runtime MT5 fixture traces C025–C074/C109–C118/R-18/R-25/R-26 remain pending owner-present MT5 parity capture (available per owner).
+
+## Feature 011 — FVG / IFVG (T-011-01…04)
+
+- Added `src/tools/Fvg.mqh` (M1 3-bar bull/bear gap detection/bounds/time1/time2, fill ratio/state cutoffs Fresh<=0/Tested<=0.8616/Partially at bounded 0.9 cutoff/removed>=1, zone/label/DASH names, build 6380/6410 label spacing, tooltip template), `src/tools/FvgScore.mqh` (exact R-27b V formula 20-bar ratio/base/bonus capped25, grade A iff C>=12 & S>=15, total sum, explicit bounded D/C/S proxies/residual declaration), `src/tools/Ifvg.mqh` (opposite FVG inversion first close crossing far side, bounds unchanged, invalidation close back beyond original side, contiguous retest episodes excluding forming bar, 4 object names/label text/time2).
+- Added `tests/parity/bounded_residuals.json` (FVG D/C/S/filter/DASH + OB/trendline/RSI/R-36 residuals tracked as bounded/non-parity) and 4 pure test files (`test_fvg_rules/fvg_score/fvg_display/ifvg_rules.py`); total pure tests now 107 pass.
+- MetaEditor temp-wrapper compile: `Result: 0 errors, 0 warnings`; source policy scans 45 MQL5 files clean; redaction tree 253 files clean.
+- Evidence limit: contract/compile only; exact D/C/S formulas, residual display filter and DASH numeric value stay bounded per R-27/R-28; runtime MT5 fixture traces C075–C078/C077/R-27/R-27b/R-28 remain pending.
