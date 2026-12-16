@@ -1,0 +1,104 @@
+// ABF Expert - centralized order gateway: only place in src/ allowed to call trade APIs (SEC-004).
+#ifndef ABF_ORDER_GATEWAY_MQH
+#define ABF_ORDER_GATEWAY_MQH
+
+#include "../core/Inputs.mqh"
+#include "../core/Log.mqh"
+#include "OrderMeta.mqh"
+
+string OrderGatewayBrokerText(const int retcode)
+{
+   switch(retcode)
+   {
+      case 10016: return "invalid stops";
+      case 10018: return "market closed";
+      case 10031: return "no connection";
+   }
+   return "broker error " + IntegerToString(retcode);
+}
+
+string OrderGatewayFailureMessage(const int retcode, const int minPoints)
+{
+   return LogBrokerFailure(retcode, OrderGatewayBrokerText(retcode), minPoints);
+}
+
+bool OrderGatewayValidateRequest(const bool hasOrderType, const bool hasLines, string &message)
+{
+   if(!hasOrderType)
+   {
+      message = LogNoOrderTypeText();
+      return false;
+   }
+   if(!hasLines)
+   {
+      message = LogMissingLinesText();
+      return false;
+   }
+   return true;
+}
+
+// NFR-003: ambiguous validation emits Alert + journal and sends no order.
+bool OrderGatewayEmitFailure(const string message)
+{
+   LogEmitAlertAndJournal(message);
+   return false;
+}
+
+bool OrderGatewaySend(const bool isBuy, const bool market, const double lots, const double price,
+                      const double sl, const double tp, const string symbol, const string comment,
+                      const long magic, int &retcode, string &brokerText, ulong &ticket)
+{
+   MqlTradeRequest req;
+   MqlTradeResult res;
+   ZeroMemory(req);
+   ZeroMemory(res);
+   req.action = market ? TRADE_ACTION_DEAL : TRADE_ACTION_PENDING;
+   req.symbol = symbol;
+   req.volume = lots;
+   if(market)
+      req.type = isBuy ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
+   else
+      req.type = isBuy ? ORDER_TYPE_BUY_STOP : ORDER_TYPE_SELL_STOP;
+   req.price = price;
+   req.sl = sl;
+   req.tp = tp;
+   req.magic = (ulong)magic;
+   req.comment = comment;
+   bool sent = OrderSend(req, res);
+   retcode = (int)res.retcode;
+   brokerText = OrderGatewayBrokerText(retcode);
+   ticket = res.order;
+   return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
+}
+
+int OrderGatewayCancelAllPending(const string symbol, const long magic, ulong &cancelled[])
+{
+   ArrayResize(cancelled, 0);
+   int cancelledCount = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong ticket = OrderGetTicket(i);
+      if(ticket == 0)
+         continue;
+      if(OrderGetString(ORDER_SYMBOL) != symbol)
+         continue;
+      if((long)OrderGetInteger(ORDER_MAGIC) != magic)
+         continue;
+      MqlTradeRequest req;
+      MqlTradeResult res;
+      ZeroMemory(req);
+      ZeroMemory(res);
+      req.action = TRADE_ACTION_REMOVE;
+      req.order = ticket;
+      if(OrderSend(req, res) && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED))
+      {
+         ArrayResize(cancelled, cancelledCount + 1);
+         cancelled[cancelledCount] = ticket;
+         cancelledCount++;
+      }
+   }
+   Print(LogCancelledPending(cancelledCount));
+   return cancelledCount;
+}
+
+#endif // ABF_ORDER_GATEWAY_MQH

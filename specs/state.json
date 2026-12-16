@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-004 PR; then start feature 005 T-005-01 P.BUY/P.SELL setup objects on branch T-005-01-setup.",
+  "next_action": "Merge T-005 PR; then start feature 006 T-006-01 R:R label/lock and quick-RR controls on branch T-006-01-rr-scalp.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
