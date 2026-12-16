@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-trendline-age-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -402,6 +402,12 @@
         "merge_commit": "4edbdc2",
         "title": "fix(runtime): Ichimoku epoch names, OB cap and RSI multi-pattern",
         "merged_at": "2026-12-16T21:55:00Z"
+      },
+      {
+        "number": 49,
+        "merge_commit": "5e2ef54",
+        "title": "fix(runtime): accept live-reference 150-bar trendline anchor pool",
+        "merged_at": "2026-12-16T22:15:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
