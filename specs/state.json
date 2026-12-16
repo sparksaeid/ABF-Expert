@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Start feature 009 T-009-01 chart-tool common rules on branch T-009-01-tools-common.",
+  "next_action": "Merge T-009 PR; then start feature 010 T-010-01 trendlines fit/ATR tolerance on branch T-010-01-levels.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-009-01-tools-common",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

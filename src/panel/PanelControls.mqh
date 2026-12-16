@@ -97,4 +97,10 @@ void PanelDeletePrefix(const long chartId, const string prefix)
    }
 }
 
+void PanelSetButtonActiveColor(const long chartId, const string name, const bool active)
+{
+   if(ObjectFind(chartId, name) >= 0)
+      ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, active ? 7457838 : 4471351);
+}
+
 #endif // ABF_PANEL_CONTROLS_MQH
