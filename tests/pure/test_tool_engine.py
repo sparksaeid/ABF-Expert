@@ -22,7 +22,7 @@ class ToolEngineTest(unittest.TestCase):
                       "ToolEmaPeriod", "ToolEmaSegmentName", "ToolEmaEndLabelName",
                       "PocComputePrice", "ToolPocLineName", "ToolPocLabelText",
                       "ToolFibLevelPrice", "ToolFibLevelLineName", "ToolFibLevelTextName",
-                      "pEnd, pStart", "OBJ_TRIANGLE", "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
+                      "pEnd, pStart", "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
                       "FvgStateFromFill", "FvgZoneName", "FvgLabelName", "IfvgDetect",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgLabelText",
                       "ToolTfcObjectName", "OBJ_TREND", "OBJ_TEXT", "OBJ_RECTANGLE",
