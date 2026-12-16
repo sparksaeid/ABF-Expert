@@ -35,3 +35,5 @@ Implements FM_OB zones (ZONE/MID/TEXT per zone), member invariants and combined-
 - Exact score/grade/selection formulas bounded (R-29/R-35); clone implements documented bounded candidate and reports deviations, never parity-proven.
 - Zone type20, MID type2, TEXT type101 anchor8 Tahoma8; names `FM_OB_MT5_<i>_ZONE/MID/TEXT`; styles/colors per captures.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
+
+- **Live 2026-12-16 renderer refinement:** zone colors BUY=1535503 / SELL=15277667, MID/TEXT color16777215, MID dashed style2, TEXT Tahoma8 anchor8 at t1+2/3*(t2-t1) and mid+0.25*(top-bottom); active time2=snapshot forming bar+1min, broken time2=first wick cross beyond zone; zone bounds/states/score/grade selection formula remain bounded residuals (no exact parity claim).
