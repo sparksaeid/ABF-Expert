@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-parity-tooling",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -345,6 +345,12 @@
         "merge_commit": "8cea618",
         "title": "feat(runtime): evaluate AUTO CLOSE R-level partials and stop moves",
         "merged_at": "2026-12-16T16:55:00Z"
+      },
+      {
+        "number": 43,
+        "merge_commit": "02f50b7",
+        "title": "test(parity): add capture CSV to fixture ingestion converter and docs",
+        "merged_at": "2026-12-16T17:10:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
