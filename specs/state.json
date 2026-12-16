@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-runtime-wiring",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -303,6 +303,12 @@
         "merge_commit": "c3494e9",
         "title": "build(release): integrate ABFExpert EA and document 1.0.0 gate blockers",
         "merged_at": "2026-12-16T11:30:00Z"
+      },
+      {
+        "number": 36,
+        "merge_commit": "a700b58",
+        "title": "feat(runtime): wire integrated EA panel events, hotkeys, tick and timer router",
+        "merged_at": "2026-12-16T11:55:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -389,9 +395,9 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 137,
+    "pure_tests": 139,
     "process_tests": 15,
-    "source_policy": "pass (65 MQL5 files)",
+    "source_policy": "pass (68 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
       "file": "src/ABFExpert.mq5",
@@ -400,7 +406,12 @@
       "release_candidate_report": "docs/verification/release-candidate-1.0.0.md",
       "tag": null,
       "release_status": "unreleased",
-      "merged_pr": 35
+      "merged_pr": 36,
+      "runtime_files": [
+        "src/engine/Runtime.mqh",
+        "src/engine/RuntimeState.mqh",
+        "src/engine/RuntimePanel.mqh"
+      ]
     },
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
     "merge_commit_pr25": "418df9a",
