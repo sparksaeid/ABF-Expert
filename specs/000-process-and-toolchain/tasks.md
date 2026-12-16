@@ -33,7 +33,7 @@
 - **Parallel**: no
 
 ### T-000-04 - Run Spec Kit lifecycle with mechanical traceability and state gates
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Apply specify→clarify→plan→tasks→analyze→implement and regenerate/check traceability and state before each merge.
 - **Files**: `specs/traceability.md`, `scripts/check_traceability.py`, `scripts/check_state.py`, `.github/workflows/ci.yml`
 - **Acceptance**: traceability --check and state checks pass; task `Status` updates only with evidence.
