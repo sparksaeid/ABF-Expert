@@ -1,7 +1,8 @@
 # Verification — Phase 0 Spec Kit conversion (`000-process-and-toolchain`)
 
-- Date: 2026-12-16 · Branch: `phase0/spec-kit-conversion` · Commits: `422e94e` (artifacts), `f96f957` (LF hash stabilization), PR #1
-- PR: https://github.com/sparksaeid/ABF-Expert/pull/1 · CI: https://github.com/sparksaeid/ABF-Expert/actions/runs/49730911746 (`spec-gates` pass)
+- Date: 2026-12-16 · Branch: `phase0/spec-kit-conversion` · Commits: `422e94e` (artifacts), `f96f957` (LF hash stabilization), `ebc1033` (PR/CI record)
+- PR #1: https://github.com/sparksaeid/ABF-Expert/pull/1 — **merged** as `2c8061d` at 2026-12-16T06:25:43Z; branch deleted
+- CI: PR run https://github.com/sparksaeid/ABF-Expert/actions/runs/49731155601 (success, head `ebc1033`); `main` run https://github.com/sparksaeid/ABF-Expert/actions/runs/49734757150 (success, merge commit `2c8061d`)
 - Environment: Windows host, Python 3.14.5, GitHub Spec Kit CLI `specify 1.2.3` (generic integration, commands dir `.specify/agent-commands/`)
 - Tier: T3 (FR-PRC-001) — Phase 0 contract conversion before product code. No product code (`src/`) was created.
 
@@ -54,7 +55,8 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 - CI workflow runs Phase 0 gates (mirror, traceability, state, tree redaction, Python compile check) and honestly notes fixture-parity harness absence until implemented; OPS-001/002 product release gates are not yet satisfied.
 - Codebase Memory does not index docs/tools or MQL5 symbols by design/parser limitation; any future product structural discovery must re-check freshness/coverage and stop if unavailable.
 - Historical license-row text in commit `1b1c4e5` remains in public git history (owner-accepted deviation; SEC-003 full release gate still needs owner acceptance/visibility decision before `1.0.0`).
-- PR #1 remains open for independent owner/verifier review; not merged by the implementing agent.
+- Phase 0 PR #1 is merged on `main` with green PR and main CI; no product code/parity/release claim is made by this document.
+- Independent verification for later parity/release tasks remains required (FR-PRC-016); Phase 0 owner review/merge is recorded.
 
 ## Independent verification
 
