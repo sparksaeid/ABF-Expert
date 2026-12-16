@@ -80,10 +80,11 @@ void RtToolDrawPoc(const long chartId)
 {
    ToolBar bars[];
    int count = InpPOCBars > 0 ? InpPOCBars : 1;
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count + 1, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
       return;
-   double poc = PocComputePrice(bars, 0, count, InpPOCBins);
-   datetime tFuture = bars[count - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
+   int n = ArraySize(bars);
+   double poc = PocComputePrice(bars, 0, n, InpPOCBins);
+   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
    long col = ToolPocSlotColor(0, g_rtDarkTheme);
    string lineName = ToolPocLineName(0);
    RtDrawTrendLine(chartId, lineName, bars[0].time, poc, tFuture, poc, col);

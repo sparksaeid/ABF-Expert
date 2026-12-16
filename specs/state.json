@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge RSI label 12px chart-scale offset; recapture to verify EMA/FIB/ICHI/RSI/FVG/IFVG/SD; fix Structure/OB; fixtures/contact sheet/verifier/live smoke. No tag.",
+  "next_action": "Fix POC back to forming-bar 100-bar window; capture004 analysis/fixtures; BOS full pool analysis; release report sync; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-ob-renderer-geometry",
+  "branch": "T-000-07-poc-forming-window-fix",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -486,6 +486,12 @@
         "merge_commit": "37a8e8a",
         "title": "fix(runtime): RSI divergence label 12px chart-scale offset",
         "merged_at": "2026-12-17T01:45:00Z"
+      },
+      {
+        "number": 64,
+        "merge_commit": "8f4fffa",
+        "title": "fix(runtime): Order Block reference colors, text geometry and time2",
+        "merged_at": "2026-12-17T02:00:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",

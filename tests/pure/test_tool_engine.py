@@ -20,7 +20,7 @@ class ToolEngineTest(unittest.TestCase):
                       "RtDrawRectObj", "RtToolDrawEma", "RtToolDrawPoc", "RtToolDrawFib",
                       "RtToolDrawFvg", "RtToolDrawIfvg", "RtToolDrawTfc", "RtToolEngineSync",
                       "ToolEmaPeriod", "ToolEmaSegmentName", "ToolEmaEndLabelName",
-                      "PocComputePrice", "ToolPocLineName", "ToolPocLabelText",
+                      "PocComputePrice", "bars[0].time", "bars[n - 1].time + 100", "ToolPocLineName", "ToolPocLabelText",
                       "ToolFibLevelPrice", "ToolFibLevelLineName", "ToolFibLevelTextName",
                       "pEnd, pStart", "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
                       "FvgStateFromFill", "FvgZoneName", "FvgLabelName", "IfvgDetect",
