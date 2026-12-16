@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-ema-trendlines-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -390,6 +390,12 @@
         "merge_commit": "bff45df",
         "title": "fix(runtime): first tool parity corrections from live reference capture",
         "merged_at": "2026-12-16T21:25:00Z"
+      },
+      {
+        "number": 47,
+        "merge_commit": "6edee86",
+        "title": "fix(runtime): EMA box/history parity and trendline row labels",
+        "merged_at": "2026-12-16T21:40:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
