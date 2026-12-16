@@ -18,7 +18,8 @@ void RtDrawRsiPattern(const long chartId, ToolBar &bars[], const int i0, const i
    RtDrawTrendLine(chartId, l2, bars[i1].time, p1, bars[i2].time, p2, lineCol);
    ObjectSetInteger(chartId, l2, OBJPROP_WIDTH, 2);
    string lbl = RsiDivLabelName(bull, epoch);
-   RtDrawTextObj(chartId, lbl, bars[i2].time, p2, RsiDivLabelText(bull), lineCol);
+   double labelPrice = RtRsiLabelPrice(chartId, bars[i2].time, p2, bull);
+   RtDrawTextObj(chartId, lbl, bars[i2].time, labelPrice, RsiDivLabelText(bull), lineCol);
    ObjectSetString(chartId, lbl, OBJPROP_FONT, "Arial");
    ObjectSetInteger(chartId, lbl, OBJPROP_FONTSIZE, 9);
    if(RsiShowWindowInput())
