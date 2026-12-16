@@ -5,6 +5,7 @@
 #include "../core/Inputs.mqh"
 #include "../core/Log.mqh"
 #include "OrderMeta.mqh"
+#include <Trade\Trade.mqh>
 
 string OrderGatewayBrokerText(const int retcode)
 {
@@ -69,6 +70,30 @@ bool OrderGatewaySend(const bool isBuy, const bool market, const double lots, co
    brokerText = OrderGatewayBrokerText(retcode);
    ticket = res.order;
    return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
+}
+
+bool OrderGatewayClosePartial(const ulong ticket, const double volume, int &retcode)
+{
+   CTrade trade;
+   bool ok = trade.PositionClosePartial(ticket, volume);
+   retcode = (int)trade.ResultRetcode();
+   return ok;
+}
+
+bool OrderGatewayCloseFull(const ulong ticket, int &retcode)
+{
+   CTrade trade;
+   bool ok = trade.PositionClose(ticket);
+   retcode = (int)trade.ResultRetcode();
+   return ok;
+}
+
+bool OrderGatewayModifyPosition(const ulong ticket, const double sl, const double tp, int &retcode)
+{
+   CTrade trade;
+   bool ok = trade.PositionModify(ticket, sl, tp);
+   retcode = (int)trade.ResultRetcode();
+   return ok;
 }
 
 // Pending order modify for resting scalp lines; comment suffix is passed through unchanged.
