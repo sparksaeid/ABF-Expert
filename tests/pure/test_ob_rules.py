@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OB = ROOT / "src" / "tools" / "OrderBlock.mqh"
 SCORE = ROOT / "src" / "tools" / "OrderBlockScore.mqh"
+ENGINE = ROOT / "src" / "engine" / "ToolEnginePrice.mqh"
 R29 = ROOT / "docs" / "verification" / "evidence" / "R-29-orderblock-zones.tsv"
 R35 = ROOT / "docs" / "verification" / "evidence" / "R-35-orderblock-member-invariants.tsv"
 
@@ -28,6 +29,12 @@ class ObRulesTest(unittest.TestCase):
                       '"FRESH"', '"BROKEN"', "ObTextPattern", " | ", "ObCombineZone",
                       "out.touches = a.touches + b.touches;"):
             self.assertIn(token, src)
+        price = ENGINE.read_text(encoding="utf-8")
+        for token in ("activeEnd = bars[n - 1].time + PeriodSeconds(PERIOD_CURRENT)",
+                      "crossIdx < 0", "long zoneCol = isBuy ? 1535503 : 15277667;",
+                      "long textCol = 16777215;", "mid + 0.25 * (top - bottom)",
+                      "((long)(t2 - t1) * 2) / 3", "OBJPROP_ANCHOR, 8"):
+            self.assertIn(token, price)
 
     def test_combine_and_bounded_score_residual(self):
         """FR-046: combined union bounds/earliest time1/additive touches; score/grade residual bounded."""

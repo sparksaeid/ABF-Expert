@@ -79,6 +79,7 @@ void RtToolDrawOrderBlocks(const long chartId)
    if(n < 120)
       return;
    int lastClosed = n - 2;
+   datetime activeEnd = bars[n - 1].time + PeriodSeconds(PERIOD_CURRENT);
    int wing = 5;
    int buyCount = 0;
    int sellCount = 0;
@@ -126,6 +127,7 @@ void RtToolDrawOrderBlocks(const long chartId)
          int touches = 0;
          bool broken = false;
          bool inTouch = false;
+         int crossIdx = -1;
          double volSum = 0.0;
          int volCount = 0;
          for(int k = anchorIdx; k <= breakIdx; k++)
@@ -139,6 +141,8 @@ void RtToolDrawOrderBlocks(const long chartId)
             if(touch && !inTouch)
                touches++;
             inTouch = touch;
+            if(crossIdx < 0 && ((isBuy && bars[j].low <= bottom) || (!isBuy && bars[j].high >= top)))
+               crossIdx = j;
             if(isBuy && bars[j].close < bottom)
                broken = true;
             if(!isBuy && bars[j].close > top)
@@ -149,21 +153,32 @@ void RtToolDrawOrderBlocks(const long chartId)
          int score = ObBoundedScoreCandidate(avgVol, ratio);
          string grade = ObBoundedGradeCandidate(score);
          string state = ObStateText(touches, broken);
-         long zoneCol = isBuy ? (g_rtDarkTheme ? 3951847 : 4536050)
-                              : (g_rtDarkTheme ? 7457838 : 8493320);
+         long zoneCol = isBuy ? 1535503 : 15277667;
+         long textCol = 16777215;
          string zoneName = ObZoneName(id);
          datetime t1 = bars[anchorIdx].time;
-         datetime t2 = bars[lastClosed].time + 40 * 60;
+         datetime t2 = crossIdx >= 0 ? bars[crossIdx].time : activeEnd;
          RtDrawRectObj(chartId, zoneName, t1, top, t2, bottom, zoneCol, false);
+         ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
+         ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "");
          string midName = ObMidName(id);
          double mid = ObMidPrice(top, bottom);
-         RtDrawTrendLine(chartId, midName, t1, mid, t2, mid, zoneCol);
+         RtDrawTrendLine(chartId, midName, t1, mid, t2, mid, textCol);
          ObjectSetInteger(chartId, midName, OBJPROP_STYLE, 2);
+         ObjectSetInteger(chartId, midName, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, midName, OBJPROP_TOOLTIP, "");
          string textName = ObTextName(id);
          string text = ObTextPattern(isBuy ? "BUY" : "SELL", grade, score, state);
-         RtDrawTextObj(chartId, textName, t1, top, text, zoneCol);
+         datetime textTime = t1 + (datetime)(((long)(t2 - t1) * 2) / 3);
+         double textPrice = mid + 0.25 * (top - bottom);
+         RtDrawTextObj(chartId, textName, textTime, textPrice, text, textCol);
          ObjectSetString(chartId, textName, OBJPROP_FONT, "Tahoma");
          ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
+         ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 8);
+         ObjectSetInteger(chartId, textName, OBJPROP_WIDTH, 1);
+         ObjectSetInteger(chartId, textName, OBJPROP_STYLE, 0);
+         ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "");
          id++;
          if(isBuy)
             buyCount++;

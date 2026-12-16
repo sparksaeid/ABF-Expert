@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-rsi-label-pixel-offset",
+  "branch": "T-000-07-ob-renderer-geometry",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -480,6 +480,12 @@
         "merge_commit": "8e28290",
         "title": "fix(runtime): FVG buffer IDs/labels/colors and IFVG inversion window",
         "merged_at": "2026-12-17T01:30:00Z"
+      },
+      {
+        "number": 63,
+        "merge_commit": "37a8e8a",
+        "title": "fix(runtime): RSI divergence label 12px chart-scale offset",
+        "merged_at": "2026-12-17T01:45:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
