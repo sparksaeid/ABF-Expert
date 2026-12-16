@@ -6,6 +6,7 @@ Rules enforced for .mq5/.mqh files under src/:
   unauthorized-url      only the FR-054 allowlisted URL literal may appear
   unauthorized-webrequest  WebRequest calls only in src/news/FfNews.mqh, with the allowlisted URL present
   magic-zero            no literal magic=0/foreign-magic assignment in order/trade paths
+  direct-trade-api      order/position mutation APIs only in src/entry/OrderGateway.mqh (own magic filter gate)
 
 Line comments starting with // are skipped for rule matching.
 shortcut: line-comment-only stripping (no block-comment parser); upgrade when src/ uses /* */ or multi-line directives.
@@ -18,10 +19,15 @@ from pathlib import Path
 
 ALLOWED_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 ALLOWED_WEBREQUEST_FILE = "src/news/FfNews.mqh"
+ALLOWED_TRADE_GATEWAY = "src/entry/OrderGateway.mqh"
 FORBIDDEN_IMPORT = re.compile(r"(?i)(^\s*#import\b|\b(?:DllImport|LoadLibrary|GetProcAddress)\b)")
 URL_RE = re.compile(r"https?://[^\s\"'<>)]+")
 WEBREQUEST_RE = re.compile(r"\bWebRequest\s*\(")
 MAGIC_ZERO_RE = re.compile(r"(?i)\bmagic\w*\s*[:=]\s*0\b")
+TRADE_API_RE = re.compile(
+    r"\b(?:OrderSendAsync|OrderSend|OrderOpen|OrderClose|OrderModify|OrderDelete"
+    r"|PositionOpen|PositionClosePartial|PositionClose|PositionModify)\s*\("
+)
 
 
 def scan_text(rel: str, text: str):
@@ -44,6 +50,8 @@ def scan_text(rel: str, text: str):
                 findings.append((rel_norm, line_no, "webrequest-missing-allowlisted-url"))
         if MAGIC_ZERO_RE.search(code):
             findings.append((rel_norm, line_no, "magic-zero"))
+        if TRADE_API_RE.search(code) and rel_norm != ALLOWED_TRADE_GATEWAY:
+            findings.append((rel_norm, line_no, "direct-trade-api"))
     return findings
 
 

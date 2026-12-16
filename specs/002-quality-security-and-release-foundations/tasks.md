@@ -63,9 +63,9 @@
 - **Parallel**: no
 
 ### T-002-07 - Enforce single outbound network and own-positions-only policy
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Guard FR-054 URL allowlisting as the only WebRequest target and ensure exit/risk code filters own magic only, skipping foreign positions.
-- **Files**: `scripts/check_source_policy.py`, `tests/pure/test_policy_contract.py`, `specs/019-screenshot-and-objects/plan.md`
+- **Files**: `scripts/check_source_policy.py`, `tests/pure/test_policy_contract.py`, `docs/adr/0002-module-layout.md`
 - **Acceptance**: Guard rejects any other URL; own-magic tests cover skip/foreign behavior in exit/risk plans.
 - **Test**: `python scripts/check_source_policy.py && python -m unittest tests.pure.test_policy_contract`
 - **Requirements**: SEC-002, SEC-004

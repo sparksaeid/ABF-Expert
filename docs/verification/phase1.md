@@ -55,6 +55,12 @@
 - Tree scan `python scripts/check_redaction.py --tree` pass; history scan detects the known owner-accepted historical license-row text finding (`Q-005`) and records it honestly; gitleaks history scan 0 leaks; pre-existing path hygiene note Q-004 recorded.
 - Process test `test_redaction_tree_and_history_gate_evidence` guards these evidence links (SEC-001, SEC-003).
 
+## Quality foundation — T-002-07 single-network / own-positions policy (2026-12-16)
+
+- Extended `scripts/check_source_policy.py`: all order/position mutation APIs (`OrderSend*`, `OrderOpen/Close/Modify/Delete`, `PositionOpen/Close/ClosePartial/Modify`) are restricted to `src/entry/OrderGateway.mqh`; gateway is the single magic/own-position filter gate per ADR-0002.
+- Added planted `direct-trade-api` contract test in `tests/pure/test_policy_contract.py`; single URL/WebRequest tests remain green.
+- `python scripts/check_source_policy.py` — pass (3 MQL5 files); policy tests 6 pass.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
