@@ -38,7 +38,7 @@
 - **Files**: `src/entry/OrderGateway.mqh`, `src/entry/EntryModes.mqh`, `src/core/Log.mqh`, `tests/pure/test_retcode_templates.py`
 - **Acceptance**: C137/C140/C144/C145 traces match; 10018/10031/validation messages exact; unknown codes use raw broker-answer fallback; no silent retry.
 - **Test**: `python -m unittest tests.pure.test_retcode_templates` + fixture trace C137/C140/C144/C145/R-01/R-02
-- **Requirements**: FR-015
+- **Requirements**: FR-015, NFR-003
 - **Depends**: T-005-02
 - **Parallel**: no
 

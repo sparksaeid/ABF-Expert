@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Start T-002-02 no-DLL/network/own-magic source policy guard on branch T-002-02-source-policy; T-000-07/08 remain planned for independent/live gates.",
+  "next_action": "Merge T-002-02 PR; then implement T-002-03 pure money-math tests/TimeMath and MoneyMath foundation.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-002-02-source-policy",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
