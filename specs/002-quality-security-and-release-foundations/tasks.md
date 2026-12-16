@@ -33,7 +33,7 @@
 - **Parallel**: no
 
 ### T-002-04 - Build fixture-parity diff harness and tolerance config
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Implement dump-vs-fixture diffing for names/types/times/prices/colors/fonts/styles/texts with SRS tolerances and self-test.
 - **Files**: `tests/parity/run_fixture_diff.py`, `tests/parity/tolerances.py`, `tests/fixtures/README.md`, `.github/workflows/ci.yml`
 - **Acceptance**: Self-test proves exact-name/time/price-tick/style checks and masked license/countdown text; feature runs accept `--feature NNN`.

@@ -37,6 +37,7 @@ jobs:
       - name: Fixture-parity suite (when implemented)
         run: |
           if [ -f tests/parity/run_fixture_diff.py ]; then
+            python tests/parity/run_fixture_diff.py --self-test
             python tests/parity/run_fixture_diff.py --all
           else
             echo "Fixture-parity harness not implemented yet (Phase 0); required by OPS-002/FR-TST-001 once tests/parity exists."
