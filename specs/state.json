@@ -1,11 +1,11 @@
 {
   "phase": 0,
   "current_feature": "000-process-and-toolchain",
-  "phase_status": "phase0_artifacts_ready_for_review",
+  "phase_status": "phase0_artifacts_complete_pending_review",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Review and merge the Phase 0 spec-kit conversion PR; after merge start T-000-01 with Codebase Memory graph check and record evidence.",
+  "next_action": "Owner review and merge PR #1 (spec-gates CI green on f96f957); after merge start T-000-01 with Codebase Memory graph check and record evidence.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -81,7 +81,9 @@
     "traceability": "specs/traceability.md",
     "redaction_tree": "clean (140+ files; docs/verification/phase0.md)",
     "redaction_history": "1 known owner-accepted historical license-row text finding (commit 1b1c4e5; Q-005; gitleaks 0 leaks)",
-    "pr": null,
-    "ci_run": null
+    "commits": ["422e94e", "f96f957"],
+    "pr": "https://github.com/sparksaeid/ABF-Expert/pull/1",
+    "ci_run": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49730911746 (success, spec-gates, commit f96f957)",
+    "ci_initial_failure": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49730692433 (failed source SHA-256 CRLF/LF mismatch; fixed by .gitattributes -text + LF normalization)"
   }
 }

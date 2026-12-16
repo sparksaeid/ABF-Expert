@@ -1,6 +1,7 @@
 # Verification — Phase 0 Spec Kit conversion (`000-process-and-toolchain`)
 
-- Date: 2026-12-16 · Branch: `phase0/spec-kit-conversion` · Commit: pending at creation
+- Date: 2026-12-16 · Branch: `phase0/spec-kit-conversion` · Commits: `422e94e` (artifacts), `f96f957` (LF hash stabilization), PR #1
+- PR: https://github.com/sparksaeid/ABF-Expert/pull/1 · CI: https://github.com/sparksaeid/ABF-Expert/actions/runs/49730911746 (`spec-gates` pass)
 - Environment: Windows host, Python 3.14.5, GitHub Spec Kit CLI `specify 1.2.3` (generic integration, commands dir `.specify/agent-commands/`)
 - Tier: T3 (FR-PRC-001) — Phase 0 contract conversion before product code. No product code (`src/`) was created.
 
@@ -23,7 +24,7 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 | Command / check | Result |
 |---|---|
 | `specify init --here --force --non-interactive --integration generic --integration-options="--commands-dir .specify/agent-commands/"` | pass — `.specify/` scaffold created (templates, scripts, memory, agent-commands, workflows) |
-| `Copy-Item docs/product/SRS.md docs/source/SRS.md` + SHA-256 | pass — both hash `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c` |
+| `Copy-Item docs/product/SRS.md docs/source/SRS.md` + SHA-256 | pass — both files byte-identical with LF (`.gitattributes -text`), hash `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c` (repository blob and Linux/Windows working tree) |
 | `python scripts/sync_constitution.py --write` / `--check` | pass — `.specify/memory/constitution.md` generated mirror matches `docs/constitution.md` |
 | `python scripts/check_traceability.py --write` | pass — wrote `specs/traceability.md`; 97/97 requirement IDs defined and mapped to tasks |
 | `python scripts/check_traceability.py --check` | pass — traceability OK |
@@ -33,6 +34,7 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 | `gitleaks detect --source .` (history, 14 commits) | pass — 0 leaks found |
 | `python scripts/check_redaction.py --history` | **known deviation (owner-accepted)** — 1 finding: commit `1b1c4e5` old `docs/product/SRS.md` added a license-row countdown text (value omitted per SEC-001); current tree has `<redacted>`; see Q-005 |
 | Git history scan for private material (SEC-003) | **not clean for historical license-row text only** — no credentials/account numbers/balances/tickets found; owner authorized recording the deviation and proceeding with branch/PR without history rewrite (2026-12-16); force-push/history rewrite not performed |
+| GitHub PR #1 / CI `phase0-and-spec-gates` | initial run `49730692433` failed check_state on Linux checkout: source SHA-256 CRLF/LF mismatch; fixed in `f96f957` via `.gitattributes -text` + LF normalization; rerun `49730911746` passed (mirror, traceability, state, redaction tree, Python compile) |
 
 ## Owner decisions recorded
 
@@ -52,7 +54,7 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 - CI workflow runs Phase 0 gates (mirror, traceability, state, tree redaction, Python compile check) and honestly notes fixture-parity harness absence until implemented; OPS-001/002 product release gates are not yet satisfied.
 - Codebase Memory does not index docs/tools or MQL5 symbols by design/parser limitation; any future product structural discovery must re-check freshness/coverage and stop if unavailable.
 - Historical license-row text in commit `1b1c4e5` remains in public git history (owner-accepted deviation; SEC-003 full release gate still needs owner acceptance/visibility decision before `1.0.0`).
-- No GitHub PR/CI result recorded yet at initial write; update after push/PR.
+- PR #1 remains open for independent owner/verifier review; not merged by the implementing agent.
 
 ## Independent verification
 
