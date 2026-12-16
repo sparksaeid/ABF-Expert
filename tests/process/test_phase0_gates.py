@@ -7,6 +7,7 @@ redaction tree and small Spec Kit files).
 """
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -76,7 +77,7 @@ class Phase0ProcessGatesTest(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, f"{name} failed: {proc.stderr or proc.stdout}")
 
     def test_spec_kit_feature_files_are_small(self):
-        """Small feature files invariant paired with the graph/REA toolchain gates."""
+        """FR-PRC-003, FR-PRC-011: keep feature files small, one concern per file and requirement-linked."""
         specs = ROOT / "specs"
         feature_dirs = sorted(p for p in specs.iterdir() if p.is_dir())
         self.assertEqual(len(feature_dirs), 21)
@@ -86,6 +87,30 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 self.assertTrue(path.exists(), f"missing {path}")
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
+
+    def test_requirement_ids_map_once_to_spec_and_task(self):
+        """FR-PRC-003, FR-PRC-010, FR-PRC-011: all 97 stable requirement IDs map to exactly one spec and at least one task."""
+        specs = ROOT / "specs"
+        req_def = re.compile(r"\*\*((?:FR(?:-[A-Z]+)?|NFR|SEC|OPS)-\d{1,4})\*\*")
+        req_any = re.compile(r"\b((?:FR(?:-[A-Z]+)?|NFR|SEC|OPS)-\d{1,4})\b")
+        definitions = {}
+        for spec in sorted(specs.glob("*/spec.md")):
+            for rid in req_def.findall(spec.read_text(encoding="utf-8")):
+                definitions.setdefault(rid, []).append(spec.parent.name)
+        self.assertEqual(len(definitions), 97)
+        for rid, folders in definitions.items():
+            self.assertEqual(len(folders), 1, f"{rid} defined in {folders}")
+        task_reqs = {}
+        for tf in sorted(specs.glob("*/tasks.md")):
+            text = tf.read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if "**requirements**" in line.lower():
+                    for rid in req_any.findall(line):
+                        task_reqs.setdefault(rid, set()).add(tf.parent.name)
+        self.assertEqual(set(task_reqs), set(definitions))
+        for rid, folders in task_reqs.items():
+            self.assertTrue(folders, f"{rid} has no task")
+        self.assertEqual(run_script("check_traceability.py", "--check").returncode, 0)
 
 
 if __name__ == "__main__":
