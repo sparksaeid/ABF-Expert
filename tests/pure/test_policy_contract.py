@@ -70,12 +70,29 @@ class SourcePolicyTest(unittest.TestCase):
     def test_planted_magic_zero_order_path_fails(self):
         """SEC-004: literal magic=0 in an order path must fail the guard."""
         with tempfile.TemporaryDirectory() as tmp:
-            p = Path(tmp) / "src" / "bad.mqh"
+            p = Path(tmp) / "src" / "entry" / "OrderGateway.mqh"
             p.parent.mkdir(parents=True)
             p.write_text('void f() { OrderSend(sym, OP_BUY, 0.01, ask, 3, 0, 0, "x", magic=0); }\n', encoding="utf-8")
             proc = run_policy(tmp)
         self.assertEqual(proc.returncode, 1)
         self.assertIn("magic-zero", proc.stderr)
+
+    def test_direct_trade_api_only_allowed_in_order_gateway(self):
+        """SEC-004: order/position mutation APIs outside the central gateway are rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "src" / "exit" / "bad.mqh"
+            p.parent.mkdir(parents=True)
+            p.write_text("void f() { PositionClose(ticket, 0.01); }\n", encoding="utf-8")
+            proc = run_policy(tmp)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("direct-trade-api", proc.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "src" / "entry" / "OrderGateway.mqh"
+            p.parent.mkdir(parents=True)
+            p.write_text("void f(long magic) { OrderSend(sym, OP_BUY, 0.01, ask, 3, 0, 0, \"x\", magic); }\n",
+                         encoding="utf-8")
+            proc = run_policy(tmp)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
 
 
 if __name__ == "__main__":
