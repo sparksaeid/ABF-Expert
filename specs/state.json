@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-integration-release",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -297,6 +297,12 @@
         "merge_commit": "083e267",
         "title": "feat(diag): complete feature 020 diagnostics/hotkeys/persistence/sound",
         "merged_at": "2026-12-16T11:06:00Z"
+      },
+      {
+        "number": 35,
+        "merge_commit": "PENDING",
+        "title": "build(release): integrate ABFExpert EA and document 1.0.0 gate blockers",
+        "merged_at": "2026-12-16T11:30:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -393,7 +399,8 @@
       "compile_log": "build/compile-abfexpert.log (ignored, local)",
       "release_candidate_report": "docs/verification/release-candidate-1.0.0.md",
       "tag": null,
-      "release_status": "unreleased"
+      "release_status": "unreleased",
+      "merged_pr": 35
     },
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
     "merge_commit_pr25": "418df9a",
