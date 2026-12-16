@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Start T-007-01 partial-close volume/rounding on branch T-007-01-exits; features 003-006 are complete in task/contract scope with runtime MT5 parity capture limitation recorded in docs/verification/phase1.md.",
+  "next_action": "Merge T-007 PR; then start feature 008 T-008-01 DD formulas/overlay on branch T-008-01-risk.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-007-01-exits",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

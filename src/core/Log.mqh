@@ -34,4 +34,52 @@ void LogEmitAlertAndJournal(const string text)
    Print(text);
 }
 
+string LogPartialClosed(const int percent, const int count)
+{
+   return StringFormat("ABF Expert: closed %d%% on %d position(s).", percent, count);
+}
+
+string LogPartialSkippedBelowMinimum(const int count)
+{
+   return StringFormat("ABF Expert: %d position(s) skipped (below broker's minimum volume step, or not owned by this EA).", count);
+}
+
+string LogClosedProfit(const int closed, const int left)
+{
+   return StringFormat("ABF Expert: closed %d position(s) in profit, %d left open.", closed, left);
+}
+
+string LogClosedLoss(const int closed, const int left)
+{
+   return StringFormat("ABF Expert: closed %d position(s) in loss, %d left open.", closed, left);
+}
+
+string LogRiskFreeSet(const int count)
+{
+   return StringFormat("ABF Expert: %d position(s) set risk-free (SL moved to spread-safe breakeven).", count);
+}
+
+string LogRiskFreeSkipped(const int count)
+{
+   return StringFormat("ABF Expert: %d position(s) skipped - too close to market/broker stop level, or not owned by this EA.", count);
+}
+
+string LogTradeClosedTrailReset()
+{
+   return "ABF Expert: trade closed - Trail Stop and Profit Trail switched OFF.";
+}
+
+string LogAutoCloseStopMoved(const ulong ticket, const double price, const string levelLabel)
+{
+   return "ABF Expert auto close: stop of ticket " + IntegerToString((long)ticket) + " moved to " +
+          DoubleToString(price, 2) + " (" + levelLabel + ")";
+}
+
+string LogAutoClosePartialClosed(const double percent, const int levels, const double volume, const ulong ticket)
+{
+   return StringFormat("ABF Expert auto close: %s%% x %d level(s) -> %s lots closed (ticket %s)",
+                       DoubleToString(percent, 0), levels, DoubleToString(volume, 2),
+                       IntegerToString((long)ticket));
+}
+
 #endif // ABF_LOG_MQH
