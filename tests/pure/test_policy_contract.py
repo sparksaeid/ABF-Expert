@@ -47,6 +47,12 @@ class SourcePolicyTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn("unauthorized-url", proc.stderr)
         with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "src" / "panel" / "Label.mqh"
+            p.parent.mkdir(parents=True)
+            p.write_text('string tag = "https://t.me/abf_expert";\n', encoding="utf-8")
+            proc = run_policy(tmp)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "src" / "other.mqh"
             p.parent.mkdir(parents=True)
             p.write_text(f'void f() {{ WebRequest(0, "{ALLOWED_URL}", "", 0, "", 0); }}\n', encoding="utf-8")
