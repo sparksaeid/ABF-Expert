@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Integrate src/ABFExpert.mq5 compile gate and evaluate 1.0.0 release qualification; release claim blocked until runtime fixture parity/contact sheet/independent verification/live smoke and owner decisions are evidenced.",
+  "next_action": "Release 1.0.0 blocked at qualification gates: complete runtime engine wiring and MT5 golden-fixture parity/contact sheet, independent verification, owner-present live smoke, Q-005 history decision and bounded residual acceptance; see docs/verification/release-candidate-1.0.0.md. No tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-integration-release",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -385,8 +385,16 @@
     },
     "pure_tests": 137,
     "process_tests": 15,
-    "source_policy": "pass (64 MQL5 files)",
-    "compile": "0 errors, 0 warnings via temp wrappers per module group; integrated EA compile pending",
+    "source_policy": "pass (65 MQL5 files)",
+    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
+    "integration": {
+      "file": "src/ABFExpert.mq5",
+      "compile_result": "0 errors, 0 warnings",
+      "compile_log": "build/compile-abfexpert.log (ignored, local)",
+      "release_candidate_report": "docs/verification/release-candidate-1.0.0.md",
+      "tag": null,
+      "release_status": "unreleased"
+    },
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
     "merge_commit_pr25": "418df9a",
     "feature_007": {
