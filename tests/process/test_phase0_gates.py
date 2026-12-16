@@ -124,6 +124,20 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                         "check_redaction.py", "tests/process"):
             self.assertIn(command, ci)
 
+    def test_phase0_process_audit_recorded(self):
+        """FR-PRC-001, FR-PRC-002, FR-PRC-004, FR-PRC-012, FR-PRC-016, FR-PRC-020: Phase 0 audit evidence."""
+        verification = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
+        for needle in ("Tier: T3", "Codebase Memory evidence", "REA record", "redaction", "Not tested / limitations",
+                       "Independent verification"):
+            self.assertIn(needle.lower(), verification.lower())
+        state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["release_status"], "unreleased")
+        self.assertIn("public_visibility", state["owner_decisions"])
+        self.assertIn("history_redaction_deviation", state["owner_decisions"])
+        open_q = (ROOT / "docs" / "open-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Q-005", open_q)
+        self.assertIn("Active `OPEN-nnn` / `ASM-nnn` blockers: none", open_q)
+
     def test_requirement_ids_map_once_to_spec_and_task(self):
         """FR-PRC-003, FR-PRC-010, FR-PRC-011: all 97 stable requirement IDs map to exactly one spec and at least one task."""
         specs = ROOT / "specs"

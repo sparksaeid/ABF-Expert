@@ -83,7 +83,7 @@
 - **Parallel**: no
 
 ### T-000-09 - Audit process compliance each phase and record evidence
-- **Status**: planned
+- **Status**: done 2026-12-16 (Phase 0 audit; repeat at each phase gate)
 - **Goal**: Re-verify all FR-PRC rules at each phase gate and record commands/results/limitations in verification records.
 - **Files**: `docs/verification/phase0.md`, `specs/state.json`, `specs/traceability.md`
 - **Acceptance**: Phase gate evidence confirms tier, graph coverage, gates, safety/redaction, no open blockers and exact next action.
