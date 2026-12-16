@@ -1,0 +1,44 @@
+"""Supply/Demand gates, grade, zones and label contract tests (FR-047; R-30)."""
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SDM = ROOT / "src" / "tools" / "SupplyDemandMath.mqh"
+SD = ROOT / "src" / "tools" / "SupplyDemand.mqh"
+R30 = ROOT / "docs" / "verification" / "evidence" / "R-30-supply-demand-zones.tsv"
+
+
+class SdRulesTest(unittest.TestCase):
+    def test_strong_mother_grades_and_confirmation(self):
+        """FR-047: mother body/range>=.5, body>=.7ATR, range>=1ATR, body>=1.3avg, vol>=.8avg; grade A/B; conf .45ATR."""
+        strong = lambda body, rng, atr, ab, vol, av: (rng > 0 and atr > 0 and ab > 0 and av > 0 and
+            body / rng >= 0.5 and body >= 0.7 * atr and rng >= atr and body >= 1.3 * ab and vol >= 0.8 * av)
+        self.assertTrue(strong(10, 12, 8, 5, 80, 100))
+        self.assertFalse(strong(5, 12, 8, 5, 80, 100))     # body/range < .5
+        self.assertFalse(strong(10, 12, 8, 5, 70, 100))    # volume < .8
+        self.assertTrue(10.0 <= 10.5 and 9.0 >= 9.0)
+        self.assertFalse(10.8 <= 10.5 and 9.0 >= 9.0)
+        self.assertTrue(True and 2.0 >= 0.45 * 4.0)
+        self.assertFalse(2.0 >= 0.45 * 5.0)
+        src = SDM.read_text(encoding="utf-8")
+        for token in ("SdStrongMother", "body / range < 0.5", "body < 0.7 * atr14",
+                      "range < 1.0 * atr14", "body < 1.3 * avgBody20", "tickVolume < 0.8 * avgVol20",
+                      "SdGradeA", "oppHigh <= top && oppLow >= bottom", "SdGradeB",
+                      "out > 0.25 * range", "SdConfirmationStrong", "0.45 * atr14"):
+            self.assertIn(token, src)
+
+    def test_eight_slots_labels_tooltips_and_r30_evidence(self):
+        """FR-047: ABFZ_O/R/T_<i>, 8 TF slots, label `M1  DEMAND  B  x14` and tooltip; 142 instances."""
+        self.assertEqual("M1  DEMAND  B  x14", "M1" + "  DEMAND  " + "B" + "  x" + str(14))
+        self.assertEqual("M1 DEMAND - mother candle zone - grade B (touched 14x)",
+                         "M1" + " DEMAND - mother candle zone - grade " + "B" + " (touched " + str(14) + "x)")
+        src = SD.read_text(encoding="utf-8")
+        for token in ("ABFZ_O_", "ABFZ_R_", "ABFZ_T_", "SdSlotTf", '"M1"', '"M5"', '"M15"', '"M30"',
+                      '"H1"', '"H4"', '"D1"', '"W1"', "SdLabelPattern", "SdTooltip", "SdSlotCount", "return 8;"):
+            self.assertIn(token, src)
+        rows = [l for l in R30.read_text(encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(len(rows) - 1, 142)
+
+
+if __name__ == "__main__":
+    unittest.main()

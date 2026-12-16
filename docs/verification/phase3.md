@@ -22,3 +22,12 @@
 - Added `tests/parity/bounded_residuals.json` (FVG D/C/S/filter/DASH + OB/trendline/RSI/R-36 residuals tracked as bounded/non-parity) and 4 pure test files (`test_fvg_rules/fvg_score/fvg_display/ifvg_rules.py`); total pure tests now 107 pass.
 - MetaEditor temp-wrapper compile: `Result: 0 errors, 0 warnings`; source policy scans 45 MQL5 files clean; redaction tree 253 files clean.
 - Evidence limit: contract/compile only; exact D/C/S formulas, residual display filter and DASH numeric value stay bounded per R-27/R-28; runtime MT5 fixture traces C075–C078/C077/R-27/R-27b/R-28 remain pending.
+
+## Features 012–015 — price-action tools (T-012-01…T-015-03)
+
+- Added `StructureMath.mqh`/`Structure.mqh` (strict ±5 pivot first-close break, BOS continues/CHoCH flips running trend, initial pool bearish, exact line/text names/styles/colors 4536050/8493320 and text case).
+- Added `OrderBlock.mqh`/`OrderBlockScore.mqh` (FM_OB_MT5 ZONE/MID/TEXT, MID=(top+bottom)/2, FRESH/TOUCHED xN/BROKEN, member invariants fractal/gap>=11/anchor->break<=24, combined union/earliest/additive touches, bounded score/grade/selection residual).
+- Added `SupplyDemandMath.mqh`/`SupplyDemand.mqh` (strong-mother gates, grade A/B bounds/out tolerance, confirmation .45 ATR, 8 TF slots, ABFZ_O/R/T names, exact label/tooltip patterns).
+- Added `RsiMath.mqh`/`RsiDivergence.mqh` (Wilder RSI14, strict ±5 pivots, bear/bull triplets, 3 base + optional 5 window objects, exact names/text/colors, bounded recency window).
+- Added 5 pure test files (`test_structure_rules/ob_rules/sd_rules/rsi_math` plus existing names); total pure tests now 115 pass; compile wrapper 0/0; source policy 53 MQL5 files clean.
+- Evidence limit: contract/compile only + bounded residual register; runtime fixture parity R-20/R-22/R-29/R-30/R-35 and captures C079–C088/C106/C107 remain pending owner-present MT5 evidence.
