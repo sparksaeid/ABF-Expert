@@ -88,6 +88,15 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_tier_ponytail_and_antifabrication_rules_recorded(self):
+        """FR-PRC-001, FR-PRC-002, FR-PRC-003, FR-PRC-008, FR-PRC-009: process rules are canonical."""
+        constitution = (ROOT / "docs" / "constitution.md").read_text(encoding="utf-8")
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        for needle in ("Tier 3", "Smallest complete change", "shortcut:", "`OPEN`", "unsupported by REA"):
+            self.assertIn(needle, constitution)
+        for needle in ("T0–T3", "Ponytail", "Anti-fabrication", "REA", "FR-PRC-009"):
+            self.assertIn(needle, agents)
+
     def test_spec_kit_scaffold_and_ci_wiring(self):
         """FR-PRC-011, FR-PRC-012, FR-PRC-015: Spec Kit scaffold, AGENTS and CI wiring exist."""
         for rel in ("AGENTS.md", ".specify/integration.json", ".specify/memory/constitution.md",
