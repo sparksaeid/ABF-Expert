@@ -68,33 +68,12 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
    ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
 
+#include "ToolEngineTrendlines.mqh"
+#include "ToolEngineEma.mqh"
 #include "ToolEngineOverlay.mqh"
 #include "ToolEngineIchimoku.mqh"
 #include "ToolEnginePrice.mqh"
 #include "ToolEngineRsiSd.mqh"
-
-void RtToolDrawEma(const long chartId)
-{
-   ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, InpEMABars + 1, bars))
-      return;
-   for(int p = 0; p < 5; p++)
-   {
-      double period = ToolEmaPeriod(p);
-      double alpha = 2.0 / (period + 1.0);
-      double ema = bars[0].close;
-      for(int i = 1; i < ArraySize(bars); i++)
-      {
-         double prevEma = ema;
-         ema = alpha * bars[i].close + (1.0 - alpha) * ema;
-         RtDrawTrendLine(chartId, ToolEmaSegmentName(0, p, i), bars[i - 1].time, prevEma,
-                         bars[i].time, ema, 5264367 + p);
-      }
-      RtDrawTextObj(chartId, ToolEmaEndLabelName(0, p), bars[ArraySize(bars) - 1].time, ema,
-                    DoubleToString(period, 0), 5264367 + p);
-   }
-}
-
 void RtToolDrawPoc(const long chartId)
 {
    ToolBar bars[];
@@ -254,7 +233,11 @@ string RtToolPrefixForId(const string toolId)
 void RtToolEngineSync(const long chartId, const string toolId, const bool enabled)
 {
    if(!enabled)
+   {
+      if(toolId == "ema")
+         RtToolDeletePrefixObjects(chartId, "ABFEMB");
       return; // ToolRegistryToggle already deleted this tool's prefix objects
+   }
    string prefix = RtToolPrefixForId(toolId);
    if(prefix == "")
       return;
