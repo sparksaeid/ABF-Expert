@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-fixtures-and-poc-time",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -456,6 +456,12 @@
         "merge_commit": "85afe19",
         "title": "feat(runtime): add FVG DASH distance label approximation",
         "merged_at": "2026-12-17T00:20:00Z"
+      },
+      {
+        "number": 59,
+        "merge_commit": "b2fe006",
+        "title": "test(parity): first passing fixture pairs and POC closed-bar window fix",
+        "merged_at": "2026-12-17T00:40:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
