@@ -37,6 +37,8 @@ void RtDrawTrendLine(const long chartId, const string name, const datetime t1, c
 {
    if(ObjectFind(chartId, name) < 0)
       ObjectCreate(chartId, name, OBJ_TREND, 0, t1, p1, t2, p2);
+   ObjectMove(chartId, name, 0, t1, p1);
+   ObjectMove(chartId, name, 1, t2, p2);
    ObjectSetInteger(chartId, name, OBJPROP_RAY_RIGHT, false);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
    ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
@@ -47,6 +49,7 @@ void RtDrawTextObj(const long chartId, const string name, const datetime t, cons
 {
    if(ObjectFind(chartId, name) < 0)
       ObjectCreate(chartId, name, OBJ_TEXT, 0, t, p);
+   ObjectMove(chartId, name, 0, t, p);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 8);
@@ -57,10 +60,17 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
 {
    if(ObjectFind(chartId, name) < 0)
       ObjectCreate(chartId, name, OBJ_RECTANGLE, 0, t1, p1, t2, p2);
+   ObjectMove(chartId, name, 0, t1, p1);
+   ObjectMove(chartId, name, 1, t2, p2);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
    ObjectSetInteger(chartId, name, OBJPROP_FILL, fill);
    ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
+
+#include "ToolEngineOverlay.mqh"
+#include "ToolEngineIchimoku.mqh"
+#include "ToolEnginePrice.mqh"
+#include "ToolEngineRsiSd.mqh"
 
 void RtToolDrawEma(const long chartId)
 {
@@ -205,6 +215,22 @@ void RtToolEngineSync(const long chartId, const string toolId, const bool enable
       RtToolDrawIfvg(chartId);
    else if(toolId == "tfc")
       RtToolDrawTfc(chartId);
+   else if(toolId == "trendlines")
+      RtToolDrawTrendlines(chartId);
+   else if(toolId == "structure")
+      RtToolDrawStructure(chartId);
+   else if(toolId == "orderblock")
+      RtToolDrawOrderBlocks(chartId);
+   else if(toolId == "supplydemand")
+      RtToolDrawSupplyDemand(chartId);
+   else if(toolId == "rsidiv")
+      RtToolDrawRsiDivergence(chartId);
+   else if(toolId == "ichimoku")
+      RtToolDrawIchimoku(chartId);
+   else if(toolId == "keylevels")
+      RtToolDrawKeyLevels(chartId);
+   else if(toolId == "sessions")
+      RtToolDrawSessions(chartId);
 }
 
 #endif // ABF_TOOL_ENGINE_MQH
