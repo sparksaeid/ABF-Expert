@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Recapture POC after time fix and verify; continue fixture qualification for EMA/FIB/IFVG/FVG/OB/RSI/SD/BOS/ICHI/CTIMER, then contact sheet, independent verification and live smoke. 3 fixture pairs currently pass; no tag.",
+  "next_action": "Merge EMA forming-bar window, Fibonacci chronological orientation/future endpoint, Ichimoku triangle cloud names/points, RSI one-pattern-per-side; then implement SD gates/lookback/snapshot, FVG/IFVG buffer/labels, BOS/OB fixes; recapture and fixtures. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-ema-fib-ichi-rsi-parity",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

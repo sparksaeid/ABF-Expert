@@ -121,7 +121,7 @@ void RtToolDrawRsiDivergence(const long chartId)
          }
          RtDrawRsiPattern(chartId, bars, i0, i1, i2, p3[0], p3[1], p3[2], r0, r1, r2, bull);
          drawnSide++;
-         if(drawnSide >= 2)
+         if(drawnSide >= 1)
             break;
       }
    }

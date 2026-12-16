@@ -64,8 +64,8 @@ void RtToolDrawEma(const long chartId)
    if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
       return;
    int n = ArraySize(bars);
-   int lastClosed = n - 2;
-   int startPoint = lastClosed - InpEMABars;
+   int lastBar = n - 1;
+   int startPoint = lastBar - InpEMABars;
    if(startPoint < 0)
       return;
    ENUM_TIMEFRAMES tf = (ENUM_TIMEFRAMES)Period();
@@ -77,10 +77,10 @@ void RtToolDrawEma(const long chartId)
       double period = ToolEmaPeriod(p);
       double alpha = 2.0 / (period + 1.0);
       double emaVals[];
-      ArrayResize(emaVals, lastClosed + 1);
+      ArrayResize(emaVals, lastBar + 1);
       double ema = bars[0].close;
       emaVals[0] = ema;
-      for(int i = 1; i <= lastClosed; i++)
+      for(int i = 1; i <= lastBar; i++)
       {
          ema = alpha * bars[i].close + (1.0 - alpha) * ema;
          emaVals[i] = ema;
@@ -96,7 +96,7 @@ void RtToolDrawEma(const long chartId)
          ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
       string labelName = ToolEmaEndLabelName(0, p);
-      RtDrawTextObj(chartId, labelName, bars[lastClosed].time, emaVals[lastClosed],
+      RtDrawTextObj(chartId, labelName, bars[lastBar].time, emaVals[lastBar],
                     DoubleToString(period, 0), emaCol);
       ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
       ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);

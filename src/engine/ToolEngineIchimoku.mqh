@@ -39,6 +39,22 @@ void RtToolDrawSessions(const long chartId)
    }
 }
 
+void RtDrawCloudTriangle(const long chartId, const string name, const datetime t1,
+                         const double p1, const datetime t2, const double p2,
+                         const datetime t3, const double p3, const long lineColor)
+{
+   if(ObjectFind(chartId, name) < 0)
+      ObjectCreate(chartId, name, OBJ_TRIANGLE, 0, t1, p1, t2, p2, t3, p3);
+   ObjectMove(chartId, name, 0, t1, p1);
+   ObjectMove(chartId, name, 1, t2, p2);
+   ObjectMove(chartId, name, 2, t3, p3);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
+   ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
+   ObjectSetInteger(chartId, name, OBJPROP_FILL, true);
+   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
+}
+
 void RtToolDrawIchimoku(const long chartId)
 {
    int barsOut = IchimokuBarsInput();
@@ -106,17 +122,12 @@ void RtToolDrawIchimoku(const long chartId)
       {
          bool bullA = aSpanA >= aSpanB;
          long colA = IchimokuBlendColor(opacity, bullA ? InpIchiColBull : InpIchiColBear, bgColor);
-         string nameA = IchimokuCloudAName((int)bars[b].time);
-         RtDrawRectObj(chartId, nameA, ta, MathMax(aSpanA, aSpanB), tb, MathMin(aSpanA, aSpanB), colA, true);
-         ObjectSetInteger(chartId, nameA, OBJPROP_WIDTH, 1);
-         ObjectSetString(chartId, nameA, OBJPROP_TOOLTIP, "\n");
+         string nameA = IchimokuCloudAName((int)tb);
+         RtDrawCloudTriangle(chartId, nameA, ta, aSpanA, ta, aSpanB, tb, bSpanA, colA);
          bool bullB = bSpanA >= bSpanB;
          long colB = IchimokuBlendColor(opacity, bullB ? InpIchiColBull : InpIchiColBear, bgColor);
-         string nameB = IchimokuCloudBName((int)bars[b].time);
-         RtDrawRectObj(chartId, nameB, tb, MathMax(bSpanA, bSpanB),
-                       tb + periodSec, MathMin(bSpanA, bSpanB), colB, true);
-         ObjectSetInteger(chartId, nameB, OBJPROP_WIDTH, 1);
-         ObjectSetString(chartId, nameB, OBJPROP_TOOLTIP, "\n");
+         string nameB = IchimokuCloudBName((int)tb);
+         RtDrawCloudTriangle(chartId, nameB, ta, aSpanA, tb, bSpanB, tb, bSpanA, colB);
       }
       if(IchimokuShowSpans())
       {

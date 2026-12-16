@@ -119,17 +119,19 @@ void RtToolDrawFib(const long chartId)
       return;
    double high = bars[highIdx].high;
    double low = bars[lowIdx].low;
-   datetime tLeg1 = bars[MathMin(highIdx, lowIdx)].time;
-   datetime tLeg2 = bars[MathMax(highIdx, lowIdx)].time;
-   datetime tFuture = bars[lastClosed].time + 100 * PeriodSeconds(PERIOD_CURRENT);
+   datetime tStart = bars[lowIdx < highIdx ? lowIdx : highIdx].time;
+   datetime tEnd = bars[lowIdx < highIdx ? highIdx : lowIdx].time;
+   double pStart = lowIdx < highIdx ? low : high;
+   double pEnd = lowIdx < highIdx ? high : low;
+   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
    long lineCol = g_rtDarkTheme ? 16742697 : 14440985;
    long softCol = g_rtDarkTheme ? 37375 : 14775100;
    for(int idx = 0; idx < 7; idx++)
    {
-      double price = ToolFibLevelPrice(low, high, idx);
+      double price = ToolFibLevelPrice(pEnd, pStart, idx);
       long col = idx >= 4 ? lineCol : softCol;
       string lineName = ToolFibLevelLineName(0, idx);
-      RtDrawTrendLine(chartId, lineName, tLeg2, price, tFuture, price, col);
+      RtDrawTrendLine(chartId, lineName, tEnd, price, tFuture, price, col);
       ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 2);
       ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
       ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
@@ -142,14 +144,14 @@ void RtToolDrawFib(const long chartId)
       ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
    }
    string legName = ToolFibLegendName(0);
-   RtDrawTrendLine(chartId, legName, tLeg1, high, tLeg2, low,
+   RtDrawTrendLine(chartId, legName, tStart, pStart, tEnd, pEnd,
                    g_rtDarkTheme ? 16742697 : 15242346);
    ObjectSetInteger(chartId, legName, OBJPROP_STYLE, 2);
    ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
    string zoneName = ToolFibZoneName(0);
-   RtDrawRectObj(chartId, zoneName, tLeg2, ToolFibLevelPrice(low, high, 4),
-                 tFuture, ToolFibLevelPrice(low, high, 5),
+   RtDrawRectObj(chartId, zoneName, tEnd, ToolFibLevelPrice(pEnd, pStart, 4),
+                 tFuture, ToolFibLevelPrice(pEnd, pStart, 5),
                  g_rtDarkTheme ? 5490688 : 16309969, false);
    ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
    ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
