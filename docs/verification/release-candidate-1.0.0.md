@@ -28,3 +28,11 @@
 ## Decision
 
 **Do not tag `v1.0.0` and do not claim release.** The repository is an integrated, compile-green contract candidate with all 97 requirements task-mapped, not a qualified behavioral clone. Next action: complete runtime engine wiring and execute golden fixture/contact-sheet/live-smoke evidence with owner authorization and independent verification; then reconcile Q-005/Q-006 and bounded residual acceptance before tagging `v1.0.0`.
+
+## Live capture parity iteration (2026-12-16, local raw outside Git)
+
+- Ran reference + clone live on `XAUUSD_l,M1` with capture-only safety: baseline/auto checks showed positions=0/orders=0; raw object dumps contain pre-existing `autotrade` ticket labels and therefore remain outside Git; only prefix-filtered sanitized fixtures may be committed.
+- Observed first-pass counts (ref/clone): EMA 1512/1490, FIBO 16/16, POC 2/2, TFC 90/0, FVG 33/34, IFVG 28/300, BOS 28/120, OB 12/18, RSIDIV 6/3, ZONES 90/102, CTIMER 1/1, SESS 39/39, ICHI 652/652.
+- Runtime fixes merged in PR #45?#54: panel render order/stale z-order/zoom direction/theme redraw; POC/Fib future endpoints, level orientation, styles/colors, zone levels; TFC M5 body/wick geometry/colors; EMA 2500-bar warmup/closed-bar segments/label box; trendline colors/widths/tooltips/centered row labels and live 150-bar anchor window (captured resistance anchor age 147); Ichimoku epoch-of-segment names/Kijun width; OB 2-per-side cap; RSI up to two patterns/side; separate BOS/CHoCH toggles/staging; IFVG active-zone/newest-first 4-object renderer; SD fresh/touched palettes/styles/labels/chronological ordering.
+- Re-capture check after EMA/trendline fixes: EMA matched 1511/1512 objects with one extra clone segment (`ABFEMA_0_3_97`); trendline support line and row-label geometry matched, missing resistance was traced to the 140-vs-147-bar anchor boundary and fixed in PR #49.
+- Remaining bounded/diff work: IFVG display filter (10 active vs 7 shown), FVG candidate IDs/DASH/selection filter, SD lookback/selection (27/30 common geometry in first pass), structure event-selection state machine; no fixture pair is committed yet until a fresh reference+clone capture is diffed and verified.
