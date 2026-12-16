@@ -36,6 +36,13 @@
 - `python -m unittest tests.pure.test_policy_contract -v` — pass (5 tests: clean tree, planted DLL import, unauthorized URL, unauthorized WebRequest, allowlisted FfNews WebRequest, magic-zero order path)
 - CI step `Source policy guard` added before pure/process tests; NFR-003 entry-test clause moved to T-005-04 in `specs/005-order-entry-modes/tasks.md` (plan refinement before implementation).
 
+## Quality foundation — T-002-03 pure money/time math (2026-12-16)
+
+- Added pure MQL5 modules `src/core/MoneyMath.mqh` (floor-to-step/clamp, sizing, RR live/quick arithmetic, partial close volume, DD %) and `src/core/TimeMath.mqh` (observed December offset conversion, DST close shift, countdown threshold/format/uncapped minutes).
+- Added `tests/pure/test_money_math.py` (7 tests with derivation notes; synthetic example-safe values) and `tests/pure/README.md`.
+- `python -m unittest tests.pure.test_money_math -v` — pass (7 tests); MetaEditor temp-wrapper compile of Inputs + MoneyMath + TimeMath — log `Result: 0 errors, 0 warnings`.
+- Pure tests guard derived contracts only; fixture-parity remains the primary acceptance (FR-TST-001).
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
