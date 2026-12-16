@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 blocked at qualification gates: execute MT5 golden-fixture parity/contact sheet from captured fixtures, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording and bounded residual acceptance; candidate runtime UI refresh/steppers/hotkeys/limits wired but unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
+  "next_action": "Release 1.0.0 blocked at qualification gates: execute MT5 golden-fixture parity/contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording and bounded residual acceptance; candidate runtime now includes setup lines/zones/R-grid/RR controls but remains unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-runtime-ui-refresh",
+  "branch": "T-000-07-setup-ui",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -327,6 +327,12 @@
         "merge_commit": "27fd1c9",
         "title": "feat(runtime): render remaining tool families through contract helpers",
         "merged_at": "2026-12-16T16:10:00Z"
+      },
+      {
+        "number": 40,
+        "merge_commit": "f309336",
+        "title": "feat(runtime): add new-bar refresh, steppers, real modifier keys and limit-box wiring",
+        "merged_at": "2026-12-16T16:25:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -413,9 +419,9 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 142,
+    "pure_tests": 143,
     "process_tests": 15,
-    "source_policy": "pass (73 MQL5 files)",
+    "source_policy": "pass (75 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
       "file": "src/ABFExpert.mq5",
@@ -429,6 +435,8 @@
         "src/engine/Runtime.mqh",
         "src/engine/RuntimeState.mqh",
         "src/engine/RuntimePanel.mqh",
+        "src/engine/RuntimeControls.mqh",
+        "src/engine/RuntimeSetupUi.mqh",
         "src/engine/ToolEngine.mqh",
         "src/engine/ToolEngineOverlay.mqh",
         "src/engine/ToolEnginePrice.mqh",

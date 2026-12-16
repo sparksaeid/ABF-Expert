@@ -21,6 +21,8 @@ bool g_rtSoundOn = true;
 bool g_rtFreeScrollOn = false;
 bool g_rtShotOn = false;
 bool g_rtScalpOn = false;
+bool g_rtPriceLockOn = false;
+int g_rtQuickRrActive = 0;
 datetime g_rtLastBarTime = 0;
 datetime g_rtNewsLastFetch = 0;
 

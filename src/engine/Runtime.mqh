@@ -13,6 +13,9 @@ void RtRuntimeInit()
    BuildPanelLayout(g_rtPanelBase);
    PanelLoadState(_Symbol, RtAccount(), InpMagic, g_rtPanelState);
    PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState);
+   RtSetupDeleteAll(ChartID());
+   g_rtPriceLockOn = false;
+   g_rtQuickRrActive = 0;
    g_rtProfitLimitOn = StateGetBool(RtKey("plon"), false);
    g_rtRiskGuardOn = StateGetBool(RtKey("riskguard"), false);
    g_rtTrailOn = StateGetBool(RtKey("trailon"), false);
@@ -56,6 +59,7 @@ void RtRuntimeTick()
    double total = TotalDdPercent(equity, initBal);
    double daily = DailyDdPercent(equity, dayBal);
    DdOverlayRender(ChartID(), daily, total, 0, 0);
+   RtSetupUpdateLiveLabel();
    if(g_rtProfitLimitOn)
    {
       double plimit = RtBoxPoints("PPUI_EDIT_PLIMIT", InpDailyProfitLimit);
@@ -149,6 +153,10 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
       bool alt = (TerminalInfoInteger(TERMINAL_KEYSTATE_MENU) & 0x8000) != 0;
       if(HotkeyShouldActivate(true, key, ctrl, shift, alt, InpHotkeyMod))
          RtHandleHotkeyAction(key);
+   }
+   else if(id == CHARTEVENT_OBJECT_DRAG)
+   {
+      RtSetupHandleObjectDrag(sparam);
    }
    else if(id == CHARTEVENT_OBJECT_ENDEDIT)
    {

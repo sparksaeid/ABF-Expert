@@ -7,6 +7,13 @@ EA = ROOT / "src" / "ABFExpert.mq5"
 RT = ROOT / "src" / "engine" / "Runtime.mqh"
 RT_STATE = ROOT / "src" / "engine" / "RuntimeState.mqh"
 RT_PANEL = ROOT / "src" / "engine" / "RuntimePanel.mqh"
+RT_CONTROLS = ROOT / "src" / "engine" / "RuntimeControls.mqh"
+RT_SETUP = ROOT / "src" / "engine" / "RuntimeSetupUi.mqh"
+
+
+def runtime_text():
+    return "".join(p.read_text(encoding="utf-8") for p in
+                   (RT, RT_STATE, RT_PANEL, RT_CONTROLS, RT_SETUP))
 
 
 class RuntimeIntegrationTest(unittest.TestCase):
@@ -18,7 +25,7 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "OnTradeTransaction", "RtHandleTradeTransaction(trans)"):
             self.assertIn(token, ea)
         self.assertLessEqual(len(ea.splitlines()), 300)
-        rt = RT.read_text(encoding="utf-8") + RT_STATE.read_text(encoding="utf-8") + RT_PANEL.read_text(encoding="utf-8")
+        rt = runtime_text()
         for token in ("RtHandlePanelClick", "ABF_TOGGLE_BTN", "ABF_OBJ_BTN", "PPUI_BTN_ZM",
                       "PPUI_BTN_PBUY", "PPUI_BTN_SET", "PPUI_BTN_CANCELP", "PPUI_BTN_CLOSE25",
                       "PPUI_BTN_CLOSEWIN", "PPUI_BTN_RISKFREE", "PPUI_BTN_TRAIL",
@@ -43,9 +50,32 @@ class RuntimeIntegrationTest(unittest.TestCase):
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
 
+    def test_setup_lines_zones_grid_and_rr_controls_contract(self):
+        """FR-012..014/018: setup objects, dynamic RR controls, drag recompute, delete on off."""
+        setup = (ROOT / "src" / "engine" / "RuntimeSetupUi.mqh").read_text(encoding="utf-8")
+        panel = (ROOT / "src" / "engine" / "RuntimePanel.mqh").read_text(encoding="utf-8")
+        rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
+        for token in ("PP_LINE_ENTRY", "PP_LINE_SL", "PP_LINE_TP", "PP_ZONE_SL", "PP_ZONE_TP",
+                      "PP_TXT_ENTRY", "PP_TXT_SL", "PP_TXT_TP", "PP_RGRID_L",
+                      "PP_RGRID_T", "PP_RRLBL", "PP_RRLOCK", "PP_RR_", "PP_PFLOCK",
+                      "OBJ_HLINE", "OBJ_RECTANGLE", "RtSetupRender", "RtSetupUpdateLiveLabel",
+                      "RtSetupHandleObjectDrag", "LineSetupRrLabel", "RrControlsToggleLock",
+                      "RrControlsQuickRr", "LineSetupMoveSL", "LineSetupMoveTP"):
+            self.assertIn(token, setup)
+        for token in ("RtHandleSetupRrButton", "PP_RRLOCK", "PP_PFLOCK", "RtSetupRender();"):
+            self.assertIn(token, panel)
+        for token in ("RtSetupDeleteAll", "RtSetupUpdateLiveLabel", "CHARTEVENT_OBJECT_DRAG",
+                      "RtSetupHandleObjectDrag"):
+            self.assertIn(token, rt)
+        for name in ("RuntimeSetupUi.mqh", "RuntimeControls.mqh", "RuntimePanel.mqh", "Runtime.mqh"):
+            lines = len((ROOT / "src" / "engine" / name).read_text(encoding="utf-8").splitlines())
+            self.assertLessEqual(lines, 300, name)
+        self.assertNotIn("OrderSend(", setup)
+        self.assertNotIn("WebRequest(", setup)
+
     def test_runtime_has_no_direct_trade_api_or_extra_network_outside_gateway(self):
         """FR-PRC-016/OPS-001: runtime delegates trade sends to OrderGateway, WebRequest only in FfNews."""
-        rt = RT.read_text(encoding="utf-8") + RT_STATE.read_text(encoding="utf-8") + RT_PANEL.read_text(encoding="utf-8")
+        rt = runtime_text()
         for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
             self.assertNotIn(forbidden, rt)
 
