@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge EMA forming-bar window, Fibonacci chronological orientation/future endpoint, Ichimoku triangle cloud names/points, RSI one-pattern-per-side; then implement SD gates/lookback/snapshot, FVG/IFVG buffer/labels, BOS/OB fixes; recapture and fixtures. No tag.",
+  "next_action": "Merge SD live gate/lookback/snapshot fixes; update spec/plan note; run tests/compile; then FVG/IFVG, BOS/OB, RSI label offset, recapture/fixtures. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-ema-fib-ichi-rsi-parity",
+  "branch": "T-000-07-sd-live-parity",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -462,6 +462,12 @@
         "merge_commit": "b2fe006",
         "title": "test(parity): first passing fixture pairs and POC closed-bar window fix",
         "merged_at": "2026-12-17T00:40:00Z"
+      },
+      {
+        "number": 60,
+        "merge_commit": "b1647e7",
+        "title": "fix(runtime): EMA/FIB/Ichimoku alignment and single RSI pattern",
+        "merged_at": "2026-12-17T01:05:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",

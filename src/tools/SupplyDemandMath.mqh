@@ -13,7 +13,7 @@ bool SdStrongMother(const double body, const double range, const double atr14, c
       return false;
    if(body < 0.7 * atr14)
       return false;
-   if(range < 1.0 * atr14)
+   if(range < 0.9 * atr14)
       return false;
    if(body < 1.3 * avgBody20)
       return false;
@@ -28,19 +28,31 @@ bool SdGradeA(const double oppHigh, const double oppLow, const double top, const
    return oppHigh <= top && oppLow >= bottom;
 }
 
+// Live capture evidence: opposite range must fit within the mother range.
+bool SdOppositeRangeOk(const double oppRange, const double motherRange)
+{
+   return oppRange <= motherRange;
+}
+
+// Grade B: opposite body inside bounds, body>=0.08 mother range (live boundary 0.062 vs 0.0807),
+// and out<=0.25 mother range; empirical R-30 gates.
 bool SdGradeB(const double oppOpen, const double oppClose, const double oppHigh, const double oppLow,
               const double top, const double bottom, const double atr14)
 {
    double range = top - bottom;
    if(range <= 0.0)
       return false;
-   double oppBody = MathAbs(oppClose - oppOpen);
+   double bodyLo = MathMin(oppOpen, oppClose);
+   double bodyHi = MathMax(oppOpen, oppClose);
+   if(bodyLo < bottom || bodyHi > top)
+      return false;
+   double body = MathAbs(oppClose - oppOpen);
+   if(body < 0.08 * range)
+      return false;
    double out = MathMax(0.0, MathMax(oppHigh - top, bottom - oppLow));
    if(out > 0.25 * range)
       return false;
-   if(atr14 > 0.0 && (oppBody / MathMax(atr14, 1e-9)) < 0.0)
-      return false;
-   return true;
+   return atr14 > 0.0;
 }
 
 bool SdConfirmationStrong(const double confBody, const double atr14)

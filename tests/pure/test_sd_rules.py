@@ -12,7 +12,7 @@ class SdRulesTest(unittest.TestCase):
     def test_strong_mother_grades_and_confirmation(self):
         """FR-047: mother body/range>=.5, body>=.7ATR, range>=1ATR, body>=1.3avg, vol>=.8avg; grade A/B; conf .45ATR."""
         strong = lambda body, rng, atr, ab, vol, av: (rng > 0 and atr > 0 and ab > 0 and av > 0 and
-            body / rng >= 0.5 and body >= 0.7 * atr and rng >= atr and body >= 1.3 * ab and vol >= 0.8 * av)
+            body / rng >= 0.5 and body >= 0.9 * atr and rng >= 0.9 * atr and body >= 1.3 * ab and vol >= 0.8 * av)
         self.assertTrue(strong(10, 12, 8, 5, 80, 100))
         self.assertFalse(strong(5, 12, 8, 5, 80, 100))     # body/range < .5
         self.assertFalse(strong(10, 12, 8, 5, 70, 100))    # volume < .8
@@ -22,9 +22,10 @@ class SdRulesTest(unittest.TestCase):
         self.assertFalse(2.0 >= 0.45 * 5.0)
         src = SDM.read_text(encoding="utf-8")
         for token in ("SdStrongMother", "body / range < 0.5", "body < 0.7 * atr14",
-                      "range < 1.0 * atr14", "body < 1.3 * avgBody20", "tickVolume < 0.8 * avgVol20",
-                      "SdGradeA", "oppHigh <= top && oppLow >= bottom", "SdGradeB",
-                      "out > 0.25 * range", "SdConfirmationStrong", "0.45 * atr14"):
+                      "range < 0.9 * atr14", "body < 1.3 * avgBody20", "tickVolume < 0.8 * avgVol20",
+                      "SdOppositeRangeOk", "oppRange <= motherRange", "SdGradeA",
+                      "oppHigh <= top && oppLow >= bottom", "SdGradeB", "bodyLo < bottom || bodyHi > top",
+                      "body < 0.08 * range", "out > 0.25 * range", "SdConfirmationStrong", "0.45 * atr14"):
             self.assertIn(token, src)
 
     def test_eight_slots_labels_tooltips_and_r30_evidence(self):

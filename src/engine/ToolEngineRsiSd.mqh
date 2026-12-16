@@ -168,18 +168,19 @@ void RtToolDrawSupplyDemand(const long chartId)
    ENUM_TIMEFRAMES tfs[8];
    tfs[0] = PERIOD_M1; tfs[1] = PERIOD_M5; tfs[2] = PERIOD_M15; tfs[3] = PERIOD_M30;
    tfs[4] = PERIOD_H1; tfs[5] = PERIOD_H4; tfs[6] = PERIOD_D1; tfs[7] = PERIOD_W1;
+   datetime t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 40 * 60;
    int id = 0;
    for(int slot = 0; slot < SdSlotCount(); slot++)
    {
       ToolBar bars[];
-      if(!RtLoadBars(_Symbol, tfs[slot], 2400, bars))
+      if(!RtLoadBars(_Symbol, tfs[slot], 3000, bars))
          continue;
       int n = ArraySize(bars);
       if(n < 60)
          continue;
       int lastClosed = n - 2;
       int drawn = 0;
-      int start = MathMax(0, lastClosed - 2400);
+      int start = MathMax(0, lastClosed - 2450);
       for(int i = start; i <= lastClosed - 2 && drawn < 100; i++)
       {
          bool demand = bars[i].close > bars[i].open && bars[i + 1].close < bars[i + 1].open &&
@@ -194,6 +195,8 @@ void RtToolDrawSupplyDemand(const long chartId)
          double avgBody = 0.0, avgVol = 0.0;
          RtSdAverages(bars, i, avgBody, avgVol);
          if(!SdStrongMother(body, range, atr, avgBody, (double)bars[i].tick_volume, avgVol))
+            continue;
+         if(!SdOppositeRangeOk(bars[i + 1].high - bars[i + 1].low, range))
             continue;
          double confBody = MathAbs(bars[i + 2].close - bars[i + 2].open);
          if(!SdConfirmationStrong(confBody, atr))
@@ -265,7 +268,6 @@ void RtToolDrawSupplyDemand(const long chartId)
             }
          }
          datetime t1 = bars[i].time;
-         datetime t2 = bars[ArraySize(bars) - 1].time + 40 * 60;
          string slotTf = SdSlotTf(slot);
          string tip = SdTooltip(slotTf, demand, grade, touches);
          string rectName = SdRectName(id);

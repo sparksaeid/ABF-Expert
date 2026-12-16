@@ -36,3 +36,5 @@ Per zone: `ABFZ_O_<i>` (mother-candle zone rectangle), `ABFZ_R_<i>` (rectangle),
 - Active condition no later close beyond mother bounds; touch episodes contiguous overlapping bars j>=i+3 before snapshot bar; time2=snapshot+40min.
 - Label pattern `M1  DEMAND  B  x14` etc., tooltip text and 8 TF slots exact per R-30.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
+
+- **Live 2026-12-16 boundary refinement:** snapshot compare (`CAP-20261216-001/003`) rejected candidates at opposite-range > mother-range, body outside bounds, or opposite body <0.08 mother range, and included a mother at range/ATR 0.921; runtime uses lookback 2450 bars, range>=0.9*ATR14, opposite-range<=mother-range, grade-B body-inside + body>=0.08*range, shared M1 snapshot time2. These constants are empirical fits over live samples (bounded residual).
