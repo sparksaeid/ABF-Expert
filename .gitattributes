@@ -1,3 +1,5 @@
-# Keep the archived SRS bytes stable across Windows/Linux checkouts (LF in repo and working tree).
+# Keep the archived SRS and constitution bytes stable across Windows/Linux checkouts (LF in repo and working tree).
 docs/product/SRS.md -text
 docs/source/SRS.md -text
+docs/constitution.md -text
+.specify/memory/constitution.md -text

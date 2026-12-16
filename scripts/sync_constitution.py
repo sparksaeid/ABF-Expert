@@ -12,8 +12,12 @@ HEADER = (
 )
 
 
+def norm(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def expected(root: Path) -> bytes:
-    text = (root / CANONICAL).read_text(encoding="utf-8")
+    text = norm((root / CANONICAL).read_text(encoding="utf-8"))
     return (HEADER + text).encode("utf-8")
 
 
@@ -38,7 +42,7 @@ def main() -> int:
     if not mirror.exists():
         print(f"FAIL: mirror missing: {MIRROR} (run --write)", file=sys.stderr)
         return 1
-    if mirror.read_bytes() != want:
+    if norm(mirror.read_text(encoding="utf-8")).encode("utf-8") != want:
         print("FAIL: constitution mirror is stale (run scripts/sync_constitution.py --write)", file=sys.stderr)
         return 1
     print("constitution mirror OK")
