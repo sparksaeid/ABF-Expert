@@ -172,21 +172,42 @@ void PanelBuildVisible(PanelObject &base[], PanelState &state, PanelObject &out[
    }
 }
 
+void PanelDeletePanelObjects(const long chartId)
+{
+   PanelDeletePrefix(chartId, "PPUI_");
+   PanelDeleteObject(chartId, "ABF_OBJ_BTN");
+   PanelDeleteObject(chartId, "ABF_SHIFTMARK");
+   PanelDeleteObject(chartId, "ABF_TELEGRAM_TAG");
+   PanelDeleteObject(chartId, "ABF_TOGGLE_BTN");
+}
+
+bool PanelIsBackgroundObject(const string name)
+{
+   return name == "PPUI_BG" || name == "PPUI_HEAD" || name == "DDH_BOX" ||
+          name == "PPUI_SEP0" || name == "PPUI_SEP1";
+}
+
 bool PanelRender(const long chartId, PanelObject &base[], PanelState &state)
 {
    bool ok = true;
-   for(int i = 0; i < ArraySize(base); i++)
+   for(int pass = 0; pass < 2; pass++)
    {
-      PanelObject obj;
-      if(!PanelComputeObject(base[i], state, obj))
+      for(int i = 0; i < ArraySize(base); i++)
       {
-         PanelDeleteObject(chartId, base[i].name);
-         continue;
+         bool isBg = PanelIsBackgroundObject(base[i].name);
+         if((pass == 0) != isBg)
+            continue;
+         PanelObject obj;
+         if(!PanelComputeObject(base[i], state, obj))
+         {
+            PanelDeleteObject(chartId, base[i].name);
+            continue;
+         }
+         if(PanelIsDdh(base[i].name) && ObjectFind(chartId, base[i].name) >= 0)
+            continue; // DDH overlay untouched by panel state changes
+         if(!PanelApplyObject(chartId, obj))
+            ok = false;
       }
-      if(PanelIsDdh(base[i].name) && ObjectFind(chartId, base[i].name) >= 0)
-         continue; // DDH overlay untouched by panel state changes
-      if(!PanelApplyObject(chartId, obj))
-         ok = false;
    }
    return ok;
 }
