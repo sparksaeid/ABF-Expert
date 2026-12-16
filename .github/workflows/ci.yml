@@ -26,6 +26,14 @@ jobs:
         run: python scripts/check_traceability.py --check
       - name: State and release consistency
         run: python scripts/check_state.py
+      - name: MetaEditor compile gate (when METAEDITOR is configured)
+        shell: pwsh
+        run: |
+          if ($env:METAEDITOR) {
+            ./scripts/compile_mql5.ps1 -Source src/ABFExpert.mq5
+          } else {
+            Write-Host "MetaEditor compile gate skipped: METAEDITOR not configured; required local/Windows release gate (OPS-001)."
+          }
       - name: Source policy guard
         run: python scripts/check_source_policy.py
       - name: Pure-logic tests

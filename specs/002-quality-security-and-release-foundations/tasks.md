@@ -73,7 +73,7 @@
 - **Parallel**: no
 
 ### T-002-08 - Add MetaEditor compile gate script
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create compile helper that invokes MetaEditor CLI with project include paths and fails on any error or warning; document runner requirement.
 - **Files**: `scripts/compile_mql5.ps1`, `.github/workflows/ci.yml`, `docs/verification/phase0.md`
 - **Acceptance**: Compile output check treats any error/warning count >0 as failure; limitation recorded if GitHub-hosted runner lacks MetaEditor.

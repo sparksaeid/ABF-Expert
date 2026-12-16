@@ -88,6 +88,16 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_metaeditor_compile_gate_script_recorded(self):
+        """OPS-001: compile gate script requires 0 errors / 0 warnings and documents runner limits."""
+        script = (ROOT / "scripts" / "compile_mql5.ps1").read_text(encoding="utf-8")
+        for needle in ("METAEDITOR", "metaeditor64.exe", "Result:", "errors", "warnings", "exit 1"):
+            self.assertIn(needle, script)
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("compile_mql5.ps1", ci)
+        phase1 = (ROOT / "docs" / "verification" / "phase1.md").read_text(encoding="utf-8")
+        self.assertIn("0 errors, 0 warnings", phase1)
+
     def test_redaction_tree_and_history_gate_evidence(self):
         """SEC-001, SEC-003: tree scan is clean and history deviation is recorded/detected."""
         tree = run_script("check_redaction.py", "--tree")
