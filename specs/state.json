@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Start T-003-02 panel frame/header/control rendering with exact tooltips on branch T-003-02-panel-render.",
+  "next_action": "Merge T-003 PR; then start feature 004 T-004-01 pure sizing formulas/UI on branch T-004-01-sizing.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",

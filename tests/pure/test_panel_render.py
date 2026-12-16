@@ -1,0 +1,43 @@
+"""Panel frame/controls rendering contract (FR-001).
+
+Contract test for MQL5 chart object type mapping/property assignment and baseline render
+entry points; MQL5 compiles separately via MetaEditor. Runtime fixture capture remains
+the primary parity gate (FR-TST-001) and is tracked as a limitation until MT5 run.
+"""
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTROLS = ROOT / "src" / "panel" / "PanelControls.mqh"
+FRAME = ROOT / "src" / "panel" / "PanelFrame.mqh"
+LAYOUT = ROOT / "src" / "panel" / "PanelLayout.mqh"
+
+
+class PanelRenderContractTest(unittest.TestCase):
+    def test_object_type_mapping_and_properties(self):
+        """FR-001: R-36 type codes map to MQL5 objects and all fixture properties are applied."""
+        src = CONTROLS.read_text(encoding="utf-8")
+        for line in ("case 102: return OBJ_LABEL;", "case 103: return OBJ_BUTTON;",
+                     "case 107: return OBJ_EDIT;", "case 110: return OBJ_RECTANGLE_LABEL;"):
+            self.assertIn(line, src)
+        for prop in ("OBJPROP_XDISTANCE", "OBJPROP_YDISTANCE", "OBJPROP_XSIZE", "OBJPROP_YSIZE",
+                     "OBJPROP_ANCHOR", "OBJPROP_FONT", "OBJPROP_FONTSIZE", "OBJPROP_COLOR",
+                     "OBJPROP_BGCOLOR", "OBJPROP_STYLE", "OBJPROP_WIDTH", "OBJPROP_TEXT",
+                     "OBJPROP_TOOLTIP", "OBJPROP_CORNER"):
+            self.assertIn(prop, src)
+        for fn in ("PanelObjectType", "PanelApplyObject", "PanelRenderObjects", "PanelDeleteObject"):
+            self.assertIn(fn, src)
+
+    def test_baseline_init_render_uses_r36_layout(self):
+        """FR-001: PanelInit builds R-36 layout and renders through state transform."""
+        frame = FRAME.read_text(encoding="utf-8")
+        for token in ("BuildPanelLayout(base)", "PanelLoadState", "PanelRender(chartId, base, state)",
+                      "PanelComputeObject", "PanelCollapseAll", "PanelExpandAll"):
+            self.assertIn(token, frame)
+        self.assertIn("return 139;", LAYOUT.read_text(encoding="utf-8"))
+        for path in (CONTROLS, FRAME):
+            self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
+
+
+if __name__ == "__main__":
+    unittest.main()
