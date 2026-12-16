@@ -94,6 +94,13 @@
 - MetaEditor temp-wrapper compile of all entry/input modules: `Result: 0 errors, 0 warnings`; source policy scans 13 MQL5 files clean.
 - Evidence limit: contract/compile evidence only; live MT5 fixture traces C134/C136/C138/C150/C160/R-08/R-13/R-16/R-32 and actual UI edit/dialog execution remain pending release-gate capture evidence.
 
+## Feature 005 — T-005-01…T-005-06 entry modes/gateway modules (2026-12-16)
+
+- Added `src/core/Log.mqh` (verbatim order-failure/cancel/validation templates) and `src/entry/{LineSetup,EntryModes,OrderGateway}.mqh` (pending/market price setup, toggle removal, live R:R, DIR toggle, centralized trade submission via `OrderSend` with magic/comment, failure Alert+journal, CANCEL filter by symbol + magic 990011).
+- Added 3 pure contract test files (`test_line_setup.py`, `test_retcode_templates.py`, `test_cancel_filter.py`) covering FR-012/013/014/015/016/017 and NFR-003; total pure tests now 51 pass.
+- MetaEditor temp-wrapper compile of entry/gateway modules: `Result: 0 errors, 0 warnings`; source policy scans 17 MQL5 files clean (trade APIs only inside `OrderGateway.mqh`).
+- Evidence limit: contract/compile only; runtime fixture traces C134–C145/C162/C163/C166/R-01/R-02/R-10 and broker execution/Alert behavior remain pending MT5 release-gate capture evidence. Pending order type uses SRS FR-015 wording (STOP orders).
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
