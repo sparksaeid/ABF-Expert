@@ -1,6 +1,7 @@
 # Verification — Phase 1 / Feature 001 inputs contract (T-001-01, T-001-02)
 
 - Date: 2026-12-16 · Feature: `001-reference-environment-and-inputs` · Tier: T3
+- Merges: PR #10 `2b38ede` (inputs contract), PR #11 `4c5a30e` (verification/CI); feature 002 T-002-01 PR #12 `78e4861` (layout/budget ADR)
 - Environment: Windows host; MetaEditor CLI on Windows (path not recorded); Python 3.14.5
 - Reference environment per archived SRS: MT5 build 6380, LiteFinance, server `LiteFinance-MT5-Live`, symbol `XAUUSD_l`, M1 (no private account/license/balance data in tracked files).
 

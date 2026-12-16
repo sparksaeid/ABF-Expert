@@ -1,11 +1,11 @@
 {
-  "phase": 0,
-  "current_feature": "000-process-and-toolchain",
-  "phase_status": "phase0_complete",
+  "phase": 1,
+  "current_feature": "002-quality-security-and-release-foundations",
+  "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-002-01 PR; then implement T-002-02 source policy guard (no DLL/network/foreign orders).",
+  "next_action": "Start T-002-02 no-DLL/network/own-magic source policy guard on branch T-002-02-source-policy; T-000-07/08 remain planned for independent/live gates.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-002-01-layout-budget-adr",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -29,7 +29,7 @@
       "context": "SRS FR-PRC-014 requires owner authorization for public visibility; user selected option to keep public and record authorization."
     },
     "phase0_feature_split": {
-      "decision": "refine SRS §16.2 proposed 9 feature folders into 21 small feature folders with unchanged requirement IDs",
+      "decision": "refine SRS \u00a716.2 proposed 9 feature folders into 21 small feature folders with unchanged requirement IDs",
       "adr": "docs/adr/0001-phase0-feature-split.md",
       "authorized_by": "owner",
       "date": "2026-12-16"
@@ -81,13 +81,105 @@
     "traceability": "specs/traceability.md",
     "redaction_tree": "clean (140+ files; docs/verification/phase0.md)",
     "redaction_history": "1 known owner-accepted historical license-row text finding (commit 1b1c4e5; Q-005; gitleaks 0 leaks)",
-    "commits": ["422e94e", "f96f957", "ebc1033"],
+    "commits": [
+      "422e94e",
+      "f96f957",
+      "ebc1033"
+    ],
     "pr": "https://github.com/sparksaeid/ABF-Expert/pull/1",
     "pr_state": "merged",
     "merge_commit": "2c8061d",
     "merged_at": "2026-12-16T06:25:43Z",
     "ci_run": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49731155601 (success, spec-gates, PR head ebc1033)",
     "main_ci_run": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49734757150 (success, spec-gates, merge commit 2c8061d)",
-    "ci_initial_failure": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49730692433 (failed source SHA-256 CRLF/LF mismatch; fixed by .gitattributes -text + LF normalization)"
+    "ci_initial_failure": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49730692433 (failed source SHA-256 CRLF/LF mismatch; fixed by .gitattributes -text + LF normalization)",
+    "merged_prs": [
+      {
+        "number": 1,
+        "merge_commit": "2c8061d",
+        "title": "docs(specs): convert SRS v3.13 to Spec Kit Phase 0 artifacts",
+        "merged_at": "2026-12-16T06:25:43Z"
+      },
+      {
+        "number": 2,
+        "merge_commit": "cd5b254",
+        "title": "fix(specs): normalize constitution mirror checks across EOLs",
+        "merged_at": "2026-12-16T06:29:12Z"
+      },
+      {
+        "number": 3,
+        "merge_commit": "312f54c",
+        "title": "test(process): complete T-000-01 toolchain evidence gate",
+        "merged_at": "2026-12-16T06:31:56Z"
+      },
+      {
+        "number": 4,
+        "merge_commit": "ebc46e4",
+        "title": "test(process): complete T-000-02 archive and constitution hash gate",
+        "merged_at": "2026-12-16T06:33:55Z"
+      },
+      {
+        "number": 5,
+        "merge_commit": "bc0ecaa",
+        "title": "test(process): complete T-000-03 small requirement-linked spec gate",
+        "merged_at": "2026-12-16T06:36:14Z"
+      },
+      {
+        "number": 6,
+        "merge_commit": "7e45534",
+        "title": "test(process): complete T-000-04 lifecycle and CI gate audit",
+        "merged_at": "2026-12-16T06:38:54Z"
+      },
+      {
+        "number": 7,
+        "merge_commit": "111eb05",
+        "title": "test(process): complete T-000-05 tier, Ponytail and anti-fabrication audit",
+        "merged_at": "2026-12-16T06:42:22Z"
+      },
+      {
+        "number": 8,
+        "merge_commit": "5172dae",
+        "title": "test(process): complete T-000-06 git/GitHub/status consistency audit",
+        "merged_at": "2026-12-16T06:45:30Z"
+      },
+      {
+        "number": 9,
+        "merge_commit": "a34b0e7",
+        "title": "test(process): complete T-000-09 Phase 0 process audit record",
+        "merged_at": "2026-12-16T06:47:00Z"
+      },
+      {
+        "number": 10,
+        "merge_commit": "2b38ede",
+        "title": "feat(inputs): declare 88 inputs in exact SRS Appendix A order",
+        "merged_at": "2026-12-16T06:50:12Z"
+      },
+      {
+        "number": 11,
+        "merge_commit": "4c5a30e",
+        "title": "test(inputs): complete T-001-02 environment and input verification",
+        "merged_at": "2026-12-16T06:51:59Z"
+      },
+      {
+        "number": 12,
+        "merge_commit": "78e4861",
+        "title": "docs(adr): complete T-002-01 layout and budget assumption ADR",
+        "merged_at": "2026-12-16T06:54:00Z"
+      }
+    ],
+    "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
+    "feature_001": {
+      "status": "done",
+      "verification": "docs/verification/phase1.md",
+      "pure_tests": 3,
+      "metaeditor_compile": "0 errors, 0 warnings (temporary wrapper including src/core/Inputs.mqh)"
+    },
+    "feature_002": {
+      "status": "in_progress",
+      "done_tasks": [
+        "T-002-01"
+      ],
+      "adr": "docs/adr/0002-module-layout.md"
+    }
   }
 }
