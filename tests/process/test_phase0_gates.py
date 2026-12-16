@@ -1,0 +1,80 @@
+"""Process gates for Phase 0 toolchain evidence and repository invariants.
+
+Covers FR-PRC-004, FR-PRC-005, FR-PRC-006, FR-PRC-007:
+graph-first toolchain evidence/STOP rule, MQL5 parser limitation, REA EX5 limitation,
+plus mechanical phase-0 gates (source hash, constitution mirror, traceability, state,
+redaction tree and small Spec Kit files).
+"""
+import hashlib
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def run_script(name, *args):
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / name), *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+
+
+class Phase0ProcessGatesTest(unittest.TestCase):
+    def test_source_and_state_are_consistent(self):
+        """FR-PRC-004: state records the archived source SHA-256 and project baseline."""
+        state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
+        src = state["source"]
+        digest = hashlib.sha256((ROOT / src["path"]).read_bytes()).hexdigest()
+        self.assertEqual(digest, src["sha256"])
+        self.assertEqual(state["repository"]["url"], "https://github.com/sparksaeid/ABF-Expert")
+        self.assertEqual(state["release_status"], "unreleased")
+
+    def test_toolchain_evidence_records_graph_and_rea_limits(self):
+        """FR-PRC-005/006/007: evidence records project/freshness/coverage and STOP/REA limits."""
+        text = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
+        for needle in (
+            "abf-expert",
+            "indexed_at",
+            "generation_matches",
+            "check_index_coverage",
+            "excluded",
+            "MQL5 parser",
+            "STOP rule",
+            "REA was not invoked",
+            "unsupported",
+        ):
+            self.assertIn(needle, text)
+
+    def test_constitution_traceability_state_and_redaction_gates(self):
+        """Mechanical Phase 0 gates required by FR-PRC-004/005/006/007 evidence workflow."""
+        for name, args in (
+            ("sync_constitution.py", ("--check",)),
+            ("check_traceability.py", ("--check",)),
+            ("check_state.py", ()),
+            ("check_redaction.py", ("--tree",)),
+        ):
+            proc = run_script(name, *args)
+            self.assertEqual(proc.returncode, 0, f"{name} failed: {proc.stderr or proc.stdout}")
+
+    def test_spec_kit_feature_files_are_small(self):
+        """Small feature files invariant paired with the graph/REA toolchain gates."""
+        specs = ROOT / "specs"
+        feature_dirs = sorted(p for p in specs.iterdir() if p.is_dir())
+        self.assertEqual(len(feature_dirs), 21)
+        for folder in feature_dirs:
+            for leaf in ("spec.md", "plan.md", "tasks.md"):
+                path = folder / leaf
+                self.assertTrue(path.exists(), f"missing {path}")
+                lines = path.read_text(encoding="utf-8").splitlines()
+                self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
+
+
+if __name__ == "__main__":
+    unittest.main()

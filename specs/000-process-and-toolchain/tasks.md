@@ -1,9 +1,9 @@
 # Tasks 000 — Process and owner toolchain
 
-**Spec:** `specs/000-process-and-toolchain/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/000-process-and-toolchain/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
 
 ### T-000-01 - Confirm toolchain and record graph/REA limitations
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Confirm Codebase Memory project/freshness/coverage and record REA `.ex5` support limitation before structural edits.
 - **Files**: `specs/state.json`, `docs/verification/phase0.md`
 - **Acceptance**: Evidence records project `abf-expert`, index ready/generation, coverage exclusions and REA limitation; STOP rule is stated.

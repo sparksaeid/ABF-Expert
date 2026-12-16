@@ -16,6 +16,13 @@ Commands used via Codebase Memory MCP before structural work:
 - `check_index_coverage` on `docs/product/SRS.md`, `docs/verification/runtime-evidence-2026-12-14.md`, `tools/capture/AbfCaptureEA.mq5`, `tools/capture/CaptureDump.mqh`, `tools/capture/AbfCaptureScript.mq5`: all 5 paths reported `excluded` (ancestor `docs`/`tools` excluded subtrees, `read_source_and_reindex`), generation matches.
 - Limitation recorded: docs/tools are excluded from the index and the MQL5 parser does not expose `.mq5/.mqh` structure (FR-PRC-006). Source/doc reads were used only for these flagged exclusions and literals. Toolchain availability was verified, so the FR-PRC-005 STOP rule did not trigger.
 
+## Toolchain re-check on resume (T-000-01, 2026-12-16)
+
+- `list_projects`: `abf-expert` root `D:/SF/Projects/ABF Expert`, branch `main` present (6 projects total).
+- `index_status(project="abf-expert")`: `status: ready`, `indexed_at: 2026-12-14T14:41:18Z`, generation matches, 2 nodes / 1 edge, `parse_partial=0`, `parse_unusable=0`, `skipped=0`, `not_indexed.dirs_count=4`.
+- `check_index_coverage` on future product paths `src/core/Inputs.mqh`, `src/core/Types.mqh`: `no_recorded_issue`, freshness `missing` (files do not exist yet), read_source_and_reindex advised; on `docs/source/SRS.md`, `docs/verification/phase0.md`: `excluded` (`docs` ancestor excluded, not_tracked). Index remains generation-matching; STOP rule not triggered, MQL5 parser limitation persists.
+- REA record unchanged: not invoked for repository-document work; reference `.ex5` unsupported, no recovered source claimed.
+
 ## REA record (FR-PRC-007)
 
 REA was not invoked for this repository-document conversion (per REA skill: ordinary analysis of a complete source repository does not run REA diagnostics). SRS records the reference `.ex5` as **unsupported** by REA; no recovered/decompiled source is claimed. Runtime observation remains the evidence fallback.
