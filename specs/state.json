@@ -1,11 +1,11 @@
 {
-  "phase": 3,
-  "current_feature": "020-diagnostics-hotkeys-persistence-sound",
+  "phase": 5,
+  "current_feature": "release-1.0.0",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-020 PR; then integrate all modules into src/ABFExpert.mq5 and run release-candidate qualification (MT5/reference now available) toward 1.0.0 on branch T-000-07-integration-release.",
+  "next_action": "Integrate src/ABFExpert.mq5 compile gate and evaluate 1.0.0 release qualification; release claim blocked until runtime fixture parity/contact sheet/independent verification/live smoke and owner decisions are evidenced.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-020-01-diagnostics",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -273,6 +273,30 @@
         "merge_commit": "d56e94b",
         "title": "feat(tools): complete feature 011 FVG and IFVG modules",
         "merged_at": "2026-12-16T10:24:00Z"
+      },
+      {
+        "number": 31,
+        "merge_commit": "d42a7e5",
+        "title": "feat(tools): complete price-action features 012-015 modules",
+        "merged_at": "2026-12-16T10:42:00Z"
+      },
+      {
+        "number": 32,
+        "merge_commit": "321de4e",
+        "title": "feat(tools): complete overlays features 016-017 contracts",
+        "merged_at": "2026-12-16T10:50:00Z"
+      },
+      {
+        "number": 33,
+        "merge_commit": "bb610f9",
+        "title": "feat(themes): complete features 018-019 themes/news/screenshot/objects",
+        "merged_at": "2026-12-16T10:58:00Z"
+      },
+      {
+        "number": 34,
+        "merge_commit": "083e267",
+        "title": "feat(diag): complete feature 020 diagnostics/hotkeys/persistence/sound",
+        "merged_at": "2026-12-16T11:06:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -359,10 +383,10 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 107,
+    "pure_tests": 137,
     "process_tests": 15,
-    "source_policy": "pass (45 MQL5 files)",
-    "compile": "0 errors, 0 warnings via temp wrappers for all modules",
+    "source_policy": "pass (64 MQL5 files)",
+    "compile": "0 errors, 0 warnings via temp wrappers per module group; integrated EA compile pending",
     "ci_run_pr25": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49754272413 (success, spec-gates, PR head 369a397)",
     "merge_commit_pr25": "418df9a",
     "feature_007": {
@@ -432,6 +456,95 @@
     },
     "open_evidence_discrepancy": "Q-006 R-25 TSV 49/50 anchors + C003 race, 50 labels vs SRS wording; recorded in docs/open-questions.md",
     "ci_run_pr30": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49773484220 (success, spec-gates)",
-    "merge_commit_pr30": "d56e94b"
+    "merge_commit_pr30": "d56e94b",
+    "feature_012": {
+      "status": "done",
+      "done_tasks": [
+        "T-012-01",
+        "T-012-02"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_013": {
+      "status": "done",
+      "done_tasks": [
+        "T-013-01",
+        "T-013-02",
+        "T-013-03"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_014": {
+      "status": "done",
+      "done_tasks": [
+        "T-014-01",
+        "T-014-02"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_015": {
+      "status": "done",
+      "done_tasks": [
+        "T-015-01",
+        "T-015-02",
+        "T-015-03"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_016": {
+      "status": "done",
+      "done_tasks": [
+        "T-016-01",
+        "T-016-02"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_017": {
+      "status": "done",
+      "done_tasks": [
+        "T-017-01",
+        "T-017-02",
+        "T-017-03"
+      ],
+      "verification": "docs/verification/phase3.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_018": {
+      "status": "done",
+      "done_tasks": [
+        "T-018-01",
+        "T-018-02",
+        "T-018-03",
+        "T-018-04"
+      ],
+      "verification": "docs/verification/phase4.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_019": {
+      "status": "done",
+      "done_tasks": [
+        "T-019-01",
+        "T-019-02"
+      ],
+      "verification": "docs/verification/phase4.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "feature_020": {
+      "status": "done",
+      "done_tasks": [
+        "T-020-01",
+        "T-020-02",
+        "T-020-03",
+        "T-020-04",
+        "T-020-05"
+      ],
+      "verification": "docs/verification/phase4.md",
+      "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    }
   }
 }
