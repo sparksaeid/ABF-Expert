@@ -75,6 +75,7 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
 #include "ToolEnginePrice.mqh"
 #include "ToolEngineRsiSd.mqh"
 #include "ToolEngineTfc.mqh"
+#include "ToolEngineFvg.mqh"
 void RtToolDrawPoc(const long chartId)
 {
    ToolBar bars[];
@@ -147,53 +148,12 @@ void RtToolDrawFib(const long chartId)
    ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
    string zoneName = ToolFibZoneName(0);
-   RtDrawRectObj(chartId, zoneName, tLeg2, ToolFibGoldenZoneUpper(high, low),
-                 tFuture, ToolFibGoldenZoneLower(high, low),
+   RtDrawRectObj(chartId, zoneName, tLeg2, ToolFibLevelPrice(low, high, 4),
+                 tFuture, ToolFibLevelPrice(low, high, 5),
                  g_rtDarkTheme ? 5490688 : 16309969, false);
    ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
    ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "\n");
-}
-
-void RtToolDrawFvg(const long chartId)
-{
-   ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
-      return;
-   int id = 0;
-   for(int i = 2; i < ArraySize(bars) - 1 && id < 200; i++)
-   {
-      FvgZone zone;
-      if(!FvgDetectAt(bars, i, ArraySize(bars) - 1, zone))
-         continue;
-      double fill = FvgFillRatio(bars, i, zone);
-      if(FvgStateFromFill(fill) == ABF_FVG_REMOVED)
-         continue;
-      RtDrawRectObj(chartId, FvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
-                    zone.isBull ? 49151 : 255, false);
-      RtDrawTextObj(chartId, FvgLabelName(id), zone.time1, zone.top, "FVG", 12828350);
-      id++;
-   }
-}
-
-void RtToolDrawIfvg(const long chartId)
-{
-   ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
-      return;
-   int id = 0;
-   for(int i = 2; i < ArraySize(bars) - 1 && id < 100; i++)
-   {
-      IfvgZone zone;
-      if(!IfvgDetect(bars, i, ArraySize(bars) - 1, zone))
-         continue;
-      RtDrawRectObj(chartId, IfvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
-                    zone.isBull ? 49151 : 255, false);
-      RtDrawTextObj(chartId, IfvgLabelName(id), zone.time1, zone.top,
-                    IfvgLabelText(zone.isBull, zone.retests), 12828350);
-      RtDrawTrendLine(chartId, IfvgMidName(id), zone.time1, zone.mid, zone.time2, zone.mid, 12828350);
-      id++;
-   }
 }
 
 void RtToolDeletePrefixObjects(const long chartId, const string prefix)

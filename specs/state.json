@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge TFC parity renderer; recapture/diff verify POC/Fib/TFC/Trendlines/EMA/Sessions/Timer/ICHI/OB/RSI; fix FVG/IFVG/BOS/ZONES; fixtures/diff, contact sheet, independent verification, live smoke. No tag.",
+  "next_action": "Merge FVG/IFVG parity renderer; verify via capture diff; then fix IFVG display-filter residual and FVG DASH/filter, BOS/ZONES selection; fixtures/diff, contact sheet, independent verification, live smoke. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-fvg-ifvg-parity",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -502,7 +502,7 @@
     },
     "pure_tests": 146,
     "process_tests": 15,
-    "source_policy": "pass (79 MQL5 files)",
+    "source_policy": "pass (80 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
       "file": "src/ABFExpert.mq5",
