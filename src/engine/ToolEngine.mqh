@@ -222,6 +222,8 @@ void RtToolEngineRefreshAll(const long chartId)
    for(int i = 0; i < count; i++)
       if(g_toolEnabled[i] && g_toolIds[i] != "news" && g_toolIds[i] != "candletimer")
          RtToolEngineSync(chartId, g_toolIds[i], true);
+   if(g_rtBosOn || g_rtChochOn)
+      RtToolDrawStructure(chartId);
 }
 
 #endif // ABF_TOOL_ENGINE_MQH

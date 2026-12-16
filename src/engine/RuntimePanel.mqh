@@ -18,8 +18,6 @@ void RtHandleToolButton(const string name)
            name == "PPUI_BTN_TFC2" || name == "PPUI_BTN_TFC3") toolId = "tfc";
    else if(name == "PPUI_BTN_FVG") toolId = "fvg";
    else if(name == "PPUI_BTN_IFVG") toolId = "ifvg";
-   else if(name == "PPUI_BTN_BOS") toolId = "structure";
-   else if(name == "PPUI_BTN_CHOCH") toolId = "structure";
    else if(name == "PPUI_BTN_OB") toolId = "orderblock";
    else if(name == "PPUI_BTN_ZONES") toolId = "supplydemand";
    else if(name == "PPUI_BTN_RSIDIV") toolId = "rsidiv";
@@ -58,6 +56,14 @@ void RtHandlePanelClick(const string name)
    }
    if(name == "PPUI_SECX_OPEN") { PanelExpandAll(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
    if(name == "PPUI_SECX_CLOSE") { PanelCollapseAll(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
+   if(name == "PPUI_BTN_BOS" || name == "PPUI_BTN_CHOCH")
+   {
+      bool isBos = name == "PPUI_BTN_BOS";
+      if(isBos) g_rtBosOn = !g_rtBosOn; else g_rtChochOn = !g_rtChochOn;
+      PanelSetButtonActiveColor(ChartID(), name, isBos ? g_rtBosOn : g_rtChochOn);
+      RtToolDrawStructure(ChartID());
+      return;
+   }
    if(name == "PPUI_BTN_SCALP")
    {
       g_rtScalpOn = !g_rtScalpOn;
