@@ -1,6 +1,6 @@
 # Spec 015 — RSI 3-push divergence tool
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §9.3 (FR-048), Appendix B.2; R-22/C085/C086/C106/C107/C025/C022/C003
 - **Requirements (1):** FR-048
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

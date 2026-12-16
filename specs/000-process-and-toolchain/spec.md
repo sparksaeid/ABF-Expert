@@ -1,6 +1,6 @@
 # Spec 000 — Process and owner toolchain
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §1.4, §15.1–§15.6, §16.2
 - **Requirements (20):** FR-PRC-001, FR-PRC-002, FR-PRC-003, FR-PRC-004, FR-PRC-005, FR-PRC-006, FR-PRC-007, FR-PRC-008, FR-PRC-009, FR-PRC-010, FR-PRC-011, FR-PRC-012, FR-PRC-013, FR-PRC-014, FR-PRC-015, FR-PRC-016, FR-PRC-017, FR-PRC-018, FR-PRC-019, FR-PRC-020
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

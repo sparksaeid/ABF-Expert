@@ -1,6 +1,6 @@
 # Spec 002 — Quality, security and release foundations
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §3.3, §12, §14, §16.3
 - **Requirements (14):** NFR-001, NFR-002, NFR-003, NFR-004, SEC-001, SEC-002, SEC-003, SEC-004, OPS-001, OPS-002, FR-TST-001, FR-TST-002, FR-TST-003, FR-TST-004
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

@@ -1,6 +1,6 @@
 # Spec 017 — Sessions bands/countdown and Ichimoku overlays
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §9.4 (FR-051, FR-052), Appendix B.2; R-21/R-23/R-24/C102–C105/C119–C122/C032–C044
 - **Requirements (2):** FR-051, FR-052
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

@@ -1,6 +1,6 @@
 # Spec 008 — Drawdown overlay and risk protection controls
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §8, Appendix B, Appendix B.2; R-01/R-05/R-07/R-32/C001/C100/C108/C174–C183/C230
 - **Requirements (6):** FR-029, FR-030, FR-031, FR-032, FR-033, FR-034
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

@@ -1,6 +1,6 @@
 # Spec 009 — Chart tools common rules: buttons, draw/cleanup, naming and toggling
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §9.1, Appendix B, Appendix B.2; R-15/C001–C003/C014/C025/C130
 - **Requirements (4):** FR-035, FR-036, FR-037, FR-038
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

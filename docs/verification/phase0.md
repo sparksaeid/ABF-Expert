@@ -23,7 +23,7 @@ REA was not invoked for this repository-document conversion (per REA skill: ordi
 | Command / check | Result |
 |---|---|
 | `specify init --here --force --non-interactive --integration generic --integration-options="--commands-dir .specify/agent-commands/"` | pass — `.specify/` scaffold created (templates, scripts, memory, agent-commands, workflows) |
-| `Copy-Item docs/product/SRS.md docs/source/SRS.md` + SHA-256 | pass — both hash `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d` |
+| `Copy-Item docs/product/SRS.md docs/source/SRS.md` + SHA-256 | pass — both hash `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c` |
 | `python scripts/sync_constitution.py --write` / `--check` | pass — `.specify/memory/constitution.md` generated mirror matches `docs/constitution.md` |
 | `python scripts/check_traceability.py --write` | pass — wrote `specs/traceability.md`; 97/97 requirement IDs defined and mapped to tasks |
 | `python scripts/check_traceability.py --check` | pass — traceability OK |

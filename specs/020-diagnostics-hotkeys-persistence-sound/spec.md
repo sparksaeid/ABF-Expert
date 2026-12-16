@@ -1,6 +1,6 @@
 # Spec 020 — Diagnostics: hotkeys, state persistence, journal templates and sound
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §11, Appendix A/C, Appendix B.2; R-01/R-02/R-04/R-05/R-10/R-14/R-31/R-33/D-04
 - **Requirements (4):** FR-057, FR-058, FR-059, FR-060
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

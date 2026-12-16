@@ -1,6 +1,6 @@
 # Spec 003 — Panel frame, sections, zoom, visibility, drag, persistence and free scroll
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §5, Appendix B, Appendix B.2; D-03/D-13/R-36/R-17/R-31/R-32/R-05
 - **Requirements (7):** FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-061
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned

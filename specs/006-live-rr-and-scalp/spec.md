@@ -1,6 +1,6 @@
 # Spec 006 — Live R:R label, lock, quick-RR buttons and scalp drag
 
-- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `a90ca609c2af6baf401bc50bab66dae367b298b9d9a5f0e0d1b1df6acac7377d`; archived verbatim from `docs/product/SRS.md`)
+- **Source:** `docs/source/SRS.md` (SRS v3.13, SHA-256 `35c28ac57f75eea98d02e2cad7187ac371a39bda4f15df0cd4d14277020ab78c`; archived verbatim from `docs/product/SRS.md`)
 - **SRS sections:** §6.3, Appendix B, Appendix B.2; R-02/R-03/R-11/R-32/C112/C113/C162/C163/C186/C189
 - **Requirements (4):** FR-018, FR-019, FR-020, FR-021
 - **Tier:** T3 (FR-PRC-001) · **Status:** planned
