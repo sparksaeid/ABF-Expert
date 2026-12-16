@@ -29,5 +29,5 @@
 - Added `OrderBlock.mqh`/`OrderBlockScore.mqh` (FM_OB_MT5 ZONE/MID/TEXT, MID=(top+bottom)/2, FRESH/TOUCHED xN/BROKEN, member invariants fractal/gap>=11/anchor->break<=24, combined union/earliest/additive touches, bounded score/grade/selection residual).
 - Added `SupplyDemandMath.mqh`/`SupplyDemand.mqh` (strong-mother gates, grade A/B bounds/out tolerance, confirmation .45 ATR, 8 TF slots, ABFZ_O/R/T names, exact label/tooltip patterns).
 - Added `RsiMath.mqh`/`RsiDivergence.mqh` (Wilder RSI14, strict ±5 pivots, bear/bull triplets, 3 base + optional 5 window objects, exact names/text/colors, bounded recency window).
-- Added 5 pure test files (`test_structure_rules/ob_rules/sd_rules/rsi_math` plus existing names); total pure tests now 115 pass; compile wrapper 0/0; source policy 51 MQL5 files clean.
+- Added 5 pure test files (`test_structure_rules/ob_rules/sd_rules/rsi_math` plus existing names); total pure tests now 115 pass; compile wrapper 0/0; source policy 53 MQL5 files clean.
 - Evidence limit: contract/compile only + bounded residual register; runtime fixture parity R-20/R-22/R-29/R-30/R-35 and captures C079–C088/C106/C107 remain pending owner-present MT5 evidence.
