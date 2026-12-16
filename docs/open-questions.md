@@ -26,6 +26,12 @@ These are **not** active OPEN blockers; they are known limitations copied into t
 | Hotkey modifier | FR-057 | Tested `InpHotkeyMod` values 0,1,2,3,4,5,6,7,8,16,17,31 proven; values outside tested set unclaimed (R-31) |
 | Panel layout | FR-001 | R-36 139-object post-license layout is an owner-layout ADR derived fixture, explicitly not reference-observed post-removal; visual contact-sheet release gate remains (R-36) |
 
+## Evidence discrepancies found during implementation
+
+| ID | Finding | Handling | Status |
+|---|---|---|---|
+| Q-006 | FR-039 text says R-25 50/50 anchor pairs and 48/48 labels; actual `R-25-trendlines-fit.tsv` has 49/50 exact anchors (LIVE-C003 race explained) and 50/50 non-empty `expected_row_label` values | Test asserts actual TSV: 49/50 + C003 race; labels 50; trendline implementation stays bounded per R-25/SRS; owner may reconcile SRS wording at next SRS revision (immutable archive untouched) | noted |
+
 ## Provenance limitations to retain
 
 - Reference `.ex5` is recorded **unsupported** by REA; no source/decompilation exists or may be claimed (FR-PRC-007).
