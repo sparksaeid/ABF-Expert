@@ -300,7 +300,7 @@
       },
       {
         "number": 35,
-        "merge_commit": "PENDING",
+        "merge_commit": "c3494e9",
         "title": "build(release): integrate ABFExpert EA and document 1.0.0 gate blockers",
         "merged_at": "2026-12-16T11:30:00Z"
       }
