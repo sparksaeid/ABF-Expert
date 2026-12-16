@@ -67,6 +67,11 @@
 - Local verification with temporary MQL5 wrappers: valid Inputs+MoneyMath+TimeMath wrapper log `Result: 0 errors, 0 warnings` -> script exit 0; intentional broken source fails gate (nonzero exit, log errors >0). Temporary files/logs stay outside repo (`build/` ignored).
 - OPS-001 release qualification still requires running the gate on a MetaEditor-equipped Windows host for final `src/ABFExpert.mq5`.
 
+## Quality foundation — T-002-09 full CI gate wiring (2026-12-16)
+
+- CI workflow runs constitution mirror, traceability `--check`, state check, source policy, MetaEditor compile step when `METAEDITOR` configured, pure/process unit tests, redaction tree scan, fixture-parity self-test and `--all` on every push/PR.
+- `python -m unittest tests.process.test_phase0_gates` — pass (15 tests after adding full-gate assertion); feature 002 tasks 01–09 complete.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
