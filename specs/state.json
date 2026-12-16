@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-runtime-events",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -309,6 +309,12 @@
         "merge_commit": "a700b58",
         "title": "feat(runtime): wire integrated EA panel events, hotkeys, tick and timer router",
         "merged_at": "2026-12-16T11:55:00Z"
+      },
+      {
+        "number": 37,
+        "merge_commit": "642f31b",
+        "title": "feat(runtime): wire trade-transaction screenshot capture and news impact counting",
+        "merged_at": "2026-12-16T12:10:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
