@@ -87,6 +87,13 @@
 - MetaEditor temp-wrapper compile of Inputs + State + PanelFrame + FreeScroll: `Result: 0 errors, 0 warnings`; source policy scans 9 MQL5 files clean.
 - Evidence limit: tests are derived MQL5/contract checks and compile only; the MT5 runtime clone dump diff for C001/C004–C024/C098/C108 and visual contact sheet (FR-TST-001/FR-PRC-016) still require an MT5 capture run and are recorded as pending release-gate evidence, not claimed as parity-proven. R-36 level-0 BG remains 312×785 (owner-derived); zoom ladder function returns R-17 reference values 312×800→…→170×436 with restore/no-op clamped.
 
+## Feature 004 — T-004-01…T-004-06 sizing/input modules (2026-12-16)
+
+- Added MQL5 modules `src/entry/Sizing.mqh` (mode labels, raw edit accept/display, parsed action lots, LOT ±0.01 stepper floor, armed non-redraw rule, signed USD formatting), `InputBoxes.mqh` (SL/TP ±10 steppers, nonpositive fallback to InpDefaultSL/TP, RR ±0.5 stepper + QR=0 fallback InpQuickDefaultR), `RiskWarning.mqh` (threshold >=, exact four-line MessageBox Yes/No text, no Alert/journal) and `OrderMeta.mqh` (magic InpMagic 990011, last-4 suffix, Market/PendBuy/Quick/PendSell comments, empty close comment).
+- Added 6 pure contract test files (`test_sizing/sizing_inputs/sl_tp_inputs/rr_input/risk_warning/order_meta.py`); total pure tests now 44 pass.
+- MetaEditor temp-wrapper compile of all entry/input modules: `Result: 0 errors, 0 warnings`; source policy scans 13 MQL5 files clean.
+- Evidence limit: contract/compile evidence only; live MT5 fixture traces C134/C136/C138/C150/C160/R-08/R-13/R-16/R-32 and actual UI edit/dialog execution remain pending release-gate capture evidence.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).

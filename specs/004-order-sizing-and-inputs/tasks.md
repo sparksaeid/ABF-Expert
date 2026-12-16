@@ -1,9 +1,9 @@
 # Tasks 004 — Order sizing modes and SL/TP/RR inputs
 
-**Spec:** `specs/004-order-sizing-and-inputs/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/004-order-sizing-and-inputs/spec.md` · **Plan:** `plan.md` · **Status:** done (all tasks 01?06 closed 2026-12-16; runtime MT5 parity capture pending as noted in verification)
 
 ### T-004-01 - Implement pure sizing formulas and broker volume limits
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Add pure floor-to-step/clamp functions and LOT/%RISK/$RISK formulas with observed example tests.
 - **Files**: `src/core/MoneyMath.mqh`, `src/entry/Sizing.mqh`, `tests/pure/test_sizing.py`
 - **Acceptance**: Examples 0.50%→0.04 lots, $10→0.10 lots at SL=100; LOT 0/-1→0.01; 1000→100.00 clamp; broker min/max/step respected.
@@ -13,7 +13,7 @@
 - **Parallel**: no
 
 ### T-004-02 - Wire sizing mode UI, raw text edits and steppers
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Implement LOT/%RISK/$RISK buttons, `PPUI_EDIT_SIZE`, ±0.01 LOT stepper floor, raw unfiltered text display and armed-setup non-redraw behavior.
 - **Files**: `src/entry/Sizing.mqh`, `src/entry/InputBoxes.mqh`, `tests/pure/test_sizing_inputs.py`
 - **Acceptance**: Raw 0/-1/1000/non-numeric displayed verbatim with no journal/Alert at entry; action-time fallback/clamp matches C001/R-13/R-16/R-32; editing armed setup does not redraw lines.
@@ -23,7 +23,7 @@
 - **Parallel**: no
 
 ### T-004-03 - Implement SL/TP boxes, 10-point steppers and fallback rules
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Add SL/TP point inputs with +10/-10 steppers, armed-edit freeze of lines, and next-setup fallback to InpDefaultSL/TP=500 for nonpositive values.
 - **Files**: `src/entry/InputBoxes.mqh`, `tests/pure/test_sl_tp_inputs.py`, `docs/verification/phase1.md`
 - **Acceptance**: SL 100→110, TP 1000→1010 and back; SL 100→200 leaves lines unchanged (C136), persists after setup removal (C138), next setup uses fallback for 0/-5.
@@ -33,7 +33,7 @@
 - **Parallel**: no
 
 ### T-004-04 - Implement independent RR box and quick-default fallback
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Add `PPUI_EDIT_QR` default 2.0 with ±0.5 stepper, independent from lines, raw text accepted, and QR=0 fallback to `InpQuickDefaultR` for scalp TP.
 - **Files**: `src/entry/InputBoxes.mqh`, `tests/pure/test_rr_input.py`
 - **Acceptance**: RR box does not resize SL/TP lines; 2.0→2.5→2.0 stepper; raw 0/-1 verbatim; QR=0 falls back to 2.0 on scalp TP per C206.
@@ -43,7 +43,7 @@
 - **Parallel**: no
 
 ### T-004-05 - Implement exact high-risk warning dialog flow
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Create modal dialog with exact four-line text, threshold check at/above `InpRiskWarnPct`, Yes proceeds, No/dismiss aborts with no order/Alert/journal line.
 - **Files**: `src/entry/RiskWarning.mqh`, `tests/pure/test_risk_warning.py`, `docs/verification/phase1.md`
 - **Acceptance**: Threshold boundary behavior matches observed 2.00%; placeholder formatting exact; Yes/No paths verified against C150/C160/R-01.
@@ -53,7 +53,7 @@
 - **Parallel**: no
 
 ### T-004-06 - Implement magic number and order comment builder
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Build magic 990011 and exact comments `ABF-Market#<suffix>`, `ABF-PendBuy#<suffix>`, `ABF-Quick#<suffix>`; keep close-order comments empty.
 - **Files**: `src/entry/OrderMeta.mqh`, `tests/pure/test_order_meta.py`, `src/core/Inputs.mqh`
 - **Acceptance**: History entries match three observed patterns; suffix is account-last4 on evidence account; close orders have empty EA comment; assumption documented.

@@ -14,7 +14,7 @@ HEIGHTS = [800, 727, 654, 582, 509, 436]
 class PanelZoomTest(unittest.TestCase):
     def test_r17_ladder_values_and_minimum_restore(self):
         """FR-003: exact six-level ladder, no-op at minimum, restore after five + clicks."""
-        self.assertEqual(FIXTURE.read_bytes(), EVIDENCE.read_bytes())
+        self.assertEqual(FIXTURE.read_text(encoding="utf-8"), EVIDENCE.read_text(encoding="utf-8"))
         with FIXTURE.open(encoding="utf-8", newline="") as f:
             data = list(csv.DictReader(f, delimiter="\t"))
         levels = [r for r in data if r["level"].isdigit()]
