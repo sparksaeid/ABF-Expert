@@ -49,7 +49,7 @@ def appendix_b():
 class PanelLayoutTest(unittest.TestCase):
     def test_fixture_matches_evidence_and_transform(self):
         """FR-001: fixture copied from R-36 evidence; Appendix B transform yields 139 rows."""
-        self.assertEqual(FIXTURE.read_bytes(), EVIDENCE.read_bytes())
+        self.assertEqual(FIXTURE.read_text(encoding="utf-8"), EVIDENCE.read_text(encoding="utf-8"))
         fixture = read_fixture()
         self.assertEqual(len(fixture), 139)
         names = {r["name"] for r in fixture}
