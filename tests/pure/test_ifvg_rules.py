@@ -81,7 +81,8 @@ class IfvgRulesTest(unittest.TestCase):
                       "zone.mid = (zone.top + zone.bottom) / 2.0;", "inTouch = touch;",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgOutlineName",
                       '"ABFIFVG_F_"', '"ABFIFVG_L_"', '"ABFIFVG_M_"', '"ABFIFVG_O_"',
-                      '"IFVG BULL  |  retests "', '"IFVG BEAR  |  retests "', "j < lastClosedIndex"):
+                      '"IFVG BULL  |  retests "', '"IFVG BEAR  |  retests "', "j < lastClosedIndex",
+                      "return !invalidated;"):
             self.assertIn(token, src)
         rows = [l for l in R28.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertGreaterEqual(len(rows) - 1, 28)

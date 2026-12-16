@@ -25,6 +25,8 @@ class ToolEngineTest(unittest.TestCase):
                       "pEnd, pStart", "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
                       "FvgStateFromFill", "FvgZoneName", "FvgLabelName", "IfvgDetect",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgLabelText",
+                      "RtFvgLast200Candidates", "FvgVolumeDelta", "FvgTotalScore",
+                      "FvgGradeIsA", "FvgLabelText", "RtFvgTooltip",
                       "ToolTfcObjectName", "OBJ_TREND", "OBJ_TEXT", "OBJ_RECTANGLE",
                       "OBJPROP_RAY_RIGHT", "OBJPROP_FILL"):
             self.assertIn(token, src)

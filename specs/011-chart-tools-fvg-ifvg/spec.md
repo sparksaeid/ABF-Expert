@@ -39,3 +39,5 @@ FVG: zones `FVGQS_MT5_R_<id>`, labels `FVGQS_MT5_S_<id>`, `FVGQS_MT5_DASH` (`? <
 - Residual FVG display filter and `DASH` numeric value are bounded/not exact; format/geometry of DASH exact; numeric depends on snapshot price and bars cannot derive it alone.
 - Build-dependent label prefix spacing (`A 67` vs two leading spaces) and state/fill cutoffs follow R-27 exactly; IFVG core exact 28/28.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
+
+- **Live 2026-12-16 runtime refinement:** FVG suffixes use last-200 raw M1 3-bar gap buffer indices; R/S colors, label midpoint/time2/anchor1 Arial9 two-leading-space score, shared tooltip template and exact V component wired in `ToolEngineFvg.mqh`/`FvgScore.mqh`; bounded D/C/S proxies and 0.10 gap display proxy remain declared residuals (not exact parity). IFVG scans the same last-200 gap buffer with inversion recency window 250 bars, sorted newest inversion first; core bounds/retests/time2 labels wired; unresolved quality display filter remains bounded residual.

@@ -62,7 +62,7 @@ bool IfvgDetect(ToolBar &bars[], const int fvgIndex, const int lastClosedIndex, 
          zone.retests++;
       inTouch = touch;
    }
-   return true;
+   return !invalidated;
 }
 
 string IfvgZoneName(const int i) { return "ABFIFVG_F_" + IntegerToString(i); }

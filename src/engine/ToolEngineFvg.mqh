@@ -3,31 +3,150 @@
 #define ABF_TOOL_ENGINE_FVG_MQH
 
 #include "../tools/Fvg.mqh"
+#include "../tools/FvgScore.mqh"
 #include "../tools/Ifvg.mqh"
+
+// Collect last 200 raw 3-bar M1 gap candidates, oldest first (suffix = buffer index).
+int RtFvgLast200Candidates(ToolBar &bars[], int &out[])
+{
+   int n = ArraySize(bars);
+   int found = 0;
+   ArrayResize(out, 0);
+   for(int i = n - 1; i >= 2 && found < 200; i--)
+   {
+      if(bars[i].low > bars[i - 2].high || bars[i].high < bars[i - 2].low)
+      {
+         ArrayResize(out, found + 1);
+         out[found] = i;
+         found++;
+      }
+   }
+   for(int a = 0; a < found / 2; a++)
+   {
+      int tmp = out[a];
+      out[a] = out[found - 1 - a];
+      out[found - 1 - a] = tmp;
+   }
+   return found;
+}
+
+double RtFvgAtrProxy(ToolBar &bars[], const int endIndex)
+{
+   if(endIndex < 1)
+      return 0.0;
+   int start = MathMax(1, endIndex - 13);
+   double sum = 0.0;
+   int cnt = 0;
+   for(int i = start; i <= endIndex; i++)
+   {
+      double prevClose = bars[i - 1].close;
+      double tr = MathMax(bars[i].high - bars[i].low,
+                   MathMax(MathAbs(bars[i].high - prevClose), MathAbs(bars[i].low - prevClose)));
+      sum += tr;
+      cnt++;
+   }
+   return cnt > 0 ? sum / cnt : 0.0;
+}
+
+string RtFvgStateText(const ENUM_ABF_FVG_STATE state)
+{
+   if(state == ABF_FVG_PARTIALLY)
+      return "PartiallyFilled";
+   if(state == ABF_FVG_TESTED)
+      return "Tested";
+   return "Fresh";
+}
+
+string RtFvgTooltip(const string grade, const int total, const int d, const int v,
+                    const int ctx, const int str, const string state)
+{
+   return "FVG Quality Score: " + IntegerToString(total) + "/100 (" + grade + ")\n" +
+          "Displacement: " + IntegerToString(d) + "/25\n" +
+          "Volume Delta: " + IntegerToString(v) + "/25\n" +
+          "Contextual: " + IntegerToString(ctx) + "/25\n" +
+          "Structural: " + IntegerToString(str) + "/25\n" +
+          "State: " + state;
+}
+
+// R-27 bounded proxies: V exact; D/C/S non-parity proxy values; display filter residual accepted.
+void RtFvgScoreProxy(ToolBar &bars[], const int c, const FvgZone &zone, int &d, int &v,
+                     int &ctx, int &str)
+{
+   int a = c - 2;
+   int b = c - 1;
+   v = FvgVolumeDelta(bars, a, b);
+   double atr = RtFvgAtrProxy(bars, c);
+   double range = zone.top - zone.bottom;
+   double ratio = atr > 0.0 ? range / atr : 0.0;
+   d = FvgBoundedComponentProxy((int)MathRound(12.0 + MathMin(13.0, ratio * 8.0)));
+   double volRatio = 1.0;
+   if(b >= 19)
+   {
+      double sum = 0.0;
+      for(int k = b - 19; k <= b; k++)
+         sum += (double)bars[k].tick_volume;
+      double mean = sum / 20.0;
+      if(mean > 0.0)
+         volRatio = (double)bars[b].tick_volume / mean;
+   }
+   ctx = FvgBoundedComponentProxy((int)MathRound(3.0 + MathMin(8.0, volRatio * 3.0)));
+   double body = MathAbs(bars[c].close - bars[c].open);
+   double barRange = bars[c].high - bars[c].low;
+   double bodyRatio = barRange > 0.0 ? body / barRange : 0.0;
+   str = FvgBoundedComponentProxy((int)MathRound(8.0 + MathMin(16.0, ratio * 6.0 + bodyRatio * 4.0)));
+}
 
 void RtToolDrawFvg(const long chartId)
 {
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_M1, 5000, bars))
       return;
-   int id = 0;
+   int n = ArraySize(bars);
+   int snapshot = n - 1;
+   int candidates[];
+   int candCount = RtFvgLast200Candidates(bars, candidates);
    double current = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    double nearestAbove = 0.0;
-   for(int i = 2; i < ArraySize(bars) - 1 && id < 200; i++)
+   int build = (int)TerminalInfoInteger(TERMINAL_BUILD);
+   for(int k = 0; k < candCount; k++)
    {
+      int c = candidates[k];
       FvgZone zone;
-      if(!FvgDetectAt(bars, i, ArraySize(bars) - 1, zone))
+      if(!FvgDetectAt(bars, c, snapshot, zone))
          continue;
-      double fill = FvgFillRatio(bars, i, zone);
-      if(FvgStateFromFill(fill) == ABF_FVG_REMOVED)
+      // shortcut: R-27 residual display filter; 0.10 minimum gap proxy only, not exact reference filter.
+      if(zone.top - zone.bottom < 0.10)
          continue;
+      double fill = FvgFillRatio(bars, c, zone);
+      ENUM_ABF_FVG_STATE state = FvgStateFromFill(fill);
+      if(state == ABF_FVG_REMOVED)
+         continue;
+      int d = 0, v = 0, ctx = 0, str = 0;
+      RtFvgScoreProxy(bars, c, zone, d, v, ctx, str);
+      int total = FvgTotalScore(d, v, ctx, str);
+      bool gradeA = FvgGradeIsA(ctx, str);
+      string grade = gradeA ? "A" : "B";
+      string stateText = RtFvgStateText(state);
+      string tooltip = RtFvgTooltip(grade, total, d, v, ctx, str, stateText);
+      long rectCol = gradeA ? (g_rtDarkTheme ? 3888667 : 14412751)
+                            : (g_rtDarkTheme ? 6371361 : 16707816);
+      long textCol = gradeA ? 6006310 : 16024898;
       if(zone.bottom > current &&
          (nearestAbove == 0.0 || zone.bottom - current < nearestAbove))
          nearestAbove = zone.bottom - current;
-      RtDrawRectObj(chartId, FvgZoneName(id), zone.time1, zone.top, zone.time2, zone.bottom,
-                    zone.isBull ? 49151 : 255, false);
-      RtDrawTextObj(chartId, FvgLabelName(id), zone.time1, zone.top, "FVG", 12828350);
-      id++;
+      string rName = FvgZoneName(k);
+      RtDrawRectObj(chartId, rName, zone.time1, zone.top, zone.time2, zone.bottom, rectCol, false);
+      ObjectSetInteger(chartId, rName, OBJPROP_STYLE, 0);
+      ObjectSetInteger(chartId, rName, OBJPROP_WIDTH, 1);
+      ObjectSetString(chartId, rName, OBJPROP_TOOLTIP, tooltip);
+      string sName = FvgLabelName(k);
+      double mid = (zone.top + zone.bottom) / 2.0;
+      RtDrawTextObj(chartId, sName, zone.time2, mid, FvgLabelText(grade, total, build), textCol);
+      ObjectSetString(chartId, sName, OBJPROP_FONT, "Arial");
+      ObjectSetInteger(chartId, sName, OBJPROP_FONTSIZE, 9);
+      ObjectSetInteger(chartId, sName, OBJPROP_ANCHOR, 1);
+      ObjectSetInteger(chartId, sName, OBJPROP_WIDTH, 1);
+      ObjectSetString(chartId, sName, OBJPROP_TOOLTIP, tooltip);
    }
    string dashName = FvgDashName();
    if(nearestAbove > 0.0)
@@ -48,44 +167,27 @@ void RtToolDrawFvg(const long chartId)
       ObjectDelete(chartId, dashName);
 }
 
-int RtIfvgFindBar(ToolBar &bars[], const int lastClosed, const datetime target)
-{
-   for(int i = 0; i <= lastClosed; i++)
-      if(bars[i].time == target)
-         return i;
-   return -1;
-}
-
 void RtToolDrawIfvg(const long chartId)
 {
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 500, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_M1, 5000, bars))
       return;
    int n = ArraySize(bars);
-   int lastClosed = n - 2;
-   int startI = MathMax(2, lastClosed - 200);
+   int snapshot = n - 1;
+   int candidates[];
+   int candCount = RtFvgLast200Candidates(bars, candidates);
+   datetime cutoff = bars[MathMax(0, snapshot - 250)].time;
    IfvgZone zones[];
    ArrayResize(zones, 0);
    int count = 0;
-   for(int i = startI; i < n - 1; i++)
+   for(int k = 0; k < candCount; k++)
    {
       IfvgZone zone;
-      if(!IfvgDetect(bars, i, lastClosed, zone))
+      if(!IfvgDetect(bars, candidates[k], snapshot, zone))
          continue;
-      int inv = RtIfvgFindBar(bars, lastClosed, zone.time1);
-      if(inv < 0)
+      if(zone.time1 < cutoff)
          continue;
-      bool invalid = false;
-      for(int j = inv + 1; j <= lastClosed; j++)
-      {
-         if(zone.isBull && bars[j].close < zone.bottom)
-            invalid = true;
-         if(!zone.isBull && bars[j].close > zone.top)
-            invalid = true;
-         if(invalid)
-            break;
-      }
-      if(invalid)
+      if(zone.top - zone.bottom < 0.10)
          continue;
       ArrayResize(zones, count + 1);
       zones[count] = zone;
@@ -102,14 +204,14 @@ void RtToolDrawIfvg(const long chartId)
       }
       zones[k + 1] = key;
    }
-   datetime t2 = bars[lastClosed].time + 40 * 60;
+   datetime t2 = bars[snapshot].time + 40 * 60;
    datetime labelTime = t2 - 36 * 60;
    for(int id = 0; id < count; id++)
    {
       bool bull = zones[id].isBull;
       double top = zones[id].top;
       double bottom = zones[id].bottom;
-      long fillCol = bull ? 15593432 : 14737660;
+      long fillCol = bull ? (g_rtDarkTheme ? 3682582 : 15593432) : 14737660;
       long strokeCol = bull ? 10135078 : 5264367;
       string fName = IfvgZoneName(id);
       RtDrawRectObj(chartId, fName, zones[id].time1, top, t2, bottom, fillCol, true);
