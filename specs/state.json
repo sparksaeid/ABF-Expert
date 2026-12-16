@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 blocked at qualification gates: execute MT5 golden-fixture parity/contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording and bounded residual acceptance; candidate runtime includes setup UI and AUTO CLOSE evaluation but remains unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
+  "next_action": "Release 1.0.0 blocked at qualification gates: capture reference vs clone object dumps and run parity ingestion/diff (0 golden fixture pairs currently), contact sheet, independent verification (FR-PRC-016), owner-present live smoke with allowlist, Q-005 history decision, Q-006 wording and bounded residual acceptance. Candidate runtime/setup/AUTO CLOSE compiled 0/0 but unverified in MT5. See docs/verification/release-candidate-1.0.0.md. No tag exists.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-auto-close",
+  "branch": "T-000-07-parity-tooling",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -339,6 +339,12 @@
         "merge_commit": "ec8eb26",
         "title": "feat(runtime): render setup lines, zones, R-grid and quick-RR controls",
         "merged_at": "2026-12-16T16:40:00Z"
+      },
+      {
+        "number": 42,
+        "merge_commit": "8cea618",
+        "title": "feat(runtime): evaluate AUTO CLOSE R-level partials and stop moves",
+        "merged_at": "2026-12-16T16:55:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -425,7 +431,7 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 144,
+    "pure_tests": 146,
     "process_tests": 15,
     "source_policy": "pass (76 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
@@ -609,6 +615,11 @@
       ],
       "verification": "docs/verification/phase4.md",
       "note": "contract/compile evidence closed; runtime MT5 parity/live evidence pending release qualification"
+    },
+    "parity_ingest": {
+      "tool": "tools/parity/objects_to_fixture.py",
+      "readme": "tools/parity/README.md",
+      "golden_pairs": 0
     }
   }
 }

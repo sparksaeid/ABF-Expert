@@ -11,8 +11,9 @@
 - `src/engine/RuntimeAutoClose.mqh` evaluates AUTO CLOSE R-levels on tick for own-magic positions only: tracks initial SL per ticket, partial-closes the configured percent at each reached R, moves the stop to the contract break-even/1R/2R... level with exact logs, and prunes closed tickets.
 - `src/engine/RuntimeControls.mqh` holds edit-box stepper routing and shared news fetch/retry helper.
 - `src/engine/ToolEngine.mqh` renders the full chart-tool button set through the existing contract names/math: EMA (5 periods), POC, Fibonacci 7 levels/golden zone/legend, FVG/IFVG, higher-TF candles (B/L/U); `ToolEngineOverlay.mqh` adds trendlines (strict ±3 pivots, age<140, ATR tolerance, touch count/labels) and key levels (H1/H4/D1 per-TF gating/colors/styles/labels); `ToolEnginePrice.mqh` adds BOS/CHoCH structure lines and bounded-candidate order blocks (`FM_OB_MT5_*`); `ToolEngineRsiSd.mqh` adds RSI 3-push divergence (with optional 5-object window) and supply/demand 8-TF zones; `ToolEngineIchimoku.mqh` adds Ichimoku lines/spans/cloud/chikou and 39 session bands. These runtime selections are candidates; exact parity remains unverified/bounded where declared.
+- `tools/parity/objects_to_fixture.py` + `tools/parity/README.md`: shared capture-CSV-to-fixture converter for reference and clone dumps (same schema/filters, backslash unescape, required filter), ready for the qualification capture work; **0 golden fixture pairs still exist** and no parity claim is made.
 - MetaEditor CLI compile of `src/ABFExpert.mq5`: **0 errors, 0 warnings** (local compile log `build/compile-abfexpert.log`, ignored by Git).
-- Python gates: **144 pure tests + 15 process tests pass**; source policy scans 76 MQL5 files clean; traceability 97/97 requirement IDs mapped to tasks; state check/mirror/redaction tree clean (307 files).
+- Python gates: **146 pure tests + 15 process tests pass**; source policy scans 76 MQL5 files clean; traceability 97/97 requirement IDs mapped to tasks; state check/mirror/redaction tree clean (310 files).
 
 ## §16.3 release qualification — NOT met (hard blockers)
 
