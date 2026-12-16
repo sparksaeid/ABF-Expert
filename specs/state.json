@@ -1,11 +1,11 @@
 {
   "phase": 3,
-  "current_feature": "017-chart-tools-sessions-ichimoku",
+  "current_feature": "019-screenshot-and-objects",
   "phase_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge T-016 PR; then implement features 018-019 themes/news/screenshot/objects on branch T-018-01-themes-news.",
+  "next_action": "Merge T-018 PR; then implement feature 020 diagnostics/hotkeys/persistence/sound on branch T-020-01-diagnostics.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-016-01-overlays",
+  "branch": "T-018-01-themes-news",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

@@ -40,6 +40,26 @@ bool ObjectVisibilityShouldToggle(const string name)
    return false;
 }
 
+bool ObjectVisibilityDefaultVisible()
+{
+   return true; // session-only: resets visible on restart (C098/R-05)
+}
+
+bool ObjectVisibilityResetsOnRestart()
+{
+   return true;
+}
+
+long ObjectVisibilityButtonColor(const bool visible)
+{
+   return visible ? 4471351 : 7457838; // gray when visible/inactive, green when hidden/toggled
+}
+
+string ObjectVisibilityButtonName()
+{
+   return "ABF_OBJ_BTN";
+}
+
 // Hidden = OBJ_NO_PERIODS, visible = OBJ_ALL_PERIODS; panel/DDH non-tool objects never toggled.
 void ObjectVisibilitySetAll(const long chartId, const bool visible)
 {
