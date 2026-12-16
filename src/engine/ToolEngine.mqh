@@ -102,10 +102,18 @@ void RtToolDrawPoc(const long chartId)
    if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
       return;
    double poc = PocComputePrice(bars, 0, ArraySize(bars), InpPOCBins);
-   RtDrawTrendLine(chartId, ToolPocLineName(0), bars[0].time, poc, bars[ArraySize(bars) - 1].time, poc,
-                   ToolPocSlotColor(0, false));
-   RtDrawTextObj(chartId, "ABFPOC_0_T", bars[ArraySize(bars) - 1].time, poc, ToolPocLabelText(0),
-                 ToolPocSlotColor(0, false));
+   datetime tFuture = bars[ArraySize(bars) - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
+   long col = ToolPocSlotColor(0, g_rtDarkTheme);
+   string lineName = ToolPocLineName(0);
+   RtDrawTrendLine(chartId, lineName, bars[0].time, poc, tFuture, poc, col);
+   ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 2);
+   ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
+   string textName = "ABFPOC_0_T";
+   RtDrawTextObj(chartId, textName, tFuture, poc, ToolPocLabelText(0), col);
+   ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI");
+   ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
+   ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 4);
+   ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
 }
 
 void RtToolDrawFib(const long chartId)
@@ -113,9 +121,11 @@ void RtToolDrawFib(const long chartId)
    ToolBar bars[];
    if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 500, bars))
       return;
+   int n = ArraySize(bars);
+   int lastClosed = n - 2;
    int wing = MathMax(1, ToolFibSwingWing());
    int highIdx = -1, lowIdx = -1;
-   for(int i = ArraySize(bars) - 1; i >= wing; i--)
+   for(int i = lastClosed - wing; i >= wing; i--)
    {
       if(highIdx < 0 && ToolStrictFractalHigh(bars, i, wing))
          highIdx = i;
@@ -128,18 +138,41 @@ void RtToolDrawFib(const long chartId)
       return;
    double high = bars[highIdx].high;
    double low = bars[lowIdx].low;
-   datetime t1 = bars[MathMin(highIdx, lowIdx)].time;
-   datetime t2 = bars[MathMax(highIdx, lowIdx)].time;
+   datetime tLeg1 = bars[MathMin(highIdx, lowIdx)].time;
+   datetime tLeg2 = bars[MathMax(highIdx, lowIdx)].time;
+   datetime tFuture = bars[lastClosed].time + 100 * PeriodSeconds(PERIOD_CURRENT);
+   long lineCol = g_rtDarkTheme ? 16742697 : 14440985;
+   long softCol = g_rtDarkTheme ? 37375 : 14775100;
    for(int idx = 0; idx < 7; idx++)
    {
-      double price = ToolFibLevelPrice(high, low, idx);
-      RtDrawTrendLine(chartId, ToolFibLevelLineName(0, idx), t1, price, t2, price, 3309568);
-      RtDrawTextObj(chartId, ToolFibLevelTextName(0, idx), t2, price,
-                    DoubleToString(ToolFibLevelRatio(idx), 3), 3309568);
+      double price = ToolFibLevelPrice(low, high, idx);
+      long col = idx >= 4 ? lineCol : softCol;
+      string lineName = ToolFibLevelLineName(0, idx);
+      RtDrawTrendLine(chartId, lineName, tLeg2, price, tFuture, price, col);
+      ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 2);
+      ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
+      ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
+      string textName = ToolFibLevelTextName(0, idx);
+      RtDrawTextObj(chartId, textName, tFuture, price,
+                    DoubleToString(ToolFibLevelRatio(idx), 3), col);
+      ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI");
+      ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
+      ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 4);
+      ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
    }
-   RtDrawRectObj(chartId, ToolFibZoneName(0), t1, ToolFibGoldenZoneUpper(high, low),
-                 t2, ToolFibGoldenZoneLower(high, low), 5490688, true);
-   RtDrawTextObj(chartId, ToolFibLegendName(0), t2, high, "FIBO", 3309568);
+   string legName = ToolFibLegendName(0);
+   RtDrawTrendLine(chartId, legName, tLeg1, high, tLeg2, low,
+                   g_rtDarkTheme ? 16742697 : 15242346);
+   ObjectSetInteger(chartId, legName, OBJPROP_STYLE, 2);
+   ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
+   ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
+   string zoneName = ToolFibZoneName(0);
+   RtDrawRectObj(chartId, zoneName, tLeg2, ToolFibGoldenZoneUpper(high, low),
+                 tFuture, ToolFibGoldenZoneLower(high, low),
+                 g_rtDarkTheme ? 5490688 : 16309969, false);
+   ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
+   ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
+   ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "\n");
 }
 
 void RtToolDrawFvg(const long chartId)

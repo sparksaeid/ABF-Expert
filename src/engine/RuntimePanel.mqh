@@ -14,6 +14,8 @@ void RtHandleToolButton(const string name)
    else if(name == "PPUI_BTN_EMA") toolId = "ema";
    else if(name == "PPUI_BTN_FIBO") toolId = "fibonacci";
    else if(name == "PPUI_BTN_POC") toolId = "poc";
+   else if(name == "PPUI_BTN_TFC0" || name == "PPUI_BTN_TFC1" ||
+           name == "PPUI_BTN_TFC2" || name == "PPUI_BTN_TFC3") toolId = "tfc";
    else if(name == "PPUI_BTN_FVG") toolId = "fvg";
    else if(name == "PPUI_BTN_IFVG") toolId = "ifvg";
    else if(name == "PPUI_BTN_BOS") toolId = "structure";

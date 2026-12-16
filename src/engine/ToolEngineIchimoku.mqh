@@ -12,8 +12,8 @@ void RtToolDrawSessions(const long chartId)
    TimeToStruct(TimeCurrent(), dt);
    dt.hour = 0; dt.min = 0; dt.sec = 0;
    datetime today = StructToTime(dt);
-   double pmin = ChartGetDouble(chartId, CHART_PRICE_MIN, 0);
-   double pmax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   double pmax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0) * 1000.0;
+   double pmin = -ChartGetDouble(chartId, CHART_PRICE_MIN, 0) * 1000.0;
    if(pmax <= pmin)
       return;
    int openInputs[3];
@@ -22,7 +22,7 @@ void RtToolDrawSessions(const long chartId)
    closeInputs[0] = InpTokyoClose; closeInputs[1] = InpLondonClose; closeInputs[2] = InpNYClose;
    for(int offset = SessionDayOffsetMin(); offset <= SessionDayOffsetMax(); offset++)
    {
-      datetime dayStart = today + offset * 86400;
+      datetime dayStart = today - offset * 86400;
       for(int s = 0; s < SessionCount(); s++)
       {
          int openMin = SessionServerOpenMinutes(s, openInputs[s]);
