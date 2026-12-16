@@ -88,6 +88,15 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
 
+    def test_live_smoke_protocol_and_tester_limitation(self):
+        """FR-TST-003: live smoke protocol and R-09 Strategy Tester limitation are recorded."""
+        doc = (ROOT / "docs" / "verification" / "live-smoke-protocol.md").read_text(encoding="utf-8")
+        for needle in ("owner", "0.01–0.04", "990011", "before/after", "cleanup", "screenshot",
+                       "Strategy Tester", "NOT AVAILABLE IN STRATEGY TESTER", "LICENSE INACTIVE", "R-09"):
+            self.assertIn(needle, doc)
+        phase0 = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
+        self.assertIn("live-smoke-protocol.md", phase0)
+
     def test_architecture_and_budget_assumptions_recorded(self):
         """NFR-001, NFR-002: D-09 module layout and D-11 budgets recorded as assumed safe defaults."""
         adr = (ROOT / "docs" / "adr" / "0002-module-layout.md").read_text(encoding="utf-8")
