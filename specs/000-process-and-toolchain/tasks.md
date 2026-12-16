@@ -43,7 +43,7 @@
 - **Parallel**: no
 
 ### T-000-05 - Apply tiering, Ponytail and anti-fabrication in task/PR
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Classify change tier, choose the smallest complete change reusing existing mechanisms, and record OPEN for undetermined rules.
 - **Files**: `specs/<feature>/plan.md`, `docs/open-questions.md`, `docs/verification/p<phase>.md`
 - **Acceptance**: Task/PR states tier and smallest-change choice; any undetermined rule is OPEN with evidence needed, not guessed.
