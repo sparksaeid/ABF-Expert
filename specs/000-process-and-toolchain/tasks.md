@@ -13,7 +13,7 @@
 - **Parallel**: no
 
 ### T-000-02 - Archive SRS and generate the constitution mirror with hash
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Keep docs/source/SRS.md byte-identical to docs/product/SRS.md and state SHA-256; generate mirror from docs/constitution.md.
 - **Files**: `docs/source/SRS.md`, `docs/constitution.md`, `.specify/memory/constitution.md`, `scripts/sync_constitution.py`, `specs/state.json`
 - **Acceptance**: Hashes match; mirror check passes; state source hash matches archive.

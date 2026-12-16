@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Review and merge T-000-01 PR; then run T-000-02 archive/mirror evidence audit (already delivered in Phase 0) before T-001-01 inputs.",
+  "next_action": "Merge T-000-02 PR; then close remaining Phase 0 evidence tasks (T-000-03/04/09) before product feature 001.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-01-toolchain-evidence",
+  "branch": "T-000-02-archive-mirror",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
