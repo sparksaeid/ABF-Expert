@@ -66,7 +66,7 @@ class Phase0ProcessGatesTest(unittest.TestCase):
             self.assertIn(needle, text)
 
     def test_constitution_traceability_state_and_redaction_gates(self):
-        """Mechanical Phase 0 gates required by FR-PRC-004/005/006/007 evidence workflow."""
+        """FR-PRC-012, FR-PRC-015: mechanical lifecycle gates pass locally and match CI commands."""
         for name, args in (
             ("sync_constitution.py", ("--check",)),
             ("check_traceability.py", ("--check",)),
@@ -87,6 +87,16 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                 self.assertTrue(path.exists(), f"missing {path}")
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertLessEqual(len(lines), 150, f"{path} has {len(lines)} lines")
+
+    def test_spec_kit_scaffold_and_ci_wiring(self):
+        """FR-PRC-011, FR-PRC-012, FR-PRC-015: Spec Kit scaffold, AGENTS and CI wiring exist."""
+        for rel in ("AGENTS.md", ".specify/integration.json", ".specify/memory/constitution.md",
+                    ".specify/templates/spec-template.md", ".specify/templates/tasks-template.md"):
+            self.assertTrue((ROOT / rel).exists(), f"missing {rel}")
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        for command in ("sync_constitution.py", "check_traceability.py", "check_state.py",
+                        "check_redaction.py", "tests/process"):
+            self.assertIn(command, ci)
 
     def test_requirement_ids_map_once_to_spec_and_task(self):
         """FR-PRC-003, FR-PRC-010, FR-PRC-011: all 97 stable requirement IDs map to exactly one spec and at least one task."""
