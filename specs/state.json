@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Continue tool parity: verify IFVG/Fib/TFC/TLINES/POC/EMA/Sessions/Timer via diff/recapture; fix BOS/ZONES/FVG DASH/residual selection; fixtures/diff, contact sheet, independent verification, live smoke. No tag.",
+  "next_action": "Merge SD palette/style/label-time parity; then BOS/CHOCH split, FVG DASH/filter, ZONES order/selection, recapture/diff and fixtures/contact sheet/verifier/live smoke. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-07-sd-style-parity",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",

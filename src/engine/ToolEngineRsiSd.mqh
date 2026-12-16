@@ -5,7 +5,6 @@
 
 #include "../tools/RsiDivergence.mqh"
 #include "../tools/SupplyDemand.mqh"
-
 void RtDrawRsiPattern(const long chartId, ToolBar &bars[], const int i0, const int i1, const int i2,
                       const double p0, const double p1, const double p2, const double r0,
                       const double r1, const double r2, const bool bull)
@@ -46,7 +45,6 @@ void RtDrawRsiPattern(const long chartId, ToolBar &bars[], const int i0, const i
       ObjectSetInteger(chartId, rl2, OBJPROP_WIDTH, 2);
    }
 }
-
 void RtToolDrawRsiDivergence(const long chartId)
 {
    ToolBar bars[];
@@ -128,7 +126,6 @@ void RtToolDrawRsiDivergence(const long chartId)
       }
    }
 }
-
 double RtSdAtr14(ToolBar &bars[], const int endIndex)
 {
    if(endIndex < 1)
@@ -148,7 +145,6 @@ double RtSdAtr14(ToolBar &bars[], const int endIndex)
    }
    return cnt > 0 ? sum / cnt : 0.0;
 }
-
 void RtSdAverages(ToolBar &bars[], const int endIndex, double &avgBody, double &avgVol)
 {
    int start = endIndex - 19;
@@ -232,23 +228,67 @@ void RtToolDrawSupplyDemand(const long chartId)
          }
          if(broken)
             continue;
-         long zoneCol = demand ? (g_rtDarkTheme ? 3951847 : 8493320)
-                               : (g_rtDarkTheme ? 7457838 : 4536050);
+         long oCol, rCol, tCol;
+         int zoneStyle = grade == "A" ? 0 : 2;
+         bool fresh = touches == 0;
+         if(!g_rtDarkTheme)
+         {
+            if(demand)
+            {
+               oCol = fresh ? 11450449 : 13094536;
+               rCol = fresh ? (grade == "B" ? 15790814 : 14935746)
+                            : (grade == "B" ? 16185323 : 15593432);
+               tCol = fresh ? 10792764 : 12765821;
+            }
+            else
+            {
+               oCol = fresh ? 7566834 : 10461430;
+               rCol = fresh ? (grade == "B" ? 15066621 : 13553659)
+                            : (grade == "B" ? 15724798 : 14737660);
+               tCol = fresh ? 6448369 : 9869557;
+            }
+         }
+         else
+         {
+            if(demand)
+            {
+               oCol = fresh ? 8554786 : 6579741;
+               rCol = fresh ? (grade == "B" ? 3419158 : 4472600)
+                            : (grade == "B" ? 2958357 : 3682582);
+               tCol = fresh ? 9345060 : 6974750;
+            }
+            else
+            {
+               oCol = fresh ? 4671427 : 3881100;
+               rCol = fresh ? (grade == "B" ? 2695220 : 3090513)
+                            : (grade == "B" ? 2497575 : 2761275);
+               tCol = fresh ? 4935129 : 4078487;
+            }
+         }
          datetime t1 = bars[i].time;
-         datetime t2 = bars[lastClosed].time + 40 * 60;
-         string rectName = SdRectName(id);
-         RtDrawRectObj(chartId, rectName, t1, top, t2, bottom, zoneCol, true);
-         string zoneName = SdZoneName(id);
-         RtDrawRectObj(chartId, zoneName, t1, top, t2, bottom, zoneCol, false);
-         ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 2);
-         string labelName = SdLabelName(id);
+         datetime t2 = bars[ArraySize(bars) - 1].time + 40 * 60;
          string slotTf = SdSlotTf(slot);
-         string labelText = SdLabelPattern(slotTf, demand, grade, touches);
-         RtDrawTextObj(chartId, labelName, t1, top, labelText, zoneCol);
-         ObjectSetString(chartId, labelName, OBJPROP_FONT, "Arial");
+         string tip = SdTooltip(slotTf, demand, grade, touches);
+         string rectName = SdRectName(id);
+         RtDrawRectObj(chartId, rectName, t1, top, t2, bottom, rCol, true);
+         ObjectSetInteger(chartId, rectName, OBJPROP_STYLE, 0);
+         ObjectSetInteger(chartId, rectName, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, rectName, OBJPROP_TOOLTIP, tip);
+         string zoneName = SdZoneName(id);
+         RtDrawRectObj(chartId, zoneName, t1, top, t2, bottom, oCol, false);
+         ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, zoneStyle);
+         ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, tip);
+         string labelName = SdLabelName(id);
+         string labelText = fresh
+            ? slotTf + (demand ? "  DEMAND  " : "  SUPPLY  ") + grade
+            : SdLabelPattern(slotTf, demand, grade, touches);
+         RtDrawTextObj(chartId, labelName, t2, top, labelText, tCol);
+         ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI Semibold");
          ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 8);
-         ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP,
-                         SdTooltip(slotTf, demand, grade, touches));
+         ObjectSetInteger(chartId, labelName, OBJPROP_ANCHOR, 6);
+         ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, tip);
          id++;
          drawn++;
       }
