@@ -1,0 +1,6 @@
+capture	timeframe	leg_start_time	leg_start_price	leg_end_time	leg_end_price	direction	matches_pm8_fractal_pivots
+C045	M1	2026.12.10 13:51:00	3777.02	2026.12.10 14:00:00	3783.49	low_to_high	yes
+C047	M5	2026.12.10 11:55:00	3759.32	2026.12.10 13:20:00	3789.93	low_to_high	yes
+C049	M15	2026.12.10 07:15:00	3802.85	2026.12.10 10:00:00	3755.92	high_to_low	yes
+C051	M30	2026.12.09 23:00:00	3854.11	2026.12.10 03:30:00	3754.16	high_to_low	yes
+C053	H1	2026.12.09 21:00:00	3717.66	2026.12.09 23:00:00	3854.11	low_to_high	yes

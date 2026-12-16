@@ -1,0 +1,111 @@
+family	item	light_color	dark_color	light_bgcolor	dark_bgcolor	changed	matched_objects
+chartinfo	color_background	16777215	2234131			yes	1
+chartinfo	color_foreground	2234131	12498354			yes	1
+chartinfo	color_chart_line	8813432	12498354			yes	1
+chartinfo	color_chart_up	8493320	10135078			yes	1
+chartinfo	color_chart_down	4536050	5264367			yes	1
+chartinfo	color_grid	16446448	2957854			yes	1
+chartinfo	color_volume	13153450	7890010			yes	1
+chartinfo	color_bid	4536050	5264367			yes	1
+chartinfo	color_ask	8493320	10135078			yes	1
+chartinfo	color_last	2234131	16777215			yes	1
+chartinfo	color_stop_level	4536050	5264367			yes	1
+PPUI_active_button	PPUI_BTN_EMA	16777215	16777215	14440985	16742697	yes	1
+PPUI_active_button	PPUI_BTN_EMAH0	16777215	0	24535	37375	yes	1
+PPUI_active_button	PPUI_BTN_EMAH1	16777215	16777215	13107360	16466144	yes	1
+PPUI_active_button	PPUI_BTN_EMAH2	16777215	16777215	3309568	5490688	yes	1
+PPUI_active_button	PPUI_BTN_EMAH3	16777215	16777215	2954440	4462591	yes	1
+PPUI_active_button	PPUI_BTN_FIBH0	16777215	0	24535	37375	yes	1
+PPUI_active_button	PPUI_BTN_FIBH1	16777215	16777215	13107360	16466144	yes	1
+PPUI_active_button	PPUI_BTN_FIBH2	16777215	16777215	3309568	5490688	yes	1
+PPUI_active_button	PPUI_BTN_FIBH3	16777215	16777215	2954440	4462591	yes	1
+PPUI_active_button	PPUI_BTN_FIBO	16777215	16777215	14440985	16742697	yes	1
+PPUI_active_button	PPUI_BTN_POC	16777215	16777215	14440985	16742697	yes	1
+PPUI_active_button	PPUI_BTN_POCH0	16777215	0	24535	37375	yes	1
+PPUI_active_button	PPUI_BTN_POCH1	16777215	16777215	13107360	16466144	yes	1
+PPUI_active_button	PPUI_BTN_POCH2	16777215	16777215	3309568	5490688	yes	1
+PPUI_active_button	PPUI_BTN_POCH3	16777215	16777215	2954440	4462591	yes	1
+PPUI_active_button	PPUI_BTN_TLH0	16777215	0	24535	37375	yes	1
+PPUI_active_button	PPUI_BTN_TLH1	16777215	16777215	13107360	16466144	yes	1
+PPUI_active_button	PPUI_BTN_TLH2	16777215	16777215	3309568	5490688	yes	1
+PPUI_active_button	PPUI_BTN_TLH3	16777215	16777215	2954440	4462591	yes	1
+PPUI_active_button	PPUI_BTN_TLINES	16777215	16777215	14440985	16742697	yes	1
+ABF_controls	observed_pair	0	0	7457838	7457838	no	1
+ABF_controls	observed_pair	12828350	12828350	4471351	4471351	no	1
+ABF_controls	observed_pair	39167	39167	0	0	no	1
+ABF_controls	observed_pair	6905434	10195084	0	0	yes	1
+ABFEMA	observed_pair	13107360	13107360	0	0	no	120
+ABFEMA	observed_pair	14440985	14440985	0	0	no	1488
+ABFEMA	observed_pair	24535	24535	0	0	no	315
+ABFEMA	observed_pair	2954440	2954440	0	0	no	45
+ABFEMA	observed_pair	3309568	3309568	0	0	no	70
+ABFEMB	observed_pair	0	0	0	0	no	5
+ABFEMB	observed_pair	12828350	12828350	0	0	no	1
+ABFEMB	observed_pair	4997180	4997180	0	0	no	1
+ABFTL	observed_pair	13107360	13107360	0	0	no	4
+ABFTL	observed_pair	14440985	14440985	0	0	no	4
+ABFTL	observed_pair	24535	24535	0	0	no	4
+ABFTL	observed_pair	2954440	2954440	0	0	no	4
+ABFTL	observed_pair	3309568	3309568	0	0	no	4
+ABFFIB	observed_pair	13107360	14301889	0	0	yes	3
+ABFFIB	observed_pair	13426679	1910836	0	0	yes	1
+ABFFIB	observed_pair	13641390	8661359	0	0	yes	4
+ABFFIB	observed_pair	14012660	2561844	0	0	yes	1
+ABFFIB	observed_pair	14083788	2699280	0	0	yes	1
+ABFFIB	observed_pair	14375361	7939941	0	0	yes	1
+ABFFIB	observed_pair	14440985	14576166	0	0	yes	3
+ABFFIB	observed_pair	14775100	8733469	0	0	yes	4
+ABFFIB	observed_pair	15242346	8011292	0	0	yes	1
+ABFFIB	observed_pair	16043244	4201776	0	0	yes	1
+ABFFIB	observed_pair	16309969	4269334	0	0	yes	1
+ABFFIB	observed_pair	24535	360412	0	0	yes	3
+ABFFIB	observed_pair	2521053	1265277	0	0	yes	4
+ABFFIB	observed_pair	2954440	4134876	0	0	yes	3
+ABFFIB	observed_pair	3309568	5025027	0	0	yes	3
+ABFFIB	observed_pair	5060560	3217277	0	0	yes	4
+ABFFIB	observed_pair	5346086	3696394	0	0	yes	4
+ABFFIB	observed_pair	5871589	1329265	0	0	yes	1
+ABFFIB	observed_pair	7825115	3151729	0	0	yes	1
+ABFFIB	observed_pair	8039513	3563019	0	0	yes	1
+ABFPOC	observed_pair	13107360	16466144	0	0	yes	1
+ABFPOC	observed_pair	24535	37375	0	0	yes	1
+ABFPOC	observed_pair	2954440	4462591	0	0	yes	1
+ABFPOC	observed_pair	3309568	5490688	0	0	yes	1
+ABFTFC	observed_pair	11053559	3749249	0	0	yes	166
+ABFTFC	observed_pair	13489043	6184733	0	0	yes	189
+FVGQS	observed_pair	14412751	3888667	0	0	yes	2
+FVGQS	observed_pair	16024898	16024898	0	0	no	7
+FVGQS	observed_pair	16707816	6371361	0	0	yes	7
+FVGQS	observed_pair	6006310	6006310	0	0	no	2
+ABFIFVG	observed_pair	10135078	10135078	0	0	no	9
+ABFIFVG	observed_pair	15593432	3682582	0	0	yes	3
+ABFSTR	observed_pair	4536050	3951847	0	0	yes	22
+ABFSTR	observed_pair	8493320	7457838	0	0	yes	20
+FM_OB	observed_pair	15277667	15277667	0	0	no	3
+FM_OB	observed_pair	1535503	1535503	0	0	no	3
+FM_OB	observed_pair	16777215	16777215	0	0	no	12
+ABFZ	observed_pair	10461430	3881100	0	0	yes	11
+ABFZ	observed_pair	10792764	9345060	0	0	yes	3
+ABFZ	observed_pair	11450449	8554786	0	0	yes	3
+ABFZ	observed_pair	12765821	6974750	0	0	yes	9
+ABFZ	observed_pair	13094536	6579741	0	0	yes	9
+ABFZ	observed_pair	13553659	3090513	0	0	yes	3
+ABFZ	observed_pair	14737660	2761275	0	0	yes	6
+ABFZ	observed_pair	14935746	4472600	0	0	yes	1
+ABFZ	observed_pair	15066621	2695220	0	0	yes	2
+ABFZ	observed_pair	15593432	3682582	0	0	yes	7
+ABFZ	observed_pair	15724798	2497575	0	0	yes	5
+ABFZ	observed_pair	15790814	3419158	0	0	yes	2
+ABFZ	observed_pair	16185323	2958357	0	0	yes	2
+ABFZ	observed_pair	6448369	4935129	0	0	yes	5
+ABFZ	observed_pair	7566834	4671427	0	0	yes	5
+ABFZ	observed_pair	9869557	4078487	0	0	yes	11
+PP_RSIDIV	observed_pair	4536050	3951847	0	0	yes	3
+PP_SESS	observed_pair	12903162	1326175	0	0	yes	13
+PP_SESS	observed_pair	14216395	3624985	0	0	yes	13
+PP_SESS	observed_pair	16441037	6238745	0	0	yes	13
+PP_NEWS	observed_pair	15871	15871	0	0	no	33
+ABFICH	observed_pair	12303582	1840436	0	0	yes	171
+ABFICH	observed_pair	13817278	3354132	0	0	yes	179
+ABFICH	observed_pair	16736809	16736809	0	0	no	149
+ABFICH	observed_pair	5264367	5264367	0	0	no	149

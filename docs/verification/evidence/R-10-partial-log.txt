@@ -1,0 +1,7 @@
+ABF Expert: closed 100% on 1 position(s).
+ABF Expert: 2 pending order(s) cancelled by the CANCEL button / its keyboard shortcut.
+ABF Expert: closed 25% on 1 position(s).
+ABF Expert: closed 75% on 1 position(s).
+ABF Expert: 1 position(s) skipped (below broker's minimum volume step, or not owned by this EA).
+ABF Expert: closed 100% on 1 position(s).
+ABF Expert: 0 pending order(s) cancelled by the CANCEL button / its keyboard shortcut.

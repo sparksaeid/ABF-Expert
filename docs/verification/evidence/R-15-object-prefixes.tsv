@@ -1,0 +1,18 @@
+prefix	count_live_all_tools_M1	note
+ABFEMA	2054	EMA segments
+ABFEMB	7	EMA labels box
+ABFFIB	80	Fibonacci lines/labels/zone
+ABFICH	652	Ichimoku objects
+ABFIFVG	32	inverse FVG objects
+ABFPOC	10	POC objects
+ABFSTR	34	BOS/CHoCH structure objects
+ABFTFC	360	higher-TF candles
+ABFTL	12	trendlines + row labels
+ABFZ	90	Supply/Demand zone objects
+DDH_CTIMER	1	Candle Timer object
+FM_OB	15	Order Block objects
+FVGQS	29	FVG quality-score objects
+PP_NEWS	33	FF News objects
+PP_RSIDIV	3	RSI 3-push divergence objects
+PP_SESS	16	session objects
+ABFKL	0	observed in CAP-20261210-002-C130 H1 (10 objects); M1 draws none

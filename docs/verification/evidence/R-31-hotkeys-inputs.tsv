@@ -1,0 +1,149 @@
+test	setting	combo	result	notes
+key_toggle	KEYS off (C058)	plain D	no DIR change	KEYS button gray; plain D ignored when shortcuts OFF
+key_toggle	KEYS on (green)	plain D	DIR SELL->BUY->SELL	two presses toggled both directions; no order/position created
+key_toggle	KEYS on	plain P	PROFIT TRAIL button OFF->ON	other mapped key works; no order created
+key_modifier	InpHotkeyMod=3 default	plain D / plain Q	toggles	baseline path
+key_modifier	InpHotkeyMod=3 default	Shift+D, Shift+Q	no toggle	modifier ignored; KEYS stays green
+key_modifier	InpHotkeyMod=3 default	Ctrl+D	no DIR toggle; terminal Data Window opened	Ctrl+D is an MT5 terminal shortcut; DIR unchanged
+key_modifier	InpHotkeyMod=3 default	Ctrl+Shift+D	no DIR toggle	DIR unchanged
+auto_repeat	InpHotkeyMod=3 default	WM_KEYDOWN D repeat=1 prev=0	DIR toggled	posted to chart focus child
+auto_repeat	InpHotkeyMod=3 default	WM_KEYDOWN D repeat=2/3/5 prev=1 (no keyup)	DIR toggled on every repeat message	4 transitions observed; synthetic auto-repeat repeat-count/previous-state bits not rejected
+auto_repeat	InpHotkeyMod=3 default	single WM_KEYDOWN repeat=10 prev=1	DIR toggled once	repeat count ignored; every KEYDOWN activates hotkey
+hotkey_mod_variation	InpHotkeyMod=1	none+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Shift+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Ctrl+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Alt+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Ctrl+Shift+Q	scalp toggle ON	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Shift+Alt+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	Ctrl+Alt+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=1	all3+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	none+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	Shift+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	Ctrl+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	Alt+Q	scalp toggle ON	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	Ctrl+Shift+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=2	Ctrl+Alt+Q	scalp toggle off	observed with KEYS on; Q toggles SCALP only, no order sent
+hotkey_mod_variation	InpHotkeyMod=3	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=3	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=3	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=3	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=3	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=3	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=4	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=4	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=5	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=5	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=6	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=6	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=7	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=7	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=7	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=7	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=7	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=7	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=8	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=8	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=9	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=9	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=9	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=9	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=9	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=9	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=10	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=10	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=10	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=10	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=10	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=10	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=16	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=16	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	none+Q	scalp toggle ON	unmodified Q toggles SCALP; all tested modifier combinations ignored
+hotkey_mod_variation	InpHotkeyMod=17	Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	Ctrl+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	Ctrl+Shift+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	Shift+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	Ctrl+Alt+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=17	all3+Q	scalp toggle off	
+hotkey_mod_variation	InpHotkeyMod=0	plain Q	no toggle	0 disables hotkeys in this test
+input_variation	InpShowLiveRR=true (open trade)	PP_RTXT_RR present	R:R -0.41R / target 9.63R	
+input_variation	InpShowLiveRR=false (open trade)	PP_RTXT_RR absent; SL/TP labels remain	captured immediately after preset reload	
+input_variation	InpShowTradeSLTP=true (open trade)	PP_RTXT_SL/TP/_H present	baseline open trade	
+input_variation	InpShowTradeSLTP=false (open trade)	SL/TP labels absent; RR label remains	captured immediately after preset reload	
+input_variation	InpTradeOkSec=30 (open trade age 25s)	DDH_OPEN=1 trade open 00:00:25 (no ok)	age below threshold	
+input_variation	InpTradeOkSec=30 (open trade age 44s/52s)	DDH_OPEN=1 trade open 00:00:44/52  ok	two spaces before ok	
+input_variation	InpTradeOkSec=300 (open trade age 34s)	DDH_OPEN=1 trade open 00:00:34 (no ok)	threshold follows input	
+input_variation	InpIconButtons=false	PPUI_BTN_KEYS text ? -> KEYS; font Segoe UI Symbol -> Segoe UI	SOUND/KEYS icon row uses text labels; geometry unchanged	
+input_variation	InpLineSoftPct=0	auto line colors = chart foreground/down/up (entry 2234131, SL 4536050, TP 8493320)	no fade	
+input_variation	InpLineSoftPct=35 (default)	auto colors clamped/blended (entry 3813677, SL 5852403, TP 9413667)	capture C036	
+input_variation	InpLineSoftPct=50/100/200/350	50 -> entry 4537401, SL 6510324, TP 9808176; 100+ -> entry 5985104, SL 7695093, TP 10662984 (saturated)	explicit InpLineColEntry=255 overrides fade	
+input_variation	InpLineColEntry/SL/TP=255/65280/16711680	line colors exactly 255/65280/16711680	sentinel 4294967295 = automatic theme color	
+input_variation	InpSLTPDotted=false	SL/TP line style 2 -> 0; entry remains style 0	capture C037 vs C036	
+input_variation	InpLineWidth=5	all three setup line widths 1 -> 5	capture C037	
+input_variation	InpLineFontSize=14	setup line texts 9 -> 14; R-grid labels 7 -> 12	capture C037	
+input_variation	InpRRBasis=0 with armed BUY setup	PP_RRLBL text R:R 10.00 = fixed geometric TP/SL ratio; default 1 uses live market price (R:R 6.75)	capture C038 vs C036	
+input_variation	InpFontScalePct=5/50/150	no panel object fontsize/geometry change observed on 1920x1080 host	auto (0) remains; no claimed formula	
+input_variation	InpTFStyle=1 default	panel row PPUI_L_TFC + PPUI_BTN_TFC0..3 (M5/M15/M30/H1)	C046	
+input_variation	InpTFStyle=0/2	panel row replaced by PPUI_BTN_TF0..4 (M5/M15/M30/H1/H4) with TF0/TF1 active	captures C152/C153 and C057	
+input_variation	InpLockSLAfterEntry=false	dragging open BUY SL farther moved SL 3712.50 -> 3711.83 (modify accepted)	capture C157	
+input_variation	InpLockSLAfterEntry=true	dragging open BUY SL closer moved SL 3721.78 -> 3722.64; dragging farther kept SL 3712.50 unchanged	captures C122/C155; input description: after entry stop can only be moved CLOSER	
+input_variation	InpAutoScrollOffInPast=true/false	not yet isolated	pending test	
+input_variation	InpAutoScrollOffInPast=true	chart PageUp x20 with CHART_AUTOSCROLL=1	visible range jumps to 2026.12.14 09:19..11:01; chart_auto_scroll 1->0; stays past after wait	captures C223/C224/C225 (C163-C170 initial pass)
+input_variation	InpAutoScrollOffInPast=false	chart PageUp x20 with CHART_AUTOSCROLL=1	chart_auto_scroll stays 1; visible window remains at current 2026.12.15 20:42..21:49	captures C226/C227/C228; auto-scroll prevented cursor following into past
+input_variation	InpAutoScrollOffInPast=true vs false	fresh preset + helper set CHART_AUTOSCROLL=true (AbfScrollOn script)	property before scroll=1 for both; only true is cleared to 0 when scrolling into past	script output ABF probe autoscroll on in Experts log
+input_variation	InpNewsIncludeMedium=false default (live C047)	news plot objects	33 objects = 21 PP_NEWS_T +12 PP_NEWS_L; JSON High=21 matches T count	fetched week JSON temp file
+input_variation	InpNewsIncludeMedium=true (live C048)	news plot objects	56 objects = 35 T +21 L = 21 High +14 Medium; Low=96 absent	JSON fields title/country/date/impact/forecast/previous
+input_variation	InpNewsIncludeMedium=false/true	news WebRequest failure retry	105 failure events ~301s cadence; no Alert line near failures; no auto success refetch at 301s during ~10min live session	see R-34 for sanitized log digestion
+input_variation	InpLockSLAfterEntry=true	open BUY SL dragged farther	SL remained 3712.50 (modify blocked)	capture C155
+input_variation	InpLockSLAfterEntry=false	open BUY SL dragged farther	SL moved 3712.50 -> 3711.83 (modify accepted)	capture C157; paired C122 closer allowed under true
+input_variation	InpTradeOkSec=30/300	open trade DDH_FLOAT/DDH_OPEN text	Floating +x.xx% (+$ x.xx); 1 trade open MM:SS then two spaces + ok when age>=InpTradeOkSec	C112-C116, C162/C173
+input_variation	InpLineSoftPct=0	auto lines entry/SL/TP colors	2234131/4536050/8493320 (no fade); 35/50/100+ values recorded in notes of earlier rows	exact blend curve not solved beyond sampled points
+input_variation	InpFontScalePct=5/50/150	panel geometry/fonts on 1920x1080 host	no panel object fontsize/geometry change observed; auto(0) retained	no formula claimed
+input_variation	InpLineSoftPct=0 (light bg=16777215)	auto entry/SL/TP line colors	2234131/4536050/8493320	raw captures C237-C255
+input_variation	InpLineSoftPct=5 (light bg=16777215)	auto entry/SL/TP line colors	2365717/4667634/8559114	raw captures C237-C255
+input_variation	InpLineSoftPct=10 (light bg=16777215)	auto entry/SL/TP line colors	2694682/4930802/8756239	raw captures C237-C255
+input_variation	InpLineSoftPct=15 (light bg=16777215)	auto entry/SL/TP line colors	2958111/5128435/8887828	raw captures C237-C255
+input_variation	InpLineSoftPct=20 (light bg=16777215)	auto entry/SL/TP line colors	3089697/5260019/9019159	raw captures C237-C255
+input_variation	InpLineSoftPct=25 (light bg=16777215)	auto entry/SL/TP line colors	3418662/5523187/9150748	raw captures C237-C255
+input_variation	InpLineSoftPct=30 (light bg=16777215)	auto entry/SL/TP line colors	3681835/5786355/9347873	raw captures C237-C255
+input_variation	InpLineSoftPct=35 (light bg=16777215)	auto entry/SL/TP line colors	3813677/5852403/9413667	raw captures C237-C255
+input_variation	InpLineSoftPct=40 (light bg=16777215)	auto entry/SL/TP line colors	4142386/6115572/9545256	raw captures C237-C255
+input_variation	InpLineSoftPct=45 (light bg=16777215)	auto entry/SL/TP line colors	4405814/6378740/9742381	raw captures C237-C255
+input_variation	InpLineSoftPct=50 (light bg=16777215)	auto entry/SL/TP line colors	4537401/6510324/9808176	raw captures C237-C255
+input_variation	InpLineSoftPct=55 (light bg=16777215)	auto entry/SL/TP line colors	4866365/6707956/10005300	raw captures C237-C255
+input_variation	InpLineSoftPct=60 (light bg=16777215)	auto entry/SL/TP line colors	5129538/6971125/10136889	raw captures C237-C255
+input_variation	InpLineSoftPct=65 (light bg=16777215)	auto entry/SL/TP line colors	5261381/7102709/10202684	raw captures C237-C255
+input_variation	InpLineSoftPct=70 (light bg=16777215)	auto entry/SL/TP line colors	5590089/7365877/10399809	raw captures C237-C255
+input_variation	InpLineSoftPct=75 (light bg=16777215)	auto entry/SL/TP line colors	5853518/7629045/10597190	raw captures C237-C255
+input_variation	InpLineSoftPct=80 (light bg=16777215)	auto entry/SL/TP line colors	5985104/7695093/10662984	raw captures C237-C255
+input_variation	InpLineSoftPct=100 (light bg=16777215)	auto entry/SL/TP line colors	5985104/7695093/10662984	raw captures C237-C255

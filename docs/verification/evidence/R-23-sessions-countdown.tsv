@@ -1,0 +1,48 @@
+capture	record_kind	object_name	time1	time2	price1	price2	color	text	note
+C026	summary								sessions_on_count=39 ddh_sess_count=1
+C026	countdown	DDH_SESS			0.00000		16742697	London closes in  209:35	x=1440 y=784 w=133 h=15 font=Segoe UI Semibold/9
+C027	summary								sessions_on_count=39 ddh_sess_count=1
+C027	countdown	DDH_SESS			0.00000		16742697	London closes in  209:02	x=1440 y=784 w=133 h=15 font=Segoe UI Semibold/9
+C028	summary								sessions_on_count=39 ddh_sess_count=1
+C028	countdown	DDH_SESS			0.00000		16742697	London closes in  208:55	x=1440 y=784 w=133 h=15 font=Segoe UI Semibold/9
+C029	summary								sessions_on_count=39 ddh_sess_count=0
+C040	summary								default countdownMin=5 sessions ON; PP_SESS=39 DDH_SESS=0
+C040	session_band	PP_SESS_0_0	2026.12.15 02:00:00	2026.12.15 11:00:00	3699484.79000	-3692095.21000	16441037		type=20 style=0 back=1
+C040	session_band	PP_SESS_0_1	2026.12.15 10:00:00	2026.12.15 19:00:00	3699484.79000	-3692095.21000	14216395		type=20 style=0 back=1
+C040	session_band	PP_SESS_0_2	2026.12.15 15:00:00	2026.12.16 00:00:00	3699484.79000	-3692095.21000	12903162		type=20 style=0 back=1
+C040	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+C041	summary								countdownMin=600 sessions ON; PP_SESS=39 DDH_SESS=1
+C041	countdown	DDH_SESS					16742697	London closes in  73:20	x=1440 y=753 w=125 h=15 font=Segoe UI Semibold/9
+C041	session_band	PP_SESS_0_0	2026.12.15 02:00:00	2026.12.15 11:00:00	3698073.38000	-3690686.62000	16441037		type=20 style=0 back=1
+C041	session_band	PP_SESS_0_1	2026.12.15 10:00:00	2026.12.15 19:00:00	3698073.38000	-3690686.62000	14216395		type=20 style=0 back=1
+C041	session_band	PP_SESS_0_2	2026.12.15 15:00:00	2026.12.16 00:00:00	3698073.38000	-3690686.62000	12903162		type=20 style=0 back=1
+C041	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+C042	summary								countdownMin=70; PP_SESS=39 DDH_SESS=0
+C042	session_band	PP_SESS_0_0	2026.12.15 02:00:00	2026.12.15 11:00:00	3698423.73000	-3691036.27000	16441037		type=20 style=0 back=1
+C042	session_band	PP_SESS_0_1	2026.12.15 10:00:00	2026.12.15 19:00:00	3698423.73000	-3691036.27000	14216395		type=20 style=0 back=1
+C042	session_band	PP_SESS_0_2	2026.12.15 15:00:00	2026.12.16 00:00:00	3698423.73000	-3691036.27000	12903162		type=20 style=0 back=1
+C042	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+C043	summary								countdownMin=80; PP_SESS=39 DDH_SESS=1
+C043	countdown	DDH_SESS					16742697	London closes in  72:17	x=1440 y=753 w=122 h=15 font=Segoe UI Semibold/9
+C043	session_band	PP_SESS_0_0	2026.12.15 02:00:00	2026.12.15 11:00:00	3699214.52000	-3691825.48000	16441037		type=20 style=0 back=1
+C043	session_band	PP_SESS_0_1	2026.12.15 10:00:00	2026.12.15 19:00:00	3699214.52000	-3691825.48000	14216395		type=20 style=0 back=1
+C043	session_band	PP_SESS_0_2	2026.12.15 15:00:00	2026.12.16 00:00:00	3699214.52000	-3691825.48000	12903162		type=20 style=0 back=1
+C043	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+C044	summary								LocalDST=false countdownMin=600; PP_SESS=39 DDH_SESS=1
+C044	countdown	DDH_SESS					16742697	London closes in  11:42	x=1440 y=753 w=122 h=15 font=Segoe UI Semibold/9
+C044	session_band	PP_SESS_0_0	2026.12.15 02:00:00	2026.12.15 10:00:00	3700545.85000	-3693154.15000	16441037		type=20 style=0 back=1
+C044	session_band	PP_SESS_0_1	2026.12.15 10:00:00	2026.12.15 18:00:00	3700545.85000	-3693154.15000	14216395		type=20 style=0 back=1
+C044	session_band	PP_SESS_0_2	2026.12.15 15:00:00	2026.12.15 23:00:00	3700545.85000	-3693154.15000	12903162		type=20 style=0 back=1
+C044	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+002-C104	summary								fixture default sessions on; PP_SESS=39
+002-C104	session_band	PP_SESS_0_0	2026.12.10 02:00:00	2026.12.10 11:00:00	3755861.11000	-3748358.89000	16441037		type=20 style=0 back=1
+002-C104	session_band	PP_SESS_0_1	2026.12.10 10:00:00	2026.12.10 19:00:00	3755861.11000	-3748358.89000	14216395		type=20 style=0 back=1
+002-C104	session_band	PP_SESS_0_2	2026.12.10 15:00:00	2026.12.11 00:00:00	3755861.11000	-3748358.89000	12903162		type=20 style=0 back=1
+002-C104	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+002-C105	summary								fixture sessions off; PP_SESS=0
+002-C119	summary								fixture TokyoOpen 9->7? sessions on; PP_SESS=39
+002-C119	session_band	PP_SESS_0_0	2026.12.10 00:00:00	2026.12.10 11:00:00	3729674.95000	-3722225.05000	16441037		type=20 style=0 back=1
+002-C119	session_band	PP_SESS_0_1	2026.12.10 10:00:00	2026.12.10 19:00:00	3729674.95000	-3722225.05000	14216395		type=20 style=0 back=1
+002-C119	session_band	PP_SESS_0_2	2026.12.10 15:00:00	2026.12.11 00:00:00	3729674.95000	-3722225.05000	12903162		type=20 style=0 back=1
+002-C119	summary								days=-3,-2,-1,0,1,2,3,4,5,6,7,8,9
+002-C120	summary								fixture variation off; PP_SESS=0

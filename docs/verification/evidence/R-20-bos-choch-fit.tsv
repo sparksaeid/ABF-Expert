@@ -1,0 +1,19 @@
+index	type	direction	pivot_time	price	break_bar_time	pivot_pm5_fractal	first_close_cross	type_matches_trend_rule
+0	BOS	bearish	2026.12.10 03:20:00	3778.00	2026.12.10 03:39:00	yes	yes	yes
+1	CHoCH	bullish	2026.12.10 03:31:00	3795.43	2026.12.10 06:47:00	yes	yes	yes
+2	BOS	bullish	2026.12.10 06:53:00	3802.33	2026.12.10 07:26:00	yes	yes	yes
+3	CHoCH	bearish	2026.12.10 06:59:00	3795.15	2026.12.10 07:30:00	yes	yes	yes
+4	BOS	bearish	2026.12.10 07:51:00	3777.68	2026.12.10 08:05:00	yes	yes	yes
+5	CHoCH	bullish	2026.12.10 08:00:00	3783.81	2026.12.10 08:54:00	yes	yes	yes
+6	CHoCH	bearish	2026.12.10 08:13:00	3769.75	2026.12.10 09:55:00	yes	yes	yes
+7	BOS	bearish	2026.12.10 10:00:00	3762.97	2026.12.10 10:08:00	yes	yes	yes
+8	CHoCH	bullish	2026.12.10 10:02:00	3768.18	2026.12.10 10:30:00	yes	yes	yes
+9	BOS	bullish	2026.12.10 10:33:00	3774.87	2026.12.10 10:42:00	yes	yes	yes
+10	CHoCH	bearish	2026.12.10 10:40:00	3768.07	2026.12.10 10:50:00	yes	yes	yes
+11	BOS	bearish	2026.12.10 10:52:00	3764.22	2026.12.10 11:16:00	yes	yes	yes
+12	CHoCH	bullish	2026.12.10 11:02:00	3772.09	2026.12.10 12:09:00	yes	yes	yes
+13	BOS	bullish	2026.12.10 12:10:00	3772.89	2026.12.10 12:22:00	yes	yes	yes
+14	BOS	bullish	2026.12.10 12:22:00	3775.10	2026.12.10 12:52:00	yes	yes	yes
+15	BOS	bullish	2026.12.10 12:55:00	3781.48	2026.12.10 13:11:00	yes	yes	yes
+16	CHoCH	bearish	2026.12.10 13:05:00	3774.78	2026.12.10 14:10:00	yes	yes	yes
+17	CHoCH	bullish	2026.12.10 13:22:00	3789.93	2026.12.10 14:26:00	yes	yes	yes

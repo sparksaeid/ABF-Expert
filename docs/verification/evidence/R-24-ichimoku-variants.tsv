@@ -1,0 +1,75 @@
+capture	record_kind	family	count	first_time1	last_t1	last_t2	match	notes
+002-C102	family	CA	176	2026.12.10 14:33:00	2026.12.10 17:28:00	2026.12.10 17:28:00	n/a	colors={'12303582': 119, '13817278': 57}
+002-C102	family	CB	176	2026.12.10 14:33:00	2026.12.10 17:28:00	2026.12.10 17:29:00	n/a	colors={'12303582': 117, '13817278': 59}
+002-C102	family	K	150	2026.12.10 14:33:00	2026.12.10 17:02:00	2026.12.10 17:03:00	n/a	colors={'16736809': 150}
+002-C102	family	T	150	2026.12.10 14:33:00	2026.12.10 17:02:00	2026.12.10 17:03:00	n/a	colors={'5264367': 150}
+002-C102	formula_check	T	150	2026.12.10 14:33:00	2026.12.10 17:02:00	2026.12.10 17:03:00	yes	period=9 checked_points=150 bad=0 expected_count=150 expected_color=5264367
+002-C102	formula_check	K	150	2026.12.10 14:33:00	2026.12.10 17:02:00	2026.12.10 17:03:00	yes	period=26 checked_points=150 bad=0 expected_count=150 expected_color=16736809
+002-C102	formula_check	A	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=6318103
+002-C102	formula_check	B	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=856200
+002-C102	formula_check	H	0				yes	close at t+26 checked_points=0 bad_excluding_live_last_bar=0 live_last_bar_points=0 expected_count=0 expected_color=4694083
+002-C102	formula_check	CA	176	2026.12.10 14:33:00	2026.12.10 17:28:00	2026.12.10 17:28:00	yes	expected_count=176 checked=176 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch_excluding_rounded_equal=0 rounded_A_eq_B_rows_skipped
+002-C102	formula_check	CB	176	2026.12.10 14:33:00	2026.12.10 17:28:00	2026.12.10 17:29:00	yes	expected_count=176 checked=170 skipped_malformed_or_out_of_range=6 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch_excluding_rounded_equal=0 rounded_A_eq_B_rows_skipped
+002-C102	params	all	652				n/a	T=9;K=26;S=52;B=150;visT=True;visK=True;visC=True;visSp=False;visH=False;op=28;colT=5264367;colK=16736809;colH=4694083;colBull=6318103;colBear=856200;bg=16777215
+002-C121	family	CA	176	2026.12.10 18:30:00	2026.12.10 21:25:00	2026.12.10 21:25:00	n/a	colors={'12303582': 137, '13817278': 39}
+002-C121	family	CB	176	2026.12.10 18:30:00	2026.12.10 21:25:00	2026.12.10 21:26:00	n/a	colors={'12303582': 137, '13817278': 39}
+002-C121	family	K	150	2026.12.10 18:30:00	2026.12.10 20:59:00	2026.12.10 21:00:00	n/a	colors={'16736809': 150}
+002-C121	family	T	150	2026.12.10 18:30:00	2026.12.10 20:59:00	2026.12.10 21:00:00	n/a	colors={'5264367': 150}
+002-C121	formula_check	T	150	2026.12.10 18:30:00	2026.12.10 20:59:00	2026.12.10 21:00:00	yes	period=20 checked_points=150 bad=0 expected_count=150 expected_color=5264367
+002-C121	formula_check	K	150	2026.12.10 18:30:00	2026.12.10 20:59:00	2026.12.10 21:00:00	yes	period=26 checked_points=150 bad=0 expected_count=150 expected_color=16736809
+002-C121	formula_check	A	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=6318103
+002-C121	formula_check	B	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=856200
+002-C121	formula_check	H	0				yes	close at t+26 checked_points=0 bad_excluding_live_last_bar=0 live_last_bar_points=0 expected_count=0 expected_color=4694083
+002-C121	formula_check	CA	176	2026.12.10 18:30:00	2026.12.10 21:25:00	2026.12.10 21:25:00	yes	expected_count=176 checked=176 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+002-C121	formula_check	CB	176	2026.12.10 18:30:00	2026.12.10 21:25:00	2026.12.10 21:26:00	yes	expected_count=176 checked=172 skipped_malformed_or_out_of_range=4 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+002-C121	params	all	652				n/a	T=20;K=26;S=52;B=150;visT=True;visK=True;visC=True;visSp=False;visH=False;op=28;colT=5264367;colK=16736809;colH=4694083;colBull=6318103;colBear=856200;bg=16777215
+001-C032	family	CA	180	2026.12.15 14:50:00	2026.12.15 17:49:00	2026.12.15 17:49:00	n/a	colors={'13817278': 113, '12303582': 67}
+001-C032	family	CB	180	2026.12.15 14:50:00	2026.12.15 17:49:00	2026.12.15 17:50:00	n/a	colors={'13817278': 113, '12303582': 67}
+001-C032	family	K	150	2026.12.15 14:50:00	2026.12.15 17:19:00	2026.12.15 17:20:00	n/a	colors={'16736809': 150}
+001-C032	family	T	150	2026.12.15 14:50:00	2026.12.15 17:19:00	2026.12.15 17:20:00	n/a	colors={'5264367': 150}
+001-C032	formula_check	T	150	2026.12.15 14:50:00	2026.12.15 17:19:00	2026.12.15 17:20:00	yes	period=9 checked_points=150 bad=0 expected_count=150 expected_color=5264367
+001-C032	formula_check	K	150	2026.12.15 14:50:00	2026.12.15 17:19:00	2026.12.15 17:20:00	yes	period=30 checked_points=150 bad=0 expected_count=150 expected_color=16736809
+001-C032	formula_check	A	0				yes	shift=+30 checked_points=0 bad=0 expected_count=0 expected_color=6318103
+001-C032	formula_check	B	0				yes	shift=+30 checked_points=0 bad=0 expected_count=0 expected_color=856200
+001-C032	formula_check	H	0				yes	close at t+30 checked_points=0 bad_excluding_live_last_bar=0 live_last_bar_points=0 expected_count=0 expected_color=4694083
+001-C032	formula_check	CA	180	2026.12.15 14:50:00	2026.12.15 17:49:00	2026.12.15 17:49:00	yes	expected_count=180 checked=180 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C032	formula_check	CB	180	2026.12.15 14:50:00	2026.12.15 17:49:00	2026.12.15 17:50:00	yes	expected_count=180 checked=178 skipped_malformed_or_out_of_range=2 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C032	params	all	660				n/a	T=9;K=30;S=60;B=150;visT=True;visK=True;visC=True;visSp=False;visH=False;op=28;colT=5264367;colK=16736809;colH=4694083;colBull=6318103;colBear=856200;bg=16777215
+001-C033	family	A	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	n/a	colors={'6318103': 176}
+001-C033	family	B	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	n/a	colors={'856200': 176}
+001-C033	family	CA	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:46:00	n/a	colors={'13817278': 111, '12303582': 65}
+001-C033	family	CB	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	n/a	colors={'13817278': 111, '12303582': 65}
+001-C033	family	H	124	2026.12.15 14:51:00	2026.12.15 16:54:00	2026.12.15 16:55:00	n/a	colors={'4694083': 124}
+001-C033	family	K	150	2026.12.15 14:51:00	2026.12.15 17:20:00	2026.12.15 17:21:00	n/a	colors={'16736809': 150}
+001-C033	family	T	150	2026.12.15 14:51:00	2026.12.15 17:20:00	2026.12.15 17:21:00	n/a	colors={'5264367': 150}
+001-C033	formula_check	T	150	2026.12.15 14:51:00	2026.12.15 17:20:00	2026.12.15 17:21:00	yes	period=9 checked_points=150 bad=0 expected_count=150 expected_color=5264367
+001-C033	formula_check	K	150	2026.12.15 14:51:00	2026.12.15 17:20:00	2026.12.15 17:21:00	yes	period=26 checked_points=150 bad=0 expected_count=150 expected_color=16736809
+001-C033	formula_check	A	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	yes	shift=+26 checked_points=352 bad=0 expected_count=176 expected_color=6318103
+001-C033	formula_check	B	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	yes	shift=+26 checked_points=352 bad=0 expected_count=176 expected_color=856200
+001-C033	formula_check	H	124	2026.12.15 14:51:00	2026.12.15 16:54:00	2026.12.15 16:55:00	yes	close at t+26 checked_points=248 bad_excluding_live_last_bar=0 live_last_bar_points=1 expected_count=124 expected_color=4694083
+001-C033	formula_check	CA	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:46:00	yes	expected_count=176 checked=176 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C033	formula_check	CB	176	2026.12.15 14:51:00	2026.12.15 17:46:00	2026.12.15 17:47:00	yes	expected_count=176 checked=174 skipped_malformed_or_out_of_range=2 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C033	params	all	1128				n/a	T=9;K=26;S=52;B=150;visT=True;visK=True;visC=True;visSp=True;visH=True;op=28;colT=5264367;colK=16736809;colH=4694083;colBull=6318103;colBear=856200;bg=16777215
+001-C034	family	CA	176	2026.12.15 14:52:00	2026.12.15 17:47:00	2026.12.15 17:47:00	n/a	colors={'16777011': 111, '3355647': 65}
+001-C034	family	CB	176	2026.12.15 14:52:00	2026.12.15 17:47:00	2026.12.15 17:48:00	n/a	colors={'16777011': 111, '3355647': 65}
+001-C034	family	K	150	2026.12.15 14:52:00	2026.12.15 17:21:00	2026.12.15 17:22:00	n/a	colors={'65280': 150}
+001-C034	family	T	150	2026.12.15 14:52:00	2026.12.15 17:21:00	2026.12.15 17:22:00	n/a	colors={'255': 150}
+001-C034	formula_check	T	150	2026.12.15 14:52:00	2026.12.15 17:21:00	2026.12.15 17:22:00	yes	period=9 checked_points=150 bad=0 expected_count=150 expected_color=255
+001-C034	formula_check	K	150	2026.12.15 14:52:00	2026.12.15 17:21:00	2026.12.15 17:22:00	yes	period=26 checked_points=150 bad=0 expected_count=150 expected_color=65280
+001-C034	formula_check	A	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=16776960
+001-C034	formula_check	B	0				yes	shift=+26 checked_points=0 bad=0 expected_count=0 expected_color=255
+001-C034	formula_check	H	0				yes	close at t+26 checked_points=0 bad_excluding_live_last_bar=0 live_last_bar_points=0 expected_count=0 expected_color=16711680
+001-C034	formula_check	CA	176	2026.12.15 14:52:00	2026.12.15 17:47:00	2026.12.15 17:47:00	yes	expected_count=176 checked=176 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=16777011 color_bear=3355647 color_mismatch=0
+001-C034	formula_check	CB	176	2026.12.15 14:52:00	2026.12.15 17:47:00	2026.12.15 17:48:00	yes	expected_count=176 checked=174 skipped_malformed_or_out_of_range=2 value_mismatch=0 color_bull=16777011 color_bear=3355647 color_mismatch=0
+001-C034	params	all	652				n/a	T=9;K=26;S=52;B=150;visT=True;visK=True;visC=True;visSp=False;visH=False;op=80;colT=255;colK=65280;colH=16711680;colBull=16776960;colBear=255;bg=16777215
+001-C035	family	A	76	2026.12.15 16:35:00	2026.12.15 17:50:00	2026.12.15 17:51:00	n/a	colors={'6318103': 76}
+001-C035	family	B	76	2026.12.15 16:35:00	2026.12.15 17:50:00	2026.12.15 17:51:00	n/a	colors={'856200': 76}
+001-C035	family	H	24	2026.12.15 16:35:00	2026.12.15 16:58:00	2026.12.15 16:59:00	n/a	colors={'4694083': 24}
+001-C035	formula_check	T	0				yes	period=9 checked_points=0 bad=0 expected_count=0 expected_color=5264367
+001-C035	formula_check	K	0				yes	period=26 checked_points=0 bad=0 expected_count=0 expected_color=16736809
+001-C035	formula_check	A	76	2026.12.15 16:35:00	2026.12.15 17:50:00	2026.12.15 17:51:00	yes	shift=+26 checked_points=152 bad=0 expected_count=76 expected_color=6318103
+001-C035	formula_check	B	76	2026.12.15 16:35:00	2026.12.15 17:50:00	2026.12.15 17:51:00	yes	shift=+26 checked_points=152 bad=0 expected_count=76 expected_color=856200
+001-C035	formula_check	H	24	2026.12.15 16:35:00	2026.12.15 16:58:00	2026.12.15 16:59:00	yes	close at t+26 checked_points=48 bad_excluding_live_last_bar=0 live_last_bar_points=1 expected_count=24 expected_color=4694083
+001-C035	formula_check	CA	0				yes	expected_count=0 checked=0 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C035	formula_check	CB	0				yes	expected_count=0 checked=0 skipped_malformed_or_out_of_range=0 value_mismatch=0 color_bull=13817278 color_bear=12303582 color_mismatch=0
+001-C035	params	all	176				n/a	T=9;K=26;S=52;B=50;visT=False;visK=False;visC=False;visSp=True;visH=True;op=28;colT=5264367;colK=16736809;colH=4694083;colBull=6318103;colBear=856200;bg=16777215
