@@ -20,6 +20,8 @@ void RtRuntimeInit()
    g_rtAutoCloseOn = StateGetBool(RtKey("autoclose"), false);
    g_rtKeysOn = StateGetBool(RtKey("keys"), InpKeysDefaultOn);
    g_rtSoundOn = StateGetBool(RtKey("sound"), InpSoundOnSessions);
+   g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
+   g_rtNewsLastFetch = 0;
    EventSetTimer(1);
 }
 
@@ -35,6 +37,11 @@ void RtRuntimeDeinit()
 
 void RtRuntimeTick()
 {
+   datetime barTime = iTime(_Symbol, PERIOD_CURRENT, 0);
+   if(barTime > 0 && g_rtLastBarTime > 0 && barTime != g_rtLastBarTime)
+      RtToolEngineRefreshAll(ChartID());
+   if(barTime > 0)
+      g_rtLastBarTime = barTime;
    long account = RtAccount();
    double equity = AccountInfoDouble(ACCOUNT_EQUITY);
    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
@@ -50,20 +57,34 @@ void RtRuntimeTick()
    double daily = DailyDdPercent(equity, dayBal);
    DdOverlayRender(ChartID(), daily, total, 0, 0);
    if(g_rtProfitLimitOn)
-      ProfitLimitEvaluate(_Symbol, account, InpMagic, daily, InpDailyProfitLimit);
+   {
+      double plimit = RtBoxPoints("PPUI_EDIT_PLIMIT", InpDailyProfitLimit);
+      ProfitLimitEvaluate(_Symbol, account, InpMagic, daily, plimit);
+   }
    if(g_rtAutoCloseDdOn)
-      AutoCloseDdEvaluate(_Symbol, account, InpMagic, daily, InpAutoCloseDailyPct);
+   {
+      double ddLimit = RtBoxPoints("PPUI_EDIT_AUTOCLOSE", InpAutoCloseDailyPct);
+      AutoCloseDdEvaluate(_Symbol, account, InpMagic, daily, ddLimit);
+   }
    if(g_rtRiskGuardOn)
    {
+      double riskPct = RtBoxPoints("PPUI_EDIT_RISKPCT", InpMaxLossPct);
       double floatingLossPct = balance > 0.0 ? (balance - equity) / balance * 100.0 : 0.0;
-      RiskGuardEvaluate(_Symbol, InpMagic, true, floatingLossPct, InpMaxLossPct);
+      RiskGuardEvaluate(_Symbol, InpMagic, true, floatingLossPct, riskPct);
    }
    if(g_rtTrailOn || g_rtPtrailOn)
-      TrailingApply(_Symbol, InpMagic, RtPoint(), 150.0, 300.0, g_rtTrailOn, g_rtPtrailOn);
+   {
+      double trailPts = RtBoxPoints("PPUI_EDIT_TRAIL", 150.0);
+      double ptrailPts = RtBoxPoints("PPUI_EDIT_PTRAIL", 300.0);
+      TrailingApply(_Symbol, InpMagic, RtPoint(), trailPts, ptrailPts, g_rtTrailOn, g_rtPtrailOn);
+   }
 }
 
 void RtRuntimeTimer()
 {
+   if(ToolRegistryIsEnabled("news") && g_rtNewsLastFetch > 0 &&
+      FfNewsRetryDue((int)(TimeCurrent() - g_rtNewsLastFetch)))
+      RtFetchAndPlotNews();
    int periodSec = PeriodSeconds(PERIOD_CURRENT);
    datetime barTime = iTime(_Symbol, PERIOD_CURRENT, 0);
    int remaining = periodSec - (int)(TimeCurrent() - barTime);
@@ -123,9 +144,10 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
    else if(id == CHARTEVENT_KEYDOWN && g_rtKeysOn)
    {
       string key = ShortToString((ushort)lparam);
-      if(HotkeyShouldActivate(true, key, false, false, false, InpHotkeyMod) ||
-         HotkeyShouldActivate(true, key, true, true, false, InpHotkeyMod) ||
-         HotkeyShouldActivate(true, key, false, false, true, InpHotkeyMod))
+      bool ctrl = (TerminalInfoInteger(TERMINAL_KEYSTATE_CONTROL) & 0x8000) != 0;
+      bool shift = (TerminalInfoInteger(TERMINAL_KEYSTATE_SHIFT) & 0x8000) != 0;
+      bool alt = (TerminalInfoInteger(TERMINAL_KEYSTATE_MENU) & 0x8000) != 0;
+      if(HotkeyShouldActivate(true, key, ctrl, shift, alt, InpHotkeyMod))
          RtHandleHotkeyAction(key);
    }
    else if(id == CHARTEVENT_OBJECT_ENDEDIT)

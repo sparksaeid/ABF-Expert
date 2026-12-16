@@ -34,7 +34,11 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "RtHandleTradeTransaction", "DEAL_ENTRY_IN", "DEAL_ENTRY_OUT",
                       "HistoryDealSelect", "ScreenshotCapture", "ScreenshotLogLine",
                       "FfNewsLoadedFreshLog", "FfNewsPlotSelected",
-                      "RtToolEngineSync"):
+                      "RtToolEngineSync", "RtToolEngineRefreshAll", "RtHandleStepper",
+                      "PPUI_STP_SIZE_M", "PPUI_STP_SL_P", "PPUI_EDIT_TRAIL",
+                      "PPUI_EDIT_PLIMIT", "PPUI_EDIT_RISKPCT", "RtFetchAndPlotNews",
+                      "FfNewsRetryDue", "PPUI_BTN_SCALP", "TERMINAL_KEYSTATE_CONTROL",
+                      "TERMINAL_KEYSTATE_SHIFT", "TERMINAL_KEYSTATE_MENU"):
             self.assertIn(token, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)

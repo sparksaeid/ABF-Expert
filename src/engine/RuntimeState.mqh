@@ -20,6 +20,9 @@ bool g_rtDarkTheme = false;
 bool g_rtSoundOn = true;
 bool g_rtFreeScrollOn = false;
 bool g_rtShotOn = false;
+bool g_rtScalpOn = false;
+datetime g_rtLastBarTime = 0;
+datetime g_rtNewsLastFetch = 0;
 
 long RtAccount() { return AccountInfoInteger(ACCOUNT_LOGIN); }
 string RtKey(const string suffix) { return StatePanelKey(_Symbol, RtAccount(), suffix); }

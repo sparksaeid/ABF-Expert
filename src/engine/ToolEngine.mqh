@@ -10,6 +10,7 @@
 #include "../tools/Fvg.mqh"
 #include "../tools/Ifvg.mqh"
 #include "../tools/HigherTfCandles.mqh"
+#include "../tools/ToolRegistry.mqh"
 #include "../core/Inputs.mqh"
 
 bool RtLoadBars(const string symbol, const ENUM_TIMEFRAMES tf, const int count, ToolBar &bars[])
@@ -199,10 +200,32 @@ void RtToolDrawTfc(const long chartId)
    }
 }
 
+void RtToolDeletePrefixObjects(const long chartId, const string prefix)
+{
+   if(prefix == "")
+      return;
+   for(int i = ObjectsTotal(chartId) - 1; i >= 0; i--)
+   {
+      string name = ObjectName(chartId, i);
+      if(StringFind(name, prefix) == 0)
+         ObjectDelete(chartId, name);
+   }
+}
+
+string RtToolPrefixForId(const string toolId)
+{
+   int idx = ToolRegistryFind(toolId);
+   return idx >= 0 ? g_toolPrefixes[idx] : "";
+}
+
 void RtToolEngineSync(const long chartId, const string toolId, const bool enabled)
 {
    if(!enabled)
       return; // ToolRegistryToggle already deleted this tool's prefix objects
+   string prefix = RtToolPrefixForId(toolId);
+   if(prefix == "")
+      return;
+   RtToolDeletePrefixObjects(chartId, prefix);
    if(toolId == "ema")
       RtToolDrawEma(chartId);
    else if(toolId == "poc")
@@ -231,6 +254,14 @@ void RtToolEngineSync(const long chartId, const string toolId, const bool enable
       RtToolDrawKeyLevels(chartId);
    else if(toolId == "sessions")
       RtToolDrawSessions(chartId);
+}
+
+void RtToolEngineRefreshAll(const long chartId)
+{
+   int count = ArraySize(g_toolIds);
+   for(int i = 0; i < count; i++)
+      if(g_toolEnabled[i] && g_toolIds[i] != "news" && g_toolIds[i] != "candletimer")
+         RtToolEngineSync(chartId, g_toolIds[i], true);
 }
 
 #endif // ABF_TOOL_ENGINE_MQH

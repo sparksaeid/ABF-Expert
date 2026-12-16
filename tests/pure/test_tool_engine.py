@@ -83,6 +83,9 @@ class ToolEngineTest(unittest.TestCase):
         ea = EA.read_text(encoding="utf-8")
         self.assertIn('#include "ToolEngine.mqh"', panel)
         self.assertIn("RtToolEngineSync(ChartID(), toolId, state == 1);", panel)
+        self.assertIn("RtToolDeletePrefixObjects(chartId, prefix);", ENGINE.read_text(encoding="utf-8"))
+        self.assertIn("RtToolEngineRefreshAll(const long chartId)", ENGINE.read_text(encoding="utf-8"))
+        self.assertIn("RtToolEngineRefreshAll(ChartID());", (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8"))
         self.assertIn('#include "engine/ToolEngine.mqh"', ea)
         for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
             self.assertNotIn(forbidden, ENGINE.read_text(encoding="utf-8"))
