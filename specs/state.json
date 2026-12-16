@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Continue parity: recapture latest runtime with compare_capture_pair.py, fix FVG IDs/filter, IFVG display filter, SD/structure selection; then sanitized fixtures, contact sheet, independent verification, live smoke. No tag.",
+  "next_action": "Recapture POC after time fix and verify; continue fixture qualification for EMA/FIB/IFVG/FVG/OB/RSI/SD/BOS/ICHI/CTIMER, then contact sheet, independent verification and live smoke. 3 fixture pairs currently pass; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-parity-status-report",
+  "branch": "T-000-07-fixtures-and-poc-time",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -731,8 +731,14 @@
     },
     "parity_ingest": {
       "tool": "tools/parity/objects_to_fixture.py",
-      "readme": "tools/parity/README.md",
-      "golden_pairs": 0
+      "compare_tool": "tools/parity/compare_capture_pair.py",
+      "golden_pairs": 3,
+      "cases": [
+        "010/trendlines_m1_live",
+        "010/tfc_m1_live",
+        "017/sessions_m1_live"
+      ],
+      "raw_capture_ids": "CAP-20261216-003-* (raw local outside Git)"
     },
     "live_capture_2026_12_16": {
       "status": "in_progress_raw_local",
