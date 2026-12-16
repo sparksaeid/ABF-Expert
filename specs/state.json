@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-runtime-theme-init",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -378,6 +378,12 @@
         "merge_commit": "a3fc3a9",
         "title": "docs(release): record owner acceptance of open decisions and bounded residuals",
         "merged_at": "2026-12-16T19:50:00Z"
+      },
+      {
+        "number": 45,
+        "merge_commit": "9560fb2",
+        "title": "fix(runtime): panel render order, zoom direction, theme init and capture findings",
+        "merged_at": "2026-12-16T20:05:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
