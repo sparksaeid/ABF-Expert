@@ -38,6 +38,12 @@ class NewsFilterTest(unittest.TestCase):
             self.assertIn(token, src)
         self.assertNotIn("   Alert(", src)
         self.assertIn("InpNewsIncludeMedium", src)
+        self.assertIn("FfNewsCountImpact", src)
+        self.assertIn("FfNewsSelectedEvents", src)
+        sample = '[{"impact":"High"},{"impact":"Medium"},{"impact":"Low"},{"impact":"High"}]'
+        self.assertEqual(sample.count('"impact":"High"'), 2)
+        self.assertEqual(sample.count('"impact":"Medium"'), 1)
+        self.assertEqual(sample.count('"impact":"Low"'), 1)
 
 
 if __name__ == "__main__":

@@ -179,6 +179,8 @@ void RtHandlePanelClick(const string name)
          int code = FfNewsRequest(body, headers);
          if(code <= 0)
             Print(FfNewsFailureLog(4014));
+         else
+            Print(FfNewsLoadedFreshLog(FfNewsSelectedEvents(body, InpNewsIncludeMedium)));
       }
       PanelSetButtonActiveColor(ChartID(), name, state == 1);
       return;

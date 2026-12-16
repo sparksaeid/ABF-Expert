@@ -6,7 +6,7 @@
 ## What was integrated
 
 - `src/ABFExpert.mq5` is a thin lifecycle entry including all feature modules and delegating to `src/engine/Runtime.mqh`.
-- `src/engine/Runtime.mqh` wires panel clicks (sections/zoom/hide/objects/sizing modes/entry modes/DIR/SET/CANCEL/exit partials/selective/risk-free/trailing/auto-close/risk locks/themes/sound/keys/screenshot/free scroll/tool buttons), hotkey dispatch to the same actions, OnTick drawdown overlay + profit-limit/auto-close-DD/risk-guard/trailing evaluation, and OnTimer candle timer + session countdown text.
+- `src/engine/Runtime.mqh` wires panel clicks (sections/zoom/hide/objects/sizing modes/entry modes/DIR/SET/CANCEL/exit partials/selective/risk-free/trailing/auto-close/risk locks/themes/sound/keys/screenshot/free scroll/tool buttons), hotkey dispatch to the same actions, OnTick drawdown overlay + profit-limit/auto-close-DD/risk-guard/trailing evaluation, OnTimer candle timer + session countdown text, and OnTradeTransaction screenshot capture (ENTRY/EXIT/BUY/SELL/WIN/LOSS naming/log). News toggle performs the single allowlisted request, logs failure 4014 or fresh event-count logs, and counts selected impacts via JSON impact scanning; full multi-event plotting remains pending.
 - MetaEditor CLI compile of `src/ABFExpert.mq5`: **0 errors, 0 warnings** (local compile log `build/compile-abfexpert.log`, ignored by Git).
 - Python gates: **139 pure tests + 15 process tests pass**; source policy scans 68 MQL5 files clean; traceability 97/97 requirement IDs mapped to tasks; state check/mirror/redaction tree clean (298 files).
 

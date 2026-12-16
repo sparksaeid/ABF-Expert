@@ -37,6 +37,38 @@ bool FfNewsRetryDue(const int elapsedSeconds)
    return elapsedSeconds >= FfNewsRetrySeconds();
 }
 
+int FfNewsCountImpact(const string json, const string impact)
+{
+   int count = 0;
+   int start = 0;
+   while(true)
+   {
+      int p = StringFind(json, "\"impact\"", start);
+      if(p < 0)
+         break;
+      int colon = StringFind(json, ":", p);
+      if(colon < 0)
+         break;
+      int q1 = StringFind(json, "\"", colon + 1);
+      int q2 = q1 >= 0 ? StringFind(json, "\"", q1 + 1) : -1;
+      if(q1 < 0 || q2 < 0)
+         break;
+      string value = StringSubstr(json, q1 + 1, q2 - q1 - 1);
+      if(value == impact)
+         count++;
+      start = q2 + 1;
+   }
+   return count;
+}
+
+int FfNewsSelectedEvents(const string json, const bool includeMedium)
+{
+   int selected = FfNewsCountImpact(json, "High");
+   if(includeMedium)
+      selected += FfNewsCountImpact(json, "Medium");
+   return selected;
+}
+
 bool FfNewsFailureEmitsAlert()
 {
    return false; // 0 Alert lines observed on failure
