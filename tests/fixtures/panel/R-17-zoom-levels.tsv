@@ -1,0 +1,9 @@
+level	capture	bg_width	bg_height	object_count	note
+0	C006	312	800	440	
+1	C009	284	727	440	
+2	C010	256	654	440	
+3	C011	227	582	440	
+4	C012	199	509	440	
+5	C013	170	436	440	
+6	C014	170	436	440	minimum; further - is a no-op
+restored	C016	312	800	440	baseline restored

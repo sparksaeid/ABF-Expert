@@ -1,6 +1,6 @@
 # Tasks 003 — Panel frame, sections, zoom, visibility, drag, persistence and free scroll
 
-**Spec:** `specs/003-panel-frame-and-behavior/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/003-panel-frame-and-behavior/spec.md` · **Plan:** `plan.md` · **Status:** done (all tasks 01–08 closed 2026-12-16; runtime MT5 fixture diff/contact sheet pending as noted in verification)
 
 ### T-003-01 - Encode R-36 post-license panel object table
 - **Status**: done 2026-12-16
@@ -13,7 +13,7 @@
 - **Parallel**: no
 
 ### T-003-02 - Render panel frame, header and controls with exact tooltips
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Draw and update panel background/title/zoom/OBJECTS/HIDE PANEL/shiftmark/Telegram objects from layout data with captured tooltips.
 - **Files**: `src/panel/PanelFrame.mqh`, `src/panel/PanelControls.mqh`, `docs/verification/phase1.md`
 - **Acceptance**: Object names/types/positions/colors/texts/tooltips match Appendix B/R-36 at zoom 1.0.
@@ -23,7 +23,7 @@
 - **Parallel**: no
 
 ### T-003-03 - Implement section collapse/expand and ALL buttons
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Delete section objects on collapse, shift lower controls up, record 193px all-collapsed height; + ALL restores captured geometry.
 - **Files**: `src/panel/PanelSections.mqh`, `src/panel/PanelFrame.mqh`, `tests/pure/test_panel_sections.py`
 - **Acceptance**: C004/C006 collapse diffs and C007 restore behavior match; collapse deletes objects rather than hiding.
@@ -33,7 +33,7 @@
 - **Parallel**: no
 
 ### T-003-04 - Implement six-level zoom ladder and restore
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Apply whole-panel scale steps `-`/`+` with minimum no-op at 170×436 and exact restore after five `+` clicks.
 - **Files**: `src/panel/PanelFrame.mqh`, `tests/pure/test_panel_zoom.py`, `tests/fixtures/panel/R-17-zoom-levels.tsv`
 - **Acceptance**: Dumps match 312×800→284×727→256×654→227×582→199×509→170×436; further `-` no-op; restore exact.
@@ -43,7 +43,7 @@
 - **Parallel**: no
 
 ### T-003-05 - Implement HIDE PANEL / show with DD overlay preserved
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Remove all panel objects except four on hide, leave four DDH objects untouched, restore panel exactly on show.
 - **Files**: `src/panel/PanelFrame.mqh`, `tests/pure/test_panel_visibility.py`
 - **Acceptance**: Hide leaves exactly ABF_OBJ_BTN, ABF_SHIFTMARK, ABF_TELEGRAM_TAG, ABF_TOGGLE_BTN; show restores objects; DD overlay unchanged.
@@ -53,7 +53,7 @@
 - **Parallel**: no
 
 ### T-003-06 - Implement panel drag geometry shift
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Shift every panel object by drag delta while keeping top-left anchor; support slow staged drags for automation.
 - **Files**: `src/panel/PanelFrame.mqh`, `tests/pure/test_panel_geometry.py`, `docs/verification/phase1.md`
 - **Acceptance**: Staged drag delta shifts all panel objects; drag crossing header obeys C020 semantics.
@@ -63,7 +63,7 @@
 - **Parallel**: no
 
 ### T-003-07 - Persist panel state and values in terminal globals
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Implement D-10 global read/write keys for panel values, armed toggles, zoom, position, collapsed sections and account init balance.
 - **Files**: `src/core/State.mqh`, `src/panel/PanelFrame.mqh`, `tests/pure/test_state_keys.py`
 - **Acceptance**: Re-attach/restart restores captured state; missing global follows observed fresh-attach/restore rule; account init balance key matches D-10.
@@ -73,7 +73,7 @@
 - **Parallel**: no
 
 ### T-003-08 - Implement FREE button and auto-scroll-off-in-past
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Toggle chart scale fix with `InpFreeScrollMax/Min`; turn auto-scroll off into past only when `InpAutoScrollOffInPast=true`.
 - **Files**: `src/panel/FreeScroll.mqh`, `src/panel/PanelFrame.mqh`, `tests/pure/test_free_scroll.py`
 - **Acceptance**: Button state/color matches C016/C017; PageUp into past clears auto-scroll when true and keeps window; false stays current; values match R-31/R-32.

@@ -80,6 +80,13 @@
 - R-36 remains owner-decision-derived, not reference-observed post-removal; contact-sheet release gate still pending.
 - Source policy guard found the observed `ABF_TELEGRAM_TAG` UI label URL (`https://t.me/abf_expert`); policy now allowlists it as a non-network UI literal alongside the FR-054 WebRequest URL and tests it.
 
+## Feature 003 — T-003-02…T-003-08 panel implementation (2026-12-16)
+
+- Added MQL5 modules: `src/core/State.mqh` (D-10 key helpers), `src/panel/PanelControls.mqh` (type mapping/render/delete), `src/panel/PanelSections.mqh` (section classifier + collapse shifts sum 592 → BG 193), `src/panel/PanelFrame.mqh` (state, zoom ladder, hide/show 4 headers, section/ALL toggles, title drag, persistence) and `src/panel/FreeScroll.mqh` (scale fix max/min + auto-scroll policy).
+- Added 7 pure contract test files (`test_panel_render/sections/zoom/visibility/geometry/state_keys/free_scroll.py`) and copied `tests/fixtures/panel/R-17-zoom-levels.tsv`; total pure tests now 32 pass.
+- MetaEditor temp-wrapper compile of Inputs + State + PanelFrame + FreeScroll: `Result: 0 errors, 0 warnings`; source policy scans 9 MQL5 files clean.
+- Evidence limit: tests are derived MQL5/contract checks and compile only; the MT5 runtime clone dump diff for C001/C004–C024/C098/C108 and visual contact sheet (FR-TST-001/FR-PRC-016) still require an MT5 capture run and are recorded as pending release-gate evidence, not claimed as parity-proven. R-36 level-0 BG remains 312×785 (owner-derived); zoom ladder function returns R-17 reference values 312×800→…→170×436 with restore/no-op clamped.
+
 ## Not tested / limitations
 
 - No live trading, screenshot journal, fixture-parity harness or UI automation yet (later features).
