@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-tfc-parity",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -408,6 +408,12 @@
         "merge_commit": "5e2ef54",
         "title": "fix(runtime): accept live-reference 150-bar trendline anchor pool",
         "merged_at": "2026-12-16T22:15:00Z"
+      },
+      {
+        "number": 50,
+        "merge_commit": "b1c119d",
+        "title": "fix(runtime): TFC candle body/wick geometry and colors parity",
+        "merged_at": "2026-12-16T22:40:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -496,7 +502,7 @@
     },
     "pure_tests": 146,
     "process_tests": 15,
-    "source_policy": "pass (78 MQL5 files)",
+    "source_policy": "pass (79 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
       "file": "src/ABFExpert.mq5",
