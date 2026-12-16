@@ -74,6 +74,7 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
 #include "ToolEngineIchimoku.mqh"
 #include "ToolEnginePrice.mqh"
 #include "ToolEngineRsiSd.mqh"
+#include "ToolEngineTfc.mqh"
 void RtToolDrawPoc(const long chartId)
 {
    ToolBar bars[];
@@ -192,23 +193,6 @@ void RtToolDrawIfvg(const long chartId)
                     IfvgLabelText(zone.isBull, zone.retests), 12828350);
       RtDrawTrendLine(chartId, IfvgMidName(id), zone.time1, zone.mid, zone.time2, zone.mid, 12828350);
       id++;
-   }
-}
-
-void RtToolDrawTfc(const long chartId)
-{
-   ToolBar bars[];
-   int count = InpTFCandleCount > 0 ? InpTFCandleCount : 1;
-   if(!RtLoadBars(_Symbol, PERIOD_M5, count, bars))
-      return;
-   for(int i = 0; i < ArraySize(bars); i++)
-   {
-      RtDrawRectObj(chartId, ToolTfcObjectName(0, i, "U"), bars[i].time, bars[i].high,
-                    bars[i].time, bars[i].low, 5264367, false);
-      RtDrawRectObj(chartId, ToolTfcObjectName(0, i, "B"), bars[i].time, bars[i].open,
-                    bars[i].time, bars[i].close, 5264367, true);
-      RtDrawTrendLine(chartId, ToolTfcObjectName(0, i, "L"), bars[i].time, bars[i].low,
-                      bars[i].time, bars[i].open, 5264367);
    }
 }
 

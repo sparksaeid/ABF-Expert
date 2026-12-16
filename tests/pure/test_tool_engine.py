@@ -14,6 +14,7 @@ class ToolEngineTest(unittest.TestCase):
         src = ENGINE.read_text(encoding="utf-8")
         src += (ROOT / "src" / "engine" / "ToolEngineEma.mqh").read_text(encoding="utf-8")
         src += (ROOT / "src" / "engine" / "ToolEngineTrendlines.mqh").read_text(encoding="utf-8")
+        src += (ROOT / "src" / "engine" / "ToolEngineTfc.mqh").read_text(encoding="utf-8")
         for token in ("RtLoadBars", "CopyRates", "RtDrawTrendLine", "RtDrawTextObj",
                       "RtDrawRectObj", "RtToolDrawEma", "RtToolDrawPoc", "RtToolDrawFib",
                       "RtToolDrawFvg", "RtToolDrawIfvg", "RtToolDrawTfc", "RtToolEngineSync",
