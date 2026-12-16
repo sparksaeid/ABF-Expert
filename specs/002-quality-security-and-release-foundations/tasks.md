@@ -1,9 +1,9 @@
 # Tasks 002 — Quality, security and release foundations
 
-**Spec:** `specs/002-quality-security-and-release-foundations/spec.md` · **Plan:** `plan.md` · **Status:** planned (one task at a time, ~1 hour, <=5 files)
+**Spec:** `specs/002-quality-security-and-release-foundations/spec.md` · **Plan:** `plan.md` · **Status:** in progress (one task at a time, ~1 hour, <=5 files)
 
 ### T-002-01 - Record module-layout and performance-budget ADR assumptions
-- **Status**: planned
+- **Status**: done 2026-12-16
 - **Goal**: Write ADR-0002 applying D-09 module layout (<300-line files, pure math separated) and D-11 budgets as assumed defaults pending owner ratification.
 - **Files**: `docs/adr/0002-module-layout.md`, `docs/open-questions.md`
 - **Acceptance**: ADR and open-questions rows state assumptions, safe defaults and ratification trigger; no silent policy change.
