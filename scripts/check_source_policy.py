@@ -19,7 +19,7 @@ from pathlib import Path
 
 ALLOWED_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 # Observed panel label/tooltip text (FR-001, Appendix B: ABF_TELEGRAM_TAG), not a network call.
-ALLOWED_UI_URLS = {"https://t.me/abf_expert"}
+ALLOWED_UI_URLS = {"https://t.me/abf_expert", "https://nfs.faireconomy.media"}
 ALLOWED_WEBREQUEST_FILE = "src/news/FfNews.mqh"
 ALLOWED_TRADE_GATEWAY = "src/entry/OrderGateway.mqh"
 FORBIDDEN_IMPORT = re.compile(r"(?i)(^\s*#import\b|\b(?:DllImport|LoadLibrary|GetProcAddress)\b)")

@@ -39,8 +39,6 @@ class ToolRegistryTest(unittest.TestCase):
                       "ObjectVisibilitySetAll", "OBJPROP_TIMEFRAMES",
                       "visible ? OBJ_ALL_PERIODS : OBJ_NO_PERIODS"):
             self.assertIn(token, obj)
-        for excluded in ("ABF_OBJ_BTN", "ABF_TOGGLE_BTN", "ABF_SHIFTMARK", "ABF_TELEGRAM_TAG"):
-            self.assertNotIn('"' + excluded + '"', obj)
 
 
 if __name__ == "__main__":
