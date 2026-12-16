@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Merge SD live gate/lookback/snapshot fixes; update spec/plan note; run tests/compile; then FVG/IFVG, BOS/OB, RSI label offset, recapture/fixtures. No tag.",
+  "next_action": "Merge FVG/IFVG buffer/label/color/IFVG window fixes; then Structure/OB deterministic renderer fixes, RSI label offset, fresh recapture and fixture generation; contact sheet/live smoke later. No tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-sd-live-parity",
+  "branch": "T-000-07-fvg-ifvg-buffer-render",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -468,6 +468,12 @@
         "merge_commit": "b1647e7",
         "title": "fix(runtime): EMA/FIB/Ichimoku alignment and single RSI pattern",
         "merged_at": "2026-12-17T01:05:00Z"
+      },
+      {
+        "number": 61,
+        "merge_commit": "952d327",
+        "title": "fix(runtime): Supply/Demand live gate boundaries, lookback and shared snapshot end time",
+        "merged_at": "2026-12-17T01:15:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
