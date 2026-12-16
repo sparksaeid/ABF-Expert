@@ -12,6 +12,11 @@ bool ScalpDragAccepted(const int dyPx, const int minPx)
    return MathAbs(dyPx) >= minPx;
 }
 
+bool ScalpDragBlockedByRiskLocks(const bool profitLocked, const bool ddLocked)
+{
+   return profitLocked || ddLocked;
+}
+
 // FR-020: TP = entry +/- (R*|entry-SL| + (R+1)*spread_price); QR=0 falls back to InpQuickDefaultR.
 double ScalpTpPrice(const bool isBuy, const double entry, const double sl, const double rr,
                     const double point, const double spreadPoints)

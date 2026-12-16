@@ -10,6 +10,12 @@
 - Source policy scans 24 MQL5 files clean; exit modules contain no direct trade API calls (all through `OrderGateway.mqh`).
 - Evidence limit: contract/compile only. Live/sequence traces C145–C161/C257/C260/C261/R-01/R-02/R-10/R-33 and broker fill behavior remain pending MT5 runtime fixture/probe evidence; RiskFree commission-per-lot price conversion is unobserved (default 0) and marked `shortcut`.
 
+## Feature 008 — drawdown overlay and risk protection (T-008-01…07)
+
+- Added `src/risk/{DrawdownOverlay,ProfitLimit,RiskGuard,AutoCloseDD,RiskLocks,DdLimits}.mqh`; extended `src/core/State.mqh` with `StateAccountKey` for `ABF_<account>_DAYBAL`/`DAYKEY`, `src/core/Log.mqh` with profit-limit/risk-guard/auto-close-DD templates, and `OrderGateway.mqh` with owned-trade close-all + risk-lock entry refusal helper; ScalpDrag carries lock-block helper.
+- Added 7 pure contract test files (`test_dd_math/dd_overlay_text/profit_limit/risk_guard/auto_close_dd/risk_locks/dd_limits.py`); total pure tests now 86 pass; MetaEditor wrapper compile 0 errors/0 warnings; source policy scans 30 MQL5 files clean.
+- Evidence limit: contract/compile only; runtime traces C001/C100/C108/C174–C183/R-01/R-05/R-07/R-32 and live locks/overlay behavior remain pending MT5 release-gate evidence. FR-034 deliberately keeps controls persisted with no enforcement.
+
 ## Not tested / limitations
 
 - Runtime MT5 parity dump diff, contact sheet, independent verification and live owner-present smoke tests are pending release qualification (`1.0.0`).

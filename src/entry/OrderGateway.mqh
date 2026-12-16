@@ -72,6 +72,39 @@ bool OrderGatewaySend(const bool isBuy, const bool market, const double lots, co
    return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
 }
 
+int OrderGatewayCloseAllOwned(const string symbol, const long magic)
+{
+   int closed = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong ticket = PositionGetTicket(i);
+      if(ticket == 0)
+         continue;
+      if(PositionGetString(POSITION_SYMBOL) != symbol || (long)PositionGetInteger(POSITION_MAGIC) != magic)
+         continue;
+      int retcode = 0;
+      if(OrderGatewayCloseFull(ticket, retcode))
+         closed++;
+   }
+   return closed;
+}
+
+bool OrderGatewayRiskLockAllows(const bool profitLocked, const bool ddLocked, const double profitLimitPct,
+                                const double autoClosePct, string &message)
+{
+   if(profitLocked)
+   {
+      message = LogProfitLimitBlocked(profitLimitPct);
+      return false;
+   }
+   if(ddLocked)
+   {
+      message = LogAutoCloseDdBlocked(autoClosePct);
+      return false;
+   }
+   return true;
+}
+
 bool OrderGatewayClosePartial(const ulong ticket, const double volume, int &retcode)
 {
    CTrade trade;

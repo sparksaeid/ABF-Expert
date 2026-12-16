@@ -82,4 +82,57 @@ string LogAutoClosePartialClosed(const double percent, const int levels, const d
                        IntegerToString((long)ticket));
 }
 
+string LogProfitLimitTriggered(const double profitPct, const double limitPct)
+{
+   return "ABF Expert: daily profit " + DoubleToString(profitPct, 2) + "% reached the " +
+          DoubleToString(limitPct, 2) + "% limit - all trades closed, new trades blocked until the next day.";
+}
+
+string LogProfitLimitAlert(const double profitPct)
+{
+   return "ABF Expert: daily profit limit reached (" + DoubleToString(profitPct, 2) +
+          "%) - all trades closed, no new trades today.";
+}
+
+string LogProfitLimitBlocked(const double limitPct)
+{
+   return "ABF Expert: the order was NOT placed - the daily profit limit (PROFIT LIMIT " +
+          DoubleToString(limitPct, 2) + "%) has been reached - new trades are blocked until the next trading day.";
+}
+
+string LogProfitLimitReleased(const double limitPct)
+{
+   return "ABF Expert: daily profit is below the " + DoubleToString(limitPct, 2) + "% limit - profit lock released.";
+}
+
+string LogRiskGuardTriggered(const double lossPct, const double limitPct)
+{
+   return "ABF Expert: risk guard closed ALL trades - total floating loss " + DoubleToString(lossPct, 2) +
+          "% of balance (limit " + DoubleToString(limitPct, 2) + "%).";
+}
+
+string LogAutoCloseDdTriggered(const double lossPct, const double limitPct)
+{
+   return "ABF Expert: daily loss " + DoubleToString(lossPct, 2) + "% reached the " +
+          DoubleToString(limitPct, 2) + "% limit - all trades closed, new trades blocked until the next day.";
+}
+
+string LogAutoCloseDdAlert(const double lossPct)
+{
+   return "ABF Expert: daily loss limit reached (" + DoubleToString(lossPct, 2) +
+          "%) - all trades closed, no new trades today.";
+}
+
+string LogAutoCloseDdBlocked(const double limitPct)
+{
+   return "ABF Expert: the order was NOT placed - the daily loss limit (AUTO-CLOSE DD " +
+          DoubleToString(limitPct, 2) + "%) has been reached - new trades are blocked until the next trading day.";
+}
+
+string LogAutoCloseDdReleased(const double lossPct, const double limitPct)
+{
+   return "ABF Expert: daily loss " + DoubleToString(lossPct, 2) + "% is below the " +
+          DoubleToString(limitPct, 2) + "% limit - DD lock released.";
+}
+
 #endif // ABF_LOG_MQH
