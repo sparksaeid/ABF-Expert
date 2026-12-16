@@ -67,17 +67,19 @@ void RtToolDrawIchimoku(const long chartId)
       {
          double pa = IchimokuMidPrice(bars, a, tenkanP);
          double pb = IchimokuMidPrice(bars, b, tenkanP);
-         string name = IchimokuTenkanName(seg);
+         string name = IchimokuTenkanName((int)bars[b].time);
          RtDrawTrendLine(chartId, name, bars[a].time, pa, bars[b].time, pb, InpIchiColTenkan);
          ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
       if(IchimokuShowKijun())
       {
          double pa = IchimokuMidPrice(bars, a, kijun);
          double pb = IchimokuMidPrice(bars, b, kijun);
-         string name = IchimokuKijunName(seg);
+         string name = IchimokuKijunName((int)bars[b].time);
          RtDrawTrendLine(chartId, name, bars[a].time, pa, bars[b].time, pb, InpIchiColKijun);
-         ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+         ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 2);
+         ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
    }
    int spanSegs = barsOut + kijun;
@@ -104,15 +106,17 @@ void RtToolDrawIchimoku(const long chartId)
       {
          bool bullA = aSpanA >= aSpanB;
          long colA = IchimokuBlendColor(opacity, bullA ? InpIchiColBull : InpIchiColBear, bgColor);
-         string nameA = IchimokuCloudAName(seg);
+         string nameA = IchimokuCloudAName((int)bars[b].time);
          RtDrawRectObj(chartId, nameA, ta, MathMax(aSpanA, aSpanB), tb, MathMin(aSpanA, aSpanB), colA, true);
          ObjectSetInteger(chartId, nameA, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, nameA, OBJPROP_TOOLTIP, "\n");
          bool bullB = bSpanA >= bSpanB;
          long colB = IchimokuBlendColor(opacity, bullB ? InpIchiColBull : InpIchiColBear, bgColor);
-         string nameB = IchimokuCloudBName(seg);
+         string nameB = IchimokuCloudBName((int)bars[b].time);
          RtDrawRectObj(chartId, nameB, tb, MathMax(bSpanA, bSpanB),
                        tb + periodSec, MathMin(bSpanA, bSpanB), colB, true);
          ObjectSetInteger(chartId, nameB, OBJPROP_WIDTH, 1);
+         ObjectSetString(chartId, nameB, OBJPROP_TOOLTIP, "\n");
       }
       if(IchimokuShowSpans())
       {
@@ -134,7 +138,7 @@ void RtToolDrawIchimoku(const long chartId)
             break;
          datetime ta = bars[a].time - kijun * periodSec;
          datetime tb = bars[b].time - kijun * periodSec;
-         string name = IchimokuChikouName(seg);
+         string name = IchimokuChikouName((int)bars[b].time);
          RtDrawTrendLine(chartId, name, ta, bars[a].close, tb, bars[b].close, InpIchiColChikou);
          ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
       }
