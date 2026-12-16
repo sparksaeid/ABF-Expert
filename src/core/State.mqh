@@ -53,4 +53,54 @@ void StateSetBool(const string key, const bool value)
    GlobalVariableSet(key, value ? 1.0 : 0.0);
 }
 
+int StateKnownSuffixCount()
+{
+   return 29;
+}
+
+string StateKnownSuffixAt(const int index)
+{
+   switch(index)
+   {
+      case 0: return "panelvis";
+      case 1: return "panelx";
+      case 2: return "panely";
+      case 3: return "sect0";
+      case 4: return "sect1";
+      case 5: return "sect2";
+      case 6: return "sect3";
+      case 7: return "sizemode";
+      case 8: return "size_lot";
+      case 9: return "size_pct";
+      case 10: return "size_usd";
+      case 11: return "sl";
+      case 12: return "tp";
+      case 13: return "qr";
+      case 14: return "trailon";
+      case 15: return "trail";
+      case 16: return "ptrailon";
+      case 17: return "ptrail";
+      case 18: return "autoclose";
+      case 19: return "apon";
+      case 20: return "acpct";
+      case 21: return "plon";
+      case 22: return "plpct";
+      case 23: return "riskguard";
+      case 24: return "riskpct";
+      case 25: return "ddd";
+      case 26: return "ddm";
+      case 27: return "ddlock";
+      case 28: return "plock";
+   }
+   return "";
+}
+
+bool StateSuffixIsKnown(const string suffix)
+{
+   for(int i = 0; i < StateKnownSuffixCount(); i++)
+      if(StateKnownSuffixAt(i) == suffix)
+         return true;
+   return false;
+}
+
 #endif // ABF_STATE_MQH
