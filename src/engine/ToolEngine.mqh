@@ -151,9 +151,12 @@ void RtToolDrawFib(const long chartId)
    ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
    string zoneName = ToolFibZoneName(0);
+   // Live build6410 reference evidence: zone corner2 uses InpFibExtendBars as the
+   // ratio from leg end toward leg start (default 25x range), and rectangle is filled.
+   double zoneUpper = pEnd + (pStart - pEnd) * (double)InpFibExtendBars;
    RtDrawRectObj(chartId, zoneName, tEnd, ToolFibLevelPrice(pEnd, pStart, 4),
-                 tFuture, ToolFibLevelPrice(pEnd, pStart, 5),
-                 g_rtDarkTheme ? 5490688 : 16309969, false);
+                 tFuture, zoneUpper,
+                 g_rtDarkTheme ? 5490688 : 16309969, true);
    ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
    ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "\n");

@@ -1,6 +1,6 @@
 # Open questions and assumptions
 
-**Active `OPEN-nnn` / `ASM-nnn` blockers: none.** SRS v3.13 §17 records 0 of 34 former open/assumed items active; all are closed by capture/runtime/fixture evidence or the R-36 owner layout ADR. There are no `[NEEDS CLARIFICATION]` items blocking Phase 0 or implementation start.
+**Active `OPEN-nnn` / `ASM-nnn` blockers: none.** SRS v3.13 §17 records 0 of 34 former open/assumed items active; all are closed by capture/runtime/fixture evidence or the R-36 owner layout ADR. Q-007 (below) records a newly observed live-vs-archive Fibonacci discrepancy requiring owner disposition before the 1.0.0 release claim; it is not a Phase 0 blocker. There are no `[NEEDS CLARIFICATION]` items blocking Phase 0 or implementation start.
 
 | ID | Question / assumption | Safe default applied | Blocks | Owner | Status |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ These are **not** active OPEN blockers; they are known limitations copied into t
 | ID | Finding | Handling | Status |
 |---|---|---|---|
 | Q-006 | FR-039 text says R-25 50/50 anchor pairs and 48/48 labels; actual `R-25-trendlines-fit.tsv` has 49/50 exact anchors (LIVE-C003 race explained) and 50/50 non-empty `expected_row_label` values | Test asserts actual TSV: 49/50 + C003 race; labels 50; trendline implementation stays bounded per R-25/SRS; owner accepted actual TSV as authoritative evidence on 2026-12-16; SRS archive untouched | resolved (owner accepted TSV) |
+| Q-007 | FR-041 archived build6380 fixtures C045/C111 show `ABFFIB_<slot>_ZONE` upper corner at 0.786 level; live build6410 captures (C003/C004/C022/C023, capture004, R6) show price2 at `leg_end + (leg_start-leg_end)*InpFibExtendBars` (25x default) with filled rectangle while all seven levels/legs match | Clone renderer follows live reference zone geometry/fill to pass live captures; golden-zone math helpers retain .618/.786; SRS archive untouched; owner decision needed before 1.0.0 release claim | OPEN (evidence discrepancy; owner decision needed) |
 
 ## Provenance limitations to retain
 
