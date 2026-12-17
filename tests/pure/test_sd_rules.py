@@ -43,10 +43,12 @@ class SdRulesTest(unittest.TestCase):
         src = SD.read_text(encoding="utf-8")
         for token in ("ABFZ_O_", "ABFZ_R_", "ABFZ_T_", "SdSlotTf", '"M1"', '"M5"', '"M15"', '"M30"',
                       '"H1"', '"H4"', '"D1"', '"W1"', "SdLabelPattern", "SdTooltip", "SdSlotCount",
-                      "return 8;", "SdLookbackBars", "return 2475;", '"fresh"', '"touched "'):
+                      "return 8;", "SdLookbackBars", "return 2475;", "SdMinAgeBars", "return 20;",
+                      '"fresh"', '"touched "'):
             self.assertIn(token, src)
         rs = (ROOT / "src" / "engine" / "ToolEngineRsiSd.mqh").read_text(encoding="utf-8")
         self.assertIn("SdLookbackBars()", rs)
+        self.assertIn("lastClosed - i < SdMinAgeBars()", rs)
         rows = [l for l in R30.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertEqual(len(rows) - 1, 142)
 

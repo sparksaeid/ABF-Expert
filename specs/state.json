@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Structure seed-event display fix; compile/test; merge; then SD minimum-age and RSI recency alignment; recapture/verify; fixtures/report/contact sheet/verifier/live smoke; no tag.",
+  "next_action": "SD minimum mother age and RSI recency alignment; compile/test; merge; recapture verify R11; fixtures/report/contact sheet/verifier/live smoke; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-14-structure-seed-event-display",
+  "branch": "T-000-15-sd-min-age-rsi-recency",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -546,6 +546,12 @@
         "merge_commit": "54a9536",
         "title": "fix(runtime): align Ichimoku cloud crossings and session band sentinels",
         "merged_at": "2026-12-17T18:04:58Z"
+      },
+      {
+        "number": 74,
+        "merge_commit": "ffca2c4",
+        "title": "fix(runtime): render structure events after window seed only",
+        "merged_at": "2026-12-17T18:42:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
