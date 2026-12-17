@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Restrict SD minimum mother age to M1 slot; compile/test; merge; deploy and targeted recapture POC/ZONES/RSIDIV; fixtures/contact sheet/report; verifier/live smoke; no tag.",
+  "next_action": "R12 fixtures/contact sheet/report merged; obtain independent verifier sign-off (FR-PRC-016/017), owner-present live smoke with allowlist/cleanup evidence (FR-PRC-019), independent/owner contact-sheet review, and owner Q-007/Q-008 dispositions before any 1.0.0 tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-18-sd-min-age-m1-only",
+  "branch": "T-000-19-r12-fixtures-contact-sheet",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -564,6 +564,12 @@
         "merge_commit": "7231a51",
         "title": "fix(runtime): align RSI divergence label anchor and range offset",
         "merged_at": "2026-12-17T19:15:23Z"
+      },
+      {
+        "number": 77,
+        "merge_commit": "7bafa17",
+        "title": "fix(runtime): scope SD minimum mother age to M1 slots",
+        "merged_at": "2026-12-17T19:27:43Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",

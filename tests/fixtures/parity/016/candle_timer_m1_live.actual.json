@@ -1,0 +1,22 @@
+[
+  {
+    "name": "DDH_CTIMER",
+    "type": 102,
+    "anchor": 0,
+    "time1": "0",
+    "price1": 0.0,
+    "time2": "0",
+    "price2": 0.0,
+    "color": 2234131,
+    "bgcolor": 0,
+    "style": 0,
+    "width": 1,
+    "font": "Segoe UI/9",
+    "text": "Candle 00:44",
+    "tooltip": "",
+    "xdistance": 1456,
+    "ydistance": 800,
+    "xsize": 67,
+    "ysize": 15
+  }
+]

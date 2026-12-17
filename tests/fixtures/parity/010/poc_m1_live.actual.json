@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ABFPOC_0_L",
+    "type": 2,
+    "anchor": 0,
+    "time1": "2026.12.17 19:54:00",
+    "price1": 3708.05,
+    "time2": "2026.12.17 23:13:00",
+    "price2": 3708.05,
+    "color": 14440985,
+    "bgcolor": 0,
+    "style": 0,
+    "width": 2,
+    "font": "",
+    "text": "",
+    "tooltip": "\n",
+    "xdistance": 0,
+    "ydistance": 0,
+    "xsize": 0,
+    "ysize": 0
+  },
+  {
+    "name": "ABFPOC_0_T",
+    "type": 101,
+    "anchor": 4,
+    "time1": "2026.12.17 23:13:00",
+    "price1": 3708.05,
+    "time2": "0",
+    "price2": 0.0,
+    "color": 14440985,
+    "bgcolor": 0,
+    "style": 0,
+    "width": 1,
+    "font": "Segoe UI/8",
+    "text": "POC",
+    "tooltip": "\n",
+    "xdistance": 0,
+    "ydistance": 0,
+    "xsize": 0,
+    "ysize": 0
+  }
+]
