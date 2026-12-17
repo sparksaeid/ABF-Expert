@@ -16,16 +16,12 @@ int StructurePivotWing()
    return 5;
 }
 
-// Rolling-window evidence (capture004/005/R6): state is built from the last 685
-// closed bars including 2-bar left pivot warmup; display keeps pivot age < 675 bars.
+// Rolling-window evidence (capture004/005/R6/R8/R9/R10/R11): state is built from the
+// last 685 closed bars including 2-bar left pivot warmup; the first window event seeds
+// trend/protection state and is never rendered.
 int StructureProcessBars()
 {
    return 685;
-}
-
-int StructureDisplayBars()
-{
-   return 675;
 }
 
 bool StructureInitialTrendBullish()
