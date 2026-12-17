@@ -54,7 +54,7 @@ class ToolEngineTest(unittest.TestCase):
                                   "ThemeActiveTimeframeColor"),
             "ToolEnginePrice.mqh": ("RtToolDrawStructure", "RtToolDrawOrderBlocks",
                                     "StructureDetectEvents", "StructureProcessBars",
-                                    "StructureDisplayBars", "StructureLineName",
+                                    "if(e == 0)", "StructureLineName",
                                     "StructureTextName", "OBJPROP_BACK",
                                     "ObMemberInvariants", "ObZoneName", "ObMidName",
                                     "ObTextName", "ObTextPattern", "ObStateText",

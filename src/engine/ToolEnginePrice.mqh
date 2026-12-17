@@ -26,14 +26,15 @@ void RtToolDrawStructure(const long chartId)
    StructureEvent events[];
    int eventCount = StructureDetectEvents(bars, lastClosed, StructureProcessBars(),
                                           2, wing, events);
-   int displayBars = StructureDisplayBars();
    int eventIdx = 0;
    for(int e = 0; e < eventCount && eventIdx < 200; e++)
    {
+      // Live evidence (capture004/005/R6/R8/R9/R10/R11): the first event in the
+      // rolling window seeds trend/protection state and is never rendered.
+      if(e == 0)
+         continue;
       int pivotIdx = events[e].pivotIndex;
       int breakIdx = events[e].breakIndex;
-      if(lastClosed - pivotIdx >= displayBars)
-         continue;
       bool pivotHigh = events[e].pivotHigh;
       bool breakBull = pivotHigh;
       string kind = events[e].bos ? "BOS" : "CHoCH";

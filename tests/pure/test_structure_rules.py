@@ -43,14 +43,14 @@ class StructureRulesTest(unittest.TestCase):
         self.assertEqual('return "BOS";', 'return "BOS";')
         st = ST.read_text(encoding="utf-8")
         for token in ("StructureTooltip", "StructurePivotWing", "return 5;",
-                      "StructureProcessBars", "return 685;", "StructureDisplayBars", "return 675;",
+                      "StructureProcessBars", "return 685;",
                       "StructureInitialTrendBullish", "return false;", "ABFSTR_", "STRUCTURE"):
             if token == "ABFSTR_":
                 continue
             self.assertIn(token, st)
         ep = EP.read_text(encoding="utf-8")
-        for token in ("StructureProcessBars() + 1", "StructureDetectEvents", "StructureDisplayBars",
-                      "2, wing, events", "lastClosed - pivotIdx >= displayBars", "OBJPROP_BACK",
+        for token in ("StructureProcessBars() + 1", "StructureDetectEvents",
+                      "2, wing, events", "if(e == 0)", "OBJPROP_BACK",
                       "OBJPROP_FONTSIZE, kind == \"BOS\" ? 8 : 9"):
             self.assertIn(token, ep)
         rows = [l for l in R20.read_text(encoding="utf-8").splitlines() if l.strip()]
