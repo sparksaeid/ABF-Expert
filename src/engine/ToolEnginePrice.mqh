@@ -16,57 +16,53 @@ void RtToolDrawStructure(const long chartId)
          ObjectDelete(chartId, nm);
    }
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 1200, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, StructureProcessBars() + 1, bars))
       return;
    int n = ArraySize(bars);
    if(n < 80)
       return;
    int lastClosed = n - 2;
    int wing = StructurePivotWing();
-   bool trendBull = StructureInitialTrendBullish();
+   StructureEvent events[];
+   int eventCount = StructureDetectEvents(bars, lastClosed, StructureProcessBars(),
+                                          wing, wing, events);
+   int displayBars = StructureDisplayBars();
    int eventIdx = 0;
-   for(int i = wing; i <= lastClosed - wing && eventIdx < 200; i++)
+   for(int e = 0; e < eventCount && eventIdx < 200; e++)
    {
-      bool isHigh = ToolStrictFractalHigh(bars, i, wing);
-      bool isLow = ToolStrictFractalLow(bars, i, wing);
-      for(int side = 0; side < 2 && eventIdx < 200; side++)
+      int pivotIdx = events[e].pivotIndex;
+      int breakIdx = events[e].breakIndex;
+      if(lastClosed - pivotIdx >= displayBars)
+         continue;
+      bool pivotHigh = events[e].pivotHigh;
+      bool breakBull = pivotHigh;
+      string kind = events[e].bos ? "BOS" : "CHoCH";
+      bool wanted = (kind == "BOS" && g_rtBosOn) || (kind == "CHoCH" && g_rtChochOn);
+      if(wanted)
       {
-         if(side == 0 && !isHigh)
-            continue;
-         if(side == 1 && !isLow)
-            continue;
-         bool pivotHigh = side == 0;
-         int breakIdx = StructureFindBreakBar(bars, i, pivotHigh);
-         if(breakIdx < 0 || breakIdx > lastClosed)
-            continue;
-         bool breakBull = pivotHigh;
-         bool newTrend = false;
-         string kind = StructureClassify(trendBull, breakBull, newTrend);
-         trendBull = newTrend;
-         bool wanted = (kind == "BOS" && g_rtBosOn) || (kind == "CHoCH" && g_rtChochOn);
-         if(wanted)
-         {
-            double price = pivotHigh ? bars[i].high : bars[i].low;
-            long lineCol = breakBull ? (g_rtDarkTheme ? 7457838 : 8493320)
-                                     : (g_rtDarkTheme ? 3951847 : 4536050);
-            string lineName = StructureLineName(eventIdx);
-            RtDrawTrendLine(chartId, lineName, bars[i].time, price, bars[breakIdx].time, price, lineCol);
-            ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, kind == "BOS" ? 1 : 0);
-            ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, kind == "BOS" ? 1 : 2);
-            ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP,
-                            kind + (breakBull ? " bullish  @ " : " bearish  @ ") +
-                            DoubleToString(price, 2));
-            datetime midTime = bars[i].time + (bars[breakIdx].time - bars[i].time) / 2;
-            string textName = StructureTextName(eventIdx);
-            RtDrawTextObj(chartId, textName, midTime, price, kind, lineCol);
-            ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI Semibold");
-            ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
-            ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, breakBull ? 3 : 7);
-            ObjectSetInteger(chartId, textName, OBJPROP_WIDTH, 1);
-            ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
-         }
-         eventIdx++;
+         double price = events[e].price;
+         long lineCol = breakBull ? (g_rtDarkTheme ? 7457838 : 8493320)
+                                  : (g_rtDarkTheme ? 3951847 : 4536050);
+         string lineName = StructureLineName(eventIdx);
+         RtDrawTrendLine(chartId, lineName, bars[pivotIdx].time, price,
+                         bars[breakIdx].time, price, lineCol);
+         ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, kind == "BOS" ? 1 : 0);
+         ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, kind == "BOS" ? 1 : 2);
+         ObjectSetInteger(chartId, lineName, OBJPROP_BACK, true);
+         ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP,
+                         kind + (breakBull ? " bullish  @ " : " bearish  @ ") +
+                         DoubleToString(price, 2));
+         datetime midTime = bars[pivotIdx].time + (bars[breakIdx].time - bars[pivotIdx].time) / 2;
+         string textName = StructureTextName(eventIdx);
+         RtDrawTextObj(chartId, textName, midTime, price, kind, lineCol);
+         ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI Semibold");
+         ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, kind == "BOS" ? 8 : 9);
+         ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, breakBull ? 3 : 7);
+         ObjectSetInteger(chartId, textName, OBJPROP_WIDTH, 1);
+         ObjectSetInteger(chartId, textName, OBJPROP_BACK, true);
+         ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
       }
+      eventIdx++;
    }
 }
 
