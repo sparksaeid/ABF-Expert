@@ -21,6 +21,12 @@ class FvgDisplayTest(unittest.TestCase):
                       "Displacement: {D}/25", "Volume Delta: {V}/25", "Contextual: {C}/25",
                       "Structural: {S}/25", "State: {state}"):
             self.assertIn(token, src)
+        eng = (ROOT / "src" / "engine" / "ToolEngineFvg.mqh").read_text(encoding="utf-8")
+        for token in ("zone.top - zone.bottom < 0.40", "midBodyRatio < 0.50",
+                      "CHART_WIDTH_IN_PIXELS", "chartWidth - 12", '"None active"',
+                      "zone.top - zone.bottom < 0.30", "snapshot - c > 230",
+                      "FvgTotalScore(d, v, ctx, str) < 42", "if(count > 8)"):
+            self.assertIn(token, eng)
 
     def test_dash_numeric_and_filter_residuals_explicit(self):
         """FR-044: DASH numeric value and residual display filter tracked as bounded, never hidden."""

@@ -31,13 +31,20 @@ string SdLabelPattern(const string tfLabel, const bool demand, const string grad
 
 string SdTooltip(const string tfLabel, const bool demand, const string grade, const int touches)
 {
+   string state = touches == 0 ? "fresh" : "touched " + IntegerToString(touches) + "x";
    return tfLabel + (demand ? " DEMAND - mother candle zone - grade " : " SUPPLY - mother candle zone - grade ") +
-          grade + " (touched " + IntegerToString(touches) + "x)";
+          grade + " (" + state + ")";
 }
 
 int SdSlotCount()
 {
    return 8;
+}
+
+// Live capture004 boundary bracket: selected zone age max 2453, excluded min 2490.
+int SdLookbackBars()
+{
+   return 2475;
 }
 
 #endif // ABF_SUPPLY_DEMAND_MQH

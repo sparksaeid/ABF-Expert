@@ -107,6 +107,7 @@ void RtToolDrawFvg(const long chartId)
    int candCount = RtFvgLast200Candidates(bars, candidates);
    double current = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    double nearestAbove = 0.0;
+   bool hasGradeA = false;
    int build = (int)TerminalInfoInteger(TERMINAL_BUILD);
    for(int k = 0; k < candCount; k++)
    {
@@ -114,8 +115,10 @@ void RtToolDrawFvg(const long chartId)
       FvgZone zone;
       if(!FvgDetectAt(bars, c, snapshot, zone))
          continue;
-      // shortcut: R-27 residual display filter; 0.10 minimum gap proxy only, not exact reference filter.
-      if(zone.top - zone.bottom < 0.10)
+      // shortcut: R-27 residual display filter; empirical width/body fit (capture004), not exact reference filter.
+      double midRange = bars[c - 1].high - bars[c - 1].low;
+      double midBodyRatio = midRange > 0.0 ? MathAbs(bars[c - 1].close - bars[c - 1].open) / midRange : 0.0;
+      if(zone.top - zone.bottom < 0.40 || midBodyRatio < 0.50)
          continue;
       double fill = FvgFillRatio(bars, c, zone);
       ENUM_ABF_FVG_STATE state = FvgStateFromFill(fill);
@@ -125,6 +128,8 @@ void RtToolDrawFvg(const long chartId)
       RtFvgScoreProxy(bars, c, zone, d, v, ctx, str);
       int total = FvgTotalScore(d, v, ctx, str);
       bool gradeA = FvgGradeIsA(ctx, str);
+      if(gradeA)
+         hasGradeA = true;
       string grade = gradeA ? "A" : "B";
       string stateText = RtFvgStateText(state);
       string tooltip = RtFvgTooltip(grade, total, d, v, ctx, str, stateText);
@@ -149,22 +154,19 @@ void RtToolDrawFvg(const long chartId)
       ObjectSetString(chartId, sName, OBJPROP_TOOLTIP, tooltip);
    }
    string dashName = FvgDashName();
-   if(nearestAbove > 0.0)
-   {
-      if(ObjectFind(chartId, dashName) < 0)
-         ObjectCreate(chartId, dashName, OBJ_LABEL, 0, 0, 0);
-      ObjectSetInteger(chartId, dashName, OBJPROP_CORNER, CORNER_LEFT_UPPER);
-      ObjectSetInteger(chartId, dashName, OBJPROP_XDISTANCE, 1645);
-      ObjectSetInteger(chartId, dashName, OBJPROP_YDISTANCE, 12);
-      ObjectSetInteger(chartId, dashName, OBJPROP_ANCHOR, 6);
-      ObjectSetString(chartId, dashName, OBJPROP_FONT, "Consolas");
-      ObjectSetInteger(chartId, dashName, OBJPROP_FONTSIZE, 9);
-      ObjectSetInteger(chartId, dashName, OBJPROP_COLOR, 16777215);
-      ObjectSetString(chartId, dashName, OBJPROP_TEXT, FvgDashText(nearestAbove));
-      ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, "");
-   }
-   else if(ObjectFind(chartId, dashName) >= 0)
-      ObjectDelete(chartId, dashName);
+   if(ObjectFind(chartId, dashName) < 0)
+      ObjectCreate(chartId, dashName, OBJ_LABEL, 0, 0, 0);
+   int chartWidth = (int)ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS, 0);
+   ObjectSetInteger(chartId, dashName, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(chartId, dashName, OBJPROP_XDISTANCE, chartWidth > 0 ? chartWidth - 12 : 1645);
+   ObjectSetInteger(chartId, dashName, OBJPROP_YDISTANCE, 12);
+   ObjectSetInteger(chartId, dashName, OBJPROP_ANCHOR, 6);
+   ObjectSetString(chartId, dashName, OBJPROP_FONT, "Consolas");
+   ObjectSetInteger(chartId, dashName, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(chartId, dashName, OBJPROP_COLOR, 16777215);
+   string dashText = (hasGradeA && nearestAbove > 0.0) ? FvgDashText(nearestAbove) : "None active";
+   ObjectSetString(chartId, dashName, OBJPROP_TEXT, dashText);
+   ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, "");
 }
 
 void RtToolDrawIfvg(const long chartId)
@@ -182,12 +184,23 @@ void RtToolDrawIfvg(const long chartId)
    int count = 0;
    for(int k = 0; k < candCount; k++)
    {
+      int c = candidates[k];
       IfvgZone zone;
-      if(!IfvgDetect(bars, candidates[k], snapshot, zone))
+      if(!IfvgDetect(bars, c, snapshot, zone))
          continue;
       if(zone.time1 < cutoff)
          continue;
-      if(zone.top - zone.bottom < 0.10)
+      // shortcut: R-28 residual quality/display heuristic fit to old evidence and capture004; not exact filter.
+      if(zone.top - zone.bottom < 0.30)
+         continue;
+      if(snapshot - c > 230)
+         continue;
+      int d = 0, v = 0, ctx = 0, str = 0;
+      FvgZone scoreZone;
+      scoreZone.top = zone.top;
+      scoreZone.bottom = zone.bottom;
+      RtFvgScoreProxy(bars, c, scoreZone, d, v, ctx, str);
+      if(FvgTotalScore(d, v, ctx, str) < 42)
          continue;
       ArrayResize(zones, count + 1);
       zones[count] = zone;
@@ -204,6 +217,8 @@ void RtToolDrawIfvg(const long chartId)
       }
       zones[k + 1] = key;
    }
+   if(count > 8)
+      count = 8;
    datetime t2 = bars[snapshot].time + 40 * 60;
    datetime labelTime = t2 - 36 * 60;
    for(int id = 0; id < count; id++)
