@@ -81,6 +81,8 @@ def self_test():
         ("style exact", exp, [dict(base, style=2)], False, "style"),
         ("countdown masked", [dict(base, text="Account closes in  209:35")],
          [dict(base, text="Account closes in  73:20")], True, None),
+        ("candle timer masked", [dict(base, text="Candle 00:49")],
+         [dict(base, text="Candle 00:44")], True, None),
         ("text exact otherwise", exp, [dict(base, text="Hello")], False, "text"),
     ]
     for label, expected, actual, should_pass, needle in checks:

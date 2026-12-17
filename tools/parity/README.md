@@ -15,3 +15,11 @@
 4. Commit only sanitized fixtures that contain no account/login/ticket/machine-path data.
    The independent verifier records the capture IDs, filters and harness output before any
    release parity claim. Until both files exist and pass, the case is **not** a parity pair.
+
+Current sanitized pairs live under `tests/fixtures/parity/010` (trendlines, TFC, EMA, Fibonacci,
+POC), `012` (BOS/CHoCH structure), `014` (Supply/Demand), `016` (Candle Timer), and `017`
+(Sessions, Ichimoku). Default comparator masks license text, session countdown and
+`Candle MM:SS` timer text; `sessions_m1_live_r12.tolerances.json` allows the documented
+snapshot-price delta of full-height session sentinel bounds. Bounded residuals (FVG/IFVG
+score/display filter/DASH, OB score/grade/selection, RSI recency/selection, trendline
+tolerance) are not committed as parity pairs and remain explicitly non-parity.

@@ -14,9 +14,11 @@ DEFAULT_TOLERANCES = {
     "price_ticks": 1,
     "mask_license": True,
     "mask_countdown": True,
+    "mask_candle_timer": True,
 }
 LICENSE_RE = re.compile(r"License:[^\n]*", re.IGNORECASE)
 COUNTDOWN_RE = re.compile(r"(closes in\s+)\d+:\d{2}")
+CANDLE_TIMER_RE = re.compile(r"(Candle\s+)\d{2}:\d{2}")
 
 
 def mask_text(text, tolerances=None):
@@ -28,6 +30,8 @@ def mask_text(text, tolerances=None):
         out = LICENSE_RE.sub("License: <redacted>", out)
     if tol.get("mask_countdown", True):
         out = COUNTDOWN_RE.sub(r"\1<masked>", out)
+    if tol.get("mask_candle_timer", True):
+        out = CANDLE_TIMER_RE.sub(r"\1<masked>", out)
     return out
 
 
