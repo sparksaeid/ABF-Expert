@@ -187,8 +187,8 @@ void RtToolDrawIfvg(const long chartId)
          continue;
       if(zone.time1 < cutoff)
          continue;
-      // shortcut: R-28 residual quality/display heuristic fit to old evidence and capture004/005; not exact filter.
-      if(zone.top - zone.bottom < 0.36)
+      // shortcut: R-28 live display heuristic (inherits bounded FVG filter residual; not an exact formula).
+      if(zone.top - zone.bottom < 0.25)
          continue;
       if(snapshot - c > 260)
          continue;
@@ -198,12 +198,31 @@ void RtToolDrawIfvg(const long chartId)
             preTouch++;
       if(preTouch > 20 || zone.retests > 5)
          continue;
+      bool wickInvalid = false;
+      for(int j = zone.inversionIndex + 1; j <= n - 2; j++)
+      {
+         if(zone.isBull && bars[j].low < zone.bottom)
+         {
+            wickInvalid = true;
+            break;
+         }
+         if(!zone.isBull && bars[j].high > zone.top)
+         {
+            wickInvalid = true;
+            break;
+         }
+      }
+      if(wickInvalid)
+         continue;
       int d = 0, v = 0, ctx = 0, str = 0;
       FvgZone scoreZone;
       scoreZone.top = zone.top;
       scoreZone.bottom = zone.bottom;
       RtFvgScoreProxy(bars, c, scoreZone, d, v, ctx, str);
-      if(FvgTotalScore(d, v, ctx, str) < 42)
+      int total = FvgTotalScore(d, v, ctx, str);
+      if(total < 41)
+         continue;
+      if(total < 42 && zone.retests > 0)
          continue;
       ArrayResize(zones, count + 1);
       zones[count] = zone;
