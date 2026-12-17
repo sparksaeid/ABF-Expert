@@ -33,10 +33,11 @@ int FvgVolumeDelta(ToolBar &bars[], const int aIndex, const int bIndex)
    return MathMin(25, base + bonus);
 }
 
-// Grade A iff C>=12 AND S>=15 else B (41/41); D/C/S exact formulas remain bounded (R-27).
+// Grade A iff C>=12 AND S>=12 else B (old 41/41 fit S>=15; capture005 adds A with S=12 and B with S=10 at C=12);
+// D/C/S exact formulas remain bounded (R-27).
 bool FvgGradeIsA(const int contextual, const int structural)
 {
-   return contextual >= 12 && structural >= 15;
+   return contextual >= 12 && structural >= 12;
 }
 
 int FvgTotalScore(const int displacement, const int volumeDelta, const int contextual, const int structural)

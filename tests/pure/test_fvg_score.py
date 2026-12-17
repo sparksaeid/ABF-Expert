@@ -47,18 +47,18 @@ class FvgScoreTest(unittest.TestCase):
         self.assertEqual(volume_delta([10] * 10, 5, 9), 0)
 
     def test_grade_total_and_bounded_residuals_declared(self):
-        """FR-044: grade A iff C>=12 and S>=15 else B; total=D+V+C+S; D/C/S/filter/DASH bounded."""
-        self.assertTrue(12 >= 12 and 15 >= 15)
-        self.assertFalse(11 >= 12 and 15 >= 15)
-        self.assertFalse(12 >= 12 and 14 >= 15)
-        self.assertEqual(20 + 19 + 12 + 15, 66)
+        """FR-044: grade A iff C>=12 and S>=12 else B (old fit S>=15; capture005 S=12 A, S=10 B); total=D+V+C+S."""
+        self.assertTrue(12 >= 12 and 12 >= 12)
+        self.assertFalse(11 >= 12 and 15 >= 12)
+        self.assertFalse(12 >= 12 and 11 >= 12)
+        self.assertEqual(20 + 19 + 12 + 12, 63)
         data = json.loads(RESID.read_text(encoding="utf-8"))
         fvg = data["fvg"]
         for key in ("D_component_formula", "C_component_formula", "S_component_formula",
                     "residual_display_filter", "dash_numeric_value"):
             self.assertEqual(fvg[key]["status"], "bounded")
         src = SCORE.read_text(encoding="utf-8")
-        for token in ("FvgVolumeDelta", "FvgGradeIsA", "contextual >= 12 && structural >= 15",
+        for token in ("FvgVolumeDelta", "FvgGradeIsA", "contextual >= 12 && structural >= 12",
                       "FvgTotalScore", "FvgBoundedComponentProxy", "FvgBoundedResiduals", "R-27 bounded"):
             self.assertIn(token, src)
 

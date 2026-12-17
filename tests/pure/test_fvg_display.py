@@ -24,7 +24,8 @@ class FvgDisplayTest(unittest.TestCase):
         eng = (ROOT / "src" / "engine" / "ToolEngineFvg.mqh").read_text(encoding="utf-8")
         for token in ("zone.top - zone.bottom < 0.40", "midBodyRatio < 0.50",
                       "CHART_WIDTH_IN_PIXELS", "chartWidth - 12", '"None active"',
-                      "zone.top - zone.bottom < 0.30", "snapshot - c > 230",
+                      "zone.top - zone.bottom < 0.36", "snapshot - c > 260",
+                      "preTouch > 20 || zone.retests > 5", "snapshot - 300",
                       "FvgTotalScore(d, v, ctx, str) < 42", "if(count > 8)"):
             self.assertIn(token, eng)
 
