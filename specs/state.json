@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-19-r12-fixtures-contact-sheet",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -570,6 +570,12 @@
         "merge_commit": "7bafa17",
         "title": "fix(runtime): scope SD minimum mother age to M1 slots",
         "merged_at": "2026-12-17T19:27:43Z"
+      },
+      {
+        "number": 78,
+        "merge_commit": "de0b0cd",
+        "title": "test(parity): add R12 live fixtures and sanitized contact sheets",
+        "merged_at": "2026-12-17T19:49:13Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
