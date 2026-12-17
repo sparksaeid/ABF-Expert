@@ -120,7 +120,7 @@ void RtToolDrawFvg(const long chartId)
       if(zone.top - zone.bottom < 0.40 || midBodyRatio < 0.50)
          continue;
       double fill = FvgFillRatio(bars, c, zone);
-      ENUM_ABF_FVG_STATE state = FvgStateFromFill(fill);
+      ENUM_ABF_FVG_STATE state = FvgStateAtPrice(fill, current, zone.top, zone.bottom);
       if(state == ABF_FVG_REMOVED)
          continue;
       int d = 0, v = 0, ctx = 0, str = 0;

@@ -67,16 +67,17 @@ enum ENUM_ABF_FVG_STATE
    ABF_FVG_PARTIALLY = 2
 };
 
-// R-27 bounded fill cutoffs: Fresh <=0; Tested <=0.8616; Partially cutoff 0.9 fits all; fill>=1 removed.
-ENUM_ABF_FVG_STATE FvgStateFromFill(const double fill)
+// Live reference evidence (R6/cap4/cap5/old C003): Fresh if never penetrated (fill<=0),
+// PartiallyFilled while current bid is inside the zone, Tested after a prior touch, removed at fill>=1.
+ENUM_ABF_FVG_STATE FvgStateAtPrice(const double fill, const double price, const double top, const double bottom)
 {
    if(fill >= 1.0)
       return ABF_FVG_REMOVED;
    if(fill <= 0.0)
       return ABF_FVG_FRESH;
-   if(fill <= 0.8616)
-      return ABF_FVG_TESTED;
-   return ABF_FVG_PARTIALLY;
+   if(price >= bottom && price <= top)
+      return ABF_FVG_PARTIALLY;
+   return ABF_FVG_TESTED;
 }
 
 string FvgZoneName(const int id) { return "FVGQS_MT5_R_" + IntegerToString(id); }

@@ -24,7 +24,7 @@ class ToolEngineTest(unittest.TestCase):
                       "ToolFibLevelPrice", "ToolFibLevelLineName", "ToolFibLevelTextName",
                       "pEnd, pStart", "pEnd + (pStart - pEnd) * (double)InpFibExtendBars",
                       "ToolFibZoneName", "ToolFibLegendName", "FvgDetectAt", "FvgFillRatio",
-                      "FvgStateFromFill", "FvgZoneName", "FvgLabelName", "IfvgDetect",
+                      "FvgStateAtPrice", "FvgZoneName", "FvgLabelName", "IfvgDetect",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgLabelText",
                       "RtFvgLast200Candidates", "FvgVolumeDelta", "FvgTotalScore",
                       "FvgGradeIsA", "FvgLabelText", "RtFvgTooltip",
