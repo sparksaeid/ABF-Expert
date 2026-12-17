@@ -47,4 +47,11 @@ int SdLookbackBars()
    return 2475;
 }
 
+// Live R11 boundary bracket: excluded M1 candidate mother age 16, selected minimum age 21;
+// minimum mother age 20 bars is an empirical live fit (bounded).
+int SdMinAgeBars()
+{
+   return 20;
+}
+
 #endif // ABF_SUPPLY_DEMAND_MQH

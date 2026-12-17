@@ -45,10 +45,11 @@ bool RsiShowWindowInput()
    return InpShowRSIWindow;
 }
 
-// Live capture005 boundary bracket: shown third pivot age 227, excluded 333/460 -> 300-bar recency window.
+// Live capture005/R11 boundary bracket: shown max third-pivot age 226 (capture001),
+// excluded ages 286 (R11), 333/459 (capture005) -> 250-bar empirical recency window (bounded).
 int RsiRecencyBars()
 {
-   return 300;
+   return 250;
 }
 
 // Live capture004: chart-scale 7px vertical label offset (ref offset 0.2448 at price scale ~0.035/px).
