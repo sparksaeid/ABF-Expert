@@ -52,19 +52,17 @@ int RsiRecencyBars()
    return 250;
 }
 
-// Live capture004: chart-scale 7px vertical label offset (ref offset 0.2448 at price scale ~0.035/px).
-// Direct CHART_PRICE scale works for offscreen historical pivots where ChartTimePriceToXY fails.
+// Live R12 evidence: reference label offset is 1.2% of the visible price range
+// (0.2028 = 0.012 * (3719.4 - 3702.5)); bear above / bull below, anchor upper-left (1).
 double RtRsiLabelPrice(const long chartId, const datetime t, const double price, const bool bull)
 {
    if(t == 0)
       return price;
-   int height = (int)ChartGetInteger(chartId, CHART_HEIGHT_IN_PIXELS, 0);
    double pmin = ChartGetDouble(chartId, CHART_PRICE_MIN, 0);
    double pmax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
-   if(height <= 0 || pmax <= pmin)
+   if(pmax <= pmin)
       return price;
-   double scale = (pmax - pmin) / (double)height;
-   return price + (bull ? -7.0 : 7.0) * scale;
+   return price + (bull ? -0.012 : 0.012) * (pmax - pmin);
 }
 
 int RsiBaseObjectCount() { return 3; }
