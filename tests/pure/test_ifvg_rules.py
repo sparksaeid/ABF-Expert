@@ -79,6 +79,7 @@ class IfvgRulesTest(unittest.TestCase):
                       "bars[j].close < original.bottom", "zone.isBull = !originalBull;",
                       "zone.time2 = bars[lastClosedIndex].time + 40 * 60;",
                       "zone.mid = (zone.top + zone.bottom) / 2.0;", "inTouch = touch;",
+                      "zone.inversionIndex = inversion;",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgOutlineName",
                       '"ABFIFVG_F_"', '"ABFIFVG_L_"', '"ABFIFVG_M_"', '"ABFIFVG_O_"',
                       '"IFVG BULL  |  retests "', '"IFVG BEAR  |  retests "', "j < lastClosedIndex",

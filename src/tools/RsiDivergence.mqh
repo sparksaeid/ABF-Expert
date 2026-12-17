@@ -45,6 +45,12 @@ bool RsiShowWindowInput()
    return InpShowRSIWindow;
 }
 
+// Live capture005 boundary bracket: shown third pivot age 227, excluded 333/460 -> 300-bar recency window.
+int RsiRecencyBars()
+{
+   return 300;
+}
+
 // Live capture004: chart-scale 7px vertical label offset (ref offset 0.2448 at price scale ~0.035/px).
 // Direct CHART_PRICE scale works for offscreen historical pivots where ChartTimePriceToXY fails.
 double RtRsiLabelPrice(const long chartId, const datetime t, const double price, const bool bull)

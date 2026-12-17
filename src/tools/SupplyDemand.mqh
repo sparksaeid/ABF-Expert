@@ -41,7 +41,7 @@ int SdSlotCount()
    return 8;
 }
 
-// Live capture004 boundary bracket: selected zone age max 2453, excluded min 2490.
+// Live capture004/005 boundary bracket: selected zone age max 2453; excluded >=2490/valid.
 int SdLookbackBars()
 {
    return 2475;

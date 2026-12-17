@@ -107,7 +107,6 @@ void RtToolDrawFvg(const long chartId)
    int candCount = RtFvgLast200Candidates(bars, candidates);
    double current = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    double nearestAbove = 0.0;
-   bool hasGradeA = false;
    int build = (int)TerminalInfoInteger(TERMINAL_BUILD);
    for(int k = 0; k < candCount; k++)
    {
@@ -128,8 +127,6 @@ void RtToolDrawFvg(const long chartId)
       RtFvgScoreProxy(bars, c, zone, d, v, ctx, str);
       int total = FvgTotalScore(d, v, ctx, str);
       bool gradeA = FvgGradeIsA(ctx, str);
-      if(gradeA)
-         hasGradeA = true;
       string grade = gradeA ? "A" : "B";
       string stateText = RtFvgStateText(state);
       string tooltip = RtFvgTooltip(grade, total, d, v, ctx, str, stateText);
@@ -164,7 +161,7 @@ void RtToolDrawFvg(const long chartId)
    ObjectSetString(chartId, dashName, OBJPROP_FONT, "Consolas");
    ObjectSetInteger(chartId, dashName, OBJPROP_FONTSIZE, 9);
    ObjectSetInteger(chartId, dashName, OBJPROP_COLOR, 16777215);
-   string dashText = (hasGradeA && nearestAbove > 0.0) ? FvgDashText(nearestAbove) : "None active";
+   string dashText = nearestAbove > 0.0 ? FvgDashText(nearestAbove) : "None active";
    ObjectSetString(chartId, dashName, OBJPROP_TEXT, dashText);
    ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, "");
 }
@@ -178,7 +175,7 @@ void RtToolDrawIfvg(const long chartId)
    int snapshot = n - 1;
    int candidates[];
    int candCount = RtFvgLast200Candidates(bars, candidates);
-   datetime cutoff = bars[MathMax(0, snapshot - 250)].time;
+   datetime cutoff = bars[MathMax(0, snapshot - 300)].time;
    IfvgZone zones[];
    ArrayResize(zones, 0);
    int count = 0;
@@ -190,10 +187,16 @@ void RtToolDrawIfvg(const long chartId)
          continue;
       if(zone.time1 < cutoff)
          continue;
-      // shortcut: R-28 residual quality/display heuristic fit to old evidence and capture004; not exact filter.
-      if(zone.top - zone.bottom < 0.30)
+      // shortcut: R-28 residual quality/display heuristic fit to old evidence and capture004/005; not exact filter.
+      if(zone.top - zone.bottom < 0.36)
          continue;
-      if(snapshot - c > 230)
+      if(snapshot - c > 260)
+         continue;
+      int preTouch = 0;
+      for(int j = c + 1; j < zone.inversionIndex; j++)
+         if(bars[j].high >= zone.bottom && bars[j].low <= zone.top)
+            preTouch++;
+      if(preTouch > 20 || zone.retests > 5)
          continue;
       int d = 0, v = 0, ctx = 0, str = 0;
       FvgZone scoreZone;

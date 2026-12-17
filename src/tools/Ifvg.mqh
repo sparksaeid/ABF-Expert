@@ -14,6 +14,7 @@ struct IfvgZone
    double mid;
    int retests;
    int zoneIndex;
+   int inversionIndex;
 };
 
 bool IfvgDetect(ToolBar &bars[], const int fvgIndex, const int lastClosedIndex, IfvgZone &zone)
@@ -47,6 +48,7 @@ bool IfvgDetect(ToolBar &bars[], const int fvgIndex, const int lastClosedIndex, 
    zone.mid = (zone.top + zone.bottom) / 2.0;
    zone.retests = 0;
    zone.zoneIndex = fvgIndex;
+   zone.inversionIndex = inversion;
    bool inTouch = false;
    bool invalidated = false;
    for(int j = inversion + 1; j < lastClosedIndex; j++)

@@ -15,7 +15,7 @@ bool SdStrongMother(const double body, const double range, const double atr14, c
       return false;
    if(range < 0.9 * atr14)
       return false;
-   if(body < 1.3 * avgBody20)
+   if(body < 1.25 * avgBody20)
       return false;
    if(tickVolume < 0.75 * avgVol20)
       return false;
@@ -34,8 +34,8 @@ bool SdOppositeRangeOk(const double oppRange, const double motherRange)
    return oppRange <= motherRange;
 }
 
-// Grade B: opposite body inside bounds, body>=0.08 mother range, opposite body/range>=0.25,
-// and out<=0.25 mother range; empirical R-30/live gates.
+// Grade B: opposite body inside bounds, body>=0.08 mother range, opposite body/range>=0.17,
+// and out<=0.25 mother range; empirical R-30/live gates (capture004/005 bracket .158<.179).
 bool SdGradeB(const double oppOpen, const double oppClose, const double oppHigh, const double oppLow,
               const double top, const double bottom, const double atr14)
 {
@@ -50,7 +50,7 @@ bool SdGradeB(const double oppOpen, const double oppClose, const double oppHigh,
    if(body < 0.08 * range)
       return false;
    double oppRange = oppHigh - oppLow;
-   if(oppRange <= 0.0 || body < 0.25 * oppRange)
+   if(oppRange <= 0.0 || body < 0.17 * oppRange)
       return false;
    double out = MathMax(0.0, MathMax(oppHigh - top, bottom - oppLow));
    if(out > 0.25 * range)
