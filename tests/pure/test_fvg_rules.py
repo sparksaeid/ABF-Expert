@@ -24,14 +24,14 @@ def detect(bars, i, last):
     return None
 
 
-def state(fill):
+def state(fill, price, top, bottom):
     if fill >= 1.0:
         return -1
     if fill <= 0.0:
         return 0
-    if fill <= 0.8616:
-        return 1
-    return 2
+    if bottom <= price <= top:
+        return 2
+    return 1
 
 
 class FvgRulesTest(unittest.TestCase):
@@ -49,18 +49,19 @@ class FvgRulesTest(unittest.TestCase):
         self.assertFalse(z2["bull"])
         self.assertAlmostEqual(z2["top"], 10.0)
         self.assertAlmostEqual(z2["bottom"], 9.2)
-        self.assertEqual(state(0.0), 0)
-        self.assertEqual(state(0.5), 1)
-        self.assertEqual(state(0.8616), 1)
-        self.assertEqual(state(0.87), 2)
-        self.assertEqual(state(1.0), -1)
+        self.assertEqual(state(0.0, 102.0, 105.0, 100.0), 0)
+        self.assertEqual(state(0.5, 99.0, 105.0, 100.0), 1)
+        self.assertEqual(state(0.5, 102.0, 105.0, 100.0), 2)
+        self.assertEqual(state(0.87, 99.0, 105.0, 100.0), 1)
+        self.assertEqual(state(0.87, 102.0, 105.0, 100.0), 2)
+        self.assertEqual(state(1.0, 102.0, 105.0, 100.0), -1)
         none = [Bar(0, 10, 9, 9.5), Bar(60, 11, 9.5, 10), Bar(120, 11.5, 9.6, 10.2)]
         self.assertIsNone(detect(none, 2, 2))
         src = FVG.read_text(encoding="utf-8")
         for token in ("FvgDetectAt", "bars[c].low > bars[a].high", "bars[c].high < bars[a].low",
                       "zone.top = bars[c].low;", "zone.bottom = bars[a].high;",
                       "zone.time1 = bars[a].time;", "bars[lastIndex].time + 20 * 60",
-                      "FvgFillRatio", "FvgStateFromFill", "0.8616",
+                      "FvgFillRatio", "FvgStateAtPrice", "price >= bottom && price <= top",
                       'FVGQS_MT5_R_', 'FVGQS_MT5_S_', 'FVGQS_MT5_DASH'):
             self.assertIn(token, src)
 
