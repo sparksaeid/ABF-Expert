@@ -48,7 +48,7 @@ class SdRulesTest(unittest.TestCase):
             self.assertIn(token, src)
         rs = (ROOT / "src" / "engine" / "ToolEngineRsiSd.mqh").read_text(encoding="utf-8")
         self.assertIn("SdLookbackBars()", rs)
-        self.assertIn("lastClosed - i < SdMinAgeBars()", rs)
+        self.assertIn("tfs[slot] == PERIOD_M1 && lastClosed - i < SdMinAgeBars()", rs)
         rows = [l for l in R30.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertEqual(len(rows) - 1, 142)
 

@@ -183,7 +183,7 @@ void RtToolDrawSupplyDemand(const long chartId)
       int start = MathMax(0, lastClosed - SdLookbackBars());
       for(int i = start; i <= lastClosed - 2 && drawn < 100; i++)
       {
-         if(lastClosed - i < SdMinAgeBars()) continue;
+         if(tfs[slot] == PERIOD_M1 && lastClosed - i < SdMinAgeBars()) continue;
          bool demand = bars[i].close > bars[i].open && bars[i + 1].close < bars[i + 1].open &&
                        bars[i + 2].close > bars[i + 2].open && bars[i + 2].close > bars[i].close;
          bool supply = bars[i].close < bars[i].open && bars[i + 1].close > bars[i + 1].open &&

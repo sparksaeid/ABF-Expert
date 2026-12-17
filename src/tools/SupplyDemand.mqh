@@ -47,8 +47,9 @@ int SdLookbackBars()
    return 2475;
 }
 
-// Live R11 boundary bracket: excluded M1 candidate mother age 16, selected minimum age 21;
-// minimum mother age 20 bars is an empirical live fit (bounded).
+// Live R11/R12 boundary bracket: excluded M1 candidate mother age 16, selected minimum
+// M1 age 21; but reference keeps a D1 zone aged 7 bars (R12B), so the empirical minimum
+// mother age 20 applies to the M1 slot only (bounded).
 int SdMinAgeBars()
 {
    return 20;
