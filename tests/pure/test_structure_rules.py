@@ -50,7 +50,7 @@ class StructureRulesTest(unittest.TestCase):
             self.assertIn(token, st)
         ep = EP.read_text(encoding="utf-8")
         for token in ("StructureProcessBars() + 1", "StructureDetectEvents", "StructureDisplayBars",
-                      "lastClosed - pivotIdx >= displayBars", "OBJPROP_BACK",
+                      "2, wing, events", "lastClosed - pivotIdx >= displayBars", "OBJPROP_BACK",
                       "OBJPROP_FONTSIZE, kind == \"BOS\" ? 8 : 9"):
             self.assertIn(token, ep)
         rows = [l for l in R20.read_text(encoding="utf-8").splitlines() if l.strip()]

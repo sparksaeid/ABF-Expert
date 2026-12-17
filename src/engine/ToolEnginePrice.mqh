@@ -25,7 +25,7 @@ void RtToolDrawStructure(const long chartId)
    int wing = StructurePivotWing();
    StructureEvent events[];
    int eventCount = StructureDetectEvents(bars, lastClosed, StructureProcessBars(),
-                                          wing, wing, events);
+                                          2, wing, events);
    int displayBars = StructureDisplayBars();
    int eventIdx = 0;
    for(int e = 0; e < eventCount && eventIdx < 200; e++)

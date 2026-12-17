@@ -188,7 +188,7 @@ void RtToolDrawIfvg(const long chartId)
       if(zone.time1 < cutoff)
          continue;
       // shortcut: R-28 live display heuristic (inherits bounded FVG filter residual; not an exact formula).
-      if(zone.top - zone.bottom < 0.25)
+      if(zone.top - zone.bottom < 0.30)
          continue;
       if(snapshot - c > 260)
          continue;

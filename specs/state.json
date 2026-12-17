@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "FVG live-price state model; compile/test; deploy recapture all tool fixtures/report/contact sheet/verifier/live smoke; resolve remaining trendline/POC/EMA/ICHI capture diffs; no tag.",
+  "next_action": "Structure left2 wing and IFVG width threshold fixes; compile/test; deploy recapture verify; fixtures/report/contact sheet/verifier/live smoke; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-11-fvg-state-live-price",
+  "branch": "T-000-12-structure-left-wing-ifvg-width",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -528,6 +528,12 @@
         "merge_commit": "0112225",
         "title": "fix(runtime): align Fibonacci live zone geometry and fill",
         "merged_at": "2026-12-17T09:11:46Z"
+      },
+      {
+        "number": 71,
+        "merge_commit": "5c3a182",
+        "title": "fix(runtime): use live-price FVG state classification",
+        "merged_at": "2026-12-17T09:18:43Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
