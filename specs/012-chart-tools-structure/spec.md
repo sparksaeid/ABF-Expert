@@ -17,21 +17,23 @@ Implements the shared BOS/CHoCH object pool with fixture-verified pivot/break/tr
 Shared pool `ABFSTR_L_<i>` + `ABFSTR_T_<i>` (text `BOS` or `CHoCH`, exact mixed case). C079 BOS: indices {0,2,4,7,9,11,13,14,15}, line style 1, width 1, color 4536050. C081 CHoCH: disjoint set {1,3,5,6,8,10,12,16,17}, style 0, width 2, color 8493320. The pool is partitioned by index but **not by index parity**.
 - **Definitions (tooltips, normative):** BOS — price *closes* beyond the last real swing high (uptrend) / low (downtrend), trend continues. CHoCH — price closes beyond the protected low (uptrend) / high (downtrend), trend changing.
 - **Fixture-verified rules (R-20):** every one of the 18 C079/C081 lines starts at a strict ±5-bar fractal pivot (also ±3); the line ends at the first M1 bar whose close crosses that pivot price; direction is bullish for a close above the pivot high / bearish for a close below the pivot low. The BOS/CHoCH type matches running trend state across all 18 chronological indices: BOS continues the current trend, CHoCH flips it; at the start of this capture pool the running trend is bearish (index 0 is BOS bearish). Index assignment is chronological 0…17 across both styles.
-- **Source:** 002-C079–C082, 001-C001 tooltips, runtime evidence R-20. **Status:** proven (objects/definitions + fixture-verified swing/break/type/index rules; initial trend carry-in is bearish at the observed pool start).
-- **Acceptance:** BOS/CHoCH objects, exact text case and style/width/colors match C079/C081; all 18 lines match ±5 pivot start, first-close break bar, direction and BOS/CHoCH trend-state sequence in R-20.
+- **Stateful protected-swing closure (live capture004/005/R6/R8):** strict left-2/right-5 fractal pivots; in trend bull, BOS breaks the highest pending swing high since the prior event and CHoCH breaks the protected low; in trend bear, BOS breaks the lowest pending swing low and CHoCH breaks the protected high. The protected opposite extreme is the raw extreme over the previous event's leg `[selected pivot bar .. break bar]` inclusive (earliest bar on ties); pending swings clear on every event. A fresh rolling window's first event is classified BOS. Processing uses 685 closed bars (exact constant bracket 678–693), and drawing keeps events with start-pivot age <675 closed bars (bracket 672–674), so older events still seed trend/protection state without consuming output indices. CHoCH text font is Segoe UI Semibold 9 (BOS 8); trend lines/text use background drawing (`OBJPROP_BACK=true`). This reproduces all 24 capture004, 11 capture005, 9 R6 and 9 R8 reference events (lines, texts, tooltips, geometry and styles) exactly.
+- **Source:** 002-C079–C082, 001-C001 tooltips, runtime evidence R-20, live captures 004/005/R6/R8. **Status:** proven on captured events (objects/definitions, stateful protected-swing selection and exact rendering; lookback constants bracketed by captures).
+- **Acceptance:** BOS/CHoCH objects, exact text case, fonts, styles and colors match C079/C081 and live captures; all 18 R-20 lines plus 24/11/9/9 live events match pivot start, first-close break, protected-swing selection, direction and trend sequence.
 
 ## Acceptance scenarios
 1. Given frozen M1 bars for C079/C081, when structure draws, then 18 lines match chronological index set, pivot starts, first-close break ends, directions and BOS/CHoCH labels/style split.
 2. Given toggle-off, when tool cleans up, then only `ABFSTR_*` objects delete and baseline returns.
 
 ## Success criteria
-- C079/C081 objects and R-20 18/18 rules match; initial pool trend bearish at observed start recorded as evidence boundary.
+- C079/C081 objects and R-20 18/18 rules match; live capture004/005/R6/R8 structure event pools match exactly; lookback bracket recorded as evidence boundary.
 
 ## Out of scope
 - Other price-action tools (011/013–015).
 - Claiming behavior before observed pool start beyond documented initial trend boundary.
 
 ## Assumptions, residuals and verification notes
-- Initial trend at observed pool start is bearish; type flips on CHoCH and continues on BOS per R-20; indices chronological 0..17 across both styles (not parity partition).
-- Definitions from tooltips are normative: BOS closes beyond last real swing, CHoCH closes beyond protected swing; exact mixed-case labels `BOS`/`CHoCH`.
+- Initial trend at old R-20 pool start is bearish; fresh-window first event is BOS in its break direction; indices chronological across displayed events only (older state-seeding events do not consume indices).
+- Definitions from tooltips are normative: BOS closes beyond last real swing, CHoCH closes beyond protected swing; exact mixed-case labels `BOS`/`CHoCH`; CHoCH font size 9 vs BOS 8 per live reference.
+- Lookback process window exact constant lies in 678–693 bars and display cutoff in 672–674 pivot age (`<675`); implementation uses 685/675 and matches all captured events.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
