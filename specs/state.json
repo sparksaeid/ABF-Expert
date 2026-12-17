@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Structure left2 wing and IFVG width threshold fixes; compile/test; deploy recapture verify; fixtures/report/contact sheet/verifier/live smoke; no tag.",
+  "next_action": "Ichimoku cloud crossing/tie-break and session sentinel alignment; compile/test; deploy recapture R11; fixtures/report/contact sheet/verifier/live smoke; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-12-structure-left-wing-ifvg-width",
+  "branch": "T-000-13-ichimoku-cloud-crossing-sessions-sentinel",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -534,6 +534,12 @@
         "merge_commit": "5c3a182",
         "title": "fix(runtime): use live-price FVG state classification",
         "merged_at": "2026-12-17T09:18:43Z"
+      },
+      {
+        "number": 72,
+        "merge_commit": "1208267",
+        "title": "fix(runtime): align structure pivot warmup and IFVG width filter",
+        "merged_at": "2026-12-17T09:36:09Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
