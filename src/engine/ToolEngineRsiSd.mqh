@@ -22,6 +22,7 @@ void RtDrawRsiPattern(const long chartId, ToolBar &bars[], const int i0, const i
    RtDrawTextObj(chartId, lbl, bars[i2].time, labelPrice, RsiDivLabelText(bull), lineCol);
    ObjectSetString(chartId, lbl, OBJPROP_FONT, "Arial");
    ObjectSetInteger(chartId, lbl, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(chartId, lbl, OBJPROP_ANCHOR, 1);
    if(RsiShowWindowInput())
    {
       double rv[3];
@@ -182,8 +183,7 @@ void RtToolDrawSupplyDemand(const long chartId)
       int start = MathMax(0, lastClosed - SdLookbackBars());
       for(int i = start; i <= lastClosed - 2 && drawn < 100; i++)
       {
-         if(lastClosed - i < SdMinAgeBars())
-            continue;
+         if(lastClosed - i < SdMinAgeBars()) continue;
          bool demand = bars[i].close > bars[i].open && bars[i + 1].close < bars[i + 1].open &&
                        bars[i + 2].close > bars[i + 2].open && bars[i + 2].close > bars[i].close;
          bool supply = bars[i].close < bars[i].open && bars[i + 1].close > bars[i + 1].open &&
