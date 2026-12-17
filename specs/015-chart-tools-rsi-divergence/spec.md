@@ -35,3 +35,4 @@ C106 draws `PP_RSIDIV_BULL_<thirdPivotEpoch>_L1/L2` type2 segments plus `_LBL` t
 - Latest qualifying triplet in recent window observed; exact recency/lookback constant bounded/unresolved per R-22; implementation window recorded as bounded.
 - Wilder RSI(14) on M1 closes exact (C025 match); other periods fail; labels `3-PUSH BULLISH/BEARISH DIV`, style0 width2, chart up/down colors 8493320/4536050.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.
+- **Live 2026-12-17 capture004 refinement:** reference label price is pivot -0.2448 (bull) at capture scale ~0.035/px, i.e. 7 chart pixels; ChartTimePriceToXY failed for offscreen historical pivots, so `RtRsiLabelPrice` now uses direct `7 * (CHART_PRICE_MAX-CHART_PRICE_MIN)/CHART_HEIGHT_IN_PIXELS` (bull below/bear above). Label price remains chart-scale dependent by construction (bounded visual offset).

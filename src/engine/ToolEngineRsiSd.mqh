@@ -181,7 +181,7 @@ void RtToolDrawSupplyDemand(const long chartId)
          continue;
       int lastClosed = n - 2;
       int drawn = 0;
-      int start = MathMax(0, lastClosed - 2450);
+      int start = MathMax(0, lastClosed - SdLookbackBars());
       for(int i = start; i <= lastClosed - 2 && drawn < 100; i++)
       {
          bool demand = bars[i].close > bars[i].open && bars[i + 1].close < bars[i + 1].open &&

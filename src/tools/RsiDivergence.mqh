@@ -45,15 +45,19 @@ bool RsiShowWindowInput()
    return InpShowRSIWindow;
 }
 
+// Live capture004: chart-scale 7px vertical label offset (ref offset 0.2448 at price scale ~0.035/px).
+// Direct CHART_PRICE scale works for offscreen historical pivots where ChartTimePriceToXY fails.
 double RtRsiLabelPrice(const long chartId, const datetime t, const double price, const bool bull)
 {
-   int x = 0, y = 0, sub = 0;
-   datetime outT = t;
-   double outP = price;
-   if(!ChartTimePriceToXY(chartId, 0, t, price, x, y) ||
-      !ChartXYToTimePrice(chartId, x, y + (bull ? 12 : -12), sub, outT, outP))
+   if(t == 0)
       return price;
-   return outP;
+   int height = (int)ChartGetInteger(chartId, CHART_HEIGHT_IN_PIXELS, 0);
+   double pmin = ChartGetDouble(chartId, CHART_PRICE_MIN, 0);
+   double pmax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   if(height <= 0 || pmax <= pmin)
+      return price;
+   double scale = (pmax - pmin) / (double)height;
+   return price + (bull ? -7.0 : 7.0) * scale;
 }
 
 int RsiBaseObjectCount() { return 3; }

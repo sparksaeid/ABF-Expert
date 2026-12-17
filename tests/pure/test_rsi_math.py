@@ -37,7 +37,8 @@ class RsiMathTest(unittest.TestCase):
         rd = RD.read_text(encoding="utf-8")
         for token in ("PP_RSIDIV_BULL_", "PP_RSIDIV_BEAR_", '"3-PUSH BULLISH DIV"', '"3-PUSH BEARISH DIV"',
                       "RsiDivColor", "return bull ? 8493320 : 4536050;", "InpShowRSIWindow",
-                      "RtRsiLabelPrice", "ChartTimePriceToXY", "ChartXYToTimePrice",
+                      "RtRsiLabelPrice", "CHART_HEIGHT_IN_PIXELS", "CHART_PRICE_MIN", "CHART_PRICE_MAX",
+                      "7.0) * scale",
                       "RsiWindowObjectCount", "return 5;", "RsiBaseObjectCount", "return 3;",
                       '"_L"', '"_LBL"', '"_R"', '"_RL"'):
             self.assertIn(token, rd)

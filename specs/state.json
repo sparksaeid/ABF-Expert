@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Fix POC back to forming-bar 100-bar window; capture004 analysis/fixtures; BOS full pool analysis; release report sync; no tag.",
+  "next_action": "Capture004 runtime parity fixes (RSI 7px scale, SD gate/lookback/fresh tooltip, FVG/IFVG filters/DASH); compile, recapture, structure algorithm; fixtures/report/contact sheet/verifier/live smoke; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-07-poc-forming-window-fix",
+  "branch": "T-000-07-capture004-parity-fixes",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -492,6 +492,12 @@
         "merge_commit": "8f4fffa",
         "title": "fix(runtime): Order Block reference colors, text geometry and time2",
         "merged_at": "2026-12-17T02:00:00Z"
+      },
+      {
+        "number": 65,
+        "merge_commit": "3ed57f1",
+        "title": "fix(runtime): restore POC forming-bar window and future endpoint",
+        "merged_at": "2026-12-16T20:15:13Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
