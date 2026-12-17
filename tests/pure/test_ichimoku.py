@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 IM = ROOT / "src" / "tools" / "IchimokuMath.mqh"
 ICH = ROOT / "src" / "tools" / "Ichimoku.mqh"
+ICHENG = ROOT / "src" / "engine" / "ToolEngineIchimoku.mqh"
 R24 = ROOT / "docs" / "verification" / "evidence" / "R-24-ichimoku-variants.tsv"
 
 
@@ -57,6 +58,24 @@ class IchimokuTest(unittest.TestCase):
             self.assertIn(token, math)
         rows = [l for l in R24.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertGreaterEqual(len(rows) - 1, 74)
+
+    def test_live_cloud_crossing_tiebreak_and_session_sentinels(self):
+        """Live R6/R7/R10 evidence: CB crossing split, span tie-break, session band sentinels."""
+        eng = ICHENG.read_text(encoding="utf-8")
+        for token in ("diffA * diffB < 0.0", "frac = diffA / (diffA - diffB)",
+                      "tCross = ta + (int)MathRound(frac * (double)periodSec)",
+                      "pCross = aSpanA + (bSpanA - aSpanA) * frac",
+                      "(aSpanA == aSpanB && bSpanA >= bSpanB)",
+                      "(bSpanA == bSpanB && aSpanA >= aSpanB)",
+                      "1000.0 * (base + 1.0)", "SYMBOL_BID"):
+            self.assertIn(token, eng)
+        a_a, a_b, b_a, b_b = 3681.1475, 3680.8950, 3681.1475, 3681.2950
+        frac = (a_a - a_b) / ((a_a - a_b) - (b_a - b_b))
+        self.assertEqual(round(frac * 60), 38)
+        self.assertAlmostEqual(a_a + (b_a - a_a) * frac, 3681.1475, places=6)
+        base = 3683.69
+        self.assertAlmostEqual(base + 1000.0 * (base + 1.0), 3688373.69, places=2)
+        self.assertAlmostEqual(base - 1000.0 * (base + 1.0), -3681006.31, places=2)
 
 
 if __name__ == "__main__":

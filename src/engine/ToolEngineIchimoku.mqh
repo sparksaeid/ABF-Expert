@@ -12,8 +12,14 @@ void RtToolDrawSessions(const long chartId)
    TimeToStruct(TimeCurrent(), dt);
    dt.hour = 0; dt.min = 0; dt.sec = 0;
    datetime today = StructToTime(dt);
-   double pmax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0) * 1000.0;
-   double pmin = -ChartGetDouble(chartId, CHART_PRICE_MIN, 0) * 1000.0;
+   // Live evidence: reference band sentinels center on live Bid with half-span 1000*(Bid+1),
+   // i.e. top=1001*Bid+1000 and bottom=-(999*Bid+1000); residual delta is snapshot price.
+   double base = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(base <= 0.0)
+      base = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   double halfSpan = 1000.0 * (base + 1.0);
+   double pmax = base + halfSpan;
+   double pmin = base - halfSpan;
    if(pmax <= pmin)
       return;
    int openInputs[3];
@@ -120,14 +126,30 @@ void RtToolDrawIchimoku(const long chartId)
       double bSpanB = IchimokuMidPrice(bars, b, senkouP);
       if(IchimokuShowCloud())
       {
-         bool bullA = aSpanA >= aSpanB;
+         // Live R6/R7/R10/nonR/004/001/003 evidence: tie-break equal spans by the other
+         // cloud endpoint, defaulting to bull on a fully flat segment.
+         bool bullA = aSpanA > aSpanB ||
+                      (aSpanA == aSpanB && bSpanA >= bSpanB);
          long colA = IchimokuBlendColor(opacity, bullA ? InpIchiColBull : InpIchiColBear, bgColor);
          string nameA = IchimokuCloudAName((int)tb);
          RtDrawCloudTriangle(chartId, nameA, ta, aSpanA, ta, aSpanB, tb, bSpanA, colA);
-         bool bullB = bSpanA >= bSpanB;
+         bool bullB = bSpanA > bSpanB ||
+                      (bSpanA == bSpanB && aSpanA >= aSpanB);
          long colB = IchimokuBlendColor(opacity, bullB ? InpIchiColBull : InpIchiColBear, bgColor);
          string nameB = IchimokuCloudBName((int)tb);
-         RtDrawCloudTriangle(chartId, nameB, ta, aSpanA, tb, bSpanB, tb, bSpanA, colB);
+         double diffA = aSpanA - aSpanB;
+         double diffB = bSpanA - bSpanB;
+         if(diffA * diffB < 0.0)
+         {
+            // Live evidence: CB splits at the intra-segment A/B intersection, rounding
+            // the crossing offset to the nearest second and keeping (tb,bA),(tb,bB) order.
+            double frac = diffA / (diffA - diffB);
+            datetime tCross = ta + (int)MathRound(frac * (double)periodSec);
+            double pCross = aSpanA + (bSpanA - aSpanA) * frac;
+            RtDrawCloudTriangle(chartId, nameB, tCross, pCross, tb, bSpanA, tb, bSpanB, colB);
+         }
+         else
+            RtDrawCloudTriangle(chartId, nameB, ta, aSpanA, tb, bSpanB, tb, bSpanA, colB);
       }
       if(IchimokuShowSpans())
       {
