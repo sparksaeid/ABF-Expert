@@ -1,5 +1,5 @@
 tool	capture_group	prefix	reference_objects	clone_objects	compare_diffs	status_note
-TLINES	R12	ABFTL	2	2	4	bounded R-25 trendline tolerance residual: support line anchor selection differs; row labels/geometry otherwise match
+TLINES	R12	ABFTL	2	2	4	R12 apparent support-line mismatch traced to capture-tick race; S3B live recapture exact 4/4 with reverted <= pivot loop (accepted R-25 tolerance residual remains for R10 only)
 EMA	R12	ABFEMA/ABFEMB	1512	1512	0	exact live match (including 5 periods, labels and box)
 FIBO	R12	ABFFIB	16	16	0	exact live match (levels, leg, filled 25x zone)
 POC	R12C	ABFPOC	2	2	0	exact live match after safe-minute recapture
@@ -13,3 +13,4 @@ RSIDIV	R12B	PP_RSIDIV	3	6	4	bounded RSI recency/selection residual: clone adds r
 ZONES	R12C	ABFZ	84	84	0	exact live match after M1-only minimum-age scope
 CTIMER	R12	DDH_CTIMER	1	1	0	exact after countdown-text masking (Candle MM:SS) and reference UI alignment
 SESS	R12	PP_SESS	39	39	0	exact within snapshot-price tolerance (price1 delta 10.01 = 0.01*1001 due Bid move)
+TLINES	S3B	ABFTL	4	4	0	exact live match (both resistance/support lines + row labels)

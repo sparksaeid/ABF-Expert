@@ -10,7 +10,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 ## Ready evidence
 
 - 12 sanitized fixture pairs under `tests/fixtures/parity/`:
-  - `010`: `trendlines_m1_live`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`,
+  - `010`: `trendlines_m1_live`, `trendlines_m1_live_s3`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`,
     `fibo_m1_live`, `poc_m1_live`
   - `012`: `structure_m1_live`
   - `014`: `supply_demand_m1_live`
@@ -22,9 +22,9 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
-- Latest fixes with offline replay evidence:
-  - RSI third-pivot minimum age 10 (R12B excluded age 7; C022 showed age 16, R12 age 39); live recapture pending.
-  - Trendline R12 apparent support mismatch was a capture-tick race; next-day S2 live recapture matched both lines exactly with the normal pivot loop (strict-loop trial reverted).
+- Latest validation evidence:
+  - RSI third-pivot minimum age 10 (R12B excluded age 7; C022 showed age 16, R12 age 39) is validated by offline replay; a later S2 capture had no qualifying triplet (0/0), so live confirmation with a qualifying pattern is still pending.
+  - Trendline R12 apparent support mismatch was a capture-tick race; next-day S3B live recapture matched both resistance and support lines exactly (13th fixture pair), with the strict-loop trial reverted.
 
 ## Reproduce the automated gates
 
@@ -41,7 +41,7 @@ python scripts\check_source_policy.py
 python scripts\check_redaction.py --tree
 ```
 
-Expected current results: compile 0 errors/0 warnings; 12 fixture pairs / 0 diffs;
+Expected current results: compile 0 errors/0 warnings; 13 fixture pairs / 0 diffs;
 148 pure + 15 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
 local-only and must never be committed; check mask integrity visually on the two contact sheets.
 
