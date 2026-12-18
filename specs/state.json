@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Trendline S3B live recapture exact (13th fixture); continue live-validating RSI min-age on a qualifying pattern and pursuing remaining bounded residuals; verifier sign-off, owner live smoke, contact-sheet review, and Q-007/Q-008 dispositions remain required; no tag.",
+  "next_action": "R12-S3B parity pass complete (13 fixture pairs, S3B trendlines exact, terminal clean/closed); remaining external gates: independent verifier sign-off, owner-present live smoke with allowlist/cleanup evidence, contact-sheet review, Q-007/Q-008 owner dispositions, and live recapture of RSI min-age when a qualifying pattern appears; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-25-trendline-s3-fixture",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -606,6 +606,12 @@
         "merge_commit": "d895879",
         "title": "revert(runtime): keep terminal-right-wing trendline pivot in selection",
         "merged_at": "2026-12-18T19:19:47Z"
+      },
+      {
+        "number": 84,
+        "merge_commit": "806ce71",
+        "title": "test(parity): add S3B exact trendline fixture and validation notes",
+        "merged_at": "2026-12-18T19:36:01Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
