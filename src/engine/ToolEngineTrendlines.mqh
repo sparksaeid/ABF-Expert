@@ -41,9 +41,10 @@ bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resista
    int pivIdx[512];
    double pivPrice[512];
    int nPiv = 0;
-   // Live R12 evidence: reference ignores a pivot whose right wing ends on the most
-   // recent closed bar (age==wing), so anchor pivots require at least wing+1 closed bars.
-   for(int i = TOOL_TL_PIVOT_WING; i < lastClosed - TOOL_TL_PIVOT_WING && nPiv < 512; i++)
+   // Keep the terminal's most recently confirmed right-wing pivot: S2 live evidence shows the
+   // reference selects a pivot whose right wing ends on the latest closed bar (age==wing);
+   // the R12 difference was a capture-tick race before the new minute's first tick.
+   for(int i = TOOL_TL_PIVOT_WING; i <= lastClosed - TOOL_TL_PIVOT_WING && nPiv < 512; i++)
    {
       bool ok = resistance ? ToolStrictFractalHigh(bars, i, TOOL_TL_PIVOT_WING)
                            : ToolStrictFractalLow(bars, i, TOOL_TL_PIVOT_WING);
