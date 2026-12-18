@@ -1,0 +1,96 @@
+# ABF Expert 1.0.0 - independent verification and owner live-smoke packet
+
+- Status: **not qualified; unreleased; no `v1.0.0` tag**
+- Source: `docs/source/SRS.md` v3.13 (SHA-256 in `specs/state.json`)
+- Target: clean-room MQL5 clone of the licensed reference expert; T3 process (`docs/constitution.md`)
+
+This packet lists what is ready for an independent non-implementer verifier (FR-PRC-016/017)
+and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a sign-off.
+
+## Ready evidence
+
+- 12 sanitized fixture pairs under `tests/fixtures/parity/`:
+  - `010`: `trendlines_m1_live`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`,
+    `fibo_m1_live`, `poc_m1_live`
+  - `012`: `structure_m1_live`
+  - `014`: `supply_demand_m1_live`
+  - `016`: `candle_timer_m1_live`
+  - `017`: `sessions_m1_live`, `sessions_m1_live_r12`, `ichimoku_m1_live`
+- Redacted contact sheets:
+  - `docs/verification/evidence/contact-sheet-1.0.0-core.png`
+  - `docs/verification/evidence/contact-sheet-1.0.0-price-action.png`
+- Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
+- Release review: `docs/verification/release-candidate-1.0.0.md`
+- Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
+- Latest fixes with offline replay evidence (live recapture pending):
+  - RSI third-pivot minimum age 10 (R12B excluded age 7; C022 showed age 16, R12 age 39).
+  - Trendline anchor pivot strict loop (`i < lastClosed - wing`) reproduces R12 support line.
+
+## Reproduce the automated gates
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_mql5.ps1
+python tests\parity\run_fixture_diff.py --self-test
+python tests\parity\run_fixture_diff.py --all
+python -m unittest discover -s tests\pure -p "test_*.py"
+python -m unittest discover -s tests\process -p "test_*.py"
+python scripts\sync_constitution.py --check
+python scripts\check_traceability.py --check
+python scripts\check_state.py
+python scripts\check_source_policy.py
+python scripts\check_redaction.py --tree
+```
+
+Expected current results: compile 0 errors/0 warnings; 12 fixture pairs / 0 diffs;
+148 pure + 15 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
+local-only and must never be committed; check mask integrity visually on the two contact sheets.
+
+## Independent verifier checklist (FR-PRC-016/017)
+
+- [ ] Confirm the candidate commit hash and that `specs/state.json` says `unreleased`, no tag exists.
+- [ ] Re-run all automated gates above and record output/date/verifier.
+- [ ] Trace each fixture pair to `expected` (reference) and `actual` (clone) capture IDs/filters;
+      confirm both used `tools/parity/objects_to_fixture.py` with the same prefix filters.
+- [ ] Inspect fixture tolerances: `tfc_m1_live` 2 ticks forming-bar snapshot; `sessions_m1_live`
+      full-height sentinel-bound; `sessions_m1_live_r12` 20000 ticks snapshot-price delta;
+      `mask_countdown` and `mask_candle_timer` mask per-second text only.
+- [ ] Inspect both contact sheets for license/account redaction and visual parity within the
+      documented caveats (reference panel license rows masked; reference chart visible range
+      is zoomed-in vs clone, so absolute chart-scale labels are not visually identical).
+- [ ] Review bounded residuals and confirm they are not claimed as parity:
+      FVG/IFVG score/display-filter/DASH, OB score/grade/selection, trendline tolerance
+      intervals, RSI recency/selection/chart-scale label, R-36 owner layout caveat.
+- [ ] Review evidence discrepancies Q-007/Q-008 and confirm owner disposition is recorded.
+- [ ] Confirm no raw captures, account data, tickets, balances or machine paths are tracked.
+- [ ] Record verifier identity/date/decision (pass with declared bounded residuals, or reject).
+
+## Owner-present live smoke prerequisites (FR-TST-003/FR-PRC-019)
+
+Do not start without per-session owner authorization. Required fields:
+
+- Authorization timestamp/session id; permitted symbol/timeframe and max lot (0.01-0.04);
+  own magic only (`990011` per SRS); never touch magic-0 or foreign positions/orders.
+- Snapshot before: positions count/list by own magic, orders count/list, relevant files.
+- Scenarios to cover: MARKET/P.BUY/P.SELL fill, broker-side SL/TP placement, partial 25/75/100
+  close behavior, risk-free/trailing/auto-close behavior, journal screenshot file names, and
+  CANCEL/setup cleanup where applicable.
+- Snapshot after: positions/orders returned to pre-test counts (account flat for own magic),
+  screenshots/files recorded, no leftover orders/charts/EAs from the session.
+- Note: external/shared-account activity pauses automation (FR-PRC-019); never modify
+  external objects to make a test pass.
+
+## Open owner dispositions
+
+- **Q-007**: live build6410 Fibonacci zone uses `leg_end + (leg_start - leg_end) * InpFibExtendBars`
+  (default 25x) with filled rectangle; archived build6380 fixtures recorded 0.786 upper corner.
+  R12 live capture matched 16/16 with the live geometry. Owner decision needed before release claim.
+- **Q-008**: archived R-27 FVG state uses penetration fill cutoffs; live R6/R10/R12 show
+  location-aware state (`Fresh` fill<=0, `PartiallyFilled` while current bid is inside the zone,
+  `Tested` after prior touch, removed at fill>=1). R12 common-zone states matched 12/12.
+  Owner decision needed before release claim.
+
+## Release decision state
+
+Release stays `unreleased` until the verifier sign-off, owner-present live smoke evidence,
+independent/owner contact-sheet review, and Q-007/Q-008 dispositions are recorded. Accepted
+Q-005/Q-006 disclosures and declaration of bounded residuals remain part of the release notes.
