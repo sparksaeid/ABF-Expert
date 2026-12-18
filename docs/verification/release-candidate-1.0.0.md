@@ -19,6 +19,7 @@
 - Contact sheets (reference license/account areas masked): `docs/verification/evidence/contact-sheet-1.0.0-core.png`, `contact-sheet-1.0.0-price-action.png`.
 - Verification/live-smoke packet: `docs/verification/verification-packet-1.0.0.md`.
 - Live smoke session record: `docs/verification/live-smoke-2026-12-18.md` (**partial, paused by external-activity rule**).
+- Release-status artifacts: `README.md`, `BOARD.md`, `CHANGELOG.md` recorded as `unreleased`; `scripts/check_state.py` enforces FR-PRC-017 agreement and blocks target VERSION/tag/changelog claims until release.
 - MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 15 process tests**, 13 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
 
 ## §16.3 release qualification - NOT met (hard blockers)
@@ -28,7 +29,7 @@
 3. **Independent verification (FR-PRC-016/017):** owner designated self as verifier 2026-12-18 (and agent preparation if absent). Agent completed the verification packet/checklists, but per FR-PRC-016 the implementer cannot self-certify independent parity/release sign-off; owner sign-off is pending.
 4. **Contact sheet review:** sanitized sheets generated and mask integrity self-checked; independent/owner visual review sign-off is still pending (R-36 owner layout caveat remains).
 5. **Owner evidence dispositions:** Q-007 and Q-008 resolved 2026-12-18 in favor of live build6410 behavior (Fibonacci live 25x zone/fill; live location-aware FVG state); archived discrepancies remain historical and SRS archive untouched. Q-005 historical license-row deviation and Q-006 R-25 TSV basis remain owner-accepted disclosures with bounded residuals.
-6. **Status consistency (FR-PRC-017):** `specs/state.json` remains `release_status: unreleased`; no `v1.0.0` tag; no VERSION/CHANGELOG/README release claim.
+6. **Status consistency (FR-PRC-017):** `specs/state.json`, `README.md`, `BOARD.md` and `CHANGELOG.md` now agree `unreleased`; `scripts/check_state.py` rejects marker/CHANGELOG/VERSION/tag contradictions and requires matching artifacts on release. No `v1.0.0` tag exists.
 
 ## Decision
 

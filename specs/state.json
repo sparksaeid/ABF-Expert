@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Owner Q-007/Q-008 dispositions recorded (live authoritative); live smoke partial/paused by external reference-expert auto-close after fill/SL/TP/25%-partial/screenshot/cleanup; required before tag: clean live-smoke retry with reference expert disabled/isolated, independent/owner verifier sign-off, contact-sheet review; no tag.",
+  "next_action": "Release-status artifacts (README/BOARD/CHANGELOG) and FR-PRC-017 check_state agreement are in place (unreleased, no tag). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-27-owner-dispositions-live-smoke",
+  "branch": "main",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -652,6 +652,12 @@
         "merge_commit": "f85ebdf",
         "title": "docs(state): record PR84 and sync release blockers",
         "merged_at": "2026-12-18T19:39:48Z"
+      },
+      {
+        "number": 86,
+        "merge_commit": "1e765a3",
+        "title": "docs(verification): record owner dispositions and partial live-smoke session",
+        "merged_at": "2026-12-18T20:07:30Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -957,6 +963,27 @@
       },
       "parity_fixtures_committed": 0,
       "note": "Draft diffs show tool naming/format/selection mismatches; bounded residuals accepted; no release parity claim."
+    },
+    "release_status_consistency": {
+      "requirement": "FR-PRC-017",
+      "artifacts": [
+        "README.md",
+        "BOARD.md",
+        "CHANGELOG.md",
+        "specs/state.json"
+      ],
+      "gate": "scripts/check_state.py",
+      "state": "unreleased",
+      "tag_absent": true,
+      "verified_date": "2026-12-18",
+      "note": "check_state.py enforces matching release status markers, [Unreleased] changelog with no target heading/VERSION/tag claim while unreleased, and VERSION/CHANGELOG/tag plus board/readme agreement when released."
+    },
+    "codebase_memory_last_verified": {
+      "project": "abf-expert",
+      "indexed_at": "2026-12-18T20:21:12Z",
+      "coverage": "check_index_coverage: scripts/ and docs/ excluded subtrees (source-read fallback); MQL5 parser limitation persists; no recorded issue for tests/process, specs/state, specs tasks",
+      "edits": "scripts/check_state.py, tests/process/test_release_status_artifacts.py (excluded scripts path read from source; tests/process indexed)",
+      "fallback_disclosed": true
     }
   }
 }

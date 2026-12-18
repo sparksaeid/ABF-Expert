@@ -91,3 +91,13 @@
 - **Requirements**: FR-PRC-001, FR-PRC-002, FR-PRC-004, FR-PRC-012, FR-PRC-016, FR-PRC-020
 - **Depends**: none
 - **Parallel**: no
+
+### T-000-10 - Enforce README/BOARD/CHANGELOG release-status agreement
+- **Status**: done 2026-12-18
+- **Goal**: Create unreleased-status README, release board and changelog, and make `check_state.py` reject disagreement between them, `specs/state.json`, VERSION and the target tag.
+- **Files**: `README.md`, `BOARD.md`, `CHANGELOG.md`, `scripts/check_state.py`, `tests/process/test_release_status_artifacts.py`
+- **Acceptance**: All documents report `unreleased`; unreleased contradictions (status marker, `[1.0.0]` heading, VERSION claim, missing doc) fail; released state requires matching VERSION/board/changelog and tag.
+- **Test**: `python scripts/check_state.py && python -m unittest tests.process.test_release_status_artifacts`
+- **Requirements**: FR-PRC-015, FR-PRC-017
+- **Depends**: T-000-06
+- **Parallel**: no

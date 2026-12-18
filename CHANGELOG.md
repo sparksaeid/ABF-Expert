@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to ABF Expert are recorded here. The project remains unreleased until
+all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.0.0` tag.
+
+## [Unreleased]
+
+### Added
+
+- Clean-room MQL5 manual assistant under `src/` covering panel behavior, order sizing/entry,
+  partial/selective exits, RISK FREE, trailing/auto-close, drawdown and profit-limit locks.
+- Chart tools: EMA group, POC, Fibonacci, FVG/IFVG, trendlines, key levels, BOS/CHoCH, order
+  blocks, supply/demand, RSI 3-push divergence, Ichimoku, session bands and Candle Timer.
+- Themes, allowlisted news fetch, chart screenshots, OBJECTS toggles and state persistence.
+- Pure-logic and process test suites, fixture-parity harness, source-policy, traceability,
+  state and redaction gates, and MetaEditor compile gate script.
+- Sanitized parity fixtures: 13 reference/clone pairs across trendlines, TFC, EMA, Fibonacci,
+  POC, structure, supply/demand, Candle Timer, sessions and Ichimoku.
+- Verification packet, release review, masked contact sheets, R12/S3B live summary and
+  partial 2026-12-18 live-smoke record.
+- `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
+  `scripts/check_state.py` (unreleased state requires matching board/readme markers and an
+  `[Unreleased]` changelog with no target tag or VERSION claim).
+
+### Changed
+
+- Runtime alignment from R10-R12/S2/S3B live captures: structure event/protected swing rules,
+  IFVG width heuristic, Fibonacci live 25x filled zone, live-price FVG state, Ichimoku cloud
+  crossing tie-break, session sentinel prices, SD M1-only minimum age, RSI recency/min-age
+  and label offset, and S3B exact trendline selection.
+- Owner dispositions 2026-12-18: Q-007 live Fibonacci zone behavior and Q-008 live FVG state
+  model are authoritative for `1.0.0`; SRS archive stays untouched.
+
+### Known limitations and disclosures
+
+- Bounded residuals are not claimed as exact parity: FVG/IFVG score/display filter/DASH,
+  order-block score/grade/selection, trendline tolerance intervals, RSI recency/selection
+  and scale-dependent label price, and the R-36 post-license owner-layout caveat.
+- Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
+  owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
+- Live smoke is partial (external reference-expert interference paused automation after the
+  25% partial close); independent/owner verifier sign-off and contact-sheet visual review
+  remain pending. No `v1.0.0` release is claimed.
