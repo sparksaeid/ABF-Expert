@@ -22,9 +22,9 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
-- Latest fixes with offline replay evidence (live recapture pending):
-  - RSI third-pivot minimum age 10 (R12B excluded age 7; C022 showed age 16, R12 age 39).
-  - Trendline anchor pivot strict loop (`i < lastClosed - wing`) reproduces R12 support line.
+- Latest fixes with offline replay evidence:
+  - RSI third-pivot minimum age 10 (R12B excluded age 7; C022 showed age 16, R12 age 39); live recapture pending.
+  - Trendline R12 apparent support mismatch was a capture-tick race; next-day S2 live recapture matched both lines exactly with the normal pivot loop (strict-loop trial reverted).
 
 ## Reproduce the automated gates
 
