@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Revert trendline strict-loop trial after S2 live validation (R12 was capture-tick race); compile/test; merge; then live-validate RSI min-age if a pattern appears and keep pursuing residual/qualification blockers; no tag.",
+  "next_action": "Trendline S3B live recapture exact (13th fixture); continue live-validating RSI min-age on a qualifying pattern and pursuing remaining bounded residuals; verifier sign-off, owner live smoke, contact-sheet review, and Q-007/Q-008 dispositions remain required; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-24-revert-trendline-strict-window",
+  "branch": "T-000-25-trendline-s3-fixture",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -600,6 +600,12 @@
         "merge_commit": "6860321",
         "title": "docs(verification): publish independent verifier and live-smoke packet",
         "merged_at": "2026-12-18T19:11:43Z"
+      },
+      {
+        "number": 83,
+        "merge_commit": "d895879",
+        "title": "revert(runtime): keep terminal-right-wing trendline pivot in selection",
+        "merged_at": "2026-12-18T19:19:47Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",

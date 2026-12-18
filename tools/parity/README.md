@@ -16,7 +16,7 @@
    The independent verifier records the capture IDs, filters and harness output before any
    release parity claim. Until both files exist and pass, the case is **not** a parity pair.
 
-Current sanitized pairs live under `tests/fixtures/parity/010` (trendlines, TFC, EMA, Fibonacci,
+Current sanitized pairs live under `tests/fixtures/parity/010` (trendlines including `trendlines_m1_live_s3`, TFC, EMA, Fibonacci,
 POC), `012` (BOS/CHoCH structure), `014` (Supply/Demand), `016` (Candle Timer), and `017`
 (Sessions, Ichimoku). Default comparator masks license text, session countdown and
 `Candle MM:SS` timer text; `sessions_m1_live_r12.tolerances.json` allows the documented
