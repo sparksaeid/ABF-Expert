@@ -120,8 +120,7 @@ void RtToolDrawRsiDivergence(const long chartId)
             if(!RsiBearTriplet(p3, r3))
                continue;
          }
-         if(lastClosed - i2 > RsiRecencyBars())
-            continue;
+         if(lastClosed - i2 > RsiRecencyBars() || lastClosed - i2 < RsiMinAgeBars()) continue;
          RtDrawRsiPattern(chartId, bars, i0, i1, i2, p3[0], p3[1], p3[2], r0, r1, r2, bull);
       }
    }

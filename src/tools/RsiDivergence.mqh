@@ -52,6 +52,13 @@ int RsiRecencyBars()
    return 250;
 }
 
+// Live C022/R12/R12B lower-bound bracket: shown third-pivot age 16 (C022), 39 (R12);
+// excluded age 7 (R12B) -> 10-bar empirical minimum third-pivot age (bounded).
+int RsiMinAgeBars()
+{
+   return 10;
+}
+
 // Live R12 evidence: reference label offset is 1.2% of the visible price range
 // (0.2028 = 0.012 * (3719.4 - 3702.5)); bear above / bull below, anchor upper-left (1).
 double RtRsiLabelPrice(const long chartId, const datetime t, const double price, const bool bull)
