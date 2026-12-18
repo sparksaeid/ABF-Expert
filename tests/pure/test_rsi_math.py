@@ -39,11 +39,13 @@ class RsiMathTest(unittest.TestCase):
                       "RsiDivColor", "return bull ? 8493320 : 4536050;", "InpShowRSIWindow",
                       "RtRsiLabelPrice", "CHART_PRICE_MIN", "CHART_PRICE_MAX",
                       "0.012", "pmax - pmin", "RsiRecencyBars", "return 250;",
+                      "RsiMinAgeBars", "return 10;",
                       "RsiWindowObjectCount", "return 5;", "RsiBaseObjectCount", "return 3;",
                       '"_L"', '"_LBL"', '"_R"', '"_RL"'):
             self.assertIn(token, rd)
         eng = (ROOT / "src" / "engine" / "ToolEngineRsiSd.mqh").read_text(encoding="utf-8")
         self.assertIn("OBJPROP_ANCHOR, 1", eng)
+        self.assertIn("lastClosed - i2 < RsiMinAgeBars()", eng)
         rows = [l for l in R22.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertGreaterEqual(len(rows) - 1, 34)
 
