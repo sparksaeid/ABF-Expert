@@ -9,7 +9,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 
 ## Ready evidence
 
-- 12 sanitized fixture pairs under `tests/fixtures/parity/`:
+- 13 sanitized fixture pairs under `tests/fixtures/parity/`:
   - `010`: `trendlines_m1_live`, `trendlines_m1_live_s3`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`,
     `fibo_m1_live`, `poc_m1_live`
   - `012`: `structure_m1_live`
@@ -47,7 +47,9 @@ local-only and must never be committed; check mask integrity visually on the two
 
 ## Independent verifier checklist (FR-PRC-016/017)
 
-- [ ] Confirm the candidate commit hash and that `specs/state.json` says `unreleased`, no tag exists.
+- [ ] Confirm the candidate commit hash and that `specs/state.json`, `BOARD.md`,
+      `README.md` and `CHANGELOG.md` agree `unreleased`, no `VERSION`/`[1.0.0]` claim exists
+      and no tag exists (`python scripts\check_state.py` enforces FR-PRC-017).
 - [ ] Re-run all automated gates above and record output/date/verifier.
 - [ ] Trace each fixture pair to `expected` (reference) and `actual` (clone) capture IDs/filters;
       confirm both used `tools/parity/objects_to_fixture.py` with the same prefix filters.

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Validate specs/state.json and release-status consistency.
 
-Checks: required keys and enums; source SHA-256 (if present); and, when release_status is
-"released", that VERSION, CHANGELOG and the git tag agree; when not released, that no tag
-for the target release exists. Usage: check_state.py [--root DIR] [--state PATH]
+Checks: required keys and enums; source SHA-256 (if present); and FR-PRC-017 agreement
+across specs/state.json, README.md, BOARD.md, CHANGELOG.md and git tag. When released,
+VERSION, CHANGELOG and the git tag must agree; when not released, no tag/VERSION claim for
+the target release may exist and CHANGELOG uses [Unreleased]. Usage: check_state.py
+[--root DIR] [--state PATH]
 """
 import argparse
 import hashlib
@@ -18,6 +20,9 @@ REQUIRED = ["phase", "current_feature", "phase_status", "release", "release_stat
 RELEASE = {"unreleased", "candidate", "released"}
 DEPLOY = {"not_deployed", "deployed", "rolled_back"}
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+STATUS_RE = re.compile(
+    r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?Release status:(?:\*\*)?\s*`?([A-Za-z]+)`?"
+)
 
 
 def git_tags(root: Path):
@@ -26,6 +31,35 @@ def git_tags(root: Path):
         return set(out.stdout.split())
     except Exception:
         return None
+
+
+def check_status_artifacts(root: Path, rel: str, status: str, errors: list):
+    """Enforce FR-PRC-017 agreement across README, BOARD and CHANGELOG."""
+    readme = root / "README.md"
+    board = root / "BOARD.md"
+    changelog = root / "CHANGELOG.md"
+    for path, name in ((readme, "README.md"), (board, "BOARD.md"), (changelog, "CHANGELOG.md")):
+        if not path.exists():
+            errors.append(f"{name} missing (FR-PRC-017 release-status consistency)")
+    for path, name in ((readme, "README.md"), (board, "BOARD.md")):
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        found = [m.group(1).lower() for m in STATUS_RE.finditer(text)]
+        if found != [status]:
+            errors.append(f"{name} Release status {found or 'missing'} != state '{status}'")
+    if changelog.exists():
+        text = changelog.read_text(encoding="utf-8", errors="replace")
+        has_unreleased = re.search(r"(?m)^##\s*\[Unreleased\]", text) is not None
+        has_target = re.search(rf"(?m)^##\s*\[{re.escape(rel)}\]", text) is not None
+        if status == "released":
+            if not has_target:
+                errors.append(f"CHANGELOG has no section for {rel}")
+        else:
+            if not has_unreleased:
+                errors.append("CHANGELOG has no [Unreleased] section while not released")
+            if has_target:
+                errors.append(f"CHANGELOG has [{rel}] section while release_status is '{status}'")
 
 
 def main():
@@ -67,17 +101,20 @@ def main():
             errors.append("source SHA-256 does not match (source changed without a recorded revision)")
     tags = git_tags(root)
     status = st.get("release_status")
+    check_status_artifacts(root, str(rel), str(status), errors)
+    v = root / "VERSION"
     if status == "released":
-        v = root / "VERSION"
-        if v.exists() and v.read_text(encoding="utf-8").strip() != rel:
+        if not v.exists():
+            errors.append(f"VERSION file missing for a released state ({rel})")
+        elif v.read_text(encoding="utf-8").strip() != rel:
             errors.append(f"VERSION file != state release {rel}")
-        ch = root / "CHANGELOG.md"
-        if ch.exists() and not re.search(rf"^##\s*\[{re.escape(str(rel))}\]", ch.read_text(encoding="utf-8"), re.M):
-            errors.append(f"CHANGELOG has no section for {rel}")
         if tags is not None and f"v{rel}" not in tags:
             errors.append(f"git tag v{rel} missing for a released state")
-    elif tags is not None and f"v{rel}" in tags:
-        errors.append(f"git tag v{rel} exists but release_status is '{status}'")
+    else:
+        if v.exists() and v.read_text(encoding="utf-8").strip() == rel:
+            errors.append(f"VERSION file claims {rel} while release_status is '{status}'")
+        if tags is not None and f"v{rel}" in tags:
+            errors.append(f"git tag v{rel} exists but release_status is '{status}'")
     for e in errors:
         print(f"FAIL: {e}", file=sys.stderr)
     if errors:

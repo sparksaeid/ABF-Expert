@@ -1,0 +1,39 @@
+# Release board - ABF Expert
+
+- Release status: `unreleased`
+- Target release: `1.0.0` (Tier 3)
+- Phase: 5 - parity closure and release qualification (in progress)
+- Decision: **candidate only**; do not tag `v1.0.0` until every gate below is met or an
+  owner-accepted disclosure is recorded. `python scripts/check_state.py` enforces agreement
+  between this board, `README.md`, `CHANGELOG.md`, `specs/state.json` and the git tag.
+
+## SRS 16.3 qualification gates
+
+| Gate | Status | Evidence / remaining action |
+|---|---|---|
+| Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; Q-007/Q-008 resolved 2026-12-18; bounded residuals accepted in `specs/state.json` as non-parity disclosures |
+| MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings`; re-run on release commit |
+| CI green on release commit | Pending final commit | Prior PRs green; current release commit must pass all gates after merge |
+| Fixture suite / independent per-feature evidence | Partial / sign-off pending | 13 fixture pairs / 0 diffs in `tests/fixtures/parity/`; bounded families have evidence TSVs, not exact fixture pairs; owner/verifier sign-off pending |
+| Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
+| Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
+| Visual contact sheet review | Pending | Masked sheets generated under `docs/verification/evidence/`; owner/independent visual review not yet signed |
+| Live smoke (FR-TST-003/FR-PRC-019) | Partial - paused | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup to 0 positions/0 orders; external reference-expert daily-profit lock closed remaining 0.03. Clean retry needed for 75%/100%/below-minimum skip and full screenshot review when reference expert is isolated or next session |
+| No leftover test orders/positions/files | Pass for executed session | Before/after counts 0/0; panel restored; new journal files counted and removed |
+
+## Current blockers
+
+1. **Live smoke completion:** needs an isolated/disabled reference expert or fresh session;
+   market closed after the Friday session, so retry is a next-session owner-coordinated gate.
+2. **Independent verification / owner sign-off:** owner designated self as verifier with agent
+   preparation if absent; implementer cannot self-certify FR-PRC-016 sign-off. Owner must
+   review/approve the packet or name a non-implementer verifier.
+3. **Contact-sheet visual review:** owner/verifier must confirm masking and visual tolerances.
+
+## Evidence links
+
+- `docs/verification/release-candidate-1.0.0.md`
+- `docs/verification/verification-packet-1.0.0.md`
+- `docs/verification/live-smoke-2026-12-18.md`
+- `docs/verification/evidence/R12-live-parity-summary.tsv`
+- `specs/state.json`
