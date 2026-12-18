@@ -47,6 +47,7 @@ class ToolEngineTest(unittest.TestCase):
                                       "KeyLevelsTextName", "KeyLevelsColor", "KeyLevelsStyle"),
             "ToolEngineTrendlines.mqh": ("RtToolDrawTrendlines", "ToolTrendlinePriceAt",
                                          "ToolTrendlineTolerance", "ThemeActiveTimeframeColor",
+                                         "i < lastClosed - TOOL_TL_PIVOT_WING",
                                          "ABFTL_ROW_", "ToolTrendlinesRowLabel"),
             "ToolEngineEma.mqh": ("RtToolDrawEma", "ToolEmaPeriod", "ToolEmaSegmentName",
                                   "ToolEmaEndLabelName", "ToolEmaBoxName", "int lastBar = n - 1",

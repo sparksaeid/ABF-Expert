@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "RSI minimum third-pivot age bracket fix; compile/test; merge; further residual analysis; independent verifier/live smoke/contact-sheet review/Q-007/Q-008 dispositions remain required; no tag.",
+  "next_action": "Trendline pivot-buffer strict loop fix; compile/test; merge; further residual analysis; independent verifier/live smoke/contact-sheet review/Q-007/Q-008 dispositions remain required; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "T-000-21-rsi-min-age",
+  "branch": "T-000-22-trendline-pivot-buffer",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -582,6 +582,12 @@
         "merge_commit": "da394ce",
         "title": "docs(state): record PR78 and set branch to main",
         "merged_at": "2026-12-17T19:55:33Z"
+      },
+      {
+        "number": 80,
+        "merge_commit": "0b38236",
+        "title": "fix(runtime): enforce bounded minimum RSI third-pivot age",
+        "merged_at": "2026-12-18T19:00:01Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
