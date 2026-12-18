@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "R12-S3B parity pass complete (13 fixture pairs, S3B trendlines exact, terminal clean/closed); remaining external gates: independent verifier sign-off, owner-present live smoke with allowlist/cleanup evidence, contact-sheet review, Q-007/Q-008 owner dispositions, and live recapture of RSI min-age when a qualifying pattern appears; no tag.",
+  "next_action": "Owner Q-007/Q-008 dispositions recorded (live authoritative); live smoke partial/paused by external reference-expert auto-close after fill/SL/TP/25%-partial/screenshot/cleanup; required before tag: clean live-smoke retry with reference expert disabled/isolated, independent/owner verifier sign-off, contact-sheet review; no tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -14,7 +14,7 @@
     "visibility_authorized_by": "owner",
     "visibility_authorized_date": "2026-12-16"
   },
-  "branch": "main",
+  "branch": "T-000-27-owner-dispositions-live-smoke",
   "source": {
     "path": "docs/source/SRS.md",
     "origin": "docs/product/SRS.md",
@@ -29,7 +29,7 @@
       "context": "SRS FR-PRC-014 requires owner authorization for public visibility; user selected option to keep public and record authorization."
     },
     "phase0_feature_split": {
-      "decision": "refine SRS \u00a716.2 proposed 9 feature folders into 21 small feature folders with unchanged requirement IDs",
+      "decision": "refine SRS §16.2 proposed 9 feature folders into 21 small feature folders with unchanged requirement IDs",
       "adr": "docs/adr/0001-phase0-feature-split.md",
       "authorized_by": "owner",
       "date": "2026-12-16"
@@ -80,6 +80,40 @@
       "decision": "owner authorized local MT5 reference/clone capture and parity/contact-sheet work under repository safety, privacy and redaction rules",
       "authorized_by": "owner",
       "date": "2026-12-16"
+    },
+    "q007_fibonacci_zone": {
+      "decision": "owner accepted live build6410 Fibonacci zone behavior (leg_end + (leg_start-leg_end)*InpFibExtendBars default 25x, filled rectangle) as authoritative for 1.0.0; archived build6380 0.786 discrepancy historical only; SRS archive untouched",
+      "authorized_by": "owner",
+      "date": "2026-12-18",
+      "open_question": "Q-007",
+      "status": "resolved (live behavior)"
+    },
+    "q008_fvg_state": {
+      "decision": "owner accepted live location-aware FVG state model (Fresh fill<=0, PartiallyFilled while current bid inside zone, Tested after prior touch, removed at fill>=1) as authoritative for 1.0.0; archived R-27 fill cutoffs historical only; SRS archive untouched",
+      "authorized_by": "owner",
+      "date": "2026-12-18",
+      "open_question": "Q-008",
+      "status": "resolved (live behavior)"
+    },
+    "live_smoke_2026_12_18": {
+      "decision": "owner authorized live smoke (owner absent allowed); executed with operator allowlist XAUUSD_l M1, lot<=0.04, own magic 990011 only; verified fill/SL/TP/25% partial/screenshots/cleanup; paused by FR-PRC-019 external reference-expert daily-profit auto-close of remaining 0.03; clean retry needed for 75%/100%/skip and full screenshot review",
+      "authorized_by": "owner",
+      "date": "2026-12-18",
+      "status": "partial - paused external activity",
+      "evidence": "docs/verification/live-smoke-2026-12-18.md",
+      "allowlist": {
+        "symbol": "XAUUSD_l",
+        "timeframe": "M1",
+        "max_lot": 0.04,
+        "magic": 990011,
+        "foreign_objects": "never touched"
+      }
+    },
+    "verifier_designation": {
+      "decision": "owner designated self as verifier, with agent preparation if owner absent; agent completed verification packet/checklists but does not self-certify independent sign-off under FR-PRC-016; owner/independent sign-off pending",
+      "authorized_by": "owner",
+      "date": "2026-12-18",
+      "status": "owner_designated_signoff_pending"
     }
   },
   "environment": {
@@ -612,6 +646,12 @@
         "merge_commit": "806ce71",
         "title": "test(parity): add S3B exact trendline fixture and validation notes",
         "merged_at": "2026-12-18T19:36:01Z"
+      },
+      {
+        "number": 85,
+        "merge_commit": "f85ebdf",
+        "title": "docs(state): record PR84 and sync release blockers",
+        "merged_at": "2026-12-18T19:39:48Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",

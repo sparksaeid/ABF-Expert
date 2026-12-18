@@ -78,19 +78,32 @@ Do not start without per-session owner authorization. Required fields:
   screenshots/files recorded, no leftover orders/charts/EAs from the session.
 - Note: external/shared-account activity pauses automation (FR-PRC-019); never modify
   external objects to make a test pass.
+- **Session 2026-12-18 result (partial, see `live-smoke-2026-12-18.md`):** owner
+  authorized live smoke while absent. Clone filled a 0.04 market sell with broker SL/TP,
+  closed 25% (0.01) with the captured log template, created entry/exit screenshots, and
+  cleaned up to 0 positions/0 orders with panel restored. The reference expert on the
+  shared account then triggered its daily profit limit, closed the remaining 0.03 and
+  raised an Alert; automation paused per FR-PRC-019. Retry needed for 75%/100%/skip and
+  full screenshot review with reference expert disabled/isolated or next-day session.
 
-## Open owner dispositions
+## Owner dispositions recorded (2026-12-18)
 
-- **Q-007**: live build6410 Fibonacci zone uses `leg_end + (leg_start - leg_end) * InpFibExtendBars`
-  (default 25x) with filled rectangle; archived build6380 fixtures recorded 0.786 upper corner.
-  R12 live capture matched 16/16 with the live geometry. Owner decision needed before release claim.
-- **Q-008**: archived R-27 FVG state uses penetration fill cutoffs; live R6/R10/R12 show
-  location-aware state (`Fresh` fill<=0, `PartiallyFilled` while current bid is inside the zone,
-  `Tested` after prior touch, removed at fill>=1). R12 common-zone states matched 12/12.
-  Owner decision needed before release claim.
+- **Q-007 resolved by owner:** live build6410 Fibonacci zone geometry
+  (`leg_end + (leg_start - leg_end) * InpFibExtendBars`, default 25x, filled rectangle) is
+  authoritative for `1.0.0`; archived build6380 0.786 discrepancy remains historical only;
+  SRS archive untouched.
+- **Q-008 resolved by owner:** live location-aware FVG state (`Fresh` fill<=0,
+  `PartiallyFilled` while current bid inside zone, `Tested` after prior touch, removed at
+  fill>=1) is authoritative for `1.0.0`; archived R-27 fill cutoffs remain historical only;
+  SRS archive untouched.
+- **Verifier designation:** owner designated self as verifier (with agent preparation if
+  absent). The agent completed this packet/checklists; per FR-PRC-016 the implementer does
+  not self-certify independent parity/release sign-off, so owner/independent sign-off is
+  still pending.
+- **Contact sheets:** generated/masked; owner/independent visual review sign-off pending.
 
 ## Release decision state
 
-Release stays `unreleased` until the verifier sign-off, owner-present live smoke evidence,
-independent/owner contact-sheet review, and Q-007/Q-008 dispositions are recorded. Accepted
-Q-005/Q-006 disclosures and declaration of bounded residuals remain part of the release notes.
+Release stays `unreleased` until full live-smoke evidence, independent/owner verifier
+sign-off, and contact-sheet visual review are recorded. Accepted Q-005/Q-006 disclosures and
+declaration of bounded residuals remain part of the release notes; Q-007/Q-008 are resolved.
