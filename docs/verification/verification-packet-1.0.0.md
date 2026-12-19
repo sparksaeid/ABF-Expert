@@ -9,11 +9,12 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 
 ## Ready evidence
 
-- 13 sanitized fixture pairs under `tests/fixtures/parity/`:
+- 14 sanitized fixture pairs under `tests/fixtures/parity/`:
   - `010`: `trendlines_m1_live`, `trendlines_m1_live_s3`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`,
     `fibo_m1_live`, `poc_m1_live`
   - `012`: `structure_m1_live`
   - `014`: `supply_demand_m1_live`
+  - `015`: `rsi_segments_m1_live_r12` (scoped R12 bear segments; label scale/recency residuals remain bounded)
   - `016`: `candle_timer_m1_live`
   - `017`: `sessions_m1_live`, `sessions_m1_live_r12`, `ichimoku_m1_live`
 - Redacted contact sheets:
@@ -41,8 +42,8 @@ python scripts\check_source_policy.py
 python scripts\check_redaction.py --tree
 ```
 
-Expected current results: compile 0 errors/0 warnings; 13 fixture pairs / 0 diffs;
-148 pure + 15 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
+Expected current results: compile 0 errors/0 warnings; 14 fixture pairs / 0 diffs;
+148 pure + 19 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
 local-only and must never be committed; check mask integrity visually on the two contact sheets.
 
 ## Independent verifier checklist (FR-PRC-016/017)

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "PP_RSIDIV_BEAR_1797539160_L1",
+    "type": 2,
+    "anchor": 0,
+    "time1": "2026.12.17 19:38:00",
+    "price1": 3706.11,
+    "time2": "2026.12.17 20:15:00",
+    "price2": 3717.43,
+    "color": 4536050,
+    "bgcolor": 0,
+    "style": 0,
+    "width": 2,
+    "font": "",
+    "text": "",
+    "tooltip": "",
+    "xdistance": 0,
+    "ydistance": 0,
+    "xsize": 0,
+    "ysize": 0
+  },
+  {
+    "name": "PP_RSIDIV_BEAR_1797539160_L2",
+    "type": 2,
+    "anchor": 0,
+    "time1": "2026.12.17 20:15:00",
+    "price1": 3717.43,
+    "time2": "2026.12.17 20:26:00",
+    "price2": 3719.08,
+    "color": 4536050,
+    "bgcolor": 0,
+    "style": 0,
+    "width": 2,
+    "font": "",
+    "text": "",
+    "tooltip": "",
+    "xdistance": 0,
+    "ydistance": 0,
+    "xsize": 0,
+    "ysize": 0
+  }
+]
