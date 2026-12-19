@@ -21,7 +21,7 @@
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` traces all 14 pairs to sanitized capture IDs, equal expected/actual converter filters and tolerances; `tests/process/test_fixture_provenance.py` guards completeness.
 - Contact sheets (reference license/account areas masked): `docs/verification/evidence/contact-sheet-1.0.0-core.png`, `contact-sheet-1.0.0-price-action.png`.
 - Verification/live-smoke packet: `docs/verification/verification-packet-1.0.0.md`.
-- Live smoke session record: `docs/verification/live-smoke-2026-12-18.md` (**partial, paused by external-activity rule**); safe retry sequence for remaining scenarios: `docs/verification/live-smoke-retry-plan.md` (plan only, not executed).
+- Live smoke session record: `docs/verification/live-smoke-2026-12-18.md` (**partial, paused by external-activity rule**); safe retry sequence for remaining scenarios: `docs/verification/live-smoke-retry-plan.md` (plan only, not executed); owner blanket authorization recorded 2026-12-19 (`docs/verification/owner-authorization-2026-12-19.md`), retry scheduled for next market open.
 - Release-status artifacts: `README.md`, `BOARD.md`, `CHANGELOG.md` recorded as `unreleased`; `scripts/check_state.py` enforces FR-PRC-017 agreement and blocks target VERSION/tag/changelog claims until release.
 - MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 23 process tests**, 14 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
 

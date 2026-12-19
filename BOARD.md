@@ -41,6 +41,8 @@
 - `docs/verification/contact-sheet-review-worksheet.md` and
   `docs/verification/evidence/contact-sheet-manifest.tsv` - pinned sheet hashes and unsigned
   owner/verifier visual-review checklist (review still pending).
+- `docs/verification/owner-authorization-2026-12-19.md` - blanket owner authorization through
+  project end (live retry scheduled 2026-12-21 01:40 local; still subject to safety rules).
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`

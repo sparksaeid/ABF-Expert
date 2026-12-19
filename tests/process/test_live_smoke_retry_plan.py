@@ -11,7 +11,7 @@ class LiveSmokeRetryPlanTest(unittest.TestCase):
         text = PLAN.read_text(encoding="utf-8")
         for needle in (
             "plan only; not evidence", "FR-TST-003 remains incomplete", "no `v1.0.0` tag",
-            "fresh owner authorization", "FR-PRC-019", "XAUUSD_l", "0.04", "990011",
+            "owner blanket authorization 2026-12-19", "FR-PRC-019", "XAUUSD_l", "0.04", "990011",
             "magic-0", "pause automation", "positions_total=0", "orders_total=0",
             "SCREENSHOT OFF", "0.04*25% -> 0.01", "0.03*75% -> 0.02", "Below-minimum 25% skip",
             "ABF Expert: 1 position(s) skipped", "Partial 100%", "ABF_Journal",
