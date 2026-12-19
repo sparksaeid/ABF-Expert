@@ -1,0 +1,15 @@
+feature	case	capture	expected_filter	actual_filter	tolerance	notes
+010	ema_m1_live	CAP-20261217-001-R12-EMA	--prefix ABFEMA --prefix ABFEMB	--prefix ABFEMA --prefix ABFEMB	none	R12 live exact 1512 objects
+010	fibo_m1_live	CAP-20261217-001-R12-FIBO	--prefix ABFFIB	--prefix ABFFIB	none	R12 live exact 16 objects (levels/legs/zone)
+010	poc_m1_live	CAP-20261217-001-R12C-POC	--prefix ABFPOC	--prefix ABFPOC	none	R12C safe-minute POC exact 2 objects
+010	tfc_m1_live	CAP-20261216-003-TFC	--prefix ABFTFC	--prefix ABFTFC	010/tfc_m1_live.tolerances.json	forming-bar snapshot tolerance 2 ticks
+010	tfc_m1_live_r12	CAP-20261217-001-R12-TFC	--prefix ABFTFC	--prefix ABFTFC	none	R12 live exact 90 objects
+010	trendlines_m1_live	CAP-20261216-003-TLINES	--prefix ABFTL	--prefix ABFTL	none	early live pair 4 objects; R12 race resolved in S3B
+010	trendlines_m1_live_s3	CAP-20261217-001-S3B-TLINES	--prefix ABFTL	--prefix ABFTL	none	R12 race resolved; both lines/rows exact 4 objects
+012	structure_m1_live	CAP-20261217-001-R12B-STRBOTH	--prefix ABFSTR	--prefix ABFSTR	none	R12B exact 38 objects/19 events
+014	supply_demand_m1_live	CAP-20261217-001-R12C-ZONES	--prefix ABFZ	--prefix ABFZ	none	R12C exact 84 objects after M1-only min-age scope
+015	rsi_segments_m1_live_r12	CAP-20261217-001-R12-RSIDIV	--prefix PP_RSIDIV_BEAR_1797539160_L1 --prefix PP_RSIDIV_BEAR_1797539160_L2	--prefix PP_RSIDIV_BEAR_1797539160_L1 --prefix PP_RSIDIV_BEAR_1797539160_L2	none	scoped L1/L2 segments only; chart-scale _LBL price and recency/min-age residuals excluded
+016	candle_timer_m1_live	CAP-20261217-001-R12-CTIMER	--prefix DDH_CTIMER	--prefix DDH_CTIMER	none	comparator masks per-second Candle MM:SS timer text
+017	ichimoku_m1_live	CAP-20261217-001-R12-ICHI	--prefix ABFICH	--prefix ABFICH	none	R12 exact 652 objects after CB tie-break fix
+017	sessions_m1_live	CAP-20261216-003-SESS	--prefix PP_SESS	--prefix PP_SESS	017/sessions_m1_live.tolerances.json	recorded snapshot-price sentinel tolerance
+017	sessions_m1_live_r12	CAP-20261217-001-R12-SESS	--prefix PP_SESS	--prefix PP_SESS	017/sessions_m1_live_r12.tolerances.json	documented snapshot-price tolerance 20000 ticks
