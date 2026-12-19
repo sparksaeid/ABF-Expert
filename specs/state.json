@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Safe live-smoke retry plan added (plan only, not executed) for owner-coordinated isolated session covering 75%/100%/below-minimum skip/screenshots/cleanup; 148 pure + 22 process tests. Remaining external gates: fresh owner-authorized isolated live-smoke retry, independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
+  "next_action": "Contact sheets pinned by SHA-256/dimensions with unsigned owner/verifier review worksheet; 148 pure + 23 process tests. Remaining external gates: fresh owner-authorized isolated live-smoke retry (plan at docs/verification/live-smoke-retry-plan.md), independent/owner verifier sign-off, contact-sheet visual review sign-off, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -682,6 +682,12 @@
         "merge_commit": "5b8c55e",
         "title": "docs(verification): add fixture provenance manifest and guard",
         "merged_at": "2026-12-19T04:01:56Z"
+      },
+      {
+        "number": 91,
+        "merge_commit": "a88c2b4",
+        "title": "docs(verification): add safe live-smoke retry plan and guard",
+        "merged_at": "2026-12-19T04:05:01Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1046,6 +1052,15 @@
       "status": "plan only; not executed; FR-TST-003 remains partial",
       "requires": "fresh owner authorization and reference-expert isolation/disabled external account activity",
       "process_tests": 22,
+      "verified_date": "2026-12-19"
+    },
+    "contact_sheet_manifest": {
+      "manifest": "docs/verification/evidence/contact-sheet-manifest.tsv",
+      "worksheet": "docs/verification/contact-sheet-review-worksheet.md",
+      "test": "tests/process/test_contact_sheet_manifest.py",
+      "sheets": 2,
+      "visual_signoff": "pending (unsigned)",
+      "process_tests": 23,
       "verified_date": "2026-12-19"
     }
   }

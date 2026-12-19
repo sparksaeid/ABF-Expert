@@ -121,3 +121,13 @@
 - **Requirements**: FR-TST-001, FR-TST-004, FR-PRC-016
 - **Depends**: T-002-04
 - **Parallel**: no
+
+### T-000-13 - Pin contact-sheet hashes and record unsigned visual review worksheet
+- **Status**: done 2026-12-19 (worksheet only; visual sign-off pending)
+- **Goal**: Pin committed contact-sheet hashes/dimensions and provide an unsigned owner/verifier review checklist without self-certifying.
+- **Files**: `docs/verification/evidence/contact-sheet-manifest.tsv`, `tests/process/test_contact_sheet_manifest.py`, `docs/verification/contact-sheet-review-worksheet.md`
+- **Acceptance**: Manifest pins both sheets' sha256/bytes/dimensions and `pending`; guard test passes; worksheet states masked/privacy/R-36/zoom/bounded caveats and unsigned sign-off block.
+- **Test**: `python -m unittest tests.process.test_contact_sheet_manifest`
+- **Requirements**: SEC-001, FR-TST-001, FR-PRC-016
+- **Depends**: T-000-06
+- **Parallel**: no
