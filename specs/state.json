@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Owner granted all remaining permissions through project end (recorded 2026-12-19). Live-smoke retry scheduled Monday 2026-12-21 01:40 local with safety allowlist; terminal synced flat 0/0 on weekend. Independent verifier subagent audit running. Remaining gates: complete live smoke, independent/contact-sheet sign-off, final release-commit CI; no v1.0.0 tag until genuinely satisfied.",
+  "next_action": "Independent non-implementer candidate audit completed PASS WITH DECLARED CAVEATS (docs/verification/independent-verification-1.0.0.md; not release/tag approval); its documentation/guard defects fixed in PR branch. Live-smoke retry remains scheduled Monday 2026-12-21 01:40 local with owner blanket authorization; owner worksheet/final release sign-off and final release-commit CI remain; no v1.0.0 tag until genuinely satisfied.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -701,6 +701,12 @@
         "merge_commit": "08d126b",
         "title": "docs(verification): pin contact sheets and add unsigned review worksheet",
         "merged_at": "2026-12-19T04:11:40Z"
+      },
+      {
+        "number": 93,
+        "merge_commit": "20880a2",
+        "title": "docs(verification): record owner blanket authorization and schedule live retry",
+        "merged_at": "2026-12-19T04:21:33Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -787,8 +793,8 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 147,
-    "process_tests": 15,
+    "pure_tests": 148,
+    "process_tests": 23,
     "source_policy": "pass (80 MQL5 files)",
     "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
     "integration": {
@@ -1086,6 +1092,19 @@
       "retry_scheduled_local": "2026-12-21T01:40:00+03:30",
       "automation_id": "aut_28c864ad6001jagmnCoOiJiVAz",
       "retry_executed": false
+    },
+    "independent_verification": {
+      "report": "docs/verification/independent-verification-1.0.0.md",
+      "verifier_role": "independent non-implementer read-only subagent audit",
+      "audited_commit": "20880a2",
+      "verdict": "PASS WITH DECLARED CAVEATS - candidate evidence only; not release/tag approval",
+      "date": "2026-12-19",
+      "defects_remediated": [
+        "matrix test count/guard",
+        "legacy state test counts",
+        "expanded bounded_residuals manifest"
+      ],
+      "remaining": "live smoke retry, owner worksheet/final release sign-off, final release-commit CI"
     }
   }
 }

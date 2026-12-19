@@ -63,9 +63,9 @@
 - **Parallel**: no
 
 ### T-000-07 - Apply independent verification / separation of duties
-- **Status**: planned
+- **Status**: done 2026-12-19 (candidate-evidence audit PASS WITH DECLARED CAVEATS; not release/tag approval)
 - **Goal**: Accept parity/release only via machine fixture diff against frozen golden captures or a non-implementer verifier.
-- **Files**: `tests/parity/run_fixture_diff.py`, `docs/verification/phase0.md`, `specs/traceability.md`
+- **Files**: `tests/parity/run_fixture_diff.py`, `docs/verification/phase0.md`, `docs/verification/independent-verification-1.0.0.md`, `specs/traceability.md`
 - **Acceptance**: Verification record names independent verifier or fixture diff; self-authored tests are not sole parity proof.
 - **Test**: Fixture-diff report or signed non-implementer review attached to evidence.
 - **Requirements**: FR-PRC-016

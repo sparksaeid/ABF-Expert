@@ -33,8 +33,10 @@
 
 ## Release-gate summary
 
-1. **Inside-repo automated evidence:** all gates green; 14 fixture pairs/0 diffs; 148 pure + 19 process
-   tests; compile 0/0; traceability/state/source-policy/redaction-tree clean.
+1. **Inside-repo automated evidence:** all gates green; 14 fixture pairs/0 diffs; 148 pure + 23 process
+   tests; compile 0/0; traceability/state/source-policy/redaction-tree clean. Independent
+   non-implementer candidate audit: `docs/verification/independent-verification-1.0.0.md`
+   (PASS WITH DECLARED CAVEATS; not a release/tag approval).
 2. **Bounded owner-accepted disclosures:** Q-005 history deviation, Q-006 TSV basis, bounded
    residuals in `tests/parity/bounded_residuals.json` (FVG/IFVG, OB, trendline, RSI, R-36).
 3. **External gates still open:** clean live-smoke retry (external reference-expert activity paused

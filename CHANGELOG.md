@@ -17,6 +17,9 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Sanitized parity fixtures: 14 reference/clone pairs (13 full tool captures plus a scoped R12
   RSI segment pair) across trendlines, TFC, EMA, Fibonacci, POC, structure, supply/demand,
   RSI segments, Candle Timer, sessions and Ichimoku.
+- Independent non-implementer candidate audit report:
+  `docs/verification/independent-verification-1.0.0.md` (PASS WITH DECLARED CAVEATS; findings
+  fixed; not release/tag approval).
 - Verification packet, per-feature readiness matrix, fixture provenance manifest, safe
   live-smoke retry plan, contact-sheet hash manifest/review worksheet, owner blanket
   authorization (2026-12-19), release review, masked contact sheets, R12/S3B live summary and
