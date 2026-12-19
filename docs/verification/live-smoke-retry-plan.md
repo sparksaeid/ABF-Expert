@@ -3,8 +3,9 @@
 - Status: **plan only; not evidence; FR-TST-003 remains incomplete; no `v1.0.0` tag**
 - Purpose: finish the partial 2026-12-18 live smoke (`live-smoke-2026-12-18.md`) in a clean
   next session after owner coordination removes shared-account reference-expert interference.
-- This plan does not authorize itself: each session needs fresh owner authorization with
-  timestamp/session id and scope (FR-PRC-019). Never reuse the 2026-12-18 authorization.
+- This plan does not by itself satisfy the FR-PRC-019 live-smoke record: owner blanket authorization 2026-12-19 is recorded in `docs/verification/owner-authorization-2026-12-19.md`
+  and `specs/state.json`; record the actual session timestamp/session id and preflight counts
+  for each retry. Never skip the allowlist/stop conditions.
 
 ## Preconditions (owner/operator must confirm before any click)
 

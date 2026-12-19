@@ -131,3 +131,13 @@
 - **Requirements**: SEC-001, FR-TST-001, FR-PRC-016
 - **Depends**: T-000-06
 - **Parallel**: no
+
+### T-000-14 - Record owner blanket authorization and schedule retry
+- **Status**: done 2026-12-19 (authorization/schedule only; live retry not executed)
+- **Goal**: Record owner authorization through project end and schedule the Monday market-open live-smoke retry with existing safety limits.
+- **Files**: `docs/verification/owner-authorization-2026-12-19.md`, `docs/verification/live-smoke-retry-plan.md`, `specs/state.json`
+- **Acceptance**: Authorization scope and non-waivable safety/privacy rules documented; retry scheduled for next open session; plan test updated; no release claim.
+- **Test**: `python -m unittest tests.process.test_live_smoke_retry_plan && python scripts/check_state.py`
+- **Requirements**: FR-PRC-014, FR-PRC-016, FR-PRC-019
+- **Depends**: T-002-10
+- **Parallel**: no

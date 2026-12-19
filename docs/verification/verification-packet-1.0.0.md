@@ -26,6 +26,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Per-feature readiness map: `docs/verification/feature-readiness-matrix.md` (implementer-prepared evidence map, not sign-off)
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
+- Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
 - Latest validation evidence:
