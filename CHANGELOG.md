@@ -14,8 +14,9 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Themes, allowlisted news fetch, chart screenshots, OBJECTS toggles and state persistence.
 - Pure-logic and process test suites, fixture-parity harness, source-policy, traceability,
   state and redaction gates, and MetaEditor compile gate script.
-- Sanitized parity fixtures: 13 reference/clone pairs across trendlines, TFC, EMA, Fibonacci,
-  POC, structure, supply/demand, Candle Timer, sessions and Ichimoku.
+- Sanitized parity fixtures: 14 reference/clone pairs (13 full tool captures plus a scoped R12
+  RSI segment pair) across trendlines, TFC, EMA, Fibonacci, POC, structure, supply/demand,
+  RSI segments, Candle Timer, sessions and Ichimoku.
 - Verification packet, release review, masked contact sheets, R12/S3B live summary and
   partial 2026-12-18 live-smoke record.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in

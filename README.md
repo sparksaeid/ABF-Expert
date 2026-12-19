@@ -27,7 +27,7 @@ its own magic (`990011`); magic-0 and foreign positions are never touched.
 - `docs/constitution.md` - canonical process rules; mirror under `.specify/`.
 - `specs/000..020` - feature specs, plans and tasks; `specs/state.json` is the live state.
 - `src/` - MQL5 sources; `tests/pure` and `tests/process` - Python standard-library tests.
-- `tests/fixtures/parity/` - sanitized reference/clone fixture pairs.
+- `tests/fixtures/parity/` - sanitized reference/clone fixture pairs (14 pairs, including the scoped R12 RSI segment pair).
 - `docs/verification/` - release review, verification packet, live-smoke record and evidence.
 - `BOARD.md` - release readiness board; `CHANGELOG.md` - unreleased change log.
 
@@ -59,7 +59,7 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in 
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
-- 13 sanitized fixture pairs pass; MetaEditor compile and automated gates pass;
+- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile and automated gates pass;
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
   layout caveat) are accepted for disclosure only and are not claimed as exact parity;

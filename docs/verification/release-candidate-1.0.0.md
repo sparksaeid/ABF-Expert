@@ -10,17 +10,18 @@
 - `src/engine/RuntimeSetupUi.mqh` renders dynamic setup objects on arming P.BUY/P.SELL/MARKET and removes them on toggle-off: HLINE/ZONE entry/SL/TP, texts, 1R..5R grid, `PP_RRLBL`, `PP_RRLOCK`, `PP_RR_1..5`, `PP_PFLOCK`; object drag updates lines.
 - `src/engine/RuntimeAutoClose.mqh` evaluates AUTO CLOSE R-levels on tick for own-magic positions only (initial SL tracking, 0.01-step partials, stop progression to BE/1R/2R...).
 - `src/engine/ToolEngine.mqh` renders the full chart-tool set through contract names/math: EMA (5 periods), POC, Fibonacci 7 levels/zone/legend, FVG/IFVG, higher-TF candles, trendlines, key levels, BOS/CHoCH structure, order blocks, supply/demand, RSI 3-push divergence, Ichimoku, session bands and Candle Timer.
-- `tools/parity/objects_to_fixture.py` + `tools/parity/README.md`: shared capture-CSV-to-fixture converter for reference and clone dumps; **13 golden fixture pairs pass**:
+- `tools/parity/objects_to_fixture.py` + `tools/parity/README.md`: shared capture-CSV-to-fixture converter for reference and clone dumps; **14 golden fixture pairs pass**:
   - `010`: `trendlines_m1_live`, `trendlines_m1_live_s3`, `tfc_m1_live`, `tfc_m1_live_r12`, `ema_m1_live`, `fibo_m1_live`, `poc_m1_live`
   - `012`: `structure_m1_live`
   - `014`: `supply_demand_m1_live`
+  - `015`: `rsi_segments_m1_live_r12` (scoped R12 bear segment pair; chart-scale label/recency residuals remain bounded)
   - `016`: `candle_timer_m1_live`
   - `017`: `sessions_m1_live`, `sessions_m1_live_r12`, `ichimoku_m1_live`
 - Contact sheets (reference license/account areas masked): `docs/verification/evidence/contact-sheet-1.0.0-core.png`, `contact-sheet-1.0.0-price-action.png`.
 - Verification/live-smoke packet: `docs/verification/verification-packet-1.0.0.md`.
 - Live smoke session record: `docs/verification/live-smoke-2026-12-18.md` (**partial, paused by external-activity rule**).
 - Release-status artifacts: `README.md`, `BOARD.md`, `CHANGELOG.md` recorded as `unreleased`; `scripts/check_state.py` enforces FR-PRC-017 agreement and blocks target VERSION/tag/changelog claims until release.
-- MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 15 process tests**, 13 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
+- MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 19 process tests**, 14 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
 
 ## §16.3 release qualification - NOT met (hard blockers)
 
@@ -33,7 +34,7 @@
 
 ## Decision
 
-**Do not tag `v1.0.0` and do not claim release.** The repository is a compile-green candidate with 13 passing sanitized fixture pairs and live R10-R12/S2/S3B parity evidence, but live smoke is only partially complete due to external reference-expert interference and independent sign-off/contact-sheet review are not recorded. Next action: owner/isolated clean live-smoke retry, independent or owner verifier sign-off, contact-sheet visual review; then reconcile status and tag only if all gates genuinely pass.
+**Do not tag `v1.0.0` and do not claim release.** The repository is a compile-green candidate with 14 passing sanitized fixture pairs and live R10-R12/S2/S3B parity evidence, but live smoke is only partially complete due to external reference-expert interference and independent sign-off/contact-sheet review are not recorded. Next action: owner/isolated clean live-smoke retry, independent or owner verifier sign-off, contact-sheet visual review; then reconcile status and tag only if all gates genuinely pass.
 
 ## Live capture parity iteration R10-R12/S2/S3B (2026-12-17/18, raw outside Git)
 

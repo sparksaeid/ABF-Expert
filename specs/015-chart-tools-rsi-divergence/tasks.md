@@ -31,3 +31,13 @@
 - **Requirements**: FR-048
 - **Depends**: T-015-02
 - **Parallel**: no
+
+### T-015-04 - Add scoped R12 RSI segment fixture pair
+- **Status**: done 2026-12-19
+- **Goal**: Freeze reference/clone `_L1/_L2` segment objects for the R12 bear triplet as a scoped parity fixture while keeping chart-scale label/recency residuals bounded.
+- **Files**: `tests/fixtures/parity/015/rsi_segments_m1_live_r12.{expected,actual}.json`, `tests/process/test_fixture_scope.py`
+- **Acceptance**: Both files have exactly L1/L2 segment names, no `_LBL`/aged-7 objects; feature 015 diff passes 1 pair / 0 diffs.
+- **Test**: `python tests/parity/run_fixture_diff.py --feature 015 && python -m unittest tests.process.test_fixture_scope`
+- **Requirements**: FR-048, FR-TST-001, FR-TST-004
+- **Depends**: T-015-02
+- **Parallel**: no

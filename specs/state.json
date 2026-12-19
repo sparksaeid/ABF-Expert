@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Release-status artifacts (README/BOARD/CHANGELOG) and FR-PRC-017 check_state agreement are in place (unreleased, no tag). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
+  "next_action": "14 sanitized fixture pairs pass (including scoped R12 RSI segments 015); FR-PRC-017 status artifacts enforced unreleased/no tag. Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -658,6 +658,12 @@
         "merge_commit": "1e765a3",
         "title": "docs(verification): record owner dispositions and partial live-smoke session",
         "merged_at": "2026-12-18T20:07:30Z"
+      },
+      {
+        "number": 87,
+        "merge_commit": "a51cce0",
+        "title": "docs(release): enforce FR-PRC-017 status consistency across artifacts",
+        "merged_at": "2026-12-18T20:28:10Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -984,6 +990,20 @@
       "coverage": "check_index_coverage: scripts/ and docs/ excluded subtrees (source-read fallback); MQL5 parser limitation persists; no recorded issue for tests/process, specs/state, specs tasks",
       "edits": "scripts/check_state.py, tests/process/test_release_status_artifacts.py (excluded scripts path read from source; tests/process indexed)",
       "fallback_disclosed": true
+    },
+    "rsi_scoped_fixture": {
+      "requirements": [
+        "FR-048",
+        "FR-TST-001",
+        "FR-TST-004"
+      ],
+      "case": "015/rsi_segments_m1_live_r12",
+      "objects_per_side": 2,
+      "capture": "CAP-20261217-001-R12-RSIDIV",
+      "scope": "PP_RSIDIV_BEAR_1797539160_L1 and L2 only; chart-scale _LBL price and recency/min-age edge remain bounded residuals",
+      "result": "1 pair(s), 0 diff(s)",
+      "process_test": "tests/process/test_fixture_scope.py",
+      "verified_date": "2026-12-19"
     }
   }
 }

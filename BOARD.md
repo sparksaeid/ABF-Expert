@@ -14,7 +14,7 @@
 | Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; Q-007/Q-008 resolved 2026-12-18; bounded residuals accepted in `specs/state.json` as non-parity disclosures |
 | MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings`; re-run on release commit |
 | CI green on release commit | Pending final commit | Prior PRs green; current release commit must pass all gates after merge |
-| Fixture suite / independent per-feature evidence | Partial / sign-off pending | 13 fixture pairs / 0 diffs in `tests/fixtures/parity/`; bounded families have evidence TSVs, not exact fixture pairs; owner/verifier sign-off pending |
+| Fixture suite / independent per-feature evidence | Partial / sign-off pending | 14 fixture pairs / 0 diffs in `tests/fixtures/parity/` (13 full + scoped R12 RSI segments); bounded families retain evidence TSVs and declared residuals; owner/verifier sign-off pending |
 | Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
 | Visual contact sheet review | Pending | Masked sheets generated under `docs/verification/evidence/`; owner/independent visual review not yet signed |
