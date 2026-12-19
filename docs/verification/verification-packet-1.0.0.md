@@ -24,6 +24,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
   - Unsigned review worksheet: `docs/verification/contact-sheet-review-worksheet.md`
 - Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
 - Per-feature readiness map: `docs/verification/feature-readiness-matrix.md` (implementer-prepared evidence map, not sign-off)
+- Independent non-implementer candidate audit: `docs/verification/independent-verification-1.0.0.md` (PASS WITH DECLARED CAVEATS; not release/tag approval)
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
@@ -68,7 +69,11 @@ local-only and must never be committed; check mask integrity visually on the two
       is zoomed-in vs clone, so absolute chart-scale labels are not visually identical).
 - [ ] Review bounded residuals and confirm they are not claimed as parity:
       FVG/IFVG score/display-filter/DASH, OB score/grade/selection, trendline tolerance
-      intervals, RSI recency/selection/chart-scale label, R-36 owner layout caveat.
+      intervals, RSI recency/selection/chart-scale label, key-level MN1/future-D1,
+      supply/demand lookback, line-soft/font-scale, untested hotkey modifiers, R-36 owner layout.
+- [ ] Review independent non-implementer audit report
+      `docs/verification/independent-verification-1.0.0.md` (candidate PASS WITH DECLARED
+      CAVEATS; not release/tag approval) and its remediation notes.
 - [ ] Review evidence discrepancies Q-007/Q-008 and confirm owner disposition is recorded.
 - [ ] Confirm no raw captures, account data, tickets, balances or machine paths are tracked.
 - [ ] Record verifier identity/date/decision (pass with declared bounded residuals, or reject).

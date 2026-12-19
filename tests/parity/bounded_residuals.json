@@ -14,5 +14,10 @@
   },
   "trendlines": {"atr_tolerance_factor_intervals": {"status": "bounded", "evidence": "R-25"}},
   "rsi_divergence": {"recency_lookback_constant": {"status": "bounded", "evidence": "R-22"}},
+  "ifvg_width_heuristic": {"status": "bounded", "evidence": "R-28/live R11-R12 display-filter residual"},
+  "line_soft_and_font_scale": {"status": "bounded", "evidence": "R-31"},
+  "hotkey_modifier_untested_values": {"status": "bounded", "evidence": "R-31"},
+  "key_levels_future_transitions": {"status": "bounded", "evidence": "R-19"},
+  "supply_demand_active_lookback": {"status": "bounded", "evidence": "R-30"},
   "r36_panel_layout": {"owner_derived_post_license_fixture": {"status": "owner-derived", "evidence": "R-36"}}
 }

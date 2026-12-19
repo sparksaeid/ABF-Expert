@@ -68,4 +68,7 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 - Q-007/Q-008 live dispositions are recorded; Q-005 history deviation and Q-006 R-25 TSV
   basis are owner-accepted disclosures;
 - live smoke on 2026-12-18 is partial and paused by external shared-account activity;
-- independent/owner verifier sign-off and contact-sheet visual review are still pending.
+- independent/owner verifier sign-off and contact-sheet visual review:
+  independent non-implementer candidate audit completed with **PASS WITH DECLARED CAVEATS**
+  (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); owner
+  worksheet sign-off and final release sign-off remain pending.
