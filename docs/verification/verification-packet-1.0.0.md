@@ -23,6 +23,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
 - Per-feature readiness map: `docs/verification/feature-readiness-matrix.md` (implementer-prepared evidence map, not sign-off)
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
+- Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
 - Latest validation evidence:
@@ -45,7 +46,7 @@ python scripts\check_redaction.py --tree
 ```
 
 Expected current results: compile 0 errors/0 warnings; 14 fixture pairs / 0 diffs;
-148 pure + 21 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
+148 pure + 22 process tests; 80 MQL5 files policy clean; redaction tree clean. Raw captures are
 local-only and must never be committed; check mask integrity visually on the two contact sheets.
 
 ## Independent verifier checklist (FR-PRC-016/017)
