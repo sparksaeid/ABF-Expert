@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "14 sanitized fixture pairs pass (including scoped R12 RSI segments 015); FR-PRC-017 status artifacts enforced unreleased/no tag. Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
+  "next_action": "Per-feature readiness matrix added (000-020 mapped to evidence/gaps; 14 fixture pairs, 148 pure + 20 process tests). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -664,6 +664,12 @@
         "merge_commit": "a51cce0",
         "title": "docs(release): enforce FR-PRC-017 status consistency across artifacts",
         "merged_at": "2026-12-18T20:28:10Z"
+      },
+      {
+        "number": 88,
+        "merge_commit": "ae07b8d",
+        "title": "test(parity): add scoped R12 RSI segment fixture pair",
+        "merged_at": "2026-12-19T03:54:36Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1003,6 +1009,15 @@
       "scope": "PP_RSIDIV_BEAR_1797539160_L1 and L2 only; chart-scale _LBL price and recency/min-age edge remain bounded residuals",
       "result": "1 pair(s), 0 diff(s)",
       "process_test": "tests/process/test_fixture_scope.py",
+      "verified_date": "2026-12-19"
+    },
+    "feature_readiness_matrix": {
+      "artifact": "docs/verification/feature-readiness-matrix.md",
+      "test": "tests/process/test_feature_readiness_matrix.py",
+      "feature_folders": 21,
+      "fixture_pairs": 14,
+      "process_tests": 20,
+      "state": "implementer-prepared; independent sign-off pending",
       "verified_date": "2026-12-19"
     }
   }

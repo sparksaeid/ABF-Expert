@@ -32,6 +32,8 @@
 
 ## Evidence links
 
+- `docs/verification/feature-readiness-matrix.md` - per-feature evidence/fixture/gap map
+  (machine-checked by `tests/process/test_feature_readiness_matrix.py`).
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`

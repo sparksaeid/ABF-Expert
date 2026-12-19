@@ -55,7 +55,8 @@ only sanitized fixtures and reports may be committed. `python scripts\check_reda
 
 ## Qualification status and disclosures
 
-The candidate is not ready to tag. Current evidence and blockers are tracked in `BOARD.md`,
+The candidate is not ready to tag. Current evidence and blockers are tracked in
+`docs/verification/feature-readiness-matrix.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
