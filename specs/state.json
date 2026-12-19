@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Fixture provenance manifest added (14 pairs traced to sanitized capture IDs/equal filters/tolerances; 148 pure + 21 process tests). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
+  "next_action": "Safe live-smoke retry plan added (plan only, not executed) for owner-coordinated isolated session covering 75%/100%/below-minimum skip/screenshots/cleanup; 148 pure + 22 process tests. Remaining external gates: fresh owner-authorized isolated live-smoke retry, independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -676,6 +676,12 @@
         "merge_commit": "d246046",
         "title": "docs(verification): add machine-checked feature readiness matrix",
         "merged_at": "2026-12-19T03:57:53Z"
+      },
+      {
+        "number": 90,
+        "merge_commit": "5b8c55e",
+        "title": "docs(verification): add fixture provenance manifest and guard",
+        "merged_at": "2026-12-19T04:01:56Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1032,6 +1038,14 @@
       "pairs": 14,
       "process_tests": 21,
       "filters": "same expected/actual converter filters; capture IDs only; tolerance files exist",
+      "verified_date": "2026-12-19"
+    },
+    "live_smoke_retry_plan": {
+      "artifact": "docs/verification/live-smoke-retry-plan.md",
+      "test": "tests/process/test_live_smoke_retry_plan.py",
+      "status": "plan only; not executed; FR-TST-003 remains partial",
+      "requires": "fresh owner authorization and reference-expert isolation/disabled external account activity",
+      "process_tests": 22,
       "verified_date": "2026-12-19"
     }
   }

@@ -53,5 +53,7 @@
   naming were not completed because external reference-expert activity closed the position
   and blocked new trades for the day. FR-TST-003 remains **not fully satisfied**.
 - A clean retry requires owner coordination (reference expert disabled/isolated account or
-  fresh session next day) before qualified release evidence can be recorded.
+  fresh session next day) before qualified release evidence can be recorded. Exact remaining
+  sequence and safety preconditions are in `docs/verification/live-smoke-retry-plan.md` (plan
+  only, not executed).
 - No release tag; owner/independent verifier sign-off and contact-sheet review remain pending.

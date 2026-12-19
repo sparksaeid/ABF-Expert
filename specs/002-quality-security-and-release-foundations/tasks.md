@@ -91,3 +91,13 @@
 - **Requirements**: FR-TST-001, FR-TST-004, OPS-002
 - **Depends**: none
 - **Parallel**: no
+
+### T-002-10 - Add safe live-smoke retry plan for remaining partial scenarios
+- **Status**: done 2026-12-19 (plan only; live retry not executed)
+- **Goal**: Document owner-coordinated clean retry for 75%/100%/below-minimum skip and screenshot cleanup without touching foreign/reference data.
+- **Files**: `docs/verification/live-smoke-retry-plan.md`, `tests/process/test_live_smoke_retry_plan.py`
+- **Acceptance**: Plan requires fresh authorization, allowlist own magic/size, zero-count preflight, external-activity stop, exact partial/skip sequence, cleanup/sanitized evidence and non-claims.
+- **Test**: `python -m unittest tests.process.test_live_smoke_retry_plan`
+- **Requirements**: FR-TST-003, FR-PRC-019
+- **Depends**: T-002-05
+- **Parallel**: no

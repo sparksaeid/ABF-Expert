@@ -36,6 +36,8 @@
   (machine-checked by `tests/process/test_feature_readiness_matrix.py`).
 - `docs/verification/fixture-provenance.tsv` - sanitized capture/filter/tolerance map for all
   14 fixture pairs (guarded by `tests/process/test_fixture_provenance.py`).
+- `docs/verification/live-smoke-retry-plan.md` - safe owner-coordinated retry plan for the
+  remaining partial live-smoke scenarios (not executed; guarded by process test).
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`
