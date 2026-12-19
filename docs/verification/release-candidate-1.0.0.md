@@ -17,11 +17,12 @@
   - `015`: `rsi_segments_m1_live_r12` (scoped R12 bear segment pair; chart-scale label/recency residuals remain bounded)
   - `016`: `candle_timer_m1_live`
   - `017`: `sessions_m1_live`, `sessions_m1_live_r12`, `ichimoku_m1_live`
+- Per-feature readiness matrix: `docs/verification/feature-readiness-matrix.md` maps every feature 000-020 to its evidence, fixture coverage and remaining gaps; `tests/process/test_feature_readiness_matrix.py` guards coverage of all 21 folders and 14 fixture cases.
 - Contact sheets (reference license/account areas masked): `docs/verification/evidence/contact-sheet-1.0.0-core.png`, `contact-sheet-1.0.0-price-action.png`.
 - Verification/live-smoke packet: `docs/verification/verification-packet-1.0.0.md`.
 - Live smoke session record: `docs/verification/live-smoke-2026-12-18.md` (**partial, paused by external-activity rule**).
 - Release-status artifacts: `README.md`, `BOARD.md`, `CHANGELOG.md` recorded as `unreleased`; `scripts/check_state.py` enforces FR-PRC-017 agreement and blocks target VERSION/tag/changelog claims until release.
-- MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 19 process tests**, 14 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
+- MetaEditor CLI compile: **0 errors, 0 warnings**. Python gates: **148 pure + 20 process tests**, 14 fixture pairs / 0 diffs, source policy 80 MQL5 files clean, traceability 97/97, state/constitution OK, redaction tree clean.
 
 ## §16.3 release qualification - NOT met (hard blockers)
 

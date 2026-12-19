@@ -17,8 +17,8 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Sanitized parity fixtures: 14 reference/clone pairs (13 full tool captures plus a scoped R12
   RSI segment pair) across trendlines, TFC, EMA, Fibonacci, POC, structure, supply/demand,
   RSI segments, Candle Timer, sessions and Ichimoku.
-- Verification packet, release review, masked contact sheets, R12/S3B live summary and
-  partial 2026-12-18 live-smoke record.
+- Verification packet, per-feature readiness matrix, release review, masked contact sheets,
+  R12/S3B live summary and partial 2026-12-18 live-smoke record.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py` (unreleased state requires matching board/readme markers and an
   `[Unreleased]` changelog with no target tag or VERSION claim).

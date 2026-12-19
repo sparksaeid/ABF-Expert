@@ -101,3 +101,13 @@
 - **Requirements**: FR-PRC-015, FR-PRC-017
 - **Depends**: T-000-06
 - **Parallel**: no
+
+### T-000-11 - Add machine-checked feature readiness matrix
+- **Status**: done 2026-12-19
+- **Goal**: Map every feature 000-020 to requirements, evidence/fixture pairs and remaining gaps without claiming independent sign-off.
+- **Files**: `docs/verification/feature-readiness-matrix.md`, `tests/process/test_feature_readiness_matrix.py`
+- **Acceptance**: All 21 feature folders and 14 fixture cases appear; unreleased/no-signoff/external-gate wording present; process test passes.
+- **Test**: `python -m unittest tests.process.test_feature_readiness_matrix`
+- **Requirements**: FR-PRC-012, FR-PRC-016, FR-TST-004
+- **Depends**: T-000-06
+- **Parallel**: no
