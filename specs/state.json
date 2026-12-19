@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Per-feature readiness matrix added (000-020 mapped to evidence/gaps; 14 fixture pairs, 148 pure + 20 process tests). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
+  "next_action": "Fixture provenance manifest added (14 pairs traced to sanitized capture IDs/equal filters/tolerances; 148 pure + 21 process tests). Remaining external gates: isolated clean live-smoke retry next session (reference expert daily-profit lock closed remainder after 25% partial), independent/owner verifier sign-off, contact-sheet visual review, final-release-commit CI; no v1.0.0 tag until all pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -670,6 +670,12 @@
         "merge_commit": "ae07b8d",
         "title": "test(parity): add scoped R12 RSI segment fixture pair",
         "merged_at": "2026-12-19T03:54:36Z"
+      },
+      {
+        "number": 89,
+        "merge_commit": "d246046",
+        "title": "docs(verification): add machine-checked feature readiness matrix",
+        "merged_at": "2026-12-19T03:57:53Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1018,6 +1024,14 @@
       "fixture_pairs": 14,
       "process_tests": 20,
       "state": "implementer-prepared; independent sign-off pending",
+      "verified_date": "2026-12-19"
+    },
+    "fixture_provenance": {
+      "manifest": "docs/verification/fixture-provenance.tsv",
+      "test": "tests/process/test_fixture_provenance.py",
+      "pairs": 14,
+      "process_tests": 21,
+      "filters": "same expected/actual converter filters; capture IDs only; tolerance files exist",
       "verified_date": "2026-12-19"
     }
   }

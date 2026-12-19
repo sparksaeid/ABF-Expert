@@ -111,3 +111,13 @@
 - **Requirements**: FR-PRC-012, FR-PRC-016, FR-TST-004
 - **Depends**: T-000-06
 - **Parallel**: no
+
+### T-000-12 - Add fixture provenance manifest and guard
+- **Status**: done 2026-12-19
+- **Goal**: Trace all 14 committed fixture pairs to sanitized capture IDs, matching converter filters, tolerances and notes.
+- **Files**: `docs/verification/fixture-provenance.tsv`, `tests/process/test_fixture_provenance.py`
+- **Acceptance**: Manifest has one row per committed pair, capture IDs only (no machine paths), expected/actual filters equal, tolerance files exist and notes present.
+- **Test**: `python -m unittest tests.process.test_fixture_provenance`
+- **Requirements**: FR-TST-001, FR-TST-004, FR-PRC-016
+- **Depends**: T-002-04
+- **Parallel**: no
