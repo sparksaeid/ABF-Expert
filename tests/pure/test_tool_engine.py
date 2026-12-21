@@ -108,6 +108,26 @@ class ToolEngineTest(unittest.TestCase):
         for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
             self.assertNotIn(forbidden, ENGINE.read_text(encoding="utf-8"))
 
+    def test_multi_timeframe_slot_buttons_and_persistence_contract(self):
+        """FR-037/040..043: subbuttons own independent slots; refresh/sync/delete per slot; keys match R-05."""
+        slots = (ROOT / "src" / "engine" / "ToolEngineSlots.mqh").read_text(encoding="utf-8")
+        for token in ("RtSlotPrefix", "RtToolSlotSync", "RtRefreshMultiToolSlots",
+                      "ABFEMA_", "ABFFIB_", "ABFPOC_", "ABFTFC_", "ABFTL_", "ABFEMB",
+                      "RtToolDrawEmaSlot", "RtToolDrawFibSlot", "RtToolDrawPocSlot",
+                      "RtToolDrawTfcSlot", "RtToolDrawTrendlinesSlot", "ABFTL_ROW_"):
+            self.assertIn(token, slots)
+        tools = (ROOT / "src" / "engine" / "RuntimeTools.mqh").read_text(encoding="utf-8")
+        for token in ("RtMultiToolButtonInfo", "RtSlotButtonActive", "RtToggleMultiToolButton",
+                      "RtLoadToolSlots", "RtSaveToolSlots", "RtHandleEmaChipClick",
+                      '"PPUI_BTN_EMAH"', '"PPUI_BTN_FIBH"', '"PPUI_BTN_POCH"', '"PPUI_BTN_TLH"',
+                      '"PPUI_BTN_TFC"', '"tlon"', '"tlh"', '"emaon"', '"emah"', '"fibon"',
+                      '"fibh"', '"pocon"', '"poch"', '"tfc"', '"emachip"'):
+            self.assertIn(token, tools)
+        naming = (ROOT / "src" / "tools" / "ToolNaming.mqh").read_text(encoding="utf-8")
+        for token in ("ToolSlotTimeframe", "ToolTfcSlotTimeframe", "case 1: return PERIOD_M5;",
+                      "case 4: return PERIOD_H1;"):
+            self.assertIn(token, naming)
+
 
 if __name__ == "__main__":
     unittest.main()

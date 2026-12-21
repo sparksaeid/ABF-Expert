@@ -2,11 +2,10 @@
 // Selection reproduces captured anchor/touch fit; names/labels/colors/widths follow live R-25.
 #ifndef ABF_TOOL_ENGINE_TRENDLINES_MQH
 #define ABF_TOOL_ENGINE_TRENDLINES_MQH
-
 #include "../tools/TrendlineFit.mqh"
 #include "../tools/Trendlines.mqh"
+#include "../tools/ToolNaming.mqh"
 #include "../themes/Themes.mqh"
-
 bool RtTrendlinePairValid(ToolBar &bars[], const int i1, const int i2, const int lastClosed,
                           const double p1, const double p2, const bool resistance,
                           const double tolerance)
@@ -31,7 +30,6 @@ bool RtTrendlinePairValid(ToolBar &bars[], const int i1, const int i2, const int
    }
    return true;
 }
-
 bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resistance,
                        int &bestI1, int &bestI2, double &bestP1, double &bestP2, int &bestTouches)
 {
@@ -97,11 +95,9 @@ bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resista
    bestTouches = bestTouch;
    return true;
 }
-
 // Live reference capture 2026-12-16 selected a 147-bar-old pivot (resistance line);
 // runtime accepts anchors younger than 150 closed bars.
 const int RT_TL_MAX_ANCHOR_AGE = 150;
-
 int RtTfRole(const ENUM_TIMEFRAMES tf)
 {
    if(tf == PERIOD_M1) return 0;
@@ -111,12 +107,10 @@ int RtTfRole(const ENUM_TIMEFRAMES tf)
    if(tf == PERIOD_H1) return 4;
    return 0;
 }
-
 int RtTfRoleWidth(const int role)
 {
    return role >= 3 ? 4 : role + 1;
 }
-
 int RtTextWidth(const string text)
 {
    TextSetFont("Segoe UI Semibold", -90);
@@ -125,7 +119,6 @@ int RtTextWidth(const string text)
       return StringLen(text) * 6;
    return (int)w;
 }
-
 void RtRowLabel(const long chartId, const string name, const int x, const string text,
                 const long col)
 {
@@ -141,14 +134,13 @@ void RtRowLabel(const long chartId, const string name, const int x, const string
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
 }
-
-void RtToolDrawTrendlines(const long chartId)
+void RtToolDrawTrendlinesSlot(const long chartId, const int slot)
 {
+   ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 600, bars))
+   if(!RtLoadBars(_Symbol, tf, 600, bars))
       return;
    int lastClosed = ArraySize(bars) - 2;
-   ENUM_TIMEFRAMES tf = (ENUM_TIMEFRAMES)Period();
    string tfName = ToolTfName(tf);
    if(tfName == "")
       tfName = EnumToString(tf);
@@ -179,7 +171,7 @@ void RtToolDrawTrendlines(const long chartId)
       if(ToolTrendlinesShowTouches())
          rowText[side] = ToolTrendlinesRowLabel(resistance, tfName, touches);
    }
-   if(!ToolTrendlinesShowTouches())
+   if(slot != 0 || !ToolTrendlinesShowTouches())
       return;
    int total = 0;
    int w0 = 0, w1 = 0;
@@ -213,5 +205,8 @@ void RtToolDrawTrendlines(const long chartId)
          ObjectDelete(chartId, extra);
    }
 }
-
+void RtToolDrawTrendlines(const long chartId)
+{
+   RtToolDrawTrendlinesSlot(chartId, 0);
+}
 #endif // ABF_TOOL_ENGINE_TRENDLINES_MQH

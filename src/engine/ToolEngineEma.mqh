@@ -1,10 +1,8 @@
 // ABF Expert - runtime EMA group renderer and labels box (FR-040; live R-25 parity).
 #ifndef ABF_TOOL_ENGINE_EMA_MQH
 #define ABF_TOOL_ENGINE_EMA_MQH
-
 #include "../tools/Ema.mqh"
 #include "../themes/Themes.mqh"
-
 void RtEmaBoxBg(const long chartId, const string name, const int x, const int y, const int w,
                 const int h, const long col, const long bg, const string tooltip)
 {
@@ -21,7 +19,6 @@ void RtEmaBoxBg(const long chartId, const string name, const int x, const int y,
    ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
 }
-
 void RtEmaBoxButton(const long chartId, const string name, const int x, const int y, const int w,
                     const int h, const string text, const string tooltip)
 {
@@ -40,7 +37,6 @@ void RtEmaBoxButton(const long chartId, const string name, const int x, const in
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
    ObjectSetInteger(chartId, name, OBJPROP_STATE, false);
 }
-
 void RtEmaBoxGrip(const long chartId, const string name)
 {
    if(ObjectFind(chartId, name) < 0)
@@ -55,25 +51,38 @@ void RtEmaBoxGrip(const long chartId, const string name)
    ObjectSetString(chartId, name, OBJPROP_TEXT, "::");
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "Drag to move the box");
 }
-
-void RtToolDrawEma(const long chartId)
+void RtToolDrawEmaBox(const long chartId)
 {
+   RtEmaBoxBg(chartId, ToolEmaBoxName("BG"), 330, 40, 202, 24, 4997180, 2169368,
+              "EMA box - drag it by the dots");
+   for(int p = 0; p < 5; p++)
+   {
+      string bn = ToolEmaBoxName("C" + IntegerToString(p));
+      string ptext = DoubleToString(ToolEmaPeriod(p), 0);
+      RtEmaBoxButton(chartId, bn, 350 + 36 * p, 44, 34, 16, ptext,
+                     "EMA " + ptext + ": click to show / hide it on every active timeframe");
+      ObjectSetInteger(chartId, bn, OBJPROP_BGCOLOR, g_rtEmaChip[p] ? 7457838 : 4471351);
+   }
+   RtEmaBoxGrip(chartId, ToolEmaBoxName("GRIP"));
+}
+void RtToolDrawEmaSlot(const long chartId, const int slot)
+{
+   ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
    int barsRequired = InpEMABars + 1;
    int count = barsRequired + 2500;
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
-      return;
+   if(!RtLoadBars(_Symbol, tf, count, bars)) return;
    int n = ArraySize(bars);
    int lastBar = n - 1;
    int startPoint = lastBar - InpEMABars;
-   if(startPoint < 0)
-      return;
-   ENUM_TIMEFRAMES tf = (ENUM_TIMEFRAMES)Period();
+   if(startPoint < 0) return;
    int role = RtTfRole(tf);
    long emaCol = ThemeActiveTimeframeColor(role, g_rtDarkTheme);
    int periodWidths[5] = {1, 1, 2, 3, 3};
    for(int p = 0; p < 5; p++)
    {
+      if(!g_rtEmaChip[p])
+         continue;
       double period = ToolEmaPeriod(p);
       double alpha = 2.0 / (period + 1.0);
       double emaVals[];
@@ -89,13 +98,13 @@ void RtToolDrawEma(const long chartId)
       {
          int a = startPoint + seg;
          int b = a + 1;
-         string name = ToolEmaSegmentName(0, p, seg);
+         string name = ToolEmaSegmentName(slot, p, seg);
          RtDrawTrendLine(chartId, name, bars[a].time, emaVals[a], bars[b].time, emaVals[b], emaCol);
          ObjectSetInteger(chartId, name, OBJPROP_WIDTH, periodWidths[p]);
          ObjectSetInteger(chartId, name, OBJPROP_STYLE, 0);
          ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
-      string labelName = ToolEmaEndLabelName(0, p);
+      string labelName = ToolEmaEndLabelName(slot, p);
       RtDrawTextObj(chartId, labelName, bars[lastBar].time, emaVals[lastBar],
                     DoubleToString(period, 0), emaCol);
       ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
@@ -104,16 +113,10 @@ void RtToolDrawEma(const long chartId)
       ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1);
       ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, "\n");
    }
-   RtEmaBoxBg(chartId, ToolEmaBoxName("BG"), 330, 40, 202, 24, 4997180, 2169368,
-              "EMA box - drag it by the dots");
-   for(int p = 0; p < 5; p++)
-   {
-      string bn = ToolEmaBoxName("C" + IntegerToString(p));
-      string ptext = DoubleToString(ToolEmaPeriod(p), 0);
-      RtEmaBoxButton(chartId, bn, 350 + 36 * p, 44, 34, 16, ptext,
-                     "EMA " + ptext + ": click to show / hide it on every active timeframe");
-   }
-   RtEmaBoxGrip(chartId, ToolEmaBoxName("GRIP"));
 }
-
+void RtToolDrawEma(const long chartId)
+{
+   RtToolDrawEmaSlot(chartId, 0);
+   RtToolDrawEmaBox(chartId);
+}
 #endif // ABF_TOOL_ENGINE_EMA_MQH
