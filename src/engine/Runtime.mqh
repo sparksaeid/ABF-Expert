@@ -40,6 +40,7 @@ void RtRuntimeInit()
    g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
    g_rtNewsLastFetch = 0;
    g_rtNewsRetryPending = false;
+   ChartSetInteger(ChartID(), CHART_EVENT_MOUSE_MOVE, true);
    EventSetTimer(1);
 }
 
