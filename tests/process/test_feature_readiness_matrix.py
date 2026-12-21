@@ -29,10 +29,16 @@ class FeatureReadinessMatrixTest(unittest.TestCase):
             row = next((r for k, r in rows.items() if k.startswith(feature + "-")), "")
             self.assertIn(case, row, f"{feature}/{case} missing from matrix row")
         state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["release_status"], "unreleased")
-        for needle in ("not independent verification or sign-off", "unreleased candidate",
-                       "no `v1.0.0` tag", "External gates still open"):
-            self.assertIn(needle, text)
+        status = state["release_status"]
+        self.assertIn(status, {"unreleased", "candidate", "released"})
+        if status == "released":
+            for needle in ("Status: **released 1.0.0", "v1.0.0", "independent-verification-2026-12-22-third.md",
+                           "167 pure + 23 process"):
+                self.assertIn(needle, text)
+        else:
+            for needle in ("not independent verification or sign-off", "unreleased candidate",
+                           "no `v1.0.0` tag", "External gates still open"):
+                self.assertIn(needle, text)
         self.assertIn("167 pure + 23 process", text)
         for rel in ("docs/verification/verification-packet-1.0.0.md",
                     "docs/verification/release-candidate-1.0.0.md"):

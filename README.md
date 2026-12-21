@@ -1,10 +1,10 @@
 # ABF Expert
 
 Clean-room MQL5 clone of the licensed MT5 manual trading assistant described by the
-archived SRS v3.13 (`docs/source/SRS.md`). The project is an internal parity candidate;
-there is no public release yet.
+archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.0` for the scoped
+clean-room parity baseline described here.
 
-**Release status:** `unreleased` - candidate only; not qualified; no `v1.0.0` tag.
+**Release status:** `released` - `1.0.0` (`VERSION`; annotated tag `v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
 
 ## What is implemented
 
@@ -29,7 +29,7 @@ its own magic (`990011`); magic-0 and foreign positions are never touched.
 - `src/` - MQL5 sources; `tests/pure` and `tests/process` - Python standard-library tests.
 - `tests/fixtures/parity/` - sanitized reference/clone fixture pairs (14 pairs, including the scoped R12 RSI segment pair).
 - `docs/verification/` - release review, verification packet, live-smoke record and evidence.
-- `BOARD.md` - release readiness board; `CHANGELOG.md` - unreleased change log.
+- `BOARD.md` - release readiness board; `CHANGELOG.md` - release change log.
 
 ## Local verification
 
@@ -56,13 +56,13 @@ historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
-The candidate is not ready to tag. Current evidence and blockers are tracked in
+Release `1.0.0` is qualified; evidence and declarations are tracked in
 `docs/verification/feature-readiness-matrix.md`, `docs/verification/fixture-provenance.tsv`,
 `docs/verification/live-smoke-retry-plan.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
-- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on second-pass remediation main `4a45bd9` (PR #129, green main CI `50916755730`; 167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced);
+- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on third-audited candidate `a243ad0` (green main CI `50917216975`; 167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced); release closure PR #131 creates VERSION 1.0.0/tag v1.0.0;
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
   layout caveat, Q-012 bounded input semantics) are accepted for disclosure only and are not
@@ -115,5 +115,9 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   second-pass B-1..B-3/M-1/M-2 remediation is recorded above. Contact-sheet visual/masking
   review is signed 2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR
   proof; not release/tag approval: `docs/verification/contact-sheet-review-worksheet.md`).
-  Fresh independent non-implementer re-audit on the remediated main and release-commit CI
-  remain pending; final release sign-off is not self-certified.
+  Third fresh 2026-12-22 non-implementer audit on `a243ad0` returned **PASS / QUALIFIED FOR
+  RELEASE CLOSURE** (`docs/verification/independent-verification-2026-12-22-third.md`); minor
+  N-1 cleanup-object wording and N-2 Codebase Memory metadata were corrected during release
+  closure. Release `1.0.0` closure (VERSION, CHANGELOG `[1.0.0]`, README/BOARD/state and tag
+  `v1.0.0`) follows owner blanket authorization 2026-12-19 with green CI required on the
+  release commit; final release sign-off is not self-certified.

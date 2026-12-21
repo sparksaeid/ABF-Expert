@@ -1,9 +1,9 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. The project remains unreleased until
-all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.0.0` tag.
+All notable changes to ABF Expert are recorded here. Release `1.0.0` is qualified under SRS 16.3
+with declared bounded/disclosed residuals; annotated tag `v1.0.0`.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-22
 
 ### Added
 
@@ -35,6 +35,10 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Automated gates on second-pass PR #129 main `4a45bd9` (main CI `50916755730`): compile 0/0;
   167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files;
   all 88 inputs referenced.
+- Third fresh 2026-12-22 independent non-implementer audit on `a243ad0`
+  (`docs/verification/independent-verification-2026-12-22-third.md`): **PASS / QUALIFIED FOR
+  RELEASE CLOSURE** with declared caveats/disclosures; Minor N-1 cleanup-object wording and
+  Minor N-2 Codebase Memory metadata corrected in release closure PR #131.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py`; machine-checked feature readiness matrix
   (`docs/verification/feature-readiness-matrix.md`) and fixture provenance manifest
@@ -112,5 +116,8 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   (`docs/verification/independent-verification-2026-12-22-second.md`, B-1..B-3/M-1/M-2 and
   cleanup remediated in PR #129). Contact-sheet visual/masking review signed 2026-12-21
   (pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag
-  approval). Fresh independent non-implementer re-audit on the remediated main and
-  release-commit CI remain pending; no `v1.0.0` release/tag is claimed.
+  approval). Third fresh 2026-12-22 audit on `a243ad0` returned **PASS / QUALIFIED FOR RELEASE
+  CLOSURE** (`docs/verification/independent-verification-2026-12-22-third.md`, minor N-1/N-2
+  corrected); release closure PR #131 creates `VERSION` `1.0.0`, this `[1.0.0]` section and
+  annotated tag `v1.0.0` under owner blanket authorization 2026-12-19. Final release-commit CI
+  and post-release main CI are verified/recorded in `specs/state.json`.

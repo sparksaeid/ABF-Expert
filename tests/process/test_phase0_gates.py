@@ -37,7 +37,7 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         digest = hashlib.sha256((ROOT / src["path"]).read_bytes()).hexdigest()
         self.assertEqual(digest, src["sha256"])
         self.assertEqual(state["repository"]["url"], "https://github.com/sparksaeid/ABF-Expert")
-        self.assertEqual(state["release_status"], "unreleased")
+        self.assertIn(state["release_status"], {"unreleased", "candidate", "released"})
 
     def test_archive_and_constitution_mirror_match(self):
         """FR-PRC-010: archived SRS is byte-identical with recorded SHA-256 and constitution mirror generated."""
@@ -177,7 +177,7 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
         evidence = state["evidence"]
         self.assertEqual(state["repository"]["default_branch"], "main")
-        self.assertEqual(state["release_status"], "unreleased")
+        self.assertIn(state["release_status"], {"unreleased", "candidate", "released"})
         self.assertEqual(evidence.get("merge_commit"), "2c8061d")
         self.assertIn("/pull/1", evidence.get("pr", ""))
         self.assertIn("actions/runs/49734757150", evidence.get("main_ci_run", ""))
@@ -187,7 +187,11 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         verification = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
         self.assertIn("merged", verification.lower())
         tags = subprocess.run(["git", "tag", "--list", "v1.0.0"], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(tags.stdout.strip(), "")
+        tag_names = tags.stdout.split()
+        if state["release_status"] == "released":
+            self.assertIn("v1.0.0", tag_names)
+        else:
+            self.assertNotIn("v1.0.0", tag_names)
 
     def test_spec_kit_scaffold_and_ci_wiring(self):
         """FR-PRC-011, FR-PRC-012, FR-PRC-015: Spec Kit scaffold, AGENTS and CI wiring exist."""
@@ -206,7 +210,7 @@ class Phase0ProcessGatesTest(unittest.TestCase):
                        "Independent verification"):
             self.assertIn(needle.lower(), verification.lower())
         state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["release_status"], "unreleased")
+        self.assertIn(state["release_status"], {"unreleased", "candidate", "released"})
         self.assertIn("public_visibility", state["owner_decisions"])
         self.assertIn("history_redaction_deviation", state["owner_decisions"])
         open_q = (ROOT / "docs" / "open-questions.md").read_text(encoding="utf-8")
