@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "2026-12-21 later authorized retry was partial: clone opened market BUY 0.04 at 3659.85 (broker SL 3657.78/TP 3668.78, Magic 990011 verified) instead of SELL because DIR panel default SELL conflicts with runtime boot BUY; CLOSE100 closed 0.04 at 3659.80 (EXIT_LOSS); reference expert OrderSend attempts were blocked (auto trading disabled) but raised profit-limit Alerts and duplicate screenshots, pausing automation per FR-PRC-019; cleanup flat 0 positions/0 orders, panel restored, 4 new journal PNGs removed (48 PNG/51 total restored), reference Allow Algo Trading restored checked. Fix DIR initial state (FR-014) with regression guard, recompile/gates, then clean retry requires reference expert fully disabled/removed/isolated (not only Allow Algo Trading) or isolated account/terminal. FR-TST-003 remains partial; final owner/release sign-off and release-commit CI pending; no v1.0.0 tag.",
+  "next_action": "FR-014 DIR boot-state defect fixed after 2026-12-21 partial smoke (RuntimeState g_rtMarketBuy=false matching panel SELL; regression guard added; recompile/gates green). 2026-12-21 partial session: market BUY 0.04 opened at 3659.85 with broker SL 3657.78/TP 3668.78 and Magic 990011 verified, closed 100% at 3659.80 (EXIT_LOSS); reference expert OrderSend attempts were blocked by Allow Algo Trading uncheck but still raised profit-limit Alerts and duplicate screenshots, pausing automation per FR-PRC-019; cleanup flat 0/0, panel restored, 4 new journal PNGs removed (48 PNG/51 total restored), reference Allow Algo Trading restored checked. FR-TST-003 remains partial; clean retry requires reference expert fully disabled/removed/isolated (or isolated account/terminal) because checkbox alone raised Alerts. Final owner/release sign-off and release-commit CI pending; contact-sheet review signed 2026-12-21; no v1.0.0 tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -727,10 +727,10 @@
         "merged_at": "2026-12-21T05:44:04Z"
       },
       {
-        "number": 97,
-        "merge_commit": "31fcaa1",
-        "title": "docs(verification): sync contact-sheet sign-off across release docs",
-        "merged_at": "2026-12-21T05:46:29Z"
+        "number": 98,
+        "merge_commit": "cb777fe",
+        "title": "docs(verification): record partial live-smoke retry and DIR defect",
+        "merged_at": "2026-12-21T06:08:55Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1138,7 +1138,7 @@
       "external": "reference expert OrderSend attempts blocked (auto trading disabled) but daily-profit Alerts/popups (0.53%-1.17%) and duplicate screenshots appeared; paused FR-PRC-019",
       "not_executed": "25% partial, 75% partial, below-minimum 25% skip, final 100% partial sequence, full screenshot review",
       "cleanup": "flat 0 positions/0 orders; panel restored (LOT 0.01, SL 100, TP 1000, SCREENSHOT off, setup empty); 4 new journal PNGs counted/removed; 48 PNG/51 total restored; reference Allow Algo Trading restored checked",
-      "defect": "FR-014 DIR initial state: RuntimeState g_rtMarketBuy=true (BUY) vs panel default SELL; click MARKET armed MARKET BUY",
+      "defect": "FR-014 DIR initial state fixed: RuntimeState g_rtMarketBuy=false matches panel default SELL; regression guard in tests/pure/test_line_setup.py; compile 0 errors/0 warnings; pure(148)/process(23)/14 fixtures/redaction gates green on branch",
       "verified_date": "2026-12-21"
     },
     "independent_verification": {
@@ -1156,6 +1156,7 @@
     },
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
     "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
-    "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)"
+    "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",
+    "main_ci_run_pr98": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50740615525 (success, merge commit cb777fe)"
   }
 }
