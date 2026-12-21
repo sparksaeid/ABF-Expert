@@ -9,11 +9,16 @@ RT_STATE = ROOT / "src" / "engine" / "RuntimeState.mqh"
 RT_PANEL = ROOT / "src" / "engine" / "RuntimePanel.mqh"
 RT_CONTROLS = ROOT / "src" / "engine" / "RuntimeControls.mqh"
 RT_SETUP = ROOT / "src" / "engine" / "RuntimeSetupUi.mqh"
+RT_SYNC = ROOT / "src" / "engine" / "RuntimePanelSync.mqh"
+RT_PERSIST = ROOT / "src" / "engine" / "RuntimePersist.mqh"
+RT_POINTER = ROOT / "src" / "engine" / "RuntimePointer.mqh"
+RT_STATEFILE = RT_STATE
 
 
 def runtime_text():
     return "".join(p.read_text(encoding="utf-8") for p in
-                   (RT, RT_STATE, RT_PANEL, RT_CONTROLS, RT_SETUP))
+                   (RT, RT_STATE, RT_PANEL, RT_CONTROLS, RT_SETUP,
+                    RT_SYNC, RT_PERSIST, RT_POINTER))
 
 
 class RuntimeIntegrationTest(unittest.TestCase):
@@ -96,6 +101,37 @@ class RuntimeIntegrationTest(unittest.TestCase):
         rt = runtime_text()
         for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):
             self.assertNotIn(forbidden, rt)
+
+    def test_persistence_control_sync_drag_and_trailing_reset_contract(self):
+        """FR-006/028/053/056/058/061: state restore/save, control/theme sync, drag, scroll and trail reset hooks."""
+        rt = runtime_text()
+        for token in ("RtLoadRuntimeState", "RtSaveRuntimeState", "RtSyncPanelTexts", "RtSyncPanelButtons",
+                      "RtSyncLockIndicators", "RtApplyTheme", "RtRenderPanel", "RtSizeModeButton",
+                      "RtHandleMouseMove", "RtHandleChartChange", "RtCheckTrailReset",
+                      "PanelSaveState(_Symbol, RtAccount(), g_rtPanelState)", "PPUI_EDIT_INITBAL",
+                      "CHARTEVENT_MOUSE_MOVE", "CHARTEVENT_CHART_CHANGE",
+                      "g_rtTrailResetPending", "LogTradeClosedTrailReset"):
+            self.assertIn(token, rt)
+        persist = RT_PERSIST.read_text(encoding="utf-8")
+        for key in ('"sizemode"', '"size_lot"', '"size_pct"', '"size_usd"', '"sl"', '"tp"', '"qr"',
+                    '"trail"', '"ptrail"', '"appct"', '"acpct"', '"plpct"', '"riskpct"', '"ddd"',
+                    '"ddm"', '"marketbuy"', '"plon"', '"riskguard"', '"autoclose"', '"apon"',
+                    '"trailon"', '"ptrailon"', '"keyson"', '"shoton"', '"freescroll"', '"scalp"',
+                    '"bos"', '"choch"', '"rrlock"', '"rrlockval"', "HotkeyKeysTooltip"):
+            self.assertIn(key, persist)
+        sync = RT_SYNC.read_text(encoding="utf-8")
+        for token in ("LOCKED", "PROFIT LIMIT", "ObjectVisibilityButtonColor",
+                      "ThemeActiveTimeframeColor", "ABF_TELEGRAM_TAG", "10195084", "6905434"):
+            self.assertIn(token, sync)
+        pointer = RT_POINTER.read_text(encoding="utf-8")
+        for token in ("RtOwnedPositionsExist", "RtHandleMouseMove", "PanelDragBy", "DdOverlayRender",
+                      "PanelHandleAutoScrollPast", "Print(LogTradeClosedTrailReset())"):
+            self.assertIn(token, pointer)
+        panel = RT_PANEL.read_text(encoding="utf-8")
+        for token in ("RtSizeModeButton(ABF_SIZE_LOT)", "RtApplyTheme(", "ObjectVisibilityButtonColor"):
+            self.assertIn(token, panel)
+        for path in (RT_PERSIST, RT_SYNC, RT_POINTER, RT_PANEL, RT, RT_STATE):
+            self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300, path.name)
 
 
 if __name__ == "__main__":

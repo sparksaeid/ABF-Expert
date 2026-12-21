@@ -6,6 +6,7 @@
 #include "ToolEngine.mqh"
 #include "RuntimeControls.mqh"
 #include "RuntimeSetupUi.mqh"
+#include "RuntimePersist.mqh"
 
 void RtHandleToolButton(const string name)
 {
@@ -44,6 +45,8 @@ void RtHandlePanelClick(const string name)
    {
       g_rtObjectsVisible = !g_rtObjectsVisible;
       ObjectVisibilitySetAll(ChartID(), g_rtObjectsVisible);
+      if(ObjectFind(ChartID(), name) >= 0)
+         ObjectSetInteger(ChartID(), name, OBJPROP_BGCOLOR, ObjectVisibilityButtonColor(g_rtObjectsVisible));
       return;
    }
    if(name == "PPUI_BTN_ZM") { PanelZoomStep(g_rtPanelState, 1); PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState); return; }
@@ -86,9 +89,9 @@ void RtHandlePanelClick(const string name)
       RtHandleStepper(name);
       return;
    }
-   if(name == "PPUI_BTN_LOT") { g_rtSizeMode = ABF_SIZE_LOT; return; }
-   if(name == "PPUI_BTN_PCT") { g_rtSizeMode = ABF_SIZE_PCT; return; }
-   if(name == "PPUI_BTN_USD") { g_rtSizeMode = ABF_SIZE_USD; return; }
+   if(name == "PPUI_BTN_LOT") { RtSizeModeButton(ABF_SIZE_LOT); return; }
+   if(name == "PPUI_BTN_PCT") { RtSizeModeButton(ABF_SIZE_PCT); return; }
+   if(name == "PPUI_BTN_USD") { RtSizeModeButton(ABF_SIZE_USD); return; }
    if(name == "PPUI_BTN_PBUY" || name == "PPUI_BTN_PSELL")
    {
       bool buy = name == "PPUI_BTN_PBUY";
@@ -189,8 +192,7 @@ void RtHandlePanelClick(const string name)
    }
    if(name == "PPUI_BTN_TVDARK" || name == "PPUI_BTN_TVLIGHT")
    {
-      g_rtDarkTheme = name == "PPUI_BTN_TVDARK";
-      ThemeApplyChart(ChartID(), g_rtDarkTheme);
+      RtApplyTheme(name == "PPUI_BTN_TVDARK");
       return;
    }
    if(name == "PPUI_BTN_SOUND")

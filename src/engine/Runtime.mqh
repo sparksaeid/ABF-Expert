@@ -3,6 +3,8 @@
 #define ABF_RUNTIME_MQH
 
 #include "RuntimeState.mqh"
+#include "RuntimePersist.mqh"
+#include "RuntimePointer.mqh"
 #include "RuntimePanel.mqh"
 #include "RuntimeAutoClose.mqh"
 
@@ -20,13 +22,19 @@ void RtRuntimeInit()
    RtAutoCloseReset();
    g_rtPriceLockOn = false;
    g_rtQuickRrActive = 0;
-   g_rtProfitLimitOn = StateGetBool(RtKey("plon"), false);
-   g_rtRiskGuardOn = StateGetBool(RtKey("riskguard"), false);
-   g_rtTrailOn = StateGetBool(RtKey("trailon"), false);
-   g_rtPtrailOn = StateGetBool(RtKey("ptrailon"), false);
-   g_rtAutoCloseOn = StateGetBool(RtKey("autoclose"), false);
-   g_rtKeysOn = StateGetBool(RtKey("keys"), InpKeysDefaultOn);
-   g_rtSoundOn = StateGetBool(RtKey("sound"), InpSoundOnSessions);
+   g_rtDragMode = 0;
+   g_rtDdOffsetX = 0;
+   g_rtDdOffsetY = 0;
+   g_rtTrailResetPending = false;
+   RtLoadRuntimeState();
+   ObjectVisibilitySetAll(ChartID(), true);
+   g_rtObjectsVisible = true;
+   RtSyncPanelTexts();
+   RtSyncPanelButtons();
+   RtSyncLockIndicators();
+   RtToolEngineRefreshAll(ChartID());
+   if(g_rtFreeScrollOn)
+      PanelApplyScaleFix(ChartID(), true);
    g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
    g_rtNewsLastFetch = 0;
    EventSetTimer(1);
@@ -36,10 +44,7 @@ void RtRuntimeDeinit()
 {
    EventKillTimer();
    PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
-   StateSetBool(RtKey("trailon"), g_rtTrailOn);
-   StateSetBool(RtKey("ptrailon"), g_rtPtrailOn);
-   StateSetBool(RtKey("autoclose"), g_rtAutoCloseOn);
-   StateSetBool(RtKey("keys"), g_rtKeysOn);
+   RtSaveRuntimeState();
 }
 
 void RtRuntimeTick()
@@ -62,7 +67,9 @@ void RtRuntimeTick()
    DdUpdateDayBalance(account, dayKey, balance, dayBal, storedKey);
    double total = TotalDdPercent(equity, initBal);
    double daily = DailyDdPercent(equity, dayBal);
-   DdOverlayRender(ChartID(), daily, total, 0, 0);
+   g_rtLastDailyDd = daily;
+   g_rtLastTotalDd = total;
+   DdOverlayRender(ChartID(), daily, total, g_rtDdOffsetX, g_rtDdOffsetY);
    RtSetupUpdateLiveLabel();
    if(g_rtProfitLimitOn)
    {
@@ -88,6 +95,8 @@ void RtRuntimeTick()
    }
    if(g_rtAutoCloseOn)
       RtAutoCloseTick();
+   RtSyncLockIndicators();
+   RtCheckTrailReset();
 }
 
 void RtRuntimeTimer()
@@ -123,9 +132,19 @@ void RtRuntimeTimer()
 
 void RtHandleTradeTransaction(const MqlTradeTransaction &trans)
 {
-   if(!g_rtShotOn || trans.type != TRADE_TRANSACTION_DEAL_ADD || trans.deal == 0)
+   if(trans.type != TRADE_TRANSACTION_DEAL_ADD || trans.deal == 0)
       return;
-   if(!HistoryDealSelect(trans.deal))
+   bool selected = HistoryDealSelect(trans.deal);
+   if(selected)
+   {
+      string dealSymbol = HistoryDealGetString(trans.deal, DEAL_SYMBOL);
+      long dealMagic = HistoryDealGetInteger(trans.deal, DEAL_MAGIC);
+      long dealEntryRaw = HistoryDealGetInteger(trans.deal, DEAL_ENTRY);
+      if(dealSymbol == _Symbol && dealMagic == InpMagic &&
+         (dealEntryRaw == DEAL_ENTRY_OUT || dealEntryRaw == DEAL_ENTRY_OUT_BY || dealEntryRaw == DEAL_ENTRY_INOUT))
+         g_rtTrailResetPending = true;
+   }
+   if(!g_rtShotOn || !selected)
       return;
    if(HistoryDealGetString(trans.deal, DEAL_SYMBOL) != _Symbol)
       return;
@@ -150,6 +169,11 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
       RtHandlePanelClick(sparam);
       if(ObjectFind(ChartID(), sparam) >= 0)
          ObjectSetInteger(ChartID(), sparam, OBJPROP_STATE, false);
+      RtSyncPanelTexts();
+      RtSyncPanelButtons();
+      RtSyncLockIndicators();
+      PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
+      RtSaveRuntimeState();
    }
    else if(id == CHARTEVENT_KEYDOWN && g_rtKeysOn)
    {
@@ -158,7 +182,14 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
       bool shift = (TerminalInfoInteger(TERMINAL_KEYSTATE_SHIFT) & 0x8000) != 0;
       bool alt = (TerminalInfoInteger(TERMINAL_KEYSTATE_MENU) & 0x8000) != 0;
       if(HotkeyShouldActivate(true, key, ctrl, shift, alt, InpHotkeyMod))
+      {
          RtHandleHotkeyAction(key);
+         RtSyncPanelTexts();
+         RtSyncPanelButtons();
+         RtSyncLockIndicators();
+         PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
+         RtSaveRuntimeState();
+      }
    }
    else if(id == CHARTEVENT_OBJECT_DRAG)
    {
@@ -167,6 +198,15 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
    else if(id == CHARTEVENT_OBJECT_ENDEDIT)
    {
       PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
+      RtSaveRuntimeState();
+   }
+   else if(id == CHARTEVENT_MOUSE_MOVE)
+   {
+      RtHandleMouseMove(lparam, dparam, sparam);
+   }
+   else if(id == CHARTEVENT_CHART_CHANGE)
+   {
+      RtHandleChartChange();
    }
 }
 
