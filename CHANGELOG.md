@@ -30,8 +30,8 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   AUTO-CLOSE DD and PROFIT LIMIT locks, FR-034 no-enforcement, FF News live fetch/cache,
   themes, multi-TF slots, OBJECTS, hotkeys/tooltip, persistence, drag/free scroll and
   hide/show/zoom header fixes; controlled-test disclosures, residuals and final 0/0 cleanup.
-- Automated gates on remediation main `b68904d`: compile 0/0; 152 pure + 23 process tests;
-  14 fixture pairs / 0 diffs; source policy 85 MQL5 files.
+- Automated gates on remediated main `d2db924`: compile 0/0; 167 pure + 23 process tests;
+  14 fixture pairs / 0 diffs; source policy 90 MQL5 files; all 88 inputs referenced.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py`; machine-checked feature readiness matrix
   (`docs/verification/feature-readiness-matrix.md`) and fixture provenance manifest
@@ -39,6 +39,13 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 
 ### Changed
 
+- 2026-12-22 re-audit remediation (#121-#127): FF News init retry ordering; real-newline tooltip
+  encoding; open-trade/pending labels + expanded DDH_OPEN/DDH_FLOAT + InpTradeOkSec; SCALP drag
+  pending creation/one-shot auto-off/FR-033 lock refusal; resting scalp entry/SL line modify,
+  comment preservation and CANCEL cleanup; InpShowLiveRR/InpShowTradeSLTP/SL lock; line soft
+  palette/explicit colors/dotted/width/font, RRBasis, commission cost, hotkeys CSV, icon
+  buttons, TFStyle row, EMA labels, bounded font-scale input; AutoClose appct key consistency
+  and all-88-input reference guard. Live evidence: `docs/verification/live-remediation-2026-12-22.md`.
 - Runtime alignment from R10-R12/S2/S3B live captures: structure event/protected swing rules,
   IFVG width heuristic, Fibonacci live 25x filled zone, live-price FVG state, Ichimoku cloud
   crossing tie-break, session sentinel prices, SD M1-only minimum age, RSI recency/min-age
@@ -82,8 +89,11 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   residuals remain. Q-004/Q-005/Q-009 historical redaction deviations accepted without rewrite;
   Q-010 owner presence waived for the 2026-12-21 clean smoke.
 - Independent audit status: earlier candidate audit PASS WITH DECLARED CAVEATS
-  (`docs/verification/independent-verification-1.0.0.md`); final audit on `2ef0028` **REJECT /
-  NOT QUALIFIED** (`docs/verification/independent-verification-2026-12-21.md`). Contact-sheet
-  visual/masking review signed 2026-12-21 (pass with disclosed caveats; visual only, not
-  forensic/OCR proof; not release/tag approval). Fresh independent non-implementer re-audit on
-  the updated main and release-commit CI remain pending; no `v1.0.0` release/tag is claimed.
+  (`docs/verification/independent-verification-1.0.0.md`); audit on `2ef0028` **REJECT / NOT
+  QUALIFIED** (`docs/verification/independent-verification-2026-12-21.md`); fresh re-audit on
+  `666224a` **REJECT / NOT QUALIFIED** (`docs/verification/independent-verification-2026-12-22.md`,
+  findings R-1..R-4 + cleanup remediated in PR #121-#127 and live-verified in
+  `docs/verification/live-remediation-2026-12-22.md`). Contact-sheet visual/masking review signed
+  2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag
+  approval). Fresh independent non-implementer re-audit on the remediated main and
+  release-commit CI remain pending; no `v1.0.0` release/tag is claimed.

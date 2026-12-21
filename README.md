@@ -50,8 +50,9 @@ python -m unittest discover -s tests/process -p "test_*.py"
 
 Raw MT5 captures, account/ticket data, license values and machine paths must stay outside Git;
 only sanitized fixtures and reports may be committed. `python scripts\check_redaction.py
---history` currently reports the owner-accepted historical deviation Q-005 (old commit
-`1b1c4e5`); do not rewrite history.
+--history` currently reports only the owner-accepted historical deviations Q-004 (old
+machine-path entries), Q-005 (old license-row text in commit `1b1c4e5`) and Q-009 (old
+historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
@@ -61,7 +62,7 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
-- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile and automated gates pass;
+- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on remediated main `d2db924` (167 pure + 23 process tests, 90 MQL5 source files, all 88 inputs referenced);
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
   layout caveat) are accepted for disclosure only and are not claimed as exact parity;
@@ -74,6 +75,14 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   persistence, drag/free scroll and hide/show/zoom header fixes (#107-#117), with controlled-test
   disclosures and residuals (ProfitLimit day-baseline setup; AutoClose 0.02/60% level-2 partial
   not re-exercised; earlier-build exits; Q-011 reference zoom trigger unproven);
+- 2026-12-22 independent re-audit on `666224a` returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-22.md`) with blocking findings R-1..R-4
+  (FR-019/020/021 runtime wiring, 20 unused inputs, FF News init retry ordering, tooltip newline
+  encoding) plus non-blocking cleanup notes. Remediation PR #121-#127 is recorded and live
+  verified in `docs/verification/live-remediation-2026-12-22.md` (open/pending labels and DD
+  expanded lines, SCALP drag pending creation, resting entry/SL line modify + CANCEL cleanup,
+  ShowLiveRR/ShowTradeSLTP visibility, SL lock restore, RRBasis/line-style/TFStyle/icon presets;
+  all 88 inputs wired; accepted Q-004/Q-005/Q-009 history findings only);
 - live smoke evidence is recorded across sessions: 2026-12-18 partial SELL/25%
   (`docs/verification/live-smoke-2026-12-18.md`), 2026-12-21 morning blocked preflight
   (`docs/verification/live-smoke-retry-2026-12-21.md`), 2026-12-21 owner-approved temporary
@@ -88,9 +97,12 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 - independent/owner verifier sign-off and contact-sheet visual review: earlier
   non-implementer candidate audit was **PASS WITH DECLARED CAVEATS**
   (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); the
-  2026-12-21 final audit on `2ef0028` returned **REJECT / NOT QUALIFIED**
-  (`docs/verification/independent-verification-2026-12-21.md`). Contact-sheet visual/masking
-  review is signed 2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR
-  proof; not release/tag approval: `docs/verification/contact-sheet-review-worksheet.md`).
-  Fresh independent non-implementer re-audit on the remediated main and release-commit CI
-  remain pending; final release sign-off is not self-certified.
+  2026-12-21 audit on `2ef0028` returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-21.md`) and the fresh 2026-12-22 audit
+  on `666224a` also returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-22.md`); R-1..R-4 remediation is
+  recorded above. Contact-sheet visual/masking review is signed 2026-12-21 (pass with
+  disclosed caveats; visual only, not forensic/OCR proof; not release/tag approval:
+  `docs/verification/contact-sheet-review-worksheet.md`). Fresh independent non-implementer
+  re-audit on the remediated main and release-commit CI remain pending; final release
+  sign-off is not self-certified.
