@@ -89,4 +89,63 @@ void DdOverlayRender(const long chartId, const double dailyPct, const double tot
       "Segoe UI Semibold", 9, DdTextColor(totalPct), 0);
 }
 
+string DdDurationText(const int elapsedSeconds)
+{
+   int sec = MathMax(0, elapsedSeconds);
+   int hours = sec / 3600;
+   int mins = (sec % 3600) / 60;
+   int secs = sec % 60;
+   return StringFormat("%02d:%02d:%02d", hours, mins, secs);
+}
+
+string DdOpenText(const int openCount, const int elapsedSeconds, const int okSec)
+{
+   if(openCount <= 0)
+      return "";
+   // shortcut: plural >1 trade wording was not captured (only one open trade observed), upgrade on multi-trade capture.
+   string noun = openCount == 1 ? " trade open " : " trades open ";
+   string text = IntegerToString(openCount) + noun + DdDurationText(elapsedSeconds);
+   if(elapsedSeconds >= okSec)
+      text += "  ok";
+   return text;
+}
+
+long DdOpenColor(const int elapsedSeconds, const int okSec)
+{
+   return elapsedSeconds >= okSec ? 8493320 : 2234131;
+}
+
+string DdFloatingText(const double floatingPct, const double floatingUsd)
+{
+   string sign = floatingUsd >= 0.0 ? "+" : "-";
+   return "Floating " + sign + DoubleToString(MathAbs(floatingPct), 2) + "% (" + sign + "$ " +
+          DoubleToString(MathAbs(floatingUsd), 2) + ")";
+}
+
+long DdFloatingColor(const double floatingUsd)
+{
+   return floatingUsd >= 0.0 ? 8493320 : 4536050;
+}
+
+// Expanded overlay lines sit above the base box (R-31/R-32); omitted while flat.
+void DdOverlayRenderTrades(const long chartId, const double dailyPct, const double totalPct,
+                           const int offsetX, const int offsetY, const int openCount,
+                           const int elapsedSeconds, const double floatingPct, const double floatingUsd)
+{
+   DdOverlayRender(chartId, dailyPct, totalPct, offsetX, offsetY);
+   if(openCount <= 0)
+   {
+      if(ObjectFind(chartId, "DDH_OPEN") >= 0)
+         ObjectDelete(chartId, "DDH_OPEN");
+      if(ObjectFind(chartId, "DDH_FLOAT") >= 0)
+         ObjectDelete(chartId, "DDH_FLOAT");
+      return;
+   }
+   DdOverlayApplyObject(chartId, "DDH_OPEN", OBJ_LABEL, 1456 + offsetX, 783 + offsetY, 130, 15,
+      DdOpenText(openCount, elapsedSeconds, InpTradeOkSec), "", "Segoe UI", 9,
+      DdOpenColor(elapsedSeconds, InpTradeOkSec), 0);
+   DdOverlayApplyObject(chartId, "DDH_FLOAT", OBJ_LABEL, 1456 + offsetX, 800 + offsetY, 134, 15,
+      DdFloatingText(floatingPct, floatingUsd), "", "Segoe UI", 9, DdFloatingColor(floatingUsd), 0);
+}
+
 #endif // ABF_DRAWDOWN_OVERLAY_MQH

@@ -3,6 +3,7 @@
 #define ABF_RUNTIME_POINTER_MQH
 
 #include "RuntimeState.mqh"
+#include "RuntimeTradeUi.mqh"
 #include "RuntimePanelSync.mqh"
 #include "RuntimePersist.mqh"
 #include "../core/Log.mqh"
@@ -117,7 +118,7 @@ void RtHandleMouseMove(const long lparam, const double dparam, const string spar
    {
       g_rtDdOffsetX += dx;
       g_rtDdOffsetY += dy;
-      DdOverlayRender(ChartID(), g_rtLastDailyDd, g_rtLastTotalDd, g_rtDdOffsetX, g_rtDdOffsetY);
+      RtTradeUiSync();
       ChartRedraw(ChartID());
    }
 }
