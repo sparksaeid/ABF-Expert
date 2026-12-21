@@ -35,5 +35,7 @@
 ## Acceptance mapping and remaining gates
 
 - **FR-TST-003 evidence covered:** open-market fills, broker-side SL/TP placement and SL execution (earlier isolated attempt), 25/75/100 partial deals with exact journal templates, below-minimum skip without a deal, journal screenshot creation, before/after cleanup counts, and Strategy Tester R-09 limitation recorded in `live-smoke-protocol.md`.
-- **Not claimed:** this is not parity proof or release/tag approval; pending-order/CANCEL and RISK FREE/trailing/auto-close live scenarios remain as recorded gaps/bounded disclosures in `feature-readiness-matrix.md`.
+- **Owner-present condition:** owner explicitly confirmed on 2026-12-21 that physical owner presence at the terminal was waived for this operator-run clean isolated smoke; explicit chat authorization and coordination were accepted as sufficient for FR-TST-003. Recorded in `docs/open-questions.md` (Q-010) and `specs/state.json`.
+- **Dedicated SL execution record:** earlier isolated attempt with broker SL execution recorded separately in `docs/verification/live-smoke-2026-12-21-attempt-sl.md`.
+- **Not claimed:** this is not parity proof or release/tag approval; pending-order/CANCEL and RISK FREE/trailing/auto-close live scenarios remain as recorded gaps and are required before release per owner decision 2026-12-21.
 - **Still required before `v1.0.0`:** independent non-implementer final verification/sign-off on the updated candidate (including DIR fix and this smoke record) and green CI on the final release commit; `specs/state.json`, `BOARD.md`, `README.md`, `CHANGELOG.md`, `VERSION` and tag must agree only after qualification.
