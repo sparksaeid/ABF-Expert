@@ -1,4 +1,6 @@
 """KEYS toggle and hotkey action mapping contract tests (FR-057; R-14/R-31)."""
+import ast
+import re
 import unittest
 from pathlib import Path
 
@@ -19,7 +21,7 @@ class HotkeyMapTest(unittest.TestCase):
         self.assertEqual(mapping["4"], "CLOSE 100%")
         self.assertEqual(mapping["L"], "CLOSE LOSS")
         src = HK.read_text(encoding="utf-8")
-        base_tip = r'Keyboard shortcuts: OFF (click to switch ON)\\nShortcuts:\\n  P.BUY  =  B\\n  P.SELL  =  S'
+        base_tip = r'Keyboard shortcuts: OFF (click to switch ON)\nShortcuts:\n  P.BUY  =  B\n  P.SELL  =  S'
         for key, action in mapping.items():
             if action == "P.BUY":
                 self.assertIn('if(key == "B") return "P.BUY";', src)
@@ -29,6 +31,12 @@ class HotkeyMapTest(unittest.TestCase):
                       "HotkeyKeysButtonColor", "7457838", "4471351", "HotkeyKeysTooltip",
                       base_tip, "ON (click to switch OFF)", "StringReplace"):
             self.assertIn(token, src)
+        literal = re.search(r'string tip = ("(?:[^"\\]|\\.)*");', src)
+        self.assertIsNotNone(literal)
+        rendered = ast.literal_eval(literal.group(1))
+        self.assertIn("OFF (click to switch ON)", rendered)
+        self.assertIn("Shortcuts:\n  P.BUY  =  B", rendered)
+        self.assertNotIn("\\n", rendered)
         layout = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
         self.assertIn(base_tip, layout)
         inputs = INPUTS.read_text(encoding="utf-8")

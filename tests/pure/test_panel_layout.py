@@ -24,11 +24,36 @@ ADD_RE = re.compile(
 )
 
 
+def fixture_logical(value):
+    """Decode capture/TSV C-style escapes (\\n newline, \\\\ backslash) to rendered text."""
+    out = []
+    i = 0
+    while i < len(value):
+        if value[i] == "\\" and i + 1 < len(value):
+            nxt = value[i + 1]
+            if nxt == "n":
+                out.append("\n")
+                i += 2
+                continue
+            if nxt == "\\":
+                out.append("\\")
+                i += 2
+                continue
+        out.append(value[i])
+        i += 1
+    return "".join(out)
+
+
 def read_fixture():
     with FIXTURE.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     ints = {"type", "anchor", "x", "y", "width", "height", "fontsize", "color", "bgcolor", "style", "width_px"}
-    return [{k: (int(v) if k in ints else v) for k, v in r.items()} for r in rows]
+    decoded = []
+    for r in rows:
+        item = {k: (int(v) if k in ints else v) for k, v in r.items()}
+        item["tooltip"] = fixture_logical(item["tooltip"])
+        decoded.append(item)
+    return decoded
 
 
 def appendix_b():
@@ -100,6 +125,32 @@ class PanelLayoutTest(unittest.TestCase):
                 "bgcolor": int(bgcolor), "style": int(style), "width_px": int(width_px),
             }
             self.assertEqual({k: got[k] for k in fields}, fixture[idx], f"row {idx}")
+        self.assertIn("\nShortcut: C", fixture[12]["tooltip"])
+        self.assertNotIn("\\n", fixture[12]["tooltip"])
+
+    def test_tooltip_literals_produce_real_newlines(self):
+        """FR-001/FR-057/R-4: MQL5 tooltip escapes encode actual newlines, not literal backslash-n."""
+        layout = LAYOUT.read_text(encoding="utf-8")
+        hotkeys = (ROOT / "src" / "diag" / "Hotkeys.mqh").read_text(encoding="utf-8")
+        setup = (ROOT / "src" / "engine" / "RuntimeSetupUi.mqh").read_text(encoding="utf-8")
+        fvg = (ROOT / "src" / "tools" / "Fvg.mqh").read_text(encoding="utf-8")
+        for src in (layout, hotkeys, setup, fvg):
+            self.assertNotIn("\\\\n", src)
+        tip_match = re.search(r'string tip = ("(?:[^"\\]|\\.)*");', hotkeys)
+        self.assertIsNotNone(tip_match)
+        tip = ast.literal_eval(tip_match.group(1))
+        self.assertTrue(tip.startswith("Keyboard shortcuts: OFF (click to switch ON)\nShortcuts:\n  P.BUY  =  B"))
+        tips = {}
+        for m in ADD_RE.finditer(layout):
+            rendered = ast.literal_eval(m.group(10))
+            tips[ast.literal_eval(m.group(2))] = rendered
+            self.assertNotIn("\\n", rendered)
+        self.assertIn("\nShortcut: C", tips["PPUI_BTN_CANCELP"])
+        self.assertIn("MQL5\\Files", tips["PPUI_BTN_SHOT"])
+        fvg_literal = re.search(r'return ("FVG Quality[^;]*?");', fvg)
+        self.assertIsNotNone(fvg_literal)
+        self.assertIn("\nDisplacement:", ast.literal_eval(fvg_literal.group(1)))
+        self.assertIn('"\\n"', setup)
 
 
 if __name__ == "__main__":

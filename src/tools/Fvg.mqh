@@ -98,7 +98,7 @@ string FvgDashText(const double distance)
 
 string FvgTooltipTemplate()
 {
-   return "FVG Quality Score: {total}/100 ({grade})\\nDisplacement: {D}/25\\nVolume Delta: {V}/25\\nContextual: {C}/25\\nStructural: {S}/25\\nState: {state}";
+   return "FVG Quality Score: {total}/100 ({grade})\nDisplacement: {D}/25\nVolume Delta: {V}/25\nContextual: {C}/25\nStructural: {S}/25\nState: {state}";
 }
 
 #endif // ABF_FVG_MQH
