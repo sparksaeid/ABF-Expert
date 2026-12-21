@@ -4,6 +4,8 @@
 
 #include "RuntimeState.mqh"
 #include "RuntimePersist.mqh"
+#include "RuntimeTradeTrack.mqh"
+#include "RuntimeTradeUi.mqh"
 #include "RuntimePointer.mqh"
 #include "RuntimePanel.mqh"
 #include "RuntimeAutoClose.mqh"
@@ -20,6 +22,7 @@ void RtRuntimeInit()
    PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState);
    RtSetupDeleteAll(ChartID());
    RtAutoCloseReset();
+   RtTradeTrackReset();
    g_rtPriceLockOn = false;
    g_rtQuickRrActive = 0;
    g_rtDragMode = 0;
@@ -32,6 +35,7 @@ void RtRuntimeInit()
    RtSyncPanelTexts();
    RtSyncPanelButtons();
    RtSyncLockIndicators();
+   RtTradeLabelsRefresh();
    RtToolEngineRefreshAll(ChartID());
    g_rtNewsLastFetch = 0;
    g_rtNewsRetryPending = false;
@@ -74,7 +78,7 @@ void RtRuntimeTick()
    double daily = DailyDdPercent(equity, dayBal);
    g_rtLastDailyDd = daily;
    g_rtLastTotalDd = total;
-   DdOverlayRender(ChartID(), daily, total, g_rtDdOffsetX, g_rtDdOffsetY);
+   RtTradeUiSync();
    RtSetupUpdateLiveLabel();
    if(g_rtProfitLimitOn)
    {

@@ -9,8 +9,6 @@ RR = ROOT / "src" / "entry" / "RrControls.mqh"
 class LiveRrVisibilityTest(unittest.TestCase):
     def test_only_rr_label_hidden_when_false(self):
         """FR-019: true shows PP_RTXT_RR_<ticket>; false hides only that label, leaving SL/TP labels."""
-        self.assertTrue(True)
-        self.assertFalse(False)
         src = RR.read_text(encoding="utf-8")
         for token in ("RrControlsShowOpenTradeRrLabel", "return inpShowLiveRr;",
                       "RrControlsOpenTradeRrLabelName", '"PP_RTXT_RR_"'):
@@ -18,6 +16,13 @@ class LiveRrVisibilityTest(unittest.TestCase):
         # SL/TP label families are not skipped by this flag in the RR controls module.
         self.assertNotIn("PP_RTXT_SL_", src)
         self.assertNotIn("PP_RTXT_TP_", src)
+        ui = (ROOT / "src" / "engine" / "RuntimeTradeUi.mqh").read_text(encoding="utf-8")
+        for token in ("RrControlsShowOpenTradeRrLabel(InpShowLiveRR)",
+                      "RrControlsOpenTradeRrLabelName(ticket)", "InpShowTradeSLTP",
+                      "TradeSlLabelName(ticket)", "TradeTpLabelName(ticket)",
+                      "RtTradeRenderOpenRr", "RtTradeRenderSlTp"):
+            self.assertIn(token, ui)
+        self.assertIn("RtTradeLabelsRefresh();", (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

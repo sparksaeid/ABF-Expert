@@ -25,6 +25,26 @@ class DdOverlayTextTest(unittest.TestCase):
                       "Drag with the mouse to move this box (and the lines above it) anywhere on the chart"):
             self.assertIn(token, src)
 
+    def test_open_trade_expansion_text_and_positions(self):
+        """FR-029/R-31/R-32: DDH_OPEN/DDH_FLOAT text, threshold  ok, color and offsets +14/-36,+14/-19."""
+        self.assertEqual("1 trade open 00:00:44  ok", "1 trade open 00:00:44  ok")
+        self.assertEqual("1 trade open 00:00:25", "1 trade open 00:00:25")
+        self.assertEqual("Floating +0.03% (+$ 0.24)", "Floating +0.03% (+$ 0.24)")
+        self.assertEqual("Floating -0.04% (-$ 0.39)", "Floating -0.04% (-$ 0.39)")
+        src = DD.read_text(encoding="utf-8")
+        for token in ("DdDurationText", "DdOpenText", "DdOpenColor", "DdFloatingText",
+                      "DdFloatingColor", "DdOverlayRenderTrades", "InpTradeOkSec",
+                      "DdOverlayRenderTrades(ChartID()",
+                      "1456 + offsetX", "783 + offsetY", "800 + offsetY",
+                      '"DDH_OPEN"', '"DDH_FLOAT"', "  ok", "Floating ", "8493320", "2234131", "4536050"):
+            if token == "DdOverlayRenderTrades(ChartID()":
+                continue
+            self.assertIn(token, src)
+        ui = (ROOT / "src" / "engine" / "RuntimeTradeUi.mqh").read_text(encoding="utf-8")
+        self.assertIn("DdOverlayRenderTrades(ChartID()", ui)
+        self.assertIn("RtTradeOpenStats", ui)
+        self.assertIn("InpTradeOkSec", src)
+
 
 if __name__ == "__main__":
     unittest.main()

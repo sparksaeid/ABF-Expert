@@ -12,13 +12,15 @@ RT_SETUP = ROOT / "src" / "engine" / "RuntimeSetupUi.mqh"
 RT_SYNC = ROOT / "src" / "engine" / "RuntimePanelSync.mqh"
 RT_PERSIST = ROOT / "src" / "engine" / "RuntimePersist.mqh"
 RT_POINTER = ROOT / "src" / "engine" / "RuntimePointer.mqh"
+RT_TRADE_UI = ROOT / "src" / "engine" / "RuntimeTradeUi.mqh"
+RT_TRADE_TRACK = ROOT / "src" / "engine" / "RuntimeTradeTrack.mqh"
 RT_STATEFILE = RT_STATE
 
 
 def runtime_text():
     return "".join(p.read_text(encoding="utf-8") for p in
                    (RT, RT_STATE, RT_PANEL, RT_CONTROLS, RT_SETUP,
-                    RT_SYNC, RT_PERSIST, RT_POINTER))
+                    RT_SYNC, RT_PERSIST, RT_POINTER, RT_TRADE_UI, RT_TRADE_TRACK))
 
 
 class RuntimeIntegrationTest(unittest.TestCase):
@@ -50,7 +52,8 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "PPUI_STP_SIZE_M", "PPUI_STP_SL_P", "PPUI_EDIT_TRAIL",
                       "PPUI_EDIT_PLIMIT", "PPUI_EDIT_RISKPCT", "RtFetchAndPlotNews",
                       "FfNewsRetryDue", "PPUI_BTN_SCALP", "TERMINAL_KEYSTATE_CONTROL",
-                      "TERMINAL_KEYSTATE_SHIFT", "TERMINAL_KEYSTATE_MENU"):
+                      "TERMINAL_KEYSTATE_SHIFT", "TERMINAL_KEYSTATE_MENU",
+                      "RtTradeTrackReset", "RtTradeLabelsRefresh", "RtTradeUiSync"):
             self.assertIn(token, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
@@ -125,13 +128,14 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "ThemeActiveTimeframeColor", "ABF_TELEGRAM_TAG", "10195084", "6905434"):
             self.assertIn(token, sync)
         pointer = RT_POINTER.read_text(encoding="utf-8")
-        for token in ("RtOwnedPositionsExist", "RtHandleMouseMove", "PanelDragBy", "DdOverlayRender",
+        for token in ("RtOwnedPositionsExist", "RtHandleMouseMove", "PanelDragBy", "RtTradeUiSync();",
                       "PanelHandleAutoScrollPast", "Print(LogTradeClosedTrailReset())"):
             self.assertIn(token, pointer)
         panel = RT_PANEL.read_text(encoding="utf-8")
         for token in ("RtSizeModeButton(ABF_SIZE_LOT)", "RtApplyTheme(", "ObjectVisibilityButtonColor"):
             self.assertIn(token, panel)
-        for path in (RT_PERSIST, RT_SYNC, RT_POINTER, RT_PANEL, RT, RT_STATE):
+        for path in (RT_PERSIST, RT_SYNC, RT_POINTER, RT_PANEL, RT, RT_STATE,
+                     RT_TRADE_UI, RT_TRADE_TRACK):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300, path.name)
 
 
