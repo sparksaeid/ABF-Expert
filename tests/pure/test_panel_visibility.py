@@ -36,9 +36,11 @@ class PanelVisibilityTest(unittest.TestCase):
         for name in HEADERS:
             self.assertIn(f'"{name}"', src)
         for token in ("PanelIsHeaderControl", "if(state.hidden && !header)", "PanelToggleHidden",
-                      'dst.text = "SHOW PANEL"', "PanelIsDdh", "PanelDeleteObject(chartId, \"ABF_TOGGLE_BTN\")",
-                      'ObjectFind(chartId, "PPUI_BG") < 0'):
+                      'dst.text = "SHOW PANEL"', "PanelIsDdh", "Recreate header controls last",
+                      "PanelIsHeaderControl(base[i].name)", "PanelDeleteObject(chartId, base[i].name)"):
             self.assertIn(token, src)
+        controls = (ROOT / "src" / "panel" / "PanelControls.mqh").read_text(encoding="utf-8")
+        self.assertIn("OBJPROP_ZORDER", controls)
 
 
 if __name__ == "__main__":

@@ -67,6 +67,8 @@ bool PanelApplyObject(const long chartId, PanelObject &obj)
    ObjectSetInteger(chartId, obj.name, OBJPROP_WIDTH, obj.widthPx);
    ObjectSetString(chartId, obj.name, OBJPROP_TEXT, obj.text);
    ObjectSetString(chartId, obj.name, OBJPROP_TOOLTIP, obj.tooltip);
+   if(type != OBJ_RECTANGLE_LABEL)
+      ObjectSetInteger(chartId, obj.name, OBJPROP_ZORDER, 100);
    return true;
 }
 
