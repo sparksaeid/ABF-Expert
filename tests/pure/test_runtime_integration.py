@@ -14,13 +14,14 @@ RT_PERSIST = ROOT / "src" / "engine" / "RuntimePersist.mqh"
 RT_POINTER = ROOT / "src" / "engine" / "RuntimePointer.mqh"
 RT_TRADE_UI = ROOT / "src" / "engine" / "RuntimeTradeUi.mqh"
 RT_TRADE_TRACK = ROOT / "src" / "engine" / "RuntimeTradeTrack.mqh"
+RT_SCALP = ROOT / "src" / "engine" / "RuntimeScalp.mqh"
 RT_STATEFILE = RT_STATE
 
 
 def runtime_text():
     return "".join(p.read_text(encoding="utf-8") for p in
                    (RT, RT_STATE, RT_PANEL, RT_CONTROLS, RT_SETUP,
-                    RT_SYNC, RT_PERSIST, RT_POINTER, RT_TRADE_UI, RT_TRADE_TRACK))
+                    RT_SYNC, RT_PERSIST, RT_POINTER, RT_TRADE_UI, RT_TRADE_TRACK, RT_SCALP))
 
 
 class RuntimeIntegrationTest(unittest.TestCase):
@@ -53,7 +54,9 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "PPUI_EDIT_PLIMIT", "PPUI_EDIT_RISKPCT", "RtFetchAndPlotNews",
                       "FfNewsRetryDue", "PPUI_BTN_SCALP", "TERMINAL_KEYSTATE_CONTROL",
                       "TERMINAL_KEYSTATE_SHIFT", "TERMINAL_KEYSTATE_MENU",
-                      "RtTradeTrackReset", "RtTradeLabelsRefresh", "RtTradeUiSync"):
+                      "RtTradeTrackReset", "RtTradeLabelsRefresh", "RtTradeUiSync",
+                      "RtScalpHandleMouseMove", "RtScalpHandlePendingDrag", "RtScalpHandleClick",
+                      "RtScalpCancelDrag", "RtScalpResetInteraction"):
             self.assertIn(token, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
@@ -135,7 +138,7 @@ class RuntimeIntegrationTest(unittest.TestCase):
         for token in ("RtSizeModeButton(ABF_SIZE_LOT)", "RtApplyTheme(", "ObjectVisibilityButtonColor"):
             self.assertIn(token, panel)
         for path in (RT_PERSIST, RT_SYNC, RT_POINTER, RT_PANEL, RT, RT_STATE,
-                     RT_TRADE_UI, RT_TRADE_TRACK):
+                     RT_TRADE_UI, RT_TRADE_TRACK, RT_SCALP):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300, path.name)
 
 

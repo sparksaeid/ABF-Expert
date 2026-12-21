@@ -6,6 +6,7 @@
 #include "RuntimePersist.mqh"
 #include "RuntimeTradeTrack.mqh"
 #include "RuntimeTradeUi.mqh"
+#include "RuntimeScalp.mqh"
 #include "RuntimePointer.mqh"
 #include "RuntimePanel.mqh"
 #include "RuntimeAutoClose.mqh"
@@ -23,6 +24,7 @@ void RtRuntimeInit()
    RtSetupDeleteAll(ChartID());
    RtAutoCloseReset();
    RtTradeTrackReset();
+   RtScalpResetInteraction();
    g_rtPriceLockOn = false;
    g_rtQuickRrActive = 0;
    g_rtDragMode = 0;
@@ -36,6 +38,7 @@ void RtRuntimeInit()
    RtSyncPanelButtons();
    RtSyncLockIndicators();
    RtTradeLabelsRefresh();
+   RtScalpSyncPendingLines();
    RtToolEngineRefreshAll(ChartID());
    g_rtNewsLastFetch = 0;
    g_rtNewsRetryPending = false;
@@ -104,6 +107,7 @@ void RtRuntimeTick()
    }
    if(g_rtAutoCloseOn)
       RtAutoCloseTick();
+   RtScalpSyncPendingLines();
    RtSyncLockIndicators();
    RtCheckTrailReset();
 }
@@ -173,6 +177,11 @@ void RtHandleTradeTransaction(const MqlTradeTransaction &trans)
 
 void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
 {
+   if(id == CHARTEVENT_KEYDOWN && lparam == 27 && g_rtScalpDragging)
+   {
+      RtScalpCancelDrag();
+      return;
+   }
    if(id == CHARTEVENT_OBJECT_CLICK)
    {
       RtHandlePanelClick(sparam);
@@ -181,6 +190,8 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
       RtSyncPanelTexts();
       RtSyncPanelButtons();
       RtSyncLockIndicators();
+      if(!g_rtScalpOn)
+         RtScalpCancelDrag();
       PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
       RtSaveRuntimeState();
    }
@@ -202,7 +213,8 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
    }
    else if(id == CHARTEVENT_OBJECT_DRAG)
    {
-      RtSetupHandleObjectDrag(sparam);
+      if(!RtScalpHandlePendingDrag(sparam))
+         RtSetupHandleObjectDrag(sparam);
    }
    else if(id == CHARTEVENT_OBJECT_ENDEDIT)
    {
@@ -212,6 +224,11 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
    else if(id == CHARTEVENT_MOUSE_MOVE)
    {
       RtHandleMouseMove(lparam, dparam, sparam);
+      RtScalpHandleMouseMove(lparam, dparam, sparam);
+   }
+   else if(id == CHARTEVENT_CLICK)
+   {
+      RtScalpHandleClick(lparam, dparam);
    }
    else if(id == CHARTEVENT_CHART_CHANGE)
    {
