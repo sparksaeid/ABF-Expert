@@ -5,7 +5,9 @@ graph-first toolchain evidence/STOP rule, MQL5 parser limitation, REA EX5 limita
 plus mechanical phase-0 gates (source hash, constitution mirror, traceability, state,
 redaction tree and small Spec Kit files).
 """
+import csv
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -107,12 +109,34 @@ class Phase0ProcessGatesTest(unittest.TestCase):
         self.assertIn("0 errors, 0 warnings", phase1)
 
     def test_redaction_tree_and_history_gate_evidence(self):
-        """SEC-001, SEC-003: tree scan is clean and history deviation is recorded/detected."""
+        """SEC-001, SEC-003: tree scan is clean; history reports only owner-accepted deviations; scanner covers images and both path slash forms."""
         tree = run_script("check_redaction.py", "--tree")
         self.assertEqual(tree.returncode, 0, tree.stderr)
+        self.assertIn("redaction tree files scanned:", tree.stdout)
         history = run_script("check_redaction.py", "--history")
-        if history.returncode != 0:
-            self.assertIn("license-text", history.stderr)
+        self.assertNotEqual(history.returncode, 0)
+        for needle in ("license-text", "machine-path", "historical-image",
+                       "1b1c4e5", "422e94e", "61a665f", "52a8625", "fd2759d"):
+            self.assertIn(needle, history.stderr)
+        spec = importlib.util.spec_from_file_location(
+            "check_redaction_under_test", ROOT / "scripts" / "check_redaction.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        machine_path = dict(mod.RULES)["machine-path"]
+        drive_slash = "D" + ":/local/path"
+        drive_backslash = "C" + ":" + chr(92) + "Users" + chr(92) + "sample" + chr(92) + "file"
+        self.assertTrue(machine_path.search(drive_slash))
+        self.assertTrue(machine_path.search(drive_backslash))
+        self.assertFalse(machine_path.search("https://example.invalid/path"))
+        manifest = ROOT / "docs" / "verification" / "evidence" / "redaction-image-manifest.tsv"
+        with manifest.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter="\t"))
+        tracked_images = subprocess.run(
+            ["git", "ls-files", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp", "*.webp"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.split()
+        self.assertEqual({r["file"] for r in rows}, set(tracked_images))
+        self.assertTrue(all(r["review"].startswith("reviewed-") for r in rows))
         open_q = (ROOT / "docs" / "open-questions.md").read_text(encoding="utf-8")
         for needle in ("Q-004", "Q-005", "accepted deviation"):
             self.assertIn(needle, open_q)
