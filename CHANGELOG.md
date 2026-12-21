@@ -32,8 +32,9 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   hide/show/zoom header fixes; controlled-test disclosures, residuals and final 0/0 cleanup.
 - Automated gates on PR #121-#127 code main `d2db924`: compile 0/0; 167 pure + 23 process
   tests; 14 fixture pairs / 0 diffs; source policy 90 MQL5 files; all 88 inputs referenced.
-- Automated gates on second-pass PR #129 candidate: compile 0/0; 167 pure + 23 process tests;
-  14 fixture pairs / 0 diffs; source policy 92 MQL5 files; all 88 inputs referenced.
+- Automated gates on second-pass PR #129 main `4a45bd9` (main CI `50916755730`): compile 0/0;
+  167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files;
+  all 88 inputs referenced.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py`; machine-checked feature readiness matrix
   (`docs/verification/feature-readiness-matrix.md`) and fixture provenance manifest
@@ -41,7 +42,7 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 
 ### Changed
 
-- 2026-12-22 second-pass re-audit remediation (branch/PR #129): SL-removal lock refusal and
+- 2026-12-22 second-pass re-audit remediation (merged PR #129, `4a45bd9`): SL-removal lock refusal and
   restore (`InpLockSLAfterEntry`, B-1); tracked alternate TF row evidence
   `docs/verification/evidence/R-31-tfstyle-row.tsv` and `PP_TFLINE_*` future-close draw/delete
   runtime (B-2); Q-012 bounded input semantics recorded in `specs/state.json` (B-3); MARKET

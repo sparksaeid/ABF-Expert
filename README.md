@@ -62,7 +62,7 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
-- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on the second-pass PR #129 candidate (167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced);
+- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on second-pass remediation main `4a45bd9` (PR #129, green main CI `50916755730`; 167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced);
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
   layout caveat, Q-012 bounded input semantics) are accepted for disclosure only and are not
