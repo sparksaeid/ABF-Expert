@@ -53,17 +53,25 @@ class ReleaseStatusConsistencyTest(unittest.TestCase):
         (root / "specs").mkdir()
         return root
 
-    def test_current_repo_artifacts_agree_with_unreleased_state(self):
+    def test_current_repo_artifacts_agree_with_release_state(self):
         state = json.loads((ROOT / "specs" / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["release_status"], "unreleased")
+        status = state["release_status"]
+        self.assertIn(status, {"unreleased", "candidate", "released"})
         for name in ("README.md", "BOARD.md", "CHANGELOG.md"):
             self.assertTrue((ROOT / name).exists(), f"missing {name}")
         proc = run_check(ROOT)
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         self.assertIn("state OK", proc.stdout)
-        self.assertEqual(subprocess.run(
+        tag = subprocess.run(
             ["git", "tag", "--list", "v1.0.0"], cwd=ROOT, capture_output=True, text=True
-        ).stdout.strip(), "")
+        ).stdout.strip()
+        if status == "released":
+            self.assertEqual(state["release"], "1.0.0")
+            self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.0.0")
+            self.assertEqual(tag, "v1.0.0")
+            self.assertIn("## [1.0.0]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        else:
+            self.assertEqual(tag, "")
 
     def test_unreleased_contradictions_block(self):
         root = self._root()

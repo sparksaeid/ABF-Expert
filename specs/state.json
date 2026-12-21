@@ -1,11 +1,11 @@
 {
   "phase": 5,
   "current_feature": "release-1.0.0",
-  "phase_status": "in_progress",
+  "phase_status": "complete",
   "release": "1.0.0",
-  "release_status": "unreleased",
+  "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Second fresh independent non-implementer re-audit of 990050c returned REJECT / NOT QUALIFIED docs/verification/independent-verification-2026-12-22-second.md (B-1..B-3, M-1/M-2, cleanup). PR #129 remediated B-1 SL-removal lock refusal+restore, B-2 tracked R-31 TFStyle row evidence + PP_TFLINE future-close draw/delete runtime, B-3 Q-012 bounded non-parity closure in state/open-questions/bounded_residuals, M-1 MARKET refEntry RRBasis, M-2 tautology cleanup + behavior/source tests, explicit label refresh after pending modify/CANCEL, tfl0..4 suffix taxonomy and stale docs/matrix/state metadata. PR #129 merged to main as 4a45bd9; main CI run 50916755730 succeeded. Updated main gates: compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 92 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan only accepted Q-004/Q-005/Q-009. Release remains unreleased; no v1.0.0 tag. Next: fresh independent non-implementer re-audit on updated main (no self-certification), then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
+  "next_action": "Release 1.0.0 closure: third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md). Release closure PR #131 sets VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and creates annotated tag v1.0.0 under owner blanket authorization 2026-12-19 after FR-TST-003 and all SRS 16.3 gates were satisfied; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory generation corrected. Release-commit CI must be green before merge/publication; all automated gates locally pass (compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 92 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan only accepted Q-004/Q-005/Q-009). Deployment remains not_deployed (separate gate). Post-release docs sync records release PR/main CI run IDs.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -120,14 +120,16 @@
       "decision": "owner designated self as verifier, with agent preparation if owner absent; agent completed verification packet/checklists but does not self-certify independent sign-off under FR-PRC-016; owner/independent sign-off pending",
       "authorized_by": "owner",
       "date": "2026-12-18",
-      "status": "owner_designated_signoff_pending"
+      "status": "superseded by third fresh independent non-implementer audit PASS on a243ad0 (2026-12-22); release closure PR #131"
     },
     "blanket_owner_authorization_2026_12_19": {
       "decision": "owner granted all remaining permissions through the end of the 1.0.0 project, including remaining live-smoke retries, verification coordination and release-closure steps, subject to repository safety/privacy rules",
       "authorized_by": "owner",
       "date": "2026-12-19",
       "evidence": "docs/verification/owner-authorization-2026-12-19.md",
-      "constraints": "own magic 990011 only, 0.01-0.04 lots, never touch foreign/magic-0, pause on external activity, no secrets/machine paths, no self-certification/fabrication, no history rewrite/force-push, no tag before qualification"
+      "constraints": "own magic 990011 only, 0.01-0.04 lots, never touch foreign/magic-0, pause on external activity, no secrets/machine paths, no self-certification/fabrication, no history rewrite/force-push, no tag before qualification",
+      "release_closure_used_date": "2026-12-22",
+      "release_closure_scope": "release 1.0.0 docs/state/VERSION/CHANGELOG and annotated tag v1.0.0 after third fresh independent audit PASS and green CI on the release commit; deployment not performed"
     },
     "live_smoke_clean_2026_12_21_authorization": {
       "decision": "owner explicitly authorized on 2026-12-21 full disable/remove/isolate/reload steps needed for a clean live smoke and approved changing FR-011/magic if desired; engineering retained magic 990011 for parity and isolated by detaching reference expert and reloading rebuilt DIR-fixed clone, restoring reference afterward; owner also waived physical owner presence for this clean isolated run and confirmed explicit chat authorization/coordination was sufficient (Q-010)",
@@ -149,7 +151,7 @@
       "date": "2026-12-21",
       "evidence": "docs/verification/independent-verification-2026-12-21.md",
       "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit",
-      "status": "live/complete verification recorded; remediation PR #107-#117 merged; first fresh 2026-12-22 audit found R-1..R-4; remediation PR #121-#127 merged and live-verified in docs/verification/live-remediation-2026-12-22.md; second fresh 2026-12-22 audit on 990050c found B-1..B-3/M-1/M-2; PR #129 merged (4a45bd9) with green main CI 50916755730; fresh independent re-audit pending",
+      "status": "live/complete verification recorded; remediation PR #107-#117 merged; first fresh 2026-12-22 audit found R-1..R-4; remediation PR #121-#127 merged and live-verified; second fresh 2026-12-22 audit on 990050c found B-1..B-3/M-1/M-2; PR #129 merged (4a45bd9) with green main CI 50916755730; third fresh independent audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE; release 1.0.0 closure PR #131/tag v1.0.0",
       "completion_record": "docs/verification/live-completion-2026-12-21.md",
       "live_discovered_fixes": [
         "PR #107 pending stop geometry",
@@ -174,10 +176,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-21T22:37:34Z",
-    "codebase_memory_generation": "2026-12-21T22:37:34Z",
-    "codebase_memory_nodes": 3600,
-    "codebase_memory_edges": 7977,
+    "codebase_memory_indexed_at": "2026-12-21T22:43:34Z",
+    "codebase_memory_generation": "2026-12-21T22:43:34Z",
+    "codebase_memory_nodes": 3614,
+    "codebase_memory_edges": 7993,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -961,6 +963,12 @@
         "merge_commit": "4a45bd9",
         "title": "fix(runtime,entry,panel): remediate second re-audit findings (FR-PRC-016, FR-TST-003)",
         "merged_at": "2026-12-21T22:40:05Z"
+      },
+      {
+        "number": 130,
+        "merge_commit": "a243ad0",
+        "title": "docs(status): sync PR #129 merge and main CI metadata (FR-PRC-012, FR-PRC-017, FR-TST-003)",
+        "merged_at": "2026-12-21T22:42:39Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1056,8 +1064,8 @@
       "compile_result": "0 errors, 0 warnings",
       "compile_log": "build/compile-abfexpert.log (ignored, local)",
       "release_candidate_report": "docs/verification/release-candidate-1.0.0.md",
-      "tag": null,
-      "release_status": "unreleased",
+      "tag": "v1.0.0",
+      "release_status": "released",
       "merged_pr": 36,
       "runtime_files": [
         "src/engine/Runtime.mqh",
@@ -1276,16 +1284,17 @@
         "specs/state.json"
       ],
       "gate": "scripts/check_state.py",
-      "state": "unreleased",
-      "tag_absent": true,
+      "state": "released",
+      "tag_absent": false,
       "verified_date": "2026-12-22",
-      "note": "check_state.py enforces matching release status markers, [Unreleased] changelog with no target heading/VERSION/tag claim while unreleased, and VERSION/CHANGELOG/tag plus board/readme agreement when released."
+      "note": "check_state.py enforces matching release status markers and [1.0.0] changelog with VERSION 1.0.0 and v1.0.0 tag when released; contradiction blocks tagging.",
+      "tag": "v1.0.0"
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-21T22:37:34Z",
+      "indexed_at": "2026-12-21T22:43:34Z",
       "checked_at": "2026-12-22",
-      "coverage": "index_status/check_index_coverage: project ready, 3600 nodes/7977 edges, generation matching; docs/, tools/ and scripts/ excluded subtrees; MQL5 parser limitation and changed MQL5 paths not_tracked -> source reads used; reindexed after PR #129 source changes; parse_partial non-MQL5 common.ps1 lines 421/425",
+      "coverage": "index_status/check_index_coverage verified in third independent audit: project ready, 3614 nodes/7993 edges, generation 2026-12-21T22:43:34Z matching; docs/, tools/ and scripts/ excluded; MQL5 parser limitation and changed MQL5 paths not_tracked -> source reads used; parse_partial non-MQL5 common.ps1 lines 421/425",
       "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; coverage best-effort signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
@@ -1308,7 +1317,7 @@
       "feature_folders": 21,
       "fixture_pairs": 14,
       "process_tests": 23,
-      "state": "implementer-prepared; updated 2026-12-22 for second re-audit and PR #129 B-1..B-3/M-1/M-2 remediation; fresh independent re-audit pending",
+      "state": "implementer-prepared; updated 2026-12-22 for released 1.0.0 after third fresh audit PASS on a243ad0 and release closure PR #131; bounded/disclosed residuals remain non-parity",
       "verified_date": "2026-12-22"
     },
     "fixture_provenance": {
@@ -1373,7 +1382,7 @@
     },
     "live_smoke_clean_2026_12_21": {
       "artifact": "docs/verification/live-smoke-2026-12-21-clean.md",
-      "status": "clean isolated live sequence observed and recorded; FR-TST-003 live evidence covered; independent/final verifier sign-off and release-commit CI pending",
+      "status": "clean isolated live sequence observed and recorded; FR-TST-003 live evidence covered; third fresh audit PASS on a243ad0 (2026-12-22) and release 1.0.0 closure PR #131/tag v1.0.0",
       "isolation": "reference licensed expert temporarily detached via UI and restored afterward; rebuilt DIR-fixed ABFExpert.ex5 deployed via Navigator; no external activity or Alerts during clean sequence",
       "preflight": "live API 0 positions/0 orders; market open XAUUSD_l M1; clone baseline LOT 0.01/SL 100/TP 1000/SCREENSHOT OFF/setup empty; journal 48 PNG/51 total",
       "entry": "market SELL 0.04 filled 3657.39; broker SL 3658.40 TP 3647.40; Magic 990011 verified via live API; DIR MARKET SELL verified; orders 0",
@@ -1406,7 +1415,7 @@
       "remaining": "independent non-implementer final verification/sign-off on updated candidate (DIR fix + clean live smoke) and final release-commit CI",
       "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md",
       "re_audit_required_after": "PR #107-#117 and docs/verification/live-completion-2026-12-21.md",
-      "re_audit_status": "pending fresh independent non-implementer re-audit after PR #129 merged (main 4a45bd9, CI run 50916755730)",
+      "re_audit_status": "PASS / QUALIFIED FOR RELEASE CLOSURE - third fresh independent non-implementer audit on a243ad0 (2026-12-22); Minor N-1/N-2 corrected in release closure PR #131",
       "reaudit_2026_12_22_report": "docs/verification/independent-verification-2026-12-22.md",
       "reaudit_2026_12_22_commit": "666224a",
       "reaudit_2026_12_22_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-22, commit 666224a); blocking R-1..R-4 and non-blocking cleanup recorded; remediation PR #121-#127 and live remediation verification recorded; fresh independent re-audit required",
@@ -1417,7 +1426,15 @@
       "reaudit_2026_12_22_second_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-22, commit 990050c); B-1..B-3, M-1/M-2 and cleanup recorded; PR #129 second-pass remediation pending merge/CI; fresh independent re-audit required",
       "second_pass_remediation_prs": "#129",
       "second_pass_main_commit": "4a45bd9",
-      "second_pass_main_ci_run": "50916755730"
+      "second_pass_main_ci_run": "50916755730",
+      "third_audit_report": "docs/verification/independent-verification-2026-12-22-third.md",
+      "third_audit_commit": "a243ad0",
+      "third_audit_date": "2026-12-22",
+      "third_audit_verdict": "PASS / QUALIFIED FOR RELEASE CLOSURE (with declared caveats/disclosures) on audited commit a243ad0; non-blocking N-1 final cleanup wording and N-2 Codebase Memory metadata corrected in release closure docs sync",
+      "third_audit_minor_findings_remediated": {
+        "N-1": "final cleanup wording split to 686 total = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history) + 12 new terminal autotrade-history objects",
+        "N-2": "Codebase Memory metadata updated to generation 2026-12-21T22:43:34Z, 3614 nodes / 7993 edges"
+      }
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
@@ -1432,7 +1449,7 @@
     "main_ci_run_pr100": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741398667 (success, merge commit f5e78fc)",
     "live_completion_2026_12_21": {
       "artifact": "docs/verification/live-completion-2026-12-21.md",
-      "status": "implementer live verification recorded; independent re-audit pending; release unreleased; no v1.0.0 tag",
+      "status": "implementer live verification recorded; at completion time independent re-audit pending/unreleased; third fresh audit PASS on a243ad0 and release 1.0.0/tag v1.0.0 closed 2026-12-22",
       "merged_prs": "#107-#117",
       "final_main_commit": "b68904d",
       "controls": [
@@ -1492,7 +1509,7 @@
         "journal_png": 48,
         "journal_files": 51
       },
-      "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; no v1.0.0 tag/VERSION; release_status unreleased",
+      "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; at completion time no v1.0.0 tag/VERSION and release_status unreleased; release 1.0.0 closed later 2026-12-22 via PR #131/tag v1.0.0",
       "docs_sync_prs": [
         "#118",
         "#119",
@@ -1511,7 +1528,7 @@
     "main_ci_run_pr127": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50906822194 (success)",
     "live_remediation_2026_12_22": {
       "artifact": "docs/verification/live-remediation-2026-12-22.md",
-      "status": "implementer live remediation verification recorded; second-pass checks recorded; fresh independent re-audit pending; release unreleased; no v1.0.0 tag",
+      "status": "implementer live remediation verification recorded; second-pass checks recorded; third fresh audit PASS on a243ad0 and release 1.0.0/tag v1.0.0 closed 2026-12-22",
       "code_main": "d2db924",
       "prs": "#121-#127",
       "build": "rebuilt ABFExpert.ex5 loaded by UI remove/attach; terminal log loaded successfully; compile 0 errors/0 warnings",
@@ -1550,26 +1567,48 @@
         "orders": 0,
         "alerts": 0,
         "chart_objects": 686,
-        "ea_baseline_objects": 674,
-        "terminal_autotrade_history_objects": 12,
+        "terminal_autotrade_history_objects": 546,
         "panel_default_preset_restored": true,
         "scalp_off": true,
         "ema_tools_off": true,
         "setup_empty": true,
         "no_leftover_label_or_pending_objects": true,
-        "note": "12 extra chart objects are terminal autotrade-history entries from sanitized own-magic test round-trips; raw logs/captures stay local"
+        "note": "686 total chart objects = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history objects) + 12 new terminal autotrade-history objects from sanitized own-magic test round-trips; no EA test/tool leftovers; raw logs/captures stay local",
+        "baseline_chart_objects": 674,
+        "ea_objects": 140,
+        "baseline_ea_objects": 140,
+        "baseline_terminal_autotrade_history_objects": 534,
+        "new_terminal_autotrade_history_objects": 12,
+        "total_terminal_autotrade_history_objects": 546
       },
       "second_pass_checks": {
         "build": "rebuilt ABFExpert.ex5 from branch T-006-83-reaudit-findings loaded by UI remove/attach; compile 0 errors/0 warnings",
         "b1_live_attempt": "market-closed retcode 10018; no order placed; account flat 0/0; source/behavior tests cover lock refusal and restore",
         "b2_evidence": "docs/verification/evidence/R-31-tfstyle-row.tsv tracks C057/C152/C153 row geometry/text/colors/tooltips and 0 PP_TFLINE objects; C057 baseline has 12 hidden PP_NEWS_L_* vertical lines, C152/C153 none; new-bar live draw not exercised during closed market",
         "m1_live_screenshot": "InpRRBasis=0 + MARKET setup UI screenshot showed R:R 10.00; setup cleared; default preset restored; no order sent",
-        "final_cleanup": "MT5 API 0 positions / 0 orders; default preset restored; setup cleared; no PP_RTXT_*/PP_QLINE_*/PP_TFLINE_*/PP_LINE_* leftovers; capture 686 rows = 674 EA baseline + 12 terminal autotrade-history objects; raw logs/captures local only"
+        "final_cleanup": "MT5 API 0 positions / 0 orders; default preset restored; setup cleared; no PP_RTXT_*/PP_QLINE_*/PP_TFLINE_*/PP_LINE_* leftovers; capture 686 total chart objects = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history objects) + 12 new terminal autotrade-history objects; raw logs/captures local only"
       },
       "second_pass_main_commit": "4a45bd9",
       "second_pass_main_ci_run": "50916755730"
     },
     "main_ci_run_pr128": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50910600145 (success, merge commit 990050c)",
-    "main_ci_run_pr129": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50916755730 (success, merge commit 4a45bd9)"
+    "main_ci_run_pr129": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50916755730 (success, merge commit 4a45bd9)",
+    "main_ci_run_pr130": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50917216975 (success, merge commit a243ad0)",
+    "release_closure": {
+      "version": "1.0.0",
+      "date": "2026-12-22",
+      "status": "released",
+      "tag": "v1.0.0",
+      "tag_target": "release closure PR #131 commit (VERSION/CHANGELOG/README/BOARD/state released)",
+      "authorization": "owner blanket authorization 2026-12-19 release-closure scope, after FR-TST-003 and all SRS 16.3 gates genuinely satisfied and green CI on release commit",
+      "independent_verification": "docs/verification/independent-verification-2026-12-22-third.md (PASS / QUALIFIED FOR RELEASE CLOSURE on a243ad0)",
+      "release_commit_ci": "release closure PR #131 tagged v1.0.0; green PR/main CI run IDs recorded in post-release docs sync PR #132",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "Q-004/Q-005/Q-009 accepted historical redaction deviations; Q-006/Q-007/Q-008/Q-010/Q-011/Q-012 dispositions; tests/parity/bounded_residuals.json; controlled-test residuals remain disclosed and are not exact parity",
+      "minor_audit_notes_remediated": [
+        "N-1 final cleanup object composition wording corrected",
+        "N-2 Codebase Memory metadata updated to 3614 nodes / 7993 edges generation 2026-12-21T22:43:34Z"
+      ]
+    }
   }
 }

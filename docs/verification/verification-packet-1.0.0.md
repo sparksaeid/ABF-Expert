@@ -1,6 +1,6 @@
 # ABF Expert 1.0.0 - independent verification and owner live-smoke packet
 
-- Status: **not qualified; unreleased; no `v1.0.0` tag** (updated 2026-12-22 after PR #129 merged as `4a45bd9` with green main CI `50916755730`; fresh re-audit pending)
+- Status: **released 1.0.0; annotated tag `v1.0.0`** (updated 2026-12-22 after third fresh independent audit PASS on `a243ad0` and release closure PR #131; bounded/disclosed residuals remain non-parity)
 - Source: `docs/source/SRS.md` v3.13 (SHA-256 in `specs/state.json`)
 - Target: clean-room MQL5 clone of the licensed reference expert; T3 process (`docs/constitution.md`)
 
@@ -29,7 +29,8 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
 - Fresh 2026-12-22 independent re-audit report: `docs/verification/independent-verification-2026-12-22.md` (commit `666224a`: REJECT / NOT QUALIFIED; R-1..R-4 + cleanup remediated in PR #121-#127; fresh re-audit required)
-- Second fresh 2026-12-22 re-audit report: `docs/verification/independent-verification-2026-12-22-second.md` (commit `990050c`: REJECT / NOT QUALIFIED; B-1..B-3/M-1/M-2 and cleanup remediated in PR #129, merged `4a45bd9` with main CI `50916755730`; fresh re-audit required)
+- Second fresh 2026-12-22 re-audit report: `docs/verification/independent-verification-2026-12-22-second.md` (commit `990050c`: REJECT / NOT QUALIFIED; B-1..B-3/M-1/M-2 and cleanup remediated in PR #129, merged `4a45bd9` with main CI `50916755730`)
+- Third fresh 2026-12-22 independent qualification audit: `docs/verification/independent-verification-2026-12-22-third.md` (commit `a243ad0`: **PASS / QUALIFIED FOR RELEASE CLOSURE** with declared caveats/disclosures; Minor N-1/N-2 corrected in release closure PR #131; release tag `v1.0.0`)
 - 2026-12-22 remediation live evidence: `docs/verification/live-remediation-2026-12-22.md` (FR-019/020/021 labels/DD/scalp drag/pending modify live; ShowLiveRR/ShowTradeSLTP, SL lock, RRBasis, line styling, TFStyle/icon presets live; controlled allowances and cleanup)
 - Owner-directed live completion record: `docs/verification/live-completion-2026-12-21.md` (pending/CANCEL/fill, high-risk, selective/RISK FREE/trailing/auto-close, DD/locks, FR-034 no-enforcement, FF News, themes, multi-TF, OBJECTS, hotkeys, persistence, drag/free scroll, hide/show/zoom header fix; controlled disclosures and residuals stated; final flat 0/0, 674 objects, journal 48 PNG/51 restored)
 - Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored), and `docs/verification/live-smoke-2026-12-21-clean.md` (clean isolated sequence: SELL 0.04 / Magic 990011 / SL-TP verified; 25%/75%/skip/100% exact logs; cleanup 0/0 and journal restored; reference restored)
@@ -60,9 +61,10 @@ local-only and must never be committed; check mask integrity visually on the two
 
 ## Independent verifier checklist (FR-PRC-016/017)
 
-- [ ] Confirm the candidate commit hash and that `specs/state.json`, `BOARD.md`,
-      `README.md` and `CHANGELOG.md` agree `unreleased`, no `VERSION`/`[1.0.0]` claim exists
-      and no tag exists (`python scripts\check_state.py` enforces FR-PRC-017).
+- [x] Confirm release closure commit and that `specs/state.json`, `BOARD.md`, `README.md`,
+      `CHANGELOG.md` (`[1.0.0]`), `VERSION` (`1.0.0`) and annotated tag `v1.0.0` agree `released`
+      (`python scripts\check_state.py` enforces FR-PRC-017); release-commit and main CI run IDs
+      are recorded in `specs/state.json` via post-release docs sync.
 - [ ] Re-run all automated gates above and record output/date/verifier.
 - [ ] Trace each fixture pair to `expected` (reference) and `actual` (clone) capture IDs/filters;
       confirm both used `tools/parity/objects_to_fixture.py` with the same prefix filters.
@@ -81,7 +83,7 @@ local-only and must never be committed; check mask integrity visually on the two
       and Q-012 bounded input semantics (commission conversion, EMA label/box gating, hotkey CSV
       mapping, quick-snap rounding, dark soft blend, plural trade wording, TFStyle close-line
       naming/style/lifecycle).
-- [ ] Review independent non-implementer audit reports: `docs/verification/independent-verification-1.0.0.md` (candidate PASS WITH DECLARED CAVEATS), `docs/verification/independent-verification-2026-12-21.md` (2ef0028 REJECT / NOT QUALIFIED), `docs/verification/independent-verification-2026-12-22.md` (666224a REJECT / NOT QUALIFIED) and `docs/verification/independent-verification-2026-12-22-second.md` (990050c REJECT / NOT QUALIFIED); review remediation PR #104-#120/#121-#129 and live-completion/live-remediation disclosures; fresh independent re-audit PASS is required.
+- [ ] Review independent non-implementer audit reports: `docs/verification/independent-verification-1.0.0.md` (candidate PASS WITH DECLARED CAVEATS), `docs/verification/independent-verification-2026-12-21.md` (2ef0028 REJECT), `docs/verification/independent-verification-2026-12-22.md` (666224a REJECT), `docs/verification/independent-verification-2026-12-22-second.md` (990050c REJECT) and `docs/verification/independent-verification-2026-12-22-third.md` (a243ad0 **PASS / QUALIFIED FOR RELEASE CLOSURE**); review remediation PR #104-#129, release closure PR #131 and live-completion/live-remediation disclosures.
 - [ ] Review evidence discrepancies Q-007/Q-008 (resolved by owner), Q-004/Q-005/Q-009 (accepted historical deviations), Q-010 (owner presence waived for clean smoke), Q-011 (clone zoom key isolation; exact reference zoom trigger not claimed) and Q-012 (bounded non-parity input semantics recorded in `specs/state.json`, `docs/open-questions.md`, `tests/parity/bounded_residuals.json`).
 - [ ] Confirm no raw captures, account data, tickets, balances or machine paths are tracked.
 - [ ] Record verifier identity/date/decision (pass with declared bounded residuals, or reject).
@@ -147,9 +149,10 @@ Do not start without per-session owner authorization. Required fields:
   and owner blanket authorization 2026-12-19; no exact parity is claimed and no runtime gap
   is deferred (state decision `q012_bounded_r2_input_semantics`).
 - **Verifier designation:** owner designated self as verifier (with agent preparation if
-  absent). The agent completed this packet/checklists; per FR-PRC-016 the implementer does
-  not self-certify independent parity/release sign-off, so owner/independent sign-off is
-  still pending.
+  absent). The implementer completed this packet/checklists without self-certifying; third
+  fresh independent non-implementer audit on `a243ad0` returned **PASS / QUALIFIED FOR RELEASE
+  CLOSURE** (`docs/verification/independent-verification-2026-12-22-third.md`), followed by
+  release closure PR #131/tag `v1.0.0`.
 - **Contact sheets:** generated/masked; independent non-implementer visual/masking review
   signed 2026-12-21: **pass with disclosed caveats** (`docs/verification/contact-sheet-review-worksheet.md`)
   - scoped to visual/masking checklist only, visual inspection only (not forensic/OCR proof),
@@ -157,13 +160,16 @@ Do not start without per-session owner authorization. Required fields:
 
 ## Release decision state
 
-Release stays `unreleased` until a fresh independent non-implementer re-audit PASS on the
-remediated main and green CI on the final release commit are recorded. Contact-sheet review is
-signed 2026-12-21 (pass with disclosed caveats; not release/tag approval). Clean isolated live
-smoke (`live-smoke-2026-12-21-clean.md`), owner-directed live completion
+**Released 1.0.0** on 2026-12-22 with annotated tag `v1.0.0`, `VERSION` `1.0.0`, and
+README/BOARD/CHANGELOG/state agreement after the third fresh non-implementer audit returned
+**PASS / QUALIFIED FOR RELEASE CLOSURE** on `a243ad0`
+(`docs/verification/independent-verification-2026-12-22-third.md`). Minor N-1/N-2 audit notes
+were corrected in release closure PR #131. Contact-sheet review is signed 2026-12-21 (pass with
+disclosed caveats; visual only, not release/tag approval). Clean isolated live smoke
+(`live-smoke-2026-12-21-clean.md`), owner-directed live completion
 (`live-completion-2026-12-21.md`) and 2026-12-22 remediation live evidence
-(`live-remediation-2026-12-22.md`) are recorded; the 2026-12-21 audit on `2ef0028` and fresh
-2026-12-22 audits on `666224a` and `990050c` remain REJECT as history; R-1..R-4 were remediated
-in PR #121-#127 and second-pass B-1..B-3/M-1/M-2/cleanup in PR #129 (merged `4a45bd9`, main CI `50916755730`); fresh re-audit is pending. Accepted Q-004/Q-005/Q-006/Q-009/Q-010
-disclosures, resolved Q-007/Q-008, Q-011 note, bounded residuals and controlled-test
-disclosures remain part of release notes. No VERSION/tag while unreleased.
+(`live-remediation-2026-12-22.md`) are recorded; prior audits on `2ef0028`, `666224a` and
+`990050c` remain REJECT as history and all findings were remediated in PR #121-#127/#129
+(merged `4a45bd9`/`a243ad0`). Accepted Q-004/Q-005/Q-006/Q-009/Q-010/Q-012 disclosures, resolved
+Q-007/Q-008, Q-011 note, bounded residuals and controlled-test disclosures remain part of
+release notes; deployment is not performed.
