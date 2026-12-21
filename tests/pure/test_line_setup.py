@@ -54,6 +54,10 @@ class LineSetupTest(unittest.TestCase):
         for token in ("EntryDirToggle", "buyDir = !buyDir", 'return buyDir ? "BUY" : "SELL";',
                       "EntryMarketToggle", "ABF_ENTRY_MARKET"):
             self.assertIn(token, modes)
+        state = (ROOT / "src" / "engine" / "RuntimeState.mqh").read_text(encoding="utf-8")
+        self.assertIn("bool g_rtMarketBuy = false;", state)
+        panel = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
+        self.assertIn('"PPUI_BTN_DIR", 103, 0, 228, 169, 68, 22, "SELL"', panel)
 
 
 if __name__ == "__main__":

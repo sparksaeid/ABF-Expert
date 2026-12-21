@@ -23,7 +23,7 @@
 
 ## Current blockers
 
-1. **Live smoke completion:** 2026-12-21 later retry opened/closed 0.04 BUY (wrong direction: FR-014 DIR boot-state defect to fix) with SL/TP/Magic 990011 verified and cleanup 0/0; reference expert still raised Alerts/attempted trades even with Allow Algo Trading unchecked. Fix DIR initial state, then a clean retry needs the reference expert fully disabled/removed/isolated (or an isolated account/terminal), not only its Allow Algo Trading checkbox.
+1. **Live smoke completion:** 2026-12-21 later retry opened/closed 0.04 BUY with SL/TP/Magic 990011 verified and cleanup 0/0; exposed FR-014 DIR boot-state defect, fixed by initializing runtime direction to SELL with regression guard. Clean retry still requires the reference expert fully disabled/removed/isolated (or an isolated account/terminal), not only its Allow Algo Trading checkbox, because it still raised Alerts/attempted trades.
 2. **Final release sign-off and closure:** independent candidate audit passed with declared
    caveats (2026-12-19) and contact-sheet visual/masking review signed by independent
    non-implementer verifier (2026-12-21, pass with disclosed caveats); both are candidate/

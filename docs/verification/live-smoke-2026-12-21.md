@@ -14,7 +14,7 @@
 ## Actions and observations
 
 1. **Clone preparation:** set LOT `0.04`, kept SL `100`, TP `1000`, toggled SCREENSHOT on; capture objects verified `LOT 0.04`, `SHOT` active, setup empty, DIR text `SELL`.
-2. **Direction defect:** because DIR already displayed `SELL`, no DIR click was made. Clicking MARKET armed `MARKET BUY` (`PP_TXT_ENTRY_H`), not SELL. This is a clone runtime defect: panel/fixture default text is `SELL` (FR-014) while runtime direction state starts as BUY; the DIR click in a retry must not rely on displayed text alone. Fix required before another attempt.
+2. **Direction defect (fixed after this session):** because DIR already displayed `SELL`, no DIR click was made. Clicking MARKET armed `MARKET BUY` (`PP_TXT_ENTRY_H`), not SELL. This exposed a clone runtime defect: panel/fixture default text is `SELL` (FR-014) while runtime direction state initialized BUY. Fix: initialize runtime direction to SELL with a regression guard in `tests/pure/test_line_setup.py`; compile 0 errors/0 warnings. Reloading the rebuilt EA and retry are still required.
 3. **Market entry (observed BUY, not planned SELL):** MARKET then SET (SET clicks over setup grid lines were swallowed until clicking a clear point inside the button) sent `market buy 0.04 XAUUSD_l sl: 3657.78 tp: 3668.78`; broker accepted and filled `buy 0.04 at 3659.85`. Trade tab verified volume `0.04`, type BUY, SL/TP accepted and **Magic `990011`**, own comment pattern `ABF-Market#<last4 redacted>`. Clone logged an `ENTRY_BUY` screenshot.
 4. **External activity (stop condition):** while the position was open, the licensed reference expert (with `Allow Algo Trading` unchecked) repeatedly attempted `market sell 0.04 XAUUSD_l`; every attempt was blocked by the client (`auto trading disabled by client`). It still emitted daily-profit-limit lock logs and three Alert popups (0.53%-1.17% thresholds) as floating profit crossed its 0.50% limit, and saved its own duplicate entry/exit screenshots for the account deals. Per retry plan stop conditions and FR-PRC-019, automation paused and reported; no distinct external order/position executed.
 5. **Not executed:** 25% partial, 75% partial, below-minimum 25% skip, final 100% partial sequence and full screenshot review were not completed.
@@ -28,6 +28,6 @@
 
 ## Findings and next gates
 
-- **Fix required:** initial runtime DIR state must match panel default `SELL` (FR-014); add a regression guard, recompile (0/0) and re-run gates before retry.
+- **Fix applied after session:** initial runtime DIR state now matches panel default `SELL` (FR-014); regression guard added and clone recompiled cleanly. Loading the rebuilt EA and a clean retry still require full reference-expert isolation (checkbox alone still produced Alerts/attempts).
 - **Clean retry precondition strengthened:** merely unchecking reference `Allow Algo Trading` blocks its orders but it still attempts trades and raises Alerts; owner must fully disable/remove/isolate the reference expert or provide an isolated account/terminal so no external alert/action appears during smoke.
 - FR-TST-003 remains partial; independent/final release sign-off and release-commit CI remain pending; no `v1.0.0` tag.

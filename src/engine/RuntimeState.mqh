@@ -7,7 +7,7 @@ PanelState g_rtPanelState;
 EntrySetup g_rtSetup;
 RrControlsState g_rtRrState;
 int g_rtSizeMode = ABF_SIZE_LOT;
-bool g_rtMarketBuy = true;
+bool g_rtMarketBuy = false;
 bool g_rtProfitLimitOn = false;
 bool g_rtRiskGuardOn = false;
 bool g_rtAutoCloseDdOn = false;
