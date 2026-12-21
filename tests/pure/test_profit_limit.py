@@ -10,10 +10,16 @@ LOG = ROOT / "src" / "core" / "Log.mqh"
 class ProfitLimitTest(unittest.TestCase):
     def test_trigger_release_and_latch_rules(self):
         """FR-030: trigger once at/above limit, latch LOCKED, release below limit, blocked message while locked."""
-        self.assertTrue(1.0 >= 0.5 and not False)
-        self.assertFalse(1.0 >= 0.5 and not True)  # already locked -> no re-trigger latch
-        self.assertTrue(0.49 < 0.5)
-        self.assertFalse(0.5 < 0.5)
+        trigger = lambda daily, limit, locked: (not locked) and daily >= limit
+        release = lambda daily, limit: daily < limit
+        self.assertTrue(trigger(1.0, 0.5, False))
+        self.assertTrue(trigger(0.5, 0.5, False))
+        self.assertFalse(trigger(1.0, 0.5, True))   # already locked -> no re-trigger latch
+        self.assertTrue(release(0.49, 0.5))
+        self.assertFalse(release(0.5, 0.5))
+        src = PL.read_text(encoding="utf-8")
+        self.assertIn("return !locked && dailyProfitPct >= limitPct;", src)
+        self.assertIn("return dailyProfitPct < limitPct;", src)
 
     def test_mql5_templates_and_state_contract(self):
         """FR-030: exact trigger/Alert/blocked/release templates and lock persistence key exist."""

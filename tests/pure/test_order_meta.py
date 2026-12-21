@@ -19,7 +19,8 @@ class OrderMetaTest(unittest.TestCase):
         self.assertEqual("ABF-Market#" + suffix(12345678), "ABF-Market#5678")
         self.assertEqual("ABF-PendBuy#" + suffix(12345678), "ABF-PendBuy#5678")
         self.assertEqual("ABF-Quick#" + suffix(12345678), "ABF-Quick#5678")
-        self.assertEqual("", "")
+        self.assertEqual(suffix(0), "0")
+        self.assertEqual("ABF-PendSell#" + suffix(12345678), "ABF-PendSell#5678")
 
     def test_mql5_order_metadata_contract(self):
         """FR-011: OrderMeta exposes magic, suffix, comment kinds and empty close comment."""

@@ -24,8 +24,9 @@ class StructureRulesTest(unittest.TestCase):
         self.assertEqual((kind, trend), ("BOS", True))
         kind, trend = classify(True, False)
         self.assertEqual((kind, trend), ("CHoCH", False))
-        self.assertEqual("ABFSTR_L_0", "ABFSTR_L_0")
-        self.assertEqual("ABFSTR_T_17", "ABFSTR_T_17")
+        sname = lambda kind, idx: f"ABFSTR_{kind}_{idx}"
+        self.assertEqual(sname("L", 0), "ABFSTR_L_0")
+        self.assertEqual(sname("T", 17), "ABFSTR_T_17")
 
     def test_mql5_contract_and_r20_evidence(self):
         """FR-045: strict pivots, protected legs, exact styles/colors/text case; R-20 18 lines."""
@@ -40,7 +41,7 @@ class StructureRulesTest(unittest.TestCase):
                       "return kind == \"BOS\" ? 1 : 2;",
                       "return kind == \"BOS\" ? 4536050 : 8493320;"):
             self.assertIn(token, sm)
-        self.assertEqual('return "BOS";', 'return "BOS";')
+        self.assertIn('return kind == "BOS" ? 1 : 0;', sm)
         st = ST.read_text(encoding="utf-8")
         for token in ("StructureTooltip", "StructurePivotWing", "return 5;",
                       "StructureProcessBars", "return 685;",

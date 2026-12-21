@@ -55,7 +55,7 @@ void StateSetBool(const string key, const bool value)
 
 int StateKnownSuffixCount()
 {
-   return 29;
+   return 34;
 }
 
 string StateKnownSuffixAt(const int index)
@@ -91,6 +91,11 @@ string StateKnownSuffixAt(const int index)
       case 26: return "ddm";
       case 27: return "ddlock";
       case 28: return "plock";
+      case 29: return "tfl0";
+      case 30: return "tfl1";
+      case 31: return "tfl2";
+      case 32: return "tfl3";
+      case 33: return "tfl4";
    }
    return "";
 }

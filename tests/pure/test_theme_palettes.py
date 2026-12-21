@@ -37,13 +37,15 @@ class ThemePalettesTest(unittest.TestCase):
 
     def test_role_palette_representatives_and_r21_evidence(self):
         """FR-053: palette families/cloud blend/role pairs tracked in R-21; representative roles exact."""
-        self.assertEqual([14440985, 24535, 13107360, 3309568, 2954440],
-                         [14440985, 24535, 13107360, 3309568, 2954440])
-        self.assertEqual([16742697, 37375, 16466144, 5490688, 4462591],
-                         [16742697, 37375, 16466144, 5490688, 4462591])
-        self.assertEqual((8493320, 4536050, 15871), (8493320, 4536050, 15871))
-        self.assertEqual(blend(28, 100, 200), round(0.28 * 100 + 0.72 * 200))
         src = THEME.read_text(encoding="utf-8")
+        tf_body = src[src.index("long ThemeActiveTimeframeColor"):src.index("long ThemeStructureColor")]
+        self.assertIn("long lightRoles[5] = {14440985, 24535, 13107360, 3309568, 2954440};", tf_body)
+        self.assertIn("long darkRoles[5] = {16742697, 37375, 16466144, 5490688, 4462591};", tf_body)
+        self.assertIn("dark ? 7457838 : 8493320", src)
+        self.assertIn("dark ? 3951847 : 4536050", src)
+        self.assertIn("return 15871;", src)
+        self.assertEqual(blend(28, 6318103, 16777215), 13817278)
+        self.assertEqual(blend(28, 6318103, 2234131), 3354132)
         for token in ("ThemeChartColor", "ThemeChartPropertyCount", "return 11;",
                       "ThemeActiveTimeframeColor", "ThemeStructureColor", "ThemeNewsColor",
                       "15871", "ThemeCloudBlend", "ThemeApplyChart", "CHART_COLOR_BACKGROUND",

@@ -20,6 +20,7 @@ struct EntrySetup
    int mode;
    bool hasEntryLine;
    double entry;
+   double refEntry;
    double sl;
    double tp;
 };
@@ -31,6 +32,7 @@ void LineSetupClear(EntrySetup &setup)
    setup.mode = ABF_ENTRY_NONE;
    setup.hasEntryLine = false;
    setup.entry = 0.0;
+   setup.refEntry = 0.0;
    setup.sl = 0.0;
    setup.tp = 0.0;
 }
@@ -60,6 +62,7 @@ void LineSetupPending(const bool isBuy, const double livePrice, const double slP
       setup.sl = setup.entry + slDist;
       setup.tp = setup.entry - tpDist;
    }
+   setup.refEntry = setup.entry;
 }
 
 // FR-012/C138: clicking the active mode again removes the whole setup.
@@ -87,6 +90,7 @@ void LineSetupMarket(const bool isBuy, const double livePrice, const double slPo
    setup.mode = ABF_ENTRY_MARKET;
    setup.hasEntryLine = false;
    setup.entry = 0.0;
+   setup.refEntry = livePrice;
    if(isBuy)
    {
       setup.sl = livePrice - slDist;
@@ -119,10 +123,13 @@ double LineSetupRrBasisValue(EntrySetup &setup, const double livePrice)
 {
    if(InpRRBasis == 0)
    {
-      double risk = MathAbs(setup.entry - setup.sl);
+      double ref = setup.hasEntryLine ? setup.entry : setup.refEntry;
+      if(ref <= 0.0)
+         ref = livePrice;
+      double risk = MathAbs(ref - setup.sl);
       if(risk <= 0.0)
          return 0.0;
-      return MathAbs(setup.tp - setup.entry) / risk;
+      return MathAbs(setup.tp - ref) / risk;
    }
    return LineSetupLiveRr(setup, livePrice);
 }

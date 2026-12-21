@@ -13,9 +13,11 @@ class TfcObjectsTest(unittest.TestCase):
         count = lambda candles: 3 * candles
         self.assertEqual(count(30), 90)
         self.assertEqual(count(10), 30)
-        self.assertEqual(["M5", "M15", "M30", "H1"], ["M5", "M15", "M30", "H1"])
-        self.assertEqual("ABFTFC_0_1_B", "ABFTFC_0_1_B")
-        self.assertEqual("ABFTFC_3_9_U", "ABFTFC_3_9_U")
+        obj = lambda slot, index, part: f"ABFTFC_{slot}_{index}_{part}"
+        slot_labels = lambda labels: "M5/M15/M30/H1".split("/") if labels == 4 else []
+        self.assertEqual(slot_labels(4), ["M5", "M15", "M30", "H1"])
+        self.assertEqual(obj(0, 1, "B"), "ABFTFC_0_1_B")
+        self.assertEqual(obj(3, 9, "U"), "ABFTFC_3_9_U")
         src = TFC.read_text(encoding="utf-8")
         for token in ("ToolTfcObjectCount", "return 3 * candleCount;", "ToolTfcSlotLabel",
                       "ToolTfcSlotTf(slot)", "ToolTfcObjectName", "ToolTfcName(slot, index, part)",

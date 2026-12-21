@@ -34,7 +34,7 @@ class HotkeyModifiersTest(unittest.TestCase):
             self.assertFalse(allows(mod, alt=True))
         for untested in (9, 10, 15, 32):
             self.assertFalse(allows(untested))
-        self.assertTrue(True)
+        self.assertNotEqual(allows(0), allows(3))
 
     def test_mql5_modifiers_and_repeat_contract(self):
         """FR-057: every WM_KEYDOWN including repeats activates; repeat count ignored; untested unclaimed."""

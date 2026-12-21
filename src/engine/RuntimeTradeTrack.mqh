@@ -90,25 +90,21 @@ void RtTradeTrackSync()
       bool isBuy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
       double currentSl = PositionGetDouble(POSITION_SL);
       int idx = RtTradeTrackEnsure(ticket, currentSl);
-      if(currentSl <= 0.0)
-         continue;
       double oldSl = g_rtTrLastSl[idx];
       if(oldSl <= 0.0)
       {
-         g_rtTrLastSl[idx] = currentSl;
+         if(currentSl > 0.0)
+            g_rtTrLastSl[idx] = currentSl;
          continue;
       }
-      if(MathAbs(currentSl - oldSl) <= eps)
+      if(currentSl > 0.0 && MathAbs(currentSl - oldSl) <= eps)
          continue;
       if(!TradeSlMoveAllowed(InpLockSLAfterEntry, isBuy, oldSl, currentSl))
       {
          double tp = PositionGetDouble(POSITION_TP);
          int retcode = 0;
          if(OrderGatewayModifyPosition(ticket, oldSl, tp, retcode))
-         {
             g_rtTrLastSl[idx] = oldSl;
-            continue;
-         }
          continue;
       }
       g_rtTrLastSl[idx] = currentSl;

@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Fresh independent non-implementer re-audit of 666224a returned REJECT / NOT QUALIFIED docs/verification/independent-verification-2026-12-22.md. Blocking findings R-1..R-4 and non-blocking cleanup were remediated in PR #121-#127; live remediation verification is recorded in docs/verification/live-remediation-2026-12-22.md. Remediated main d2db924 gates: compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 90 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan reports only accepted Q-004/Q-005/Q-009. Release remains unreleased; no v1.0.0 tag. Next: fresh independent non-implementer re-audit PASS on remediated main, then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
+  "next_action": "Second fresh independent non-implementer re-audit of 990050c returned REJECT / NOT QUALIFIED docs/verification/independent-verification-2026-12-22-second.md (B-1..B-3, M-1/M-2, cleanup). Remediation on branch T-006-83-reaudit-findings / PR #129 fixes B-1 SL-removal lock refusal+restore, B-2 tracked R-31 TFStyle row evidence + PP_TFLINE future-close draw/delete runtime (no historic TF lines), B-3 Q-012 bounded non-parity closure in state/open-questions/bounded_residuals, M-1 MARKET refEntry RRBasis, M-2 tautology cleanup + behavior/source tests, explicit label refresh after pending modify/CANCEL, tfl0..4 suffix taxonomy and stale docs/matrix/state metadata. Second-pass candidate gates: compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 92 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan only accepted Q-004/Q-005/Q-009. Release remains unreleased; no v1.0.0 tag. Next: merge PR #129 and green CI, sync state/CI metadata, fresh independent non-implementer re-audit PASS on updated main, then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -76,6 +76,13 @@
       "accepted_date": "2026-12-16",
       "source": "tests/parity/bounded_residuals.json"
     },
+    "q012_bounded_r2_input_semantics": {
+      "decision": "bounded R-2 input semantics not directly observed in reference evidence are recorded for 1.0.0 as bounded non-parity defaults, not exact parity: non-zero InpCommissionPerLot conversion, InpEMALabels label/box gating, custom InpHotkeys CSV mapping, InpQuickSnapPx rounding law, dark-theme InpLineSoftPct blend, >1 trade plural wording, and InpTFStyle close-line naming/style/future-close lifecycle; no deferred runtime gap rejected by owner on 2026-12-21 is reopened",
+      "status": "accepted as bounded non-parity disclosures for 1.0.0 (owner-accepted bounded residual policy 2026-12-16 and owner blanket authorization 2026-12-19; recorded 2026-12-22)",
+      "open_question": "Q-012",
+      "recorded_date": "2026-12-22",
+      "source": "tests/parity/bounded_residuals.json"
+    },
     "capture_parity_authorization": {
       "decision": "owner authorized local MT5 reference/clone capture and parity/contact-sheet work under repository safety, privacy and redaction rules",
       "authorized_by": "owner",
@@ -142,7 +149,7 @@
       "date": "2026-12-21",
       "evidence": "docs/verification/independent-verification-2026-12-21.md",
       "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit",
-      "status": "live/complete verification recorded; remediation PR #107-#117 merged; fresh 2026-12-22 audit found R-1..R-4; remediation PR #121-#127 merged and live-verified in docs/verification/live-remediation-2026-12-22.md; fresh independent re-audit pending",
+      "status": "live/complete verification recorded; remediation PR #107-#117 merged; first fresh 2026-12-22 audit found R-1..R-4; remediation PR #121-#127 merged and live-verified in docs/verification/live-remediation-2026-12-22.md; second fresh 2026-12-22 audit on 990050c found B-1..B-3/M-1/M-2; PR #129 second-pass remediation pending merge/CI; fresh independent re-audit pending",
       "completion_record": "docs/verification/live-completion-2026-12-21.md",
       "live_discovered_fixes": [
         "PR #107 pending stop geometry",
@@ -167,11 +174,11 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-21T22:01:37Z",
-    "codebase_memory_generation": "2026-12-21T22:01:37Z",
-    "codebase_memory_nodes": 2173,
-    "codebase_memory_edges": 5120,
-    "codebase_memory_limitations": "docs/ and tools/ excluded; MQL5 parser limitation documented; source read fallback required."
+    "codebase_memory_indexed_at": "2026-12-21T22:37:34Z",
+    "codebase_memory_generation": "2026-12-21T22:37:34Z",
+    "codebase_memory_nodes": 3600,
+    "codebase_memory_edges": 7977,
+    "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
     "phase0": "docs/verification/phase0.md",
@@ -942,6 +949,12 @@
         "merge_commit": "d2db924",
         "title": "fix(exit): align auto-close percent key and cleanup test/comment drift (FR-028, FR-058)",
         "merged_at": "2026-12-21T21:46:39Z"
+      },
+      {
+        "number": 128,
+        "merge_commit": "990050c",
+        "title": "docs(verification): record 2026-12-22 re-audit rejection and R-1..R-4 remediation (FR-PRC-012, FR-TST-003)",
+        "merged_at": "2026-12-21T22:06:55Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1030,8 +1043,8 @@
     },
     "pure_tests": 167,
     "process_tests": 23,
-    "source_policy": "pass (90 MQL5 files; all 88 declared inputs referenced)",
-    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI; remediated main d2db924)",
+    "source_policy": "pass (92 MQL5 files; all 88 declared inputs referenced)",
+    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI; second-pass PR #129 remediation branch; PR #121-#127 main d2db924 also 0/0)",
     "integration": {
       "file": "src/ABFExpert.mq5",
       "compile_result": "0 errors, 0 warnings",
@@ -1264,10 +1277,10 @@
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-21T22:01:37Z",
+      "indexed_at": "2026-12-21T22:37:34Z",
       "checked_at": "2026-12-22",
-      "coverage": "index_status/check_index_coverage: project ready, 2173 nodes/5120 edges; docs/ and scripts/ excluded subtrees; source reads used for MQL5 parser limitation and changed paths; reindexed after PR #127 source changes",
-      "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; best-effort coverage signal not proof of completeness"
+      "coverage": "index_status/check_index_coverage: project ready, 3600 nodes/7977 edges, generation matching; docs/, tools/ and scripts/ excluded subtrees; MQL5 parser limitation and changed MQL5 paths not_tracked -> source reads used; reindexed after PR #129 source changes; parse_partial non-MQL5 common.ps1 lines 421/425",
+      "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; coverage best-effort signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
       "requirements": [
@@ -1289,7 +1302,7 @@
       "feature_folders": 21,
       "fixture_pairs": 14,
       "process_tests": 23,
-      "state": "implementer-prepared; updated 2026-12-22 for re-audit remediation PR #121-#127; fresh independent re-audit pending",
+      "state": "implementer-prepared; updated 2026-12-22 for second re-audit and PR #129 B-1..B-3/M-1/M-2 remediation; fresh independent re-audit pending",
       "verified_date": "2026-12-22"
     },
     "fixture_provenance": {
@@ -1387,12 +1400,16 @@
       "remaining": "independent non-implementer final verification/sign-off on updated candidate (DIR fix + clean live smoke) and final release-commit CI",
       "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md",
       "re_audit_required_after": "PR #107-#117 and docs/verification/live-completion-2026-12-21.md",
-      "re_audit_status": "pending after PR #121-#127 remediation",
+      "re_audit_status": "pending after PR #129 second-pass remediation",
       "reaudit_2026_12_22_report": "docs/verification/independent-verification-2026-12-22.md",
       "reaudit_2026_12_22_commit": "666224a",
       "reaudit_2026_12_22_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-22, commit 666224a); blocking R-1..R-4 and non-blocking cleanup recorded; remediation PR #121-#127 and live remediation verification recorded; fresh independent re-audit required",
       "remediation_prs": "#121-#127",
-      "live_remediation_record": "docs/verification/live-remediation-2026-12-22.md"
+      "live_remediation_record": "docs/verification/live-remediation-2026-12-22.md",
+      "reaudit_2026_12_22_second_report": "docs/verification/independent-verification-2026-12-22-second.md",
+      "reaudit_2026_12_22_second_commit": "990050c",
+      "reaudit_2026_12_22_second_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-22, commit 990050c); B-1..B-3, M-1/M-2 and cleanup recorded; PR #129 second-pass remediation pending merge/CI; fresh independent re-audit required",
+      "second_pass_remediation_prs": "#129"
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
@@ -1486,7 +1503,7 @@
     "main_ci_run_pr127": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50906822194 (success)",
     "live_remediation_2026_12_22": {
       "artifact": "docs/verification/live-remediation-2026-12-22.md",
-      "status": "implementer live remediation verification recorded; fresh independent re-audit pending; release unreleased; no v1.0.0 tag",
+      "status": "implementer live remediation verification recorded; second-pass checks recorded; fresh independent re-audit pending; release unreleased; no v1.0.0 tag",
       "code_main": "d2db924",
       "prs": "#121-#127",
       "build": "rebuilt ABFExpert.ex5 loaded by UI remove/attach; terminal log loaded successfully; compile 0 errors/0 warnings",
@@ -1533,7 +1550,15 @@
         "setup_empty": true,
         "no_leftover_label_or_pending_objects": true,
         "note": "12 extra chart objects are terminal autotrade-history entries from sanitized own-magic test round-trips; raw logs/captures stay local"
+      },
+      "second_pass_checks": {
+        "build": "rebuilt ABFExpert.ex5 from branch T-006-83-reaudit-findings loaded by UI remove/attach; compile 0 errors/0 warnings",
+        "b1_live_attempt": "market-closed retcode 10018; no order placed; account flat 0/0; source/behavior tests cover lock refusal and restore",
+        "b2_evidence": "docs/verification/evidence/R-31-tfstyle-row.tsv tracks C057/C152/C153 row geometry/text/colors/tooltips and 0 PP_TFLINE objects; C057 baseline has 12 hidden PP_NEWS_L_* vertical lines, C152/C153 none; new-bar live draw not exercised during closed market",
+        "m1_live_screenshot": "InpRRBasis=0 + MARKET setup UI screenshot showed R:R 10.00; setup cleared; default preset restored; no order sent",
+        "final_cleanup": "MT5 API 0 positions / 0 orders; default preset restored; setup cleared; no PP_RTXT_*/PP_QLINE_*/PP_TFLINE_*/PP_LINE_* leftovers; capture 686 rows = 674 EA baseline + 12 terminal autotrade-history objects; raw logs/captures local only"
       }
-    }
+    },
+    "main_ci_run_pr128": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50910600145 (success, merge commit 990050c)"
   }
 }

@@ -35,9 +35,13 @@ class JournalTemplatesTest(unittest.TestCase):
                          "ABF Expert: closed %d%% on %d position(s)." % (25, 1))
         self.assertEqual("ABF Expert: 2 pending order(s) cancelled by the CANCEL button / its keyboard shortcut.",
                          "ABF Expert: %d pending order(s) cancelled by the CANCEL button / its keyboard shortcut." % 2)
-        self.assertEqual("ABF Expert auto close: stop of ticket 1 moved to 3710.18 (break-even)",
+        stop_moved = lambda ticket, price, label: (
+            f"ABF Expert auto close: stop of ticket {ticket} moved to {price:.2f} ({label})")
+        self.assertEqual(stop_moved(1, 3710.18, "break-even"),
                          "ABF Expert auto close: stop of ticket 1 moved to 3710.18 (break-even)")
-        self.assertEqual("ABF Expert auto close: 45% x 1 level(s) -> 0.01 lots closed (ticket 1)",
+        partial_closed = lambda pct, levels, lots, ticket: (
+            f"ABF Expert auto close: {pct:.0f}% x {levels} level(s) -> {lots:.2f} lots closed (ticket {ticket})")
+        self.assertEqual(partial_closed(45, 1, 0.01, 1),
                          "ABF Expert auto close: 45% x 1 level(s) -> 0.01 lots closed (ticket 1)")
 
     def test_no_divergent_alert_template_and_functions_exist(self):

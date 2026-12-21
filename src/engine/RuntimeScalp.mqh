@@ -4,6 +4,7 @@
 
 #include "RuntimeState.mqh"
 #include "RuntimePersist.mqh"
+#include "RuntimeTradeUi.mqh"
 #include "../entry/ScalpDrag.mqh"
 #include "../entry/Sizing.mqh"
 #include "../entry/OrderGateway.mqh"
@@ -150,6 +151,7 @@ bool RtScalpHandlePendingDrag(const string name)
    int retcode = 0;
    OrderGatewayModifyPending(ticket, newEntry, newSl, newTp, comment, retcode);
    RtScalpSyncPendingLines();
+   RtTradeSyncLabels();
    return true;
 }
 
@@ -221,6 +223,7 @@ void RtScalpFinishDrag(const int releaseX, const int releaseY)
       RtSaveRuntimeState();
    }
    RtScalpSyncPendingLines();
+   RtTradeSyncLabels();
 }
 
 void RtScalpHandleMouseMove(const long lparam, const double dparam, const string sparam)

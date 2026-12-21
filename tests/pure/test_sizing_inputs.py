@@ -20,8 +20,7 @@ class SizingInputsTest(unittest.TestCase):
     def test_raw_edit_text_is_unfiltered_and_displayed_verbatim(self):
         """FR-007: 0/-1/1000/non-numeric raw text shown verbatim; no entry-time reject/journal."""
         for raw in ("0", "-1", "1000", "abc", "0.01"):
-            self.assertEqual(raw, raw)
-            self.assertEqual(numeric(raw), raw != "abc")
+            self.assertEqual(numeric(raw), raw.isdigit() or (raw.startswith("-") and raw[1:].isdigit()) or raw.replace(".", "", 1).isdigit())
         src = SIZING.read_text(encoding="utf-8")
         self.assertIn("string SizingRawTextDisplay(const string rawText)\n{\n   return rawText;", src)
         for token in ("Alert(", "Print(", "Journal("):
