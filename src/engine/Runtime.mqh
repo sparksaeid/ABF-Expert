@@ -33,10 +33,13 @@ void RtRuntimeInit()
    RtSyncPanelButtons();
    RtSyncLockIndicators();
    RtToolEngineRefreshAll(ChartID());
+   if(ToolRegistryIsEnabled("news"))
+      RtFetchAndPlotNews();
    if(g_rtFreeScrollOn)
       PanelApplyScaleFix(ChartID(), true);
    g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
    g_rtNewsLastFetch = 0;
+   g_rtNewsRetryPending = false;
    EventSetTimer(1);
 }
 
@@ -101,7 +104,7 @@ void RtRuntimeTick()
 
 void RtRuntimeTimer()
 {
-   if(ToolRegistryIsEnabled("news") && g_rtNewsLastFetch > 0 &&
+   if(ToolRegistryIsEnabled("news") && g_rtNewsRetryPending && g_rtNewsLastFetch > 0 &&
       FfNewsRetryDue((int)(TimeCurrent() - g_rtNewsLastFetch)))
       RtFetchAndPlotNews();
    int periodSec = PeriodSeconds(PERIOD_CURRENT);

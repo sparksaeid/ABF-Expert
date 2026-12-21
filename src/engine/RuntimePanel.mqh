@@ -223,10 +223,17 @@ void RtHandlePanelClick(const string name)
    }
    if(name == "PPUI_BTN_NEWS")
    {
-      bool enabled = ToolRegistryIsEnabled("news");
+      bool wasEnabled = ToolRegistryIsEnabled("news");
       int state = ToolRegistryOnButtonClick(ChartID(), "news");
-      if(state != 1 && enabled == false)
+      if(state != 1)
+      {
+         g_rtNewsRetryPending = false;
+         g_rtNewsLastFetch = 0;
+      }
+      else if(!wasEnabled)
+      {
          RtFetchAndPlotNews();
+      }
       PanelSetButtonActiveColor(ChartID(), name, state == 1);
       return;
    }
