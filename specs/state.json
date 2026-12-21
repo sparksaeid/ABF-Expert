@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "All offline fixes/docs for 2026-12-21 partial smoke are merged (PR #98/#99/#100) with green main CI: FR-014 DIR initial state fixed to SELL matching panel default with regression guard; compile 0/0; 148 pure + 23 process tests; 14 fixtures/0 diffs; contact-sheet review signed 2026-12-21. Remaining external gate: clean live-smoke retry (FR-TST-003 partial) requires owner to fully disable/remove/isolate the licensed reference expert or provide an isolated account/terminal (temporary Allow Algo Trading uncheck still produced blocked OrderSend attempts + Alerts), then reload the rebuilt EA in the local terminal and complete SELL 0.04 -> 25% -> 75% -> below-minimum 25% skip -> 100% with full screenshot review; final owner/verifier release sign-off and release-commit CI remain; no v1.0.0 tag.",
+  "next_action": "Clean isolated live-smoke sequence completed and recorded (docs/verification/live-smoke-2026-12-21-clean.md): rebuilt DIR-fixed EA loaded; reference expert temporarily detached/restored, no external activity/alerts; market SELL 0.04 XAUUSD_l filled 3657.39 with broker SL 3658.40/TP 3647.40 and Magic 990011 verified; 25% -> 0.03, 75% -> 0.01, below-minimum 25% skip stayed 0.01/no deal, 100% -> 0 positions/0 orders; exact journal templates and 4 session PNGs observed; panel restored; all 7 day PNGs removed (48 PNG/51 total restored); reference EA reattached. FR-TST-003 live evidence recorded. Remaining gates: independent non-implementer final verification/sign-off on updated candidate and green CI on release commit; do not tag v1.0.0 until those genuinely pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -121,6 +121,13 @@
       "date": "2026-12-19",
       "evidence": "docs/verification/owner-authorization-2026-12-19.md",
       "constraints": "own magic 990011 only, 0.01-0.04 lots, never touch foreign/magic-0, pause on external activity, no secrets/machine paths, no self-certification/fabrication, no history rewrite/force-push, no tag before qualification"
+    },
+    "live_smoke_clean_2026_12_21_authorization": {
+      "decision": "owner explicitly authorized on 2026-12-21 full disable/remove/isolate/reload steps needed for a clean live smoke and approved changing FR-011/magic if desired; engineering retained magic 990011 for parity and isolated by detaching reference expert and reloading rebuilt DIR-fixed clone, restoring reference afterward",
+      "authorized_by": "owner",
+      "date": "2026-12-21",
+      "evidence": "docs/verification/live-smoke-2026-12-21-clean.md",
+      "constraints": "XAUUSD_l M1, 0.01-0.04 lots, own magic 990011 only, one position at a time, never touch magic-0/foreign objects or positions, sanitized evidence only, no self-certification or tag before qualification"
     }
   },
   "environment": {
@@ -743,6 +750,12 @@
         "merge_commit": "f5e78fc",
         "title": "docs(verification): sync 2026-12-21 partial smoke and DIR fix across release docs",
         "merged_at": "2026-12-21T06:15:00Z"
+      },
+      {
+        "number": 101,
+        "merge_commit": "a385332",
+        "title": "docs(state): record 2026-12-21 partial smoke closure and DIR fix",
+        "merged_at": "2026-12-21T06:17:50Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1130,9 +1143,9 @@
       ],
       "retry_scheduled_local": "2026-12-21T01:40:00+03:30",
       "automation_id": "aut_28c864ad6001jagmnCoOiJiVAz",
-      "retry_executed": "partial (later 2026-12-21 session: market BUY 0.04 opened/closed 100%; partial-close/skip/full screenshot review not completed)",
+      "retry_executed": "completed clean isolated sequence later on 2026-12-21 (see live_smoke_clean_2026_12_21); earlier partial BUY attempt and morning blocked preflight kept as history",
       "retry_attempted_local": "2026-12-21T09:00:00+03:30",
-      "retry_outcome": "preflight blocked with reference active; later explicit approval allowed temporary Allow Algo Trading uncheck; partial BUY 0.04 open/close then paused by reference-expert Alerts"
+      "retry_outcome": "morning blocked; temporary checkbox partial BUY paused by reference Alerts; later isolated clean SELL sequence completed with cleanup"
     },
     "live_smoke_retry_2026_12_21": {
       "artifact": "docs/verification/live-smoke-retry-2026-12-21.md",
@@ -1144,7 +1157,7 @@
     },
     "live_smoke_2026_12_21": {
       "artifact": "docs/verification/live-smoke-2026-12-21.md",
-      "status": "partial; paused by external reference-expert Alerts; FR-TST-003 remains incomplete",
+      "status": "partial; paused by external reference-expert Alerts; superseded for clean evidence by live-smoke-2026-12-21-clean.md",
       "authorization": "owner blanket 2026-12-19 + owner explicit chat approval 2026-12-21 to temporarily uncheck reference expert Allow Algo Trading (restored after)",
       "entry": "market BUY 0.04 XAUUSD_l filled 3659.85, broker SL 3657.78/TP 3668.78, Magic 990011 verified; planned SELL blocked by DIR boot-state defect (display SELL, runtime BUY)",
       "exit": "CLOSE100 closed 0.04 at 3659.80; EXIT_LOSS screenshot; log 'closed 100% on 1 position(s).'",
@@ -1152,6 +1165,24 @@
       "not_executed": "25% partial, 75% partial, below-minimum 25% skip, final 100% partial sequence, full screenshot review",
       "cleanup": "flat 0 positions/0 orders; panel restored (LOT 0.01, SL 100, TP 1000, SCREENSHOT off, setup empty); 4 new journal PNGs counted/removed; 48 PNG/51 total restored; reference Allow Algo Trading restored checked",
       "defect": "FR-014 DIR initial state fixed: RuntimeState g_rtMarketBuy=false matches panel default SELL; regression guard in tests/pure/test_line_setup.py; compile 0 errors/0 warnings; pure(148)/process(23)/14 fixtures/redaction gates green on branch",
+      "verified_date": "2026-12-21"
+    },
+    "live_smoke_clean_2026_12_21": {
+      "artifact": "docs/verification/live-smoke-2026-12-21-clean.md",
+      "status": "clean isolated live sequence observed and recorded; FR-TST-003 live evidence covered; independent/final verifier sign-off and release-commit CI pending",
+      "isolation": "reference licensed expert temporarily detached via UI and restored afterward; rebuilt DIR-fixed ABFExpert.ex5 deployed via Navigator; no external activity or Alerts during clean sequence",
+      "preflight": "live API 0 positions/0 orders; market open XAUUSD_l M1; clone baseline LOT 0.01/SL 100/TP 1000/SCREENSHOT OFF/setup empty; journal 48 PNG/51 total",
+      "entry": "market SELL 0.04 filled 3657.39; broker SL 3658.40 TP 3647.40; Magic 990011 verified via live API; DIR MARKET SELL verified; orders 0",
+      "partials": "25% -> volume 0.03 (deal buy 0.01 at 3657.82); 75% -> volume 0.01 (deal buy 0.02 at 3657.85); below-minimum 25% -> stayed 0.01/no deal; 100% -> 0 positions/0 orders (deal buy 0.01 at 3657.85); SL/TP unchanged through partials",
+      "journal_templates": [
+        "ABF Expert: closed 25% on 1 position(s).",
+        "ABF Expert: closed 75% on 1 position(s).",
+        "ABF Expert: 1 position(s) skipped (below broker's minimum volume step, or not owned by this EA).",
+        "ABF Expert: closed 100% on 1 position(s)."
+      ],
+      "screenshots": "clean sequence created 4 PNGs (1 ENTRY_SELL, 3 exit/loss-class); skip created none; earlier aborted attempt created 3 PNGs; all 7 day PNGs counted and removed; restored 48 PNG/51 total",
+      "cleanup": "panel restored LOT 0.01/SL 100/TP 1000/SCREENSHOT OFF/setup empty (capture other=0); final live API 0 positions/0 orders; reference EA reattached loaded successfully; clone ABFExpert loaded; no Alerts",
+      "authorization": "owner blanket 2026-12-19 + owner explicit 2026-12-21 authorization for disable/remove/isolate/reload; magic change approved but not used (FR-011 retained 990011)",
       "verified_date": "2026-12-21"
     },
     "independent_verification": {
@@ -1165,8 +1196,10 @@
         "legacy state test counts",
         "expanded bounded_residuals manifest"
       ],
-      "remaining": "live smoke retry (blocked by active reference expert), final owner/release sign-off, final release-commit CI"
+      "remaining": "independent non-implementer final verification/sign-off on updated candidate (DIR fix + clean live smoke) and final release-commit CI",
+      "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md"
     },
+    "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
     "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
     "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",

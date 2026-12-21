@@ -1,6 +1,7 @@
 # Live smoke session 2026-12-21 - partial, paused by reference-expert alerts
 
-- Status: **partial; paused by external reference-expert activity; FR-TST-003 remains incomplete; not release evidence; no `v1.0.0` tag**
+- Status: **partial (superseded for clean live-smoke evidence by `docs/verification/live-smoke-2026-12-21-clean.md`); kept as sanitized history; no `v1.0.0` tag**
+- Note: Later same-day isolated sessions with the rebuilt DIR-fixed EA completed the clean sequence; see the clean record. The historical text below is left unchanged as the record of the earlier temporary-checkbox attempt.
 - Authorization: owner blanket authorization 2026-12-19 (`docs/verification/owner-authorization-2026-12-19.md`) plus owner explicit chat approval on 2026-12-21 to temporarily uncheck `Allow Algo Trading` on the licensed reference expert for this retry, then restore it. Only that one setting was changed; no reference-expert objects, positions or magic-0 data were modified.
 - Earlier same-day preflight record (no order placed): `docs/verification/live-smoke-retry-2026-12-21.md`.
 - Recorded: 2026-12-21 ~09:20-09:36 local (+03:30), market open. Sanitized: no account, balance, ticket, raw file name or machine-path data.

@@ -18,17 +18,19 @@
 | Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
 | Visual contact sheet review | Pass with disclosed caveats (2026-12-21) | Masked sheets under `docs/verification/evidence/`; worksheet signed by independent non-implementer verifier (read-only audit subagent): pass with disclosed caveats, scoped to visual/masking review only, not forensic/OCR proof and not release/tag approval; manifest `visual_signoff` updated |
-| Live smoke (FR-TST-003/FR-PRC-019) | Partial - paused by reference-expert Alerts | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup 0/0; external reference-expert daily-profit lock closed remaining 0.03. 2026-12-21 morning preflight blocked (`docs/verification/live-smoke-retry-2026-12-21.md`). Later 2026-12-21 explicit-approval retry (`docs/verification/live-smoke-2026-12-21.md`): opened/closed market BUY 0.04 at 3659.85/3659.80 with broker SL/TP and Magic 990011 verified, but direction was wrong (FR-014 DIR boot-state defect), reference expert raised Alerts/duplicate screenshots despite blocked OrderSend, and cleanup restored flat 0/0; 25%/75%/below-minimum skip/final partial and full screenshot review remain pending |
-| No leftover test orders/positions/files | Pass for executed/cleanup attempt | Before/after 0 positions/0 orders; panel restored; 2026-12-18 new files removed; 2026-12-21 4 new journal PNGs counted/removed, 48 PNG/51 total restored; reference Allow Algo Trading restored checked |
+| Live smoke (FR-TST-003/FR-PRC-019) | Clean isolated sequence recorded (2026-12-21); independent sign-off pending | Clean record `docs/verification/live-smoke-2026-12-21-clean.md`: reference expert temporarily detached/restored, rebuilt DIR-fixed EA loaded; market SELL 0.04 XAUUSD_l filled 3657.39 with SL 3658.40/TP 3647.40 and Magic 990011 verified; 25%->0.03, 75%->0.01, below-minimum 25% skip stayed 0.01/no deal, 100%->0/0; exact journal templates + 4 screenshots; cleanup 0 positions/0 orders, panel restored, 7 day PNGs removed (48 PNG/51 restored). Earlier 2026-12-21 attempts (preflight blocked; BUY DIR-defect partial paused by Alerts) retained in history records; pending-order/CANCEL and RISK FREE/trailing live scenarios remain matrix gaps |
+| No leftover test orders/positions/files | Pass for executed/cleanup sessions | Before/after 0 positions/0 orders (live API + logs); panel restored; 2026-12-18 new files removed; 2026-12-21 7 new journal PNGs counted/removed, 48 PNG/51 total restored; reference EA restored; no Alerts |
 
 ## Current blockers
 
-1. **Live smoke completion:** 2026-12-21 later retry opened/closed 0.04 BUY with SL/TP/Magic 990011 verified and cleanup 0/0; exposed FR-014 DIR boot-state defect, fixed by initializing runtime direction to SELL with regression guard. Clean retry still requires the reference expert fully disabled/removed/isolated (or an isolated account/terminal), not only its Allow Algo Trading checkbox, because it still raised Alerts/attempted trades.
-2. **Final release sign-off and closure:** independent candidate audit passed with declared
-   caveats (2026-12-19) and contact-sheet visual/masking review signed by independent
-   non-implementer verifier (2026-12-21, pass with disclosed caveats); both are candidate/
-   scoped reviews, not release/tag approval. Final owner/verifier sign-off, live smoke
-   completion and final release-commit CI remain; implementer cannot self-certify FR-PRC-016.
+1. **Final independent verification / release sign-off:** independent candidate audit passed with
+   declared caveats (2026-12-19), contact-sheet visual/masking review signed by independent
+   non-implementer verifier (2026-12-21), and clean isolated live-smoke evidence recorded
+   (`docs/verification/live-smoke-2026-12-21-clean.md`). Final non-implementer verifier sign-off
+   on the updated candidate and green CI on the final release commit remain; implementer cannot
+   self-certify FR-PRC-016 or tag before qualification. Pending-order/CANCEL and RISK
+   FREE/trailing/auto-close live scenarios remain recorded matrix gaps/bounded disclosures for
+   verifier review.
 
 ## Evidence links
 
@@ -48,5 +50,6 @@
 - `docs/verification/live-smoke-2026-12-18.md`
 - `docs/verification/live-smoke-retry-2026-12-21.md` - blocked preflight record (no order placed)
 - `docs/verification/live-smoke-2026-12-21.md` - partial authorized retry/cleanup and DIR defect
+- `docs/verification/live-smoke-2026-12-21-clean.md` - clean isolated SELL/partial/skip/cleanup sequence (FR-TST-003 live evidence)
 - `docs/verification/evidence/R12-live-parity-summary.tsv`
 - `specs/state.json`
