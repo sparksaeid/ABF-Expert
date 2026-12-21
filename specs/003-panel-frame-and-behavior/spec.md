@@ -41,6 +41,8 @@ The panel MUST be draggable by its title/head; every panel object shifts by the 
 
 ### **FR-006** State persistence of the panel
 Field values, armed toggles, zoom, position and collapsed sections MUST survive expert re-attach and terminal restart. A fresh attach is **not** a return to compiled defaults. Mechanism (D-10, observed): terminal global variables keyed by `ABF_<symbol>_<account>_<state>`; no chart id; account-scoped initial balance uses `ABF_ACC_<account>_<magic>_initbal`.
+
+**Live isolation note (2026-12-21):** the licensed reference also uses shared `ABF_PANELSCALE` with a different `90..0` scale encoding (baseline `90.0000`; minimum panel size at `0.0000`). The clone therefore persists its `0..5` zoom index in the account-scoped `ABF_<symbol>_<account>_panelzoom` key, leaving the reference shared key untouched. All other panel state keys keep the D-10 shape. `Q-011` records this discrepancy/decision.
 - **Acceptance:** re-attach and restart restore the captured state; the reference global-state dump shows the panel/tool state suffixes; OBJECTS returns visible after restart (C098), is manually hideable (C099) and restores via C100.
 - **Source:** capture-log (fresh attach), 002-C098–C100/C108, runtime evidence R-05. **Status:** proven.
 

@@ -22,12 +22,14 @@ class StateKeysTest(unittest.TestCase):
         self.assertNotIn("chart_id", src)
 
     def test_panel_state_keys_and_restore_functions(self):
-        """FR-006: panelvis/panelx/panely/sect0..3 and ABF_PANELSCALE keys persisted/restored."""
+        """FR-006: panelvis/panelx/panely/sect0..3 and scoped panelzoom keys persisted/restored."""
         src = FRAME.read_text(encoding="utf-8")
         for token in ("PanelLoadState", "PanelSaveState", "PanelInit",
                       '"panelvis"', '"panelx"', '"panely"', '"sect" + IntegerToString(i)',
-                      '"ABF_PANELSCALE"', "state.hidden = !visible"):
+                      "StatePanelKey(symbol, account, \"panelzoom\")",
+                      "state.hidden = !visible"):
             self.assertIn(token, src)
+        self.assertNotIn('"ABF_PANELSCALE"', src)
         for i in range(4):
             self.assertEqual(f"sect{i}", f"sect{i}")
 
