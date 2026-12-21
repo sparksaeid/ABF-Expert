@@ -33,13 +33,13 @@ void RtRuntimeInit()
    RtSyncPanelButtons();
    RtSyncLockIndicators();
    RtToolEngineRefreshAll(ChartID());
+   g_rtNewsLastFetch = 0;
+   g_rtNewsRetryPending = false;
    if(ToolRegistryIsEnabled("news"))
       RtFetchAndPlotNews();
    if(g_rtFreeScrollOn)
       PanelApplyScaleFix(ChartID(), true);
    g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
-   g_rtNewsLastFetch = 0;
-   g_rtNewsRetryPending = false;
    ChartSetInteger(ChartID(), CHART_EVENT_MOUSE_MOVE, true);
    EventSetTimer(1);
 }

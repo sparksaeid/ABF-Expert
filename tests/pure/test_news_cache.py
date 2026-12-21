@@ -37,6 +37,25 @@ class NewsCacheTest(unittest.TestCase):
         self.assertIn("else if(!wasEnabled)", panel)
         self.assertNotIn("state != 1 && enabled == false", panel)
 
+    def test_runtime_news_init_resets_retry_flags_before_fetch(self):
+        """FR-054/R-3: init fetch failure state must survive; reset flags before initial fetch."""
+        rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
+        body = rt[rt.index("void RtRuntimeInit()"):rt.index("void RtRuntimeDeinit()")]
+        reset_fetch = body.index("g_rtNewsLastFetch = 0;")
+        reset_retry = body.index("g_rtNewsRetryPending = false;")
+        fetch_call = body.index("RtFetchAndPlotNews();")
+        self.assertLess(reset_fetch, fetch_call)
+        self.assertLess(reset_retry, fetch_call)
+        self.assertEqual(body.count("g_rtNewsLastFetch = 0;"), 1)
+        self.assertEqual(body.count("g_rtNewsRetryPending = false;"), 1)
+        controls = (ROOT / "src" / "engine" / "RuntimeControls.mqh").read_text(encoding="utf-8")
+        fail = controls[controls.index("int code = FfNewsRequest"):controls.index("FfNewsSaveCache")]
+        self.assertIn("g_rtNewsLastFetch = TimeCurrent();", fail)
+        self.assertIn("g_rtNewsRetryPending = true;", fail)
+        timer = rt[rt.index("void RtRuntimeTimer()"):rt.index("void RtHandleTradeTransaction")]
+        self.assertIn("g_rtNewsRetryPending", timer)
+        self.assertIn("FfNewsRetryDue", timer)
+
 
 if __name__ == "__main__":
     unittest.main()
