@@ -10,9 +10,9 @@ MODES = ROOT / "src" / "entry" / "EntryModes.mqh"
 def pending(is_buy, live, sl_points, tp_points, point, offset_points=0.0):
     sl_dist, tp_dist, offset = sl_points * point, tp_points * point, offset_points * point
     if is_buy:
-        entry = live - sl_dist - offset
+        entry = live + sl_dist + offset
         return entry, entry - sl_dist, entry + tp_dist
-    entry = live + sl_dist + offset
+    entry = live - sl_dist - offset
     return entry, entry + sl_dist, entry - tp_dist
 
 
@@ -22,14 +22,20 @@ def rr(is_buy, price, sl, tp):
 
 class LineSetupTest(unittest.TestCase):
     def test_pending_prices_and_toggle_removal(self):
-        """FR-012: C134 BUY prices with offset 0; clicking active mode removes setup (C138)."""
-        entry, sl, tp = pending(True, 3732.77, 100, 1000, 0.01)
+        """FR-012: C134 BUY STOP prices (entry above live ask); SELL STOP below live bid; C138 removal."""
+        entry, sl, tp = pending(True, 3730.77, 100, 1000, 0.01)
         self.assertAlmostEqual(entry, 3731.77)
         self.assertAlmostEqual(sl, 3730.77)
         self.assertAlmostEqual(tp, 3741.77)
+        sell_entry, sell_sl, sell_tp = pending(False, 3730.77, 100, 1000, 0.01)
+        self.assertAlmostEqual(sell_entry, 3729.77)
+        self.assertAlmostEqual(sell_sl, 3730.77)
+        self.assertAlmostEqual(sell_tp, 3719.77)
         src = LINE.read_text(encoding="utf-8")
         for token in ("LineSetupPending", "LineSetupTogglePending", "LineSetupClear",
-                      "livePrice - slDist - offset", "setup.entry - slDist", "setup.entry + tpDist",
+                      "livePrice + slDist + offset", "livePrice - slDist - offset",
+                      "setup.entry - slDist", "setup.entry + slDist",
+                      "setup.entry + tpDist", "setup.entry - tpDist",
                       "LineSetupClear(setup)"):
             self.assertIn(token, src)
 
