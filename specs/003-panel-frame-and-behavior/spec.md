@@ -30,7 +30,7 @@ Sections, in order: SIZE + SL/TP + ORDER ENTRY, TRADE EXIT, DRAWDOWN PROTECTION,
 - **Source:** 001-C008–C011, runtime evidence R-12/R-17. **Status:** proven (all six levels + minimum + restore).
 
 ### **FR-004** Hide / show panel
-HIDE PANEL MUST remove all panel objects except four (`ABF_OBJ_BTN`, `ABF_SHIFTMARK`, `ABF_TELEGRAM_TAG`, `ABF_TOGGLE_BTN`; 138 → 4) and leave the DD overlay (4 `DDH_*` objects) untouched. SHOW PANEL MUST restore the panel exactly.
+HIDE PANEL MUST remove all panel objects except four (`ABF_OBJ_BTN`, `ABF_SHIFTMARK`, `ABF_TELEGRAM_TAG`, `ABF_TOGGLE_BTN`; 138 → 4) and leave the DD overlay (4 `DDH_*` objects) untouched. SHOW PANEL MUST restore the panel exactly. Live hide -> show on 2026-12-21 also requires header controls to stay above recreated `PPUI_BG`/`PPUI_HEAD` backgrounds; `PanelRender` recreates existing header controls before rendering when backgrounds are missing so pass 1 restores them on top/clickable.
 - **Note:** the 155-row redacted C001 dump = 138 panel + 4 DDH + 13 transient `PP_*` setup objects; Appendix B lists the 142 static panel/overlay objects.
 - **Acceptance:** hide/show diffs match. **Source:** 001-C012/C013, 001-C001. **Status:** proven.
 

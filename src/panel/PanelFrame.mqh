@@ -190,6 +190,14 @@ bool PanelIsBackgroundObject(const string name)
 bool PanelRender(const long chartId, PanelObject &base[], PanelState &state)
 {
    bool ok = true;
+   // Recreated backgrounds otherwise sit above existing header controls (hide -> show z-order).
+   if(ObjectFind(chartId, "PPUI_BG") < 0 || ObjectFind(chartId, "PPUI_HEAD") < 0)
+   {
+      PanelDeleteObject(chartId, "ABF_OBJ_BTN");
+      PanelDeleteObject(chartId, "ABF_SHIFTMARK");
+      PanelDeleteObject(chartId, "ABF_TELEGRAM_TAG");
+      PanelDeleteObject(chartId, "ABF_TOGGLE_BTN");
+   }
    for(int pass = 0; pass < 2; pass++)
    {
       for(int i = 0; i < ArraySize(base); i++)
