@@ -13,6 +13,13 @@ void RtHandleToolButton(const string name)
 {
    if(RtHandleEmaChipClick(name))
       return;
+   int tfIndex = -1;
+   if(RtTfLineButtonIndex(name, tfIndex))
+   {
+      g_rtTfLineOn[tfIndex] = !g_rtTfLineOn[tfIndex];
+      PanelSetButtonActiveColor(ChartID(), name, g_rtTfLineOn[tfIndex]);
+      return;
+   }
    string multiFamily = "";
    int multiSlot = 0;
    if(RtMultiToolButtonInfo(name, multiFamily, multiSlot))
@@ -254,7 +261,7 @@ void RtHandlePanelClick(const string name)
 
 void RtHandleHotkeyAction(const string key)
 {
-   string action = HotkeyActionForKey(key);
+   string action = HotkeyActionForKeyConfig(key, InpHotkeys);
    if(action == "P.BUY") RtHandlePanelClick("PPUI_BTN_PBUY");
    else if(action == "P.SELL") RtHandlePanelClick("PPUI_BTN_PSELL");
    else if(action == "MARKET") RtHandlePanelClick("PPUI_BTN_MARKET");

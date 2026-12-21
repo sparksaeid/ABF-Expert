@@ -33,6 +33,7 @@ bool g_rtEmaSlot[5];
 bool g_rtFibSlot[5];
 bool g_rtPocSlot[5];
 bool g_rtTfcSlot[4];
+bool g_rtTfLineOn[5];
 bool g_rtEmaChip[5];
 int g_rtDragMode = 0;
 int g_rtDragLastX = 0;

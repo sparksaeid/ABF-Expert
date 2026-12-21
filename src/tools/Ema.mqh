@@ -46,4 +46,31 @@ bool ToolEmaBarCountInput()
    return InpEMABars > 0;
 }
 
+void EmaDrawEndLabel(const long chartId, const string labelName, const datetime t, const double price,
+                     const double period, const long textColor)
+{
+   if(!InpEMALabels)
+      return;
+   if(ObjectFind(chartId, labelName) < 0)
+      ObjectCreate(chartId, labelName, OBJ_TEXT, 0, t, price);
+   ObjectMove(chartId, labelName, 0, t, price);
+   ObjectSetString(chartId, labelName, OBJPROP_TEXT, DoubleToString(period, 0));
+   ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
+   ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);
+   ObjectSetInteger(chartId, labelName, OBJPROP_COLOR, textColor);
+   ObjectSetInteger(chartId, labelName, OBJPROP_ANCHOR, 1);
+   ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1);
+   ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, "\n");
+}
+
+void EmaDeleteBoxObjects(const long chartId)
+{
+   for(int i = ObjectsTotal(chartId) - 1; i >= 0; i--)
+   {
+      string name = ObjectName(chartId, i);
+      if(StringFind(name, "ABFEMB_") == 0)
+         ObjectDelete(chartId, name);
+   }
+}
+
 #endif // ABF_EMA_MQH
