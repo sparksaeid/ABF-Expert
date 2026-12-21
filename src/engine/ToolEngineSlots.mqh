@@ -56,6 +56,17 @@ void RtToolSlotSync(const long chartId, const string family, const int slot, con
       RtToolDrawTrendlinesSlot(chartId, slot);
 }
 
+void RtCleanupSimpleToolObjects(const long chartId)
+{
+   string simpleIds[] = {"news", "candletimer"};
+   for(int k = 0; k < 2; k++)
+   {
+      int idx = ToolRegistryFind(simpleIds[k]);
+      if(idx >= 0 && !g_toolEnabled[idx])
+         RtToolDeletePrefixObjects(chartId, g_toolPrefixes[idx]);
+   }
+}
+
 void RtRefreshMultiToolSlots(const long chartId)
 {
    string allPrefixes[] = {"ABFEMA_", "ABFEMB", "ABFFIB_", "ABFPOC_", "ABFTFC_", "ABFTL_"};

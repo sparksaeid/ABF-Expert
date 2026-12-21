@@ -49,6 +49,7 @@ void RtRuntimeDeinit()
    EventKillTimer();
    PanelSaveState(_Symbol, RtAccount(), g_rtPanelState);
    RtSaveRuntimeState();
+   GlobalVariablesFlush();
 }
 
 void RtRuntimeTick()
