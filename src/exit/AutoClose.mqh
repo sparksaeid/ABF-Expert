@@ -35,12 +35,12 @@ double AutoCloseLevelVolume(const double currentVolume, const double percent, co
 
 double AutoCloseLoadPercent(const string symbol, const long account)
 {
-   return StateGetDouble(StatePanelKey(symbol, account, "acpct"), InpAutoPartialPct);
+   return StateGetDouble(StatePanelKey(symbol, account, "appct"), InpAutoPartialPct);
 }
 
 void AutoCloseSavePercent(const string symbol, const long account, const double percent)
 {
-   StateSetDouble(StatePanelKey(symbol, account, "acpct"), percent);
+   StateSetDouble(StatePanelKey(symbol, account, "appct"), percent);
 }
 
 string AutoClosePartialLog(const double percent, const double volume, const ulong ticket)
