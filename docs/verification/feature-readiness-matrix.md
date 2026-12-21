@@ -1,48 +1,57 @@
 # Feature readiness matrix - ABF Expert 1.0.0 candidate
 
 - Status: **unreleased candidate; not qualified; no `v1.0.0` tag**
-- Prepared: 2026-12-19 from `specs/000..020`, `tests/`, `specs/state.json` and verification records.
+- Prepared: 2026-12-19; updated 2026-12-22 after PR #107-#118 live completion evidence (`docs/verification/live-completion-2026-12-21.md`).
 - This is an implementer-prepared evidence map, **not independent verification or sign-off**
-  (FR-PRC-016). Every feature still awaits owner/non-implementer review of its evidence.
+  (FR-PRC-016). Fresh independent non-implementer re-audit is required after remediation.
 - Fixture totals: **14 parity pairs / 0 diffs** (`tests/fixtures/parity`): 13 exact tool pairs
   plus the scoped R12 RSI segment pair (`015/rsi_segments_m1_live_r12`).
+- Automated totals on final main `b68904d`: compile **0 errors/0 warnings**;
+  **152 pure + 23 process tests**; source policy **85 MQL5 files** clean.
 
 | Feature | Requirements / scope | Fixtures and evidence present | Remaining gap / verification state |
 |---|---|---|---|
-| 000-process-and-toolchain | FR-PRC-001..020; process, graph-first, REA limits, Git/CI, status consistency | Constitution mirror, traceability 97/97, state/status gates and process tests; README/BOARD/CHANGELOG enforced by `check_state.py`; REA EX5 unsupported recorded; Codebase Memory exclusions/MQL5 parser recorded | Independent verifier sign-off pending; Q-005 history deviation owner-accepted; tree clean, history scan reports accepted old deviation only |
+| 000-process-and-toolchain | FR-PRC-001..020; process, graph-first, REA limits, Git/CI, status consistency | Constitution mirror, traceability 97/97, state/status gates and 23 process tests; README/BOARD/CHANGELOG enforced by `check_state.py`; REA EX5 unsupported; Codebase Memory exclusions/MQL5 parser recorded; live completion record added via PR #118 | Fresh independent non-implementer re-audit pending; Q-004/Q-005/Q-009 historical deviations owner-accepted without rewrite; release-commit CI pending |
 | 001-reference-environment-and-inputs | FR-ENV-001/002 | `tests/fixtures/inputs/asfound-inputs.json`, R-09 Strategy Tester limitation, capture protocol and phase 0/1 records | Independent review of environment/input evidence pending |
-| 002-quality-security-and-release-foundations | NFR-001..004, SEC-001..004, OPS-001/002, FR-TST-001..004 | Compile 0/0, source policy 80 files, pure/process/fixture gates, redaction tree clean, live-smoke protocol; clean isolated live smoke 2026-12-21 (SELL 0.04, Magic 990011, SL/TP, 25/75/skip/100, cleanup 0/0, 48 PNG/51 restored) | History accepted deviation Q-005; final independent/owner verifier sign-off and release-commit CI pending |
-| 003-panel-frame-and-behavior | FR-001..006, FR-061; panel/zoom/visibility/layout | Contract tests + owner-derived R-36 layout fixture; runtime capture dumps exist outside Git; contact sheets generated and signed 2026-12-21 by independent non-implementer verifier (pass with disclosed caveats; visual/masking only, not release/tag approval) | MT5 runtime panel/drag/zoom fixture diff and final release verification pending; R-36 is owner-layout ADR not reference-observed post-removal |
-| 004-order-sizing-and-inputs | FR-007..011 | Pure money-math/sizing/input tests; compile; live smoke used validated 0.04 lot within allowlist (2026-12-18 SELL, 2026-12-21 BUY) | Runtime MT5 validation of all edit/input variants and broker rejects pending independent evidence |
-| 005-order-entry-modes | FR-012..017 | Contract/retcode/cancel tests; live smoke market SELL 0.04 filled with own magic `990011` and broker SL/TP (2026-12-18 partial, 2026-12-21 clean isolated); 2026-12-21 DIR initial-state defect (panel SELL vs runtime BUY) fixed with regression guard, compile 0/0 and `MARKET SELL` verified live; setup cleanup verified | Pending order modes/CANCEL runtime captures and remaining fixture parity pending |
-| 006-live-rr-and-scalp | FR-018..021 | Pure RR/lock/scalp contract tests; compile | Runtime RR label/lock/scalp UI captures pending owner/verifier evidence |
-| 007-trade-exit-management | FR-022..028 | Partial-close/selective/RISK FREE/trailing/auto-close pure tests; live smoke 25% partial close logged/filled (0.01 of 0.04 on 2026-12-18); clean isolated 2026-12-21 25%->0.03, 75%->0.01, below-minimum 25% skip no deal, 100%->0/0 with exact templates; broker SL execution observed earlier isolated attempt | Selective/RISK FREE/trailing/auto-close live sequences remain pending/disclosed; independent final sign-off pending |
-| 008-drawdown-and-risk-protection | FR-029..034 | DD/profit-limit/risk-guard/auto-close-DD pure tests; compile | Live/account-state risk overlay and lock behavior verification pending; FR-034 controls persisted/no enforcement recorded |
-| 009-chart-tools-common-rules | FR-035..038; tool toggles/roots/common rules | Tool registry/prefix/visibility/state tests; common compiled runtime modules | Full multi-timeframe/runtime toggle fixture parity and independent review pending |
-| 010-chart-tools-levels | FR-039..043; trendlines, EMA, Fibonacci, POC, higher-TF candles | 7 fixture pairs: `ema_m1_live`, `fibo_m1_live`, `poc_m1_live`, `tfc_m1_live`, `tfc_m1_live_r12`, `trendlines_m1_live`, `trendlines_m1_live_s3`; R-17/R-18/R-25/R-26 evidence; Q-006/Q-007 dispositions | Trendline ATR tolerance interval residual (R-25) remains bounded; independent sign-off pending |
-| 011-chart-tools-fvg-ifvg | FR-044; FVG quality score/state and IFVG zones | R-27/R-27b/R-28 evidence TSVs; live R12 common-state 12/12; owner Q-008 live state model; compiled renderers/tests | Bounded non-parity residuals: D/C/S formulas, display filter/DASH; no full exact fixture pair; owner-accepted disclosure and independent sign-off pending |
+| 002-quality-security-and-release-foundations | NFR-001..004, SEC-001..004, OPS-001/002, FR-TST-001..004 | Compile 0/0; 152 pure + 23 process tests; source policy 85 files; 14 fixture pairs/0 diffs; redaction tree/history accepted deviations; clean isolated live smoke 2026-12-21 + live completion 2026-12-21/22 | Fresh independent re-audit and release-commit CI pending; Q-004/Q-005/Q-009 accepted historical deviations; no tag yet |
+| 003-panel-frame-and-behavior | FR-001..006, FR-061; panel/zoom/visibility/layout | Contract tests + R-36 layout fixture + signed contact sheets; live panel/drag/zoom/free-scroll in `live-completion-2026-12-21.md`; PR #112 enabled mouse-move drag; PR #114 isolated cloned zoom key (Q-011); PR #116/#117 fixed hide/show/zoom header controls staying visible/clickable | R-36 remains owner-layout ADR not reference post-removal observation; independent final sign-off pending |
+| 004-order-sizing-and-inputs | FR-007..011 | Pure money/sizing/input tests; live high-risk modal exact four-line text + Yes/No paths (No no order, Yes own-magic order); own magic preserved through close/modify (#109); 0.01/0.04 sizing live in smoke/completion records | Borderline typed/action fallback cases remain bounded to R-32 reference evidence + unit contracts; independent sign-off pending |
+| 005-order-entry-modes | FR-012..017 | Contract/retcode/cancel tests; live pending BUY/SELL STOP geometry (#107), exact CANCEL template, SELL STOP fill + broker SL; market SELL live smoke; DIR SELL boot fix + regression; high-risk confirmation; flat cleanup | Independent sign-off pending |
+| 006-live-rr-and-scalp | FR-018..021 | Pure RR/lock/scalp tests; live MARKET setup quick-RR/lock/rearm/re-lock highlight and SCALP button toggle/color/persistence; reference R-11/R-32 fixtures | Final capture-tick R:R label drift is disclosed; SCALP drag gesture itself not re-exercised in final live pass (bounded to reference R-32 + unit contracts); independent sign-off pending |
+| 007-trade-exit-management | FR-022..028 | Partial-close/selective/risk-free/trailing/auto-close tests; clean smoke 25/75/skip/100 + broker SL; live selective profit/loss, RISK FREE success/skip templates, TRAIL/PROFIT TRAIL gate + close reset, AUTO CLOSE level-1 partial + break-even stop, close-deal own magic | AUTO CLOSE live run used 0.02/60% due sizing; level-2 partial not re-exercised live (reference C260/C261 prove 0.04/45% level1/level2) - bounded residual; some exits ran on earlier same-day builds; independent sign-off pending |
+| 008-drawdown-and-risk-protection | FR-029..034 | DD/profit-limit/risk-guard/auto-close-DD pure tests; live DD overlay/drag, RISK GUARD close/magic, AUTO-CLOSE DD lock/block/release, PROFIT LIMIT controlled lock/block/release, FR-034 low-field no-enforcement accepted order + restore | PROFIT LIMIT controlled day-baseline setup disclosed (original keys backed up/restored, local script deleted); independent sign-off pending |
+| 009-chart-tools-common-rules | FR-035..038; tool toggles/roots/common rules | Tool registry/prefix/visibility/state tests; independent multi-TF slots live (#111): POC/POCH, FIB/FIBH, TFC/TFC, EMA/EMAH counts + independent removal/cleanup; OBJECTS timeframes 2097151->0->2097151 and visible reset | Full same-tick reference parity for every multi-TF live snapshot remains bounded; independent sign-off pending |
+| 010-chart-tools-levels | FR-039..043; trendlines, EMA, Fibonacci, POC, higher-TF candles | 7 fixture pairs: `ema_m1_live`, `fibo_m1_live`, `poc_m1_live`, `tfc_m1_live`, `tfc_m1_live_r12`, `trendlines_m1_live`, `trendlines_m1_live_s3`; R-17/R-18/R-25/R-26; Q-006/Q-007 | Multi-TF toggles verified live; TLINES+TLH1 snapshot one line per TF + M1 row label (slot0-only row labels; same-tick higher-TF anchor parity not compared); trendline tolerance/selection residual bounded; independent sign-off pending |
+| 011-chart-tools-fvg-ifvg | FR-044; FVG quality score/state and IFVG zones | R-27/R-27b/R-28 TSVs; live R12 common-state 12/12; owner Q-008 live state model; compiled renderers/tests; OBJECTS live toggle verified with active tools | Bounded non-parity residuals: D/C/S formulas, display filter/DASH; no full exact fixture pair; independent sign-off pending |
 | 012-chart-tools-structure | FR-045; BOS/CHoCH structure | 1 fixture pair: `structure_m1_live` (38 events); R-20 evidence; R12/S2/S3B live exact checks | Independent sign-off pending |
-| 013-chart-tools-order-block | FR-046; OB zones/members/score/grade | R-29/R-35 evidence TSVs (15 objects, 18 member invariants); compiled renderer/tests | Bounded non-parity residuals: exact score formula, dynamic grade thresholds, selection filter; no exact fixture pair; owner-accepted disclosure and sign-off pending |
-| 014-chart-tools-supply-demand | FR-047; SD zones | 1 fixture pair: `supply_demand_m1_live` (84 objects); R-30 evidence (142 instances, 90 touches); M1 min-age scope fix | Independent sign-off pending; other-TF capture breadth noted as remaining scope |
-| 015-chart-tools-rsi-divergence | FR-048; RSI 3-push divergence | 1 scoped fixture pair: `rsi_segments_m1_live_r12` (exact L1/L2 segments); R-22 evidence; min-age 10 and recency 250 bounds; R12/S2/S3B checks | Chart-scale `_LBL` price, exact recency/min-age constant, and a future live qualifying-pattern confirmation remain bounded residuals |
+| 013-chart-tools-order-block | FR-046; OB zones/members/score/grade | R-29/R-35 evidence TSVs; compiled renderer/tests; OBJECTS live timeframes/visibility verified | Bounded non-parity residuals: exact score formula, dynamic grade thresholds, selection filter; no exact fixture pair; independent sign-off pending |
+| 014-chart-tools-supply-demand | FR-047; SD zones | 1 fixture pair: `supply_demand_m1_live` (84 objects); R-30 evidence (142 instances, 90 touches); M1 min-age scope fix | Other-TF capture breadth remains bounded; independent sign-off pending |
+| 015-chart-tools-rsi-divergence | FR-048; RSI 3-push divergence | 1 scoped fixture pair: `rsi_segments_m1_live_r12` (exact L1/L2 segments); R-22 evidence; min-age 10/recency 250 bounds | Chart-scale `_LBL` price, exact recency/min-age constant and future live qualifying-pattern confirmation remain bounded residuals; independent sign-off pending |
 | 016-chart-tools-candle-timer-key-levels | FR-049/050 | 1 fixture pair: `candle_timer_m1_live` (masked timer text); R-19 H1/H4 evidence; R-23 timer evidence | Key-level MN1/future D1 transitions not captured; independent sign-off pending |
 | 017-chart-tools-sessions-ichimoku | FR-051/052 | 3 fixture pairs: `sessions_m1_live`, `sessions_m1_live_r12`, `ichimoku_m1_live`; R-23/R-24 evidence; snapshot-price tolerance documented | Independent sign-off pending |
-| 018-themes-and-news | FR-053/054 | Theme palette/color contract tests, R-21/R-34 evidence TSVs, single allowlisted WebRequest policy; compile | Full visual theme palette fixture and live feed/cache UI verification pending; independent sign-off pending |
-| 019-screenshot-and-objects | FR-055/056 | Screenshot/lifecycle/object-visibility tests; live smoke 2026-12-18/2026-12-21 created entry/exit screenshots (clean session 4 PNGs) and cleanup restored journal counts (48 PNG/51 files); journal template evidence | Full screenshot file review/OBJECTS runtime toggle capture pending; independent sign-off pending |
-| 020-diagnostics-hotkeys-persistence-sound | FR-057..060 | Hotkey/state/persistence/line-soft/sound contract tests; R-31/R-32 evidence; R-36 owner layout note; no sound emulation per D-04 | Untested hotkey modifier values and runtime diagnostics/persistence visual capture pending; independent sign-off pending |
+| 018-themes-and-news | FR-053/054 | Theme palette/color tests + R-21; live dark/light captures 674 objects stable + palette/tag checks; live FF News 49-event feed High-only -> 6 objects, shared cache 0/6/16 min ages, toggle/removal, single allowlisted URL (#110) | Independent sign-off pending; R-21/R-34 residuals bounded |
+| 019-screenshot-and-objects | FR-055/056 | Screenshot/lifecycle/object-visibility tests; clean smoke generated 4 entry/exit PNGs and restored 48 PNG/51 files; OBJECTS live timeframes gray/green/hidden-reset across reattach/restart | Screenshot naming/pairs verified in smoke records; full visual review bounded; independent sign-off pending |
+| 020-diagnostics-hotkeys-persistence-sound | FR-057..060 | Hotkey/state/persistence/line-soft/sound tests; R-31/R-32; live keys OFF ignores D, ON long full tooltip (#115), D/P/Q toggles, Shift+D ignored, no orders; SCALP/SOUND button toggles; field/toggle/tool/news/offset/zoom/collapse persistence across detach + graceful restart (#113 flush); sound persisted | Untested `InpHotkeyMod` values remain bounded per R-31; no sound emulation per D-04; independent sign-off pending |
 
 ## Release-gate summary
 
-1. **Inside-repo automated evidence:** all gates green; 14 fixture pairs/0 diffs; 148 pure + 23 process
-   tests; compile 0/0; traceability/state/source-policy/redaction-tree clean. Independent
-   non-implementer candidate audit: `docs/verification/independent-verification-1.0.0.md`
-   (PASS WITH DECLARED CAVEATS; not a release/tag approval). Contact-sheet visual/masking
-   review signed 2026-12-21 by independent non-implementer verifier: pass with disclosed
-   caveats (visual only, not forensic/OCR proof; not release/tag approval). Clean isolated
-   live-smoke evidence recorded `docs/verification/live-smoke-2026-12-21-clean.md`.
-2. **Bounded owner-accepted disclosures:** Q-005 history deviation, Q-006 TSV basis, bounded
-   residuals in `tests/parity/bounded_residuals.json` (FVG/IFVG, OB, trendline, RSI, R-36).
-3. **External gates still open:** final independent/owner verifier sign-off on the updated
-   candidate (DIR fix + clean live smoke + remaining matrix gaps/disclosures such as
-   pending-order/CANCEL and RISK FREE/trailing live sequences) and green CI on the final
-   release commit. Do not tag `v1.0.0` before these are genuinely recorded.
+1. **Inside-repo automated evidence:** all gates green on final main `b68904d`: compile 0/0;
+   14 fixture pairs / 0 diffs; **152 pure + 23 process tests**; source policy 85 MQL5 files;
+   traceability 97/97; state/constitution/redaction tree clean. Independent earlier candidate
+   audit `docs/verification/independent-verification-1.0.0.md` passed with declared caveats;
+   the 2026-12-21 audit on `2ef0028` was **REJECT / NOT QUALIFIED**
+   (`docs/verification/independent-verification-2026-12-21.md`). Fresh independent
+   non-implementer re-audit is required for the remediated candidate. Contact-sheet
+   visual/masking review is signed 2026-12-21 (pass with disclosed caveats; not release/tag
+   approval). Clean isolated live-smoke evidence: `docs/verification/live-smoke-2026-12-21-clean.md`;
+   owner-directed live completion evidence: `docs/verification/live-completion-2026-12-21.md`.
+2. **Bounded owner-accepted disclosures + controlled-test disclosures:** Q-004/Q-005/Q-009
+   historical redaction deviations accepted without rewrite; Q-006 TSV basis; Q-010 owner
+   presence waived for the clean smoke; Q-007/Q-008 resolved by owner; bounded residuals in
+   `tests/parity/bounded_residuals.json` and per-feature specs; controlled PROFIT LIMIT
+   day-baseline setup, 0.02/60% AUTO CLOSE run (level-2 partial residual), earlier-build exit
+   provenance and Q-011 reference zoom trigger unproven are recorded in the live completion
+   record.
+3. **External gates still open:** fresh independent non-implementer re-audit PASS on the
+   updated main, green CI on the final release commit, and owner/release closure/tag per
+   FR-PRC-016/017. Do not tag `v1.0.0` before those gates are genuinely recorded.
