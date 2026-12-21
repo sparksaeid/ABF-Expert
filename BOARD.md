@@ -11,26 +11,28 @@
 
 | Gate | Status | Evidence / remaining action |
 |---|---|---|
-| Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; Q-007/Q-008 resolved 2026-12-18; bounded residuals accepted in `specs/state.json` as non-parity disclosures |
-| MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings`; re-run on release commit |
-| CI green on release commit | Pending final commit | Prior PRs green; current release commit must pass all gates after merge |
-| Fixture suite / independent verification | Candidate audit passed with caveats; final release sign-off pending | 14 fixture pairs / 0 diffs in `tests/fixtures/parity/` (13 full + scoped R12 RSI segments). Non-implementer audit `docs/verification/independent-verification-1.0.0.md`: PASS WITH DECLARED CAVEATS for candidate evidence; not release/tag approval. Live smoke + final owner/release sign-off remain open |
-| Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
-| Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
-| Visual contact sheet review | Pass with disclosed caveats (2026-12-21) | Masked sheets under `docs/verification/evidence/`; worksheet signed by independent non-implementer verifier (read-only audit subagent): pass with disclosed caveats, scoped to visual/masking review only, not forensic/OCR proof and not release/tag approval; manifest `visual_signoff` updated |
-| Live smoke (FR-TST-003/FR-PRC-019) | Clean isolated sequence recorded (2026-12-21); independent sign-off pending | Clean record `docs/verification/live-smoke-2026-12-21-clean.md`: reference expert temporarily detached/restored, rebuilt DIR-fixed EA loaded; market SELL 0.04 XAUUSD_l filled 3657.39 with SL 3658.40/TP 3647.40 and Magic 990011 verified; 25%->0.03, 75%->0.01, below-minimum 25% skip stayed 0.01/no deal, 100%->0/0; exact journal templates + 4 screenshots; cleanup 0 positions/0 orders, panel restored, 7 day PNGs removed (48 PNG/51 restored). Earlier 2026-12-21 attempts (preflight blocked; BUY DIR-defect partial paused by Alerts) retained in history records; pending-order/CANCEL and RISK FREE/trailing live scenarios remain matrix gaps |
-| No leftover test orders/positions/files | Pass for executed/cleanup sessions | Before/after 0 positions/0 orders (live API + logs); panel restored; 2026-12-18 new files removed; 2026-12-21 7 new journal PNGs counted/removed, 48 PNG/51 total restored; reference EA restored; no Alerts |
+| Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; Q-007/Q-008 resolved 2026-12-18; Q-004/Q-005/Q-009 historical redaction deviations accepted without rewrite; Q-010 owner presence waived for clean 2026-12-21 smoke; Q-011 clone zoom key isolation recorded; bounded residuals accepted in `specs/state.json` as non-parity disclosures; live completion controlled-test disclosures recorded |
+| MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings` on remediation main `b68904d`; final release commit must re-run 0/0 |
+| CI green on release commit | Pending final commit | PRs #107-#119 green on main (including #114-#117 live-discovered fixes and verification docs); final release commit must pass all gates after merge |
+| Fixture suite / independent verification | Automated points pass; fresh independent re-audit pending | 14 fixture pairs / 0 diffs (13 full + scoped R12 RSI segments); 152 pure + 23 process tests; source policy 85 MQL5 files. Earlier candidate audit PASS WITH CAVEATS (`independent-verification-1.0.0.md`); 2026-12-21 audit on `2ef0028` was **REJECT / NOT QUALIFIED** (`independent-verification-2026-12-21.md`). Fresh independent non-implementer re-audit on updated main is required and is not self-certified |
+| Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `VERSION`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
+| Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviations | Tree scan clean on 384 files incl. live completion record; history accepted findings: machine-path old commits (Q-004), license-row text `1b1c4e5` (Q-005), historical image blob `fd2759d` (Q-009), accepted 2026-12-21 without history rewrite; image manifest/metadata checks active |
+| Visual contact sheet review | Pass with disclosed caveats (2026-12-21) | Masked sheets under `docs/verification/evidence/`; worksheet signed by independent non-implementer verifier: pass with disclosed caveats, scoped to visual/masking review only, not forensic/OCR proof and not release/tag approval; manifest updated |
+| Live smoke (FR-TST-003/FR-PRC-019) | Clean isolated sequence + owner-directed live completion recorded; independent sign-off pending | `docs/verification/live-smoke-2026-12-21-clean.md`: SELL 0.04, Magic 990011, SL/TP, 25/75/skip/100, 4 screenshots, cleanup 0/0, 48 PNG/51 restored. `docs/verification/live-completion-2026-12-21.md`: pending BUY/SELL STOP + CANCEL + fill/broker SL; high-risk modal Yes/No; selective profit/loss; RISK FREE success/skip; TRAIL/PROFIT TRAIL gate + close reset; AUTO CLOSE level-1 partial + break-even; RISK GUARD; AUTO-CLOSE DD + PROFIT LIMIT lock/block/release; FR-034 no-enforcement; FF News fetch/filter/cache; themes; multi-TF slots; OBJECTS visibility/reset; hotkeys + full KEYS tooltip; persistence across detach + graceful restart; drag/free-scroll; hide/show/zoom header fix #114/#116/#117. Controlled disclosures/residuals: ProfitLimit day-baseline setup script; AutoClose 0.02/60% with level-2 partial not re-exercised; earlier-build exits; Q-011 reference zoom trigger unproven; higher-TF trendline snapshot/label limits |
+| No leftover test orders/positions/files | Pass for executed/cleanup sessions | Final MT5 API/log check: 0 positions / 0 orders; no alerts/dialogs; clone baseline 674 objects, BG 312x785, header controls visible/clickable, fields/colors restored, setup empty, temporary test objects/scripts/files removed; journal 48 PNG/51 files restored; reference baseline keys restored (`ABF_PANELSCALE=90.0` + 92 baseline keys); raw logs/captures stay local |
 
 ## Current blockers
 
-1. **Final independent verification / release sign-off:** independent candidate audit passed with
-   declared caveats (2026-12-19), contact-sheet visual/masking review signed by independent
-   non-implementer verifier (2026-12-21), and clean isolated live-smoke evidence recorded
-   (`docs/verification/live-smoke-2026-12-21-clean.md`). Final non-implementer verifier sign-off
-   on the updated candidate and green CI on the final release commit remain; implementer cannot
-   self-certify FR-PRC-016 or tag before qualification. Pending-order/CANCEL and RISK
-   FREE/trailing/auto-close live scenarios remain recorded matrix gaps/bounded disclosures for
-   verifier review.
+1. **Fresh independent re-audit PASS:** the 2026-12-21 independent audit on `2ef0028` rejected the
+   candidate. Redaction remediation (#104/#105), runtime/live remediation (#107-#117) and
+   live-completion/verification docs (#118/#119) are recorded; an independent non-implementer
+   re-audit on the updated main must verify evidence and controlled-test disclosures and issue
+   PASS. The implementer cannot self-certify FR-PRC-016.
+2. **Release-commit CI:** final release commit must have green CI across compile 0/0, 152 pure
+   + 23 process tests, 14 fixture pairs/0 diffs, source policy, traceability, state and redaction
+   gates.
+3. **Release closure/tag:** only after the gates above pass; until then status remains
+   `unreleased` and no `VERSION` / `v1.0.0` tag exists.
 
 ## Evidence links
 
@@ -38,13 +40,17 @@
   (machine-checked by `tests/process/test_feature_readiness_matrix.py`).
 - `docs/verification/fixture-provenance.tsv` - sanitized capture/filter/tolerance map for all
   14 fixture pairs (guarded by `tests/process/test_fixture_provenance.py`).
-- `docs/verification/live-smoke-retry-plan.md` - safe owner-coordinated retry plan for the
-  remaining partial live-smoke scenarios (not executed; guarded by process test).
+- `docs/verification/live-completion-2026-12-21.md` - sanctioned live/complete runtime evidence,
+  exact templates, controlled-test disclosures, residuals and final cleanup.
+- `docs/verification/live-smoke-protocol.md` and `docs/verification/live-smoke-retry-plan.md` -
+  protocol and safe retry plan.
 - `docs/verification/contact-sheet-review-worksheet.md` and
   `docs/verification/evidence/contact-sheet-manifest.tsv` - pinned sheet hashes and
   independent non-implementer sign-off (pass with disclosed caveats, 2026-12-21; not release/tag approval).
 - `docs/verification/owner-authorization-2026-12-19.md` - blanket owner authorization through
-  project end (live retry scheduled 2026-12-21 01:40 local; still subject to safety rules).
+  project end (still subject to safety rules).
+- `docs/verification/independent-verification-1.0.0.md` (earlier candidate audit),
+  `docs/verification/independent-verification-2026-12-21.md` (REJECT audit on `2ef0028`).
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`
