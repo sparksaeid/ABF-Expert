@@ -19,11 +19,21 @@ bool RiskFreeIsTooClose(const double bePrice, const double marketPrice, const do
    return MathAbs(marketPrice - bePrice) < stopLevelPrice;
 }
 
+double RiskFreeExtraCostPrice(const double commissionPerLot, const double contractSize,
+                              const double extraCostPoints, const double point)
+{
+   double extraPointsPrice = extraCostPoints * point;
+   // shortcut: commission conversion uses per-lot account-currency / contract size; only default 0 observed.
+   double commissionPrice = contractSize > 0.0 ? commissionPerLot / contractSize : 0.0;
+   return extraPointsPrice + commissionPrice;
+}
+
 int RiskFreeApply(const string symbol, const long magic, const double point, const double spreadPoints,
                   const double extraCostPoints, const double stopLevelPrice)
 {
    int applied = 0;
    int skipped = 0;
+   double contractSize = SymbolInfoDouble(symbol, SYMBOL_TRADE_CONTRACT_SIZE);
    for(int i = PositionsTotal() - 1; i >= 0; i--)
    {
       ulong ticket = PositionGetTicket(i);
@@ -38,8 +48,8 @@ int RiskFreeApply(const string symbol, const long magic, const double point, con
       double entry = PositionGetDouble(POSITION_PRICE_OPEN);
       double marketPrice = isBuy ? SymbolInfoDouble(symbol, SYMBOL_BID) : SymbolInfoDouble(symbol, SYMBOL_ASK);
       double spreadPrice = spreadPoints * point;
-      // shortcut: commission conversion to price is unobserved (default 0); extra cost points only.
-      double extraPrice = extraCostPoints * point;
+      double extraPrice = RiskFreeExtraCostPrice(InpCommissionPerLot, contractSize,
+                                                 extraCostPoints, point);
       double be = RiskFreeBreakEvenPrice(isBuy, entry, spreadPrice, extraPrice);
       if(RiskFreeIsTooClose(be, marketPrice, stopLevelPrice))
       {

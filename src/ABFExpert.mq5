@@ -15,6 +15,7 @@
 #include "panel/FreeScroll.mqh"
 #include "entry/Sizing.mqh"
 #include "entry/InputBoxes.mqh"
+#include "entry/SetupStyle.mqh"
 #include "entry/RiskWarning.mqh"
 #include "entry/OrderMeta.mqh"
 #include "entry/LineSetup.mqh"

@@ -46,9 +46,13 @@ class LineSetupTest(unittest.TestCase):
         self.assertAlmostEqual(round(rr(True, price, 3729.33, tp), 2), 3.61)
         src = LINE.read_text(encoding="utf-8")
         for token in ("LineSetupMoveSL", "LineSetupLiveRr", "RrRatio(setup.isBuy",
-                      "LineSetupRrLabel", 'StringFormat("R:R %.2f"'):
+                      "LineSetupRrLabel", 'StringFormat("R:R %.2f"',
+                      "InpRRBasis == 0", "LineSetupRrBasisValue",
+                      "MathAbs(setup.tp - setup.entry) / risk"):
             self.assertIn(token, src)
         self.assertNotIn("InpDefaultSL", src)
+        self.assertAlmostEqual(abs(3696.98 - 3686.98) / abs(3686.98 - 3685.98), 10.0)
+        self.assertAlmostEqual(abs(3701.46 - 3691.46) / abs(3691.46 - 3690.46), 10.0)
 
     def test_market_mode_and_dir_toggle(self):
         """FR-014: MARKET SL/TP around live price, no entry line; DIR toggles BUY/SELL."""

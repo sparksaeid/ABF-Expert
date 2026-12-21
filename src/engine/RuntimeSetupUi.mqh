@@ -5,6 +5,7 @@
 
 #include "RuntimeState.mqh"
 #include "../entry/RrControls.mqh"
+#include "../entry/SetupStyle.mqh"
 #include "../entry/Sizing.mqh"
 #include "../entry/InputBoxes.mqh"
 
@@ -35,14 +36,14 @@ void RtSetupHLine(const long chartId, const string name, const double price, con
 }
 
 void RtSetupTextObj(const long chartId, const string name, const datetime t, const double price,
-                    const string text, const long textCol, const int anchor)
+                    const string text, const long textCol, const int anchor, const int fontSize)
 {
    if(ObjectFind(chartId, name) < 0)
       ObjectCreate(chartId, name, OBJ_TEXT, 0, t, price);
    ObjectMove(chartId, name, 0, t, price);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
    ObjectSetString(chartId, name, OBJPROP_FONT, "Segoe UI Semibold");
-   ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, fontSize);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, textCol);
    ObjectSetInteger(chartId, name, OBJPROP_ANCHOR, anchor);
    ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
@@ -113,12 +114,16 @@ void RtSetupRender()
       if(tLast < tEnd)
          tLast = tEnd;
    }
-   RtSetupHLine(chartId, "PP_LINE_SL", g_rtSetup.sl, 5852403, 2, 1,
-                "STOP LOSS - drag to move", true);
-   RtSetupHLine(chartId, "PP_LINE_TP", g_rtSetup.tp, 9413667, 2, 1,
-                "TAKE PROFIT - drag to move", true);
+   long entryLineCol = SetupLineColor(0, (long)InpLineColEntry, InpLineSoftPct, g_rtDarkTheme);
+   long slLineCol = SetupLineColor(1, (long)InpLineColSL, InpLineSoftPct, g_rtDarkTheme);
+   long tpLineCol = SetupLineColor(2, (long)InpLineColTP, InpLineSoftPct, g_rtDarkTheme);
+   int lineWidth = SetupLineWidthValue(InpLineWidth);
+   RtSetupHLine(chartId, "PP_LINE_SL", g_rtSetup.sl, slLineCol,
+                SetupLineStyle(1, InpSLTPDotted), lineWidth, "STOP LOSS - drag to move", true);
+   RtSetupHLine(chartId, "PP_LINE_TP", g_rtSetup.tp, tpLineCol,
+                SetupLineStyle(2, InpSLTPDotted), lineWidth, "TAKE PROFIT - drag to move", true);
    if(g_rtSetup.hasEntryLine)
-      RtSetupHLine(chartId, "PP_LINE_ENTRY", g_rtSetup.entry, 3813677, 0, 1,
+      RtSetupHLine(chartId, "PP_LINE_ENTRY", g_rtSetup.entry, entryLineCol, 0, lineWidth,
                    "ENTRY - drag to move", true);
    else if(ObjectFind(chartId, "PP_LINE_ENTRY") >= 0)
       ObjectDelete(chartId, "PP_LINE_ENTRY");
@@ -147,17 +152,19 @@ void RtSetupRender()
       headText = g_rtSetup.isBuy ? "MARKET BUY" : "MARKET SELL";
    else if(g_rtSetup.mode == ABF_ENTRY_PSELL)
       headText = "SELL STOP";
+   int textSize = SetupTextFontSize(InpLineFontSize);
+   int gridSize = SetupGridFontSize(InpLineFontSize);
    RtSetupTextObj(chartId, "PP_TXT_ENTRY", tEnd, refPrice,
-                  StringFormat("%.2f  |  %.2f lots", refPrice, lots), 2234131, 4);
-   RtSetupTextObj(chartId, "PP_TXT_ENTRY_H", tEnd, refPrice, headText, entryHeadCol, 4);
+                  StringFormat("%.2f  |  %.2f lots", refPrice, lots), 2234131, 4, textSize);
+   RtSetupTextObj(chartId, "PP_TXT_ENTRY_H", tEnd, refPrice, headText, entryHeadCol, 4, textSize);
    RtSetupTextObj(chartId, "PP_TXT_SL", tEnd, g_rtSetup.sl,
                   StringFormat("%.2f  |  -$ %.2f (-%.2f%%)  |  %.0f pt",
-                               g_rtSetup.sl, riskUsd, riskPct, slPts), 4536050, 4);
-   RtSetupTextObj(chartId, "PP_TXT_SL_H", tEnd, g_rtSetup.sl, "SL", 4536050, 4);
+                               g_rtSetup.sl, riskUsd, riskPct, slPts), 4536050, 4, textSize);
+   RtSetupTextObj(chartId, "PP_TXT_SL_H", tEnd, g_rtSetup.sl, "SL", 4536050, 4, textSize);
    RtSetupTextObj(chartId, "PP_TXT_TP", tEnd, g_rtSetup.tp,
                   StringFormat("%.2f  |  +$ %.2f (+%.2f%%)  |  %.0f pt",
-                               g_rtSetup.tp, tpUsd, tpPct, tpPts), 8493320, 4);
-   RtSetupTextObj(chartId, "PP_TXT_TP_H", tEnd, g_rtSetup.tp, "TP", 8493320, 4);
+                               g_rtSetup.tp, tpUsd, tpPct, tpPts), 8493320, 4, textSize);
+   RtSetupTextObj(chartId, "PP_TXT_TP_H", tEnd, g_rtSetup.tp, "TP", 8493320, 4, textSize);
    double gridRisk = MathAbs(live - g_rtSetup.sl);
    if(gridRisk > 0.0)
    {
@@ -167,8 +174,7 @@ void RtSetupRender()
          string lineName = "PP_RGRID_L" + IntegerToString(n);
          RtSetupHLine(chartId, lineName, level, 14278836, 2, 1, "", false);
          string textName = "PP_RGRID_T" + IntegerToString(n);
-         RtSetupTextObj(chartId, textName, tEnd, level, IntegerToString(n) + "R", 12174967, 4);
-         ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 7);
+         RtSetupTextObj(chartId, textName, tEnd, level, IntegerToString(n) + "R", 12174967, 4, gridSize);
       }
    }
    if(ObjectFind(chartId, "PP_RRLBL") < 0)

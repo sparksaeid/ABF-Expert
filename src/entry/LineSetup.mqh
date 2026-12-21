@@ -114,9 +114,22 @@ double LineSetupLiveRr(EntrySetup &setup, const double livePrice)
    return RrRatio(setup.isBuy, livePrice, setup.sl, setup.tp);
 }
 
+// InpRRBasis=0 uses fixed geometric |TP-entry|/|entry-SL|; default/live uses live market price.
+double LineSetupRrBasisValue(EntrySetup &setup, const double livePrice)
+{
+   if(InpRRBasis == 0)
+   {
+      double risk = MathAbs(setup.entry - setup.sl);
+      if(risk <= 0.0)
+         return 0.0;
+      return MathAbs(setup.tp - setup.entry) / risk;
+   }
+   return LineSetupLiveRr(setup, livePrice);
+}
+
 string LineSetupRrLabel(EntrySetup &setup, const double livePrice)
 {
-   return StringFormat("R:R %.2f", LineSetupLiveRr(setup, livePrice));
+   return StringFormat("R:R %.2f", LineSetupRrBasisValue(setup, livePrice));
 }
 
 #endif // ABF_LINE_SETUP_MQH
