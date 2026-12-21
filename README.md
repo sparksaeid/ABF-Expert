@@ -65,8 +65,15 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
   layout caveat) are accepted for disclosure only and are not claimed as exact parity;
-- Q-007/Q-008 live dispositions are recorded; Q-005 history deviation and Q-006 R-25 TSV
-  basis are owner-accepted disclosures;
+- Q-007/Q-008 live dispositions are recorded; Q-004/Q-005/Q-009 historical redaction
+  deviations, Q-010 owner-presence waiver and Q-006 R-25 TSV basis are owner-accepted
+  disclosures; Q-011 records clone zoom key isolation;
+- owner-directed live completion evidence (`docs/verification/live-completion-2026-12-21.md`)
+  records pending/CANCEL/fill, high-risk warning, selective/RISK FREE/trailing/auto-close,
+  DD/risk locks, FR-034 no-enforcement, FF News, themes, multi-TF slots, OBJECTS, hotkeys,
+  persistence, drag/free scroll and hide/show/zoom header fixes (#107-#117), with controlled-test
+  disclosures and residuals (ProfitLimit day-baseline setup; AutoClose 0.02/60% level-2 partial
+  not re-exercised; earlier-build exits; Q-011 reference zoom trigger unproven);
 - live smoke evidence is recorded across sessions: 2026-12-18 partial SELL/25%
   (`docs/verification/live-smoke-2026-12-18.md`), 2026-12-21 morning blocked preflight
   (`docs/verification/live-smoke-retry-2026-12-21.md`), 2026-12-21 owner-approved temporary
@@ -78,9 +85,12 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   25% -> 0.03, 75% -> 0.01, below-minimum 25% skip stayed 0.01/no deal, 100% -> 0/0 with
   exact journal templates, 4 session screenshots, panel restored, 7 day PNGs counted/removed
   (48 PNG/51 total restored);
-- independent/owner verifier sign-off and contact-sheet visual review:
-  independent non-implementer candidate audit completed with **PASS WITH DECLARED CAVEATS**
-  (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); contact-sheet
-  visual/masking review signed 2026-12-21 by independent non-implementer verifier: **pass with
-  disclosed caveats** (visual only, not forensic/OCR proof; not release/tag approval:
-  `docs/verification/contact-sheet-review-worksheet.md`); final release sign-off remains pending.
+- independent/owner verifier sign-off and contact-sheet visual review: earlier
+  non-implementer candidate audit was **PASS WITH DECLARED CAVEATS**
+  (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); the
+  2026-12-21 final audit on `2ef0028` returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-21.md`). Contact-sheet visual/masking
+  review is signed 2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR
+  proof; not release/tag approval: `docs/verification/contact-sheet-review-worksheet.md`).
+  Fresh independent non-implementer re-audit on the remediated main and release-commit CI
+  remain pending; final release sign-off is not self-certified.

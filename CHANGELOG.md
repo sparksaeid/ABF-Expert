@@ -24,6 +24,14 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   live-smoke retry plan, contact-sheet hash manifest/review worksheet, owner blanket
   authorization (2026-12-19), release review, masked contact sheets, R12/S3B live summary and
   partial 2026-12-18 live-smoke record.
+- Owner-directed live completion verification record
+  `docs/verification/live-completion-2026-12-21.md`: pending BUY/SELL STOP + CANCEL/fill,
+  high-risk confirmation, selective/RISK FREE/trailing/AUTO CLOSE level-1, RISK GUARD,
+  AUTO-CLOSE DD and PROFIT LIMIT locks, FR-034 no-enforcement, FF News live fetch/cache,
+  themes, multi-TF slots, OBJECTS, hotkeys/tooltip, persistence, drag/free scroll and
+  hide/show/zoom header fixes; controlled-test disclosures, residuals and final 0/0 cleanup.
+- Automated gates on remediation main `b68904d`: compile 0/0; 152 pure + 23 process tests;
+  14 fixture pairs / 0 diffs; source policy 85 MQL5 files.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py`; machine-checked feature readiness matrix
   (`docs/verification/feature-readiness-matrix.md`) and fixture provenance manifest
@@ -37,6 +45,13 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   and label offset, and S3B exact trendline selection.
 - Owner dispositions 2026-12-18: Q-007 live Fibonacci zone behavior and Q-008 live FVG state
   model are authoritative for `1.0.0`; SRS archive stays untouched.
+- Live-discovered runtime/UI remediation merged in PR #107-#117: pending BUY/SELL STOP
+  geometry, full state persistence/control sync/drag/themes/free-scroll, high-risk modal
+  confirmation + owned magic preserved on close/modify, FF News toggle/cache/retry,
+  independent multi-TF slots, mouse-move drag event, `GlobalVariablesFlush()` + stale-tool
+  cleanup, clone zoom key isolation from reference `ABF_PANELSCALE` (Q-011), full KEYS
+  shortcut tooltip, and header controls kept visible/clickable above recreated backgrounds
+  after hide/show/zoom renders (FR-004).
 - FR-014 DIR initial-state fix: runtime direction now starts SELL to match the panel/fixture
   default (previously the panel displayed SELL while runtime armed `MARKET BUY`), with a
   regression guard in `tests/pure/test_line_setup.py`; compile 0 errors/0 warnings.
@@ -48,18 +63,27 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   and scale-dependent label price, and the R-36 post-license owner-layout caveat.
 - Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
   owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
-- Live smoke evidence is recorded: 2026-12-18 partial SELL/25% was paused by external
-  reference-expert interference; 2026-12-21 morning preflight was blocked with reference
-  active; a later temporary reference-toggle attempt opened/closed a 0.04 BUY and exposed/fixed
-  the FR-014 DIR boot-state defect (runtime now initializes SELL with regression guard;
-  compile 0/0) before reference-expert Alerts paused it. The clean isolated 2026-12-21 sequence
-  (`docs/verification/live-smoke-2026-12-21-clean.md`) temporarily detached/restored the
-  reference expert, loaded the rebuilt EA, filled market SELL 0.04 XAUUSD_l at 3657.39 with
-  broker SL 3658.40/TP 3647.40 and Magic 990011 verified, observed 25%->0.03, 75%->0.01,
-  below-minimum 25% skip (no deal, stayed 0.01), 100%->0/0 with exact journal templates and
-  4 session screenshots, and restored panel/flat 0/0 and 48 PNG/51 journal files. Pending-order/
-  CANCEL and RISK FREE/trailing/auto-close live sequences remain matrix gaps; contact-sheet
-  visual/masking review signed 2026-12-21 by independent non-implementer verifier (pass with
-  disclosed caveats; visual only, not forensic/OCR proof; not release/tag approval); final
-  independent/owner verifier sign-off and release-commit CI remain pending. No `v1.0.0`
-  release is claimed.
+- Live smoke evidence is recorded across sessions: 2026-12-18 partial SELL/25% was paused by
+  external reference-expert interference; 2026-12-21 morning preflight was blocked with
+  reference active; a temporary reference-toggle attempt exposed/fixed the FR-014 DIR
+  boot-state defect before reference-expert Alerts paused it. The clean isolated 2026-12-21
+  sequence (`docs/verification/live-smoke-2026-12-21-clean.md`) recorded market SELL 0.04
+  XAUUSD_l at 3657.39, broker SL 3658.40/TP 3647.40, Magic 990011, 25%->0.03, 75%->0.01,
+  below-minimum 25% skip, 100%->0/0, 4 screenshots, flat 0/0 and 48 PNG/51 journal files.
+  `docs/verification/live-completion-2026-12-21.md` records the owner-directed complete live
+  verification of pending/CANCEL/fill, high-risk warning, selective/RISK FREE/trailing/
+  AUTO CLOSE level-1, DD/risk locks, FR-034 no-enforcement, FF News, themes, multi-TF slots,
+  OBJECTS, hotkeys, persistence, drag/free scroll and hide/show/zoom header fixes.
+- Controlled-test disclosures and residuals: PROFIT LIMIT used a temporary local day-baseline
+  setup script (originals restored, script deleted); AUTO CLOSE live run used 0.02 lots/60%
+  with level-2 partial not re-exercised (reference C260/C261 prove 0.04/45% level1/level2);
+  some exits/multi-TF captures ran on earlier same-day builds; higher-TF trendline same-tick
+  parity/labels and Q-011 exact reference zoom trigger are not claimed; existing bounded
+  residuals remain. Q-004/Q-005/Q-009 historical redaction deviations accepted without rewrite;
+  Q-010 owner presence waived for the 2026-12-21 clean smoke.
+- Independent audit status: earlier candidate audit PASS WITH DECLARED CAVEATS
+  (`docs/verification/independent-verification-1.0.0.md`); final audit on `2ef0028` **REJECT /
+  NOT QUALIFIED** (`docs/verification/independent-verification-2026-12-21.md`). Contact-sheet
+  visual/masking review signed 2026-12-21 (pass with disclosed caveats; visual only, not
+  forensic/OCR proof; not release/tag approval). Fresh independent non-implementer re-audit on
+  the updated main and release-commit CI remain pending; no `v1.0.0` release/tag is claimed.

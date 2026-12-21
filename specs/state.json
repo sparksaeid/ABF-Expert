@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Owner-directed live/complete verification is recorded in docs/verification/live-completion-2026-12-21.md after merged remediation PR #107-#117 and live-discovered UI/key fixes #114-#117. Final main b68904d gates: compile 0/0; 152 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 85 MQL5 files; traceability/state/constitution/redaction tree clean. Controlled-test disclosures and residuals (PROFIT LIMIT day-baseline setup, 0.02/60% auto-close with level-2 partial not re-exercised, earlier-build exit tests, higher-TF trendline label/snapshot limits, Q-011 reference zoom trigger unproven) are recorded honestly. Release remains unreleased; no v1.0.0 tag. Next: sync release matrix/status docs, obtain fresh independent non-implementer re-audit PASS on updated main, then release-commit CI green and qualified closure/tag per FR-PRC-016/017.",
+  "next_action": "Owner-directed live/complete verification and docs sync are recorded (PR #107-#119; docs/verification/live-completion-2026-12-21.md; feature matrix/release/verification packet). Final code main b68904d gates: compile 0/0; 152 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 85 MQL5 files; traceability/state/constitution/redaction tree clean. Controlled-test disclosures/residuals are recorded (ProfitLimit day-baseline setup; AutoClose 0.02/60% level-2 residual; earlier-build exits; Q-011 reference zoom trigger unproven; higher-TF trendline snapshot limits). Release remains unreleased; no v1.0.0 tag. Next: fresh independent non-implementer re-audit PASS on updated main, then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -880,6 +880,18 @@
         "merge_commit": "b68904d",
         "title": "fix(panel): reliably raise header controls after panel render (FR-004)",
         "merged_at": "2026-12-21T20:45:39Z"
+      },
+      {
+        "number": 118,
+        "merge_commit": "e2b850c",
+        "title": "docs(verification): record live completion verification and remediation state (FR-TST-003, FR-PRC-012)",
+        "merged_at": "2026-12-21T20:54:36Z"
+      },
+      {
+        "number": 119,
+        "merge_commit": "eb99d6e",
+        "title": "docs(verification): sync matrix and qualification packet with live completion (FR-TST-003, FR-PRC-012)",
+        "merged_at": "2026-12-21T20:56:28Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1227,7 +1239,7 @@
       "feature_folders": 21,
       "fixture_pairs": 14,
       "process_tests": 23,
-      "state": "implementer-prepared; independent sign-off pending",
+      "state": "implementer-prepared; updated 2026-12-22 for live completion; fresh independent re-audit pending",
       "verified_date": "2026-12-22"
     },
     "fixture_provenance": {
@@ -1400,7 +1412,11 @@
         "journal_png": 48,
         "journal_files": 51
       },
-      "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; no v1.0.0 tag/VERSION; release_status unreleased"
+      "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; no v1.0.0 tag/VERSION; release_status unreleased",
+      "docs_sync_prs": [
+        "#118",
+        "#119"
+      ]
     }
   }
 }
