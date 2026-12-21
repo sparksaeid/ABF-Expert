@@ -10,7 +10,7 @@
 
 Commands used via Codebase Memory MCP before structural work:
 
-- `list_projects`: returned 6 projects including `abf-expert` with `root_path = D:/SF/Projects/ABF Expert` (matching workspace root).
+- `list_projects`: returned 6 projects including `abf-expert` with `root_path = <local-repo-root>` (matching workspace root).
 - `index_status(project="abf-expert")`: `status: ready`, `indexed_at: 2026-12-14T14:41:18Z`, `generation: 2026-12-14T14:41:18Z`, `generation_matches: true`, `nodes: 2`, `edges: 1` (Project + Branch), `parse_partial/parse_unusable/skipped: 0`.
 - `search_graph`/`get_architecture`/`get_graph_schema`: only Project/Branch nodes; no source symbols (no product source exists yet).
 - `check_index_coverage` on `docs/product/SRS.md`, `docs/verification/runtime-evidence-2026-12-14.md`, `tools/capture/AbfCaptureEA.mq5`, `tools/capture/CaptureDump.mqh`, `tools/capture/AbfCaptureScript.mq5`: all 5 paths reported `excluded` (ancestor `docs`/`tools` excluded subtrees, `read_source_and_reindex`), generation matches.
@@ -18,7 +18,7 @@ Commands used via Codebase Memory MCP before structural work:
 
 ## Toolchain re-check on resume (T-000-01, 2026-12-16)
 
-- `list_projects`: `abf-expert` root `D:/SF/Projects/ABF Expert`, branch `main` present (6 projects total).
+- `list_projects`: `abf-expert` root `<local-repo-root>`, branch `main` present (6 projects total).
 - `index_status(project="abf-expert")`: `status: ready`, `indexed_at: 2026-12-14T14:41:18Z`, generation matches, 2 nodes / 1 edge, `parse_partial=0`, `parse_unusable=0`, `skipped=0`, `not_indexed.dirs_count=4`.
 - `check_index_coverage` on future product paths `src/core/Inputs.mqh`, `src/core/Types.mqh`: `no_recorded_issue`, freshness `missing` (files do not exist yet), read_source_and_reindex advised; on `docs/source/SRS.md`, `docs/verification/phase0.md`: `excluded` (`docs` ancestor excluded, not_tracked). Index remains generation-matching; STOP rule not triggered, MQL5 parser limitation persists.
 - REA record unchanged: not invoked for repository-document work; reference `.ex5` unsupported, no recovered source claimed.

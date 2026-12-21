@@ -45,6 +45,6 @@ Force-push; direct feature commits/pushes to `main`; changing repository visibil
 Mandatory tool (Codebase Memory) unavailable/unverifiable; constitution or ADR contradiction; untestable acceptance criterion; secret/personal-data exposure risk; irreversible action unauthorized; same gate fails three times without clear cause; unclear requirement conflict.
 
 ## Tooling notes
-- Code graph: Codebase Memory project `abf-expert` (root `D:/SF/Projects/ABF Expert`) — docs/tools excluded, MQL5 parser limitation.
+- Code graph: Codebase Memory project `abf-expert` (root: local repository checkout; path sanitized outside tracked files) — docs/tools excluded, MQL5 parser limitation.
 - Skills (installed in harness, not repo): professional-engineering, ponytail (full), reverse-engineer-anything/REA, codebase-memory, Spec Kit.
 - Spec Kit scaffold: `.specify/` (generic integration, commands under `.specify/agent-commands/`); feature folders `specs/NNN-name/{spec,plan,tasks}.md`; generated `specs/traceability.md`.
