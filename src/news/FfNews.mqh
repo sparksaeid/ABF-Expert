@@ -166,6 +166,63 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
    return eventsPlotted + uniqueLines;
 }
 
+string FfNewsCacheFile()
+{
+   return "ABF_news_cache.bin";
+}
+
+bool FfNewsCacheFresh(const int ageMinutes)
+{
+   // Exact shared-cache expiry is unobserved (reuse observed through 11 min);
+   // 12h bound is a declared shortcut until an expiry capture exists.
+   return ageMinutes >= 0 && ageMinutes <= 720;
+}
+
+bool FfNewsLoadCache(string &body, int &ageMinutes)
+{
+   body = "";
+   ageMinutes = -1;
+   int handle = FileOpen(FfNewsCacheFile(), FILE_READ | FILE_BIN | FILE_COMMON);
+   if(handle == INVALID_HANDLE)
+      return false;
+   long stamp = FileReadLong(handle);
+   int size = (int)FileSize(handle) - 8;
+   if(size <= 0)
+   {
+      FileClose(handle);
+      return false;
+   }
+   uchar data[];
+   ArrayResize(data, size);
+   int read = (int)FileReadArray(handle, data, 0, size);
+   FileClose(handle);
+   if(read <= 0)
+      return false;
+   body = CharArrayToString(data, 0, read, CP_UTF8);
+   long now = (long)TimeCurrent();
+   if(stamp <= 0 || stamp > now)
+      ageMinutes = 999999;
+   else
+      ageMinutes = (int)((now - stamp) / 60);
+   return StringLen(body) > 2;
+}
+
+bool FfNewsSaveCache(const string body)
+{
+   int handle = FileOpen(FfNewsCacheFile(), FILE_WRITE | FILE_BIN | FILE_COMMON);
+   if(handle == INVALID_HANDLE)
+      return false;
+   FileWriteLong(handle, (long)TimeCurrent());
+   uchar data[];
+   int n = StringToCharArray(body, data, 0, WHOLE_ARRAY, CP_UTF8);
+   if(n > 0 && data[n - 1] == 0)
+      n--;
+   if(n > 0)
+      FileWriteArray(handle, data, 0, n);
+   FileClose(handle);
+   return n > 0;
+}
+
 int FfNewsRequest(string &body, string &resultHeaders)
 {
    uchar data[];

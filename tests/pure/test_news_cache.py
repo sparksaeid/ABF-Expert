@@ -21,10 +21,21 @@ class NewsCacheTest(unittest.TestCase):
                       "https://nfs.faireconomy.media", "FfNewsRetrySeconds", "return 301;",
                       "FfNewsRetryDue", "elapsedSeconds >= FfNewsRetrySeconds()",
                       "FfNewsFailureEmitsAlert", "return false;", "FfNewsLoadedCacheLog",
-                      "event(s) plotted (shared cache, ", " min old)."):
+                      "event(s) plotted (shared cache, ", " min old).",
+                      "FfNewsCacheFile", "ABF_news_cache.bin", "FILE_BIN | FILE_COMMON",
+                      "FfNewsLoadCache", "FfNewsSaveCache", "FfNewsCacheFresh"):
             self.assertIn(token, src)
         rows = [l for l in R34.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertGreaterEqual(len(rows) - 1, 10)
+        self.assertTrue(NEWS.read_text(encoding="utf-8").count("FileOpen(") >= 2)
+        controls = (ROOT / "src" / "engine" / "RuntimeControls.mqh").read_text(encoding="utf-8")
+        for token in ("RtFetchAndPlotNews", "FfNewsLoadCache", "FfNewsSaveCache",
+                      "FfNewsCacheFresh", "FfNewsLoadedCacheLog", "FfNewsFailureLog(4014)",
+                      "g_rtNewsRetryPending", "RtClearNewsObjects"):
+            self.assertIn(token, controls)
+        panel = (ROOT / "src" / "engine" / "RuntimePanel.mqh").read_text(encoding="utf-8")
+        self.assertIn("else if(!wasEnabled)", panel)
+        self.assertNotIn("state != 1 && enabled == false", panel)
 
 
 if __name__ == "__main__":

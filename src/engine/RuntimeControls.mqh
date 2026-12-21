@@ -59,20 +59,47 @@ void RtHandleStepper(const string name)
       RtStepBox("PPUI_EDIT_INITBAL", "BAL", direction);
 }
 
+void RtClearNewsObjects()
+{
+   for(int i = ObjectsTotal(ChartID()) - 1; i >= 0; i--)
+   {
+      string name = ObjectName(ChartID(), i);
+      if(StringFind(name, "PP_NEWS") == 0)
+         ObjectDelete(ChartID(), name);
+   }
+}
+
 void RtFetchAndPlotNews()
 {
    string body = "";
+   int ageMinutes = -1;
+   if(FfNewsLoadCache(body, ageMinutes) && FfNewsCacheFresh(ageMinutes))
+   {
+      RtClearNewsObjects();
+      int events = 0;
+      int lines = 0;
+      FfNewsPlotSelected(ChartID(), body, InpNewsIncludeMedium, events, lines);
+      g_rtNewsLastFetch = 0;
+      g_rtNewsRetryPending = false;
+      Print(FfNewsLoadedCacheLog(events, ageMinutes));
+      return;
+   }
    string headers = "";
    int code = FfNewsRequest(body, headers);
-   g_rtNewsLastFetch = TimeCurrent();
    if(code <= 0)
    {
+      g_rtNewsLastFetch = TimeCurrent();
+      g_rtNewsRetryPending = true;
       Print(FfNewsFailureLog(4014));
       return;
    }
+   FfNewsSaveCache(body);
+   RtClearNewsObjects();
    int events = 0;
    int lines = 0;
    FfNewsPlotSelected(ChartID(), body, InpNewsIncludeMedium, events, lines);
+   g_rtNewsLastFetch = 0;
+   g_rtNewsRetryPending = false;
    Print(FfNewsLoadedFreshLog(events));
 }
 

@@ -27,6 +27,7 @@ bool g_rtPriceLockOn = false;
 int g_rtQuickRrActive = 0;
 datetime g_rtLastBarTime = 0;
 datetime g_rtNewsLastFetch = 0;
+bool g_rtNewsRetryPending = false;
 int g_rtDragMode = 0;
 int g_rtDragLastX = 0;
 int g_rtDragLastY = 0;
