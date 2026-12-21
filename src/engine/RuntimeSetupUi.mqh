@@ -61,7 +61,7 @@ void RtSetupZoneObj(const long chartId, const string name, const datetime t1, co
    ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
    ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
    ObjectSetInteger(chartId, name, OBJPROP_SELECTABLE, false);
-   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\\n");
+   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
 }
 
 void RtSetupButtonObj(const long chartId, const string name, const int x, const int y, const int w,
