@@ -62,10 +62,11 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
-- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on remediated main `d2db924` (167 pure + 23 process tests, 90 MQL5 source files, all 88 inputs referenced);
+- 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on the second-pass PR #129 candidate (167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced);
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner
-  layout caveat) are accepted for disclosure only and are not claimed as exact parity;
+  layout caveat, Q-012 bounded input semantics) are accepted for disclosure only and are not
+  claimed as exact parity;
 - Q-007/Q-008 live dispositions are recorded; Q-004/Q-005/Q-009 historical redaction
   deviations, Q-010 owner-presence waiver and Q-006 R-25 TSV basis are owner-accepted
   disclosures; Q-011 records clone zoom key isolation;
@@ -83,6 +84,14 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   expanded lines, SCALP drag pending creation, resting entry/SL line modify + CANCEL cleanup,
   ShowLiveRR/ShowTradeSLTP visibility, SL lock restore, RRBasis/line-style/TFStyle/icon presets;
   all 88 inputs wired; accepted Q-004/Q-005/Q-009 history findings only);
+- second fresh 2026-12-22 re-audit on `990050c` returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-22-second.md`) for B-1..B-3/M-1/M-2 and
+  cleanup. PR #129 fixes SL-removal lock restoration, TFStyle alternate-row tracked evidence
+  (`docs/verification/evidence/R-31-tfstyle-row.tsv`) + vertical-close draw/delete runtime,
+  Q-012 bounded non-parity input semantics, MARKET `InpRRBasis=0` reference price, tautology/
+  behavior tests, explicit label refresh and stale-doc/taxonomy cleanup; B-1 live removal test
+  was market-closed (no order placed) and MARKET `InpRRBasis=0` screenshot check showed
+  `R:R 10.00`;
 - live smoke evidence is recorded across sessions: 2026-12-18 partial SELL/25%
   (`docs/verification/live-smoke-2026-12-18.md`), 2026-12-21 morning blocked preflight
   (`docs/verification/live-smoke-retry-2026-12-21.md`), 2026-12-21 owner-approved temporary
@@ -100,9 +109,11 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   2026-12-21 audit on `2ef0028` returned **REJECT / NOT QUALIFIED**
   (`docs/verification/independent-verification-2026-12-21.md`) and the fresh 2026-12-22 audit
   on `666224a` also returned **REJECT / NOT QUALIFIED**
-  (`docs/verification/independent-verification-2026-12-22.md`); R-1..R-4 remediation is
-  recorded above. Contact-sheet visual/masking review is signed 2026-12-21 (pass with
-  disclosed caveats; visual only, not forensic/OCR proof; not release/tag approval:
-  `docs/verification/contact-sheet-review-worksheet.md`). Fresh independent non-implementer
-  re-audit on the remediated main and release-commit CI remain pending; final release
-  sign-off is not self-certified.
+  (`docs/verification/independent-verification-2026-12-22.md`) and second fresh audit on
+  `990050c` returned **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-22-second.md`); R-1..R-4 and
+  second-pass B-1..B-3/M-1/M-2 remediation is recorded above. Contact-sheet visual/masking
+  review is signed 2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR
+  proof; not release/tag approval: `docs/verification/contact-sheet-review-worksheet.md`).
+  Fresh independent non-implementer re-audit on the remediated main and release-commit CI
+  remain pending; final release sign-off is not self-certified.

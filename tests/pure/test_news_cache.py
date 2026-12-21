@@ -14,8 +14,9 @@ class NewsCacheTest(unittest.TestCase):
         self.assertFalse(due(300))
         self.assertTrue(due(301))
         self.assertTrue(due(302))
-        self.assertIn("AllowWebRequest", "AllowWebRequest")
         src = NEWS.read_text(encoding="utf-8")
+        self.assertIn("Allow WebRequest for listed URL", src)
+        self.assertIn('WebRequest("GET", FfNewsUrl()', src)
         for token in ("FfNewsFailureLog", "FfNewsFailureLog4014", 'Tools > Options > Expert Advisors',
                       'tick \\"Allow WebRequest for listed URL\\"',
                       "https://nfs.faireconomy.media", "FfNewsRetrySeconds", "return 301;",

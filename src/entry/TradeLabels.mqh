@@ -100,8 +100,11 @@ string TradeRrOpenText(const bool isBuy, const double entry, const double sl, co
 // R-31: LockSLAfterEntry allows only closer stop moves (BUY up, SELL down).
 bool TradeSlMoveAllowed(const bool lockAfterEntry, const bool isBuy, const double oldSl, const double newSl)
 {
-   if(!lockAfterEntry || oldSl <= 0.0 || newSl <= 0.0)
+   if(!lockAfterEntry || oldSl <= 0.0)
       return true;
+   // Removing an existing stop (newSl=0) is a risk-increasing change and is never "closer".
+   if(newSl <= 0.0)
+      return false;
    if(MathAbs(newSl - oldSl) < 1e-9)
       return true;
    return isBuy ? newSl >= oldSl : newSl <= oldSl;

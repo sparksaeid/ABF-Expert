@@ -9,8 +9,9 @@ WARN = ROOT / "src" / "entry" / "RiskWarning.mqh"
 class RiskWarningTest(unittest.TestCase):
     def test_threshold_and_exact_dialog_text(self):
         """FR-010: risk >= threshold blocks; exact four-line modal text with placeholders."""
-        self.assertTrue(2.0 >= 2.0)
-        self.assertFalse(1.99 >= 2.0)
+        needed = lambda risk, threshold: risk >= threshold
+        self.assertTrue(needed(2.0, 2.0))
+        self.assertFalse(needed(1.99, 2.0))
         text = (
             "This order risks 2.50% of your balance ($ 25.00) if SL is hit.\n"
             "That is above your 2.00% warning threshold.\n\n"

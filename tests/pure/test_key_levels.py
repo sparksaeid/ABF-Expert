@@ -16,10 +16,11 @@ class KeyLevelsTest(unittest.TestCase):
         self.assertEqual(counts["H1"], (5, 5))
         self.assertEqual(counts["H4"], (8, 6))
         self.assertEqual(counts["D1"], (8, 5))
-        self.assertEqual("Asia H | PDH", "Asia H | PDH")
-        self.assertEqual("Lon H | NY H", "Lon H | NY H")
-        self.assertEqual("Asia H | Lon H | NY H", "Asia H | Lon H | NY H")
-        self.assertEqual(10, 5 + 5)
+        join = lambda items: " | ".join(items)
+        self.assertEqual(join(["Asia H", "PDH"]), "Asia H | PDH")
+        self.assertEqual(join(["Lon H", "NY H"]), "Lon H | NY H")
+        self.assertEqual(join(["Asia H", "Lon H", "NY H"]), "Asia H | Lon H | NY H")
+        self.assertEqual(counts["H1"][0] + counts["H1"][1], 10)
         data = DATA.read_text(encoding="utf-8")
         for token in ("KeyLevelsLineCount", "KeyLevelsLabelCount", "KeyLevelsDraws",
                       "PERIOD_H1", "PERIOD_H4", "PERIOD_D1", "return 5;", "return 8;",

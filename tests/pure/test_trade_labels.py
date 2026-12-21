@@ -40,7 +40,11 @@ def move_usd(is_buy, entry, price, volume, tick_value=1.0, tick_size=0.01):
 
 
 def sl_move_allowed(lock, is_buy, old_sl, new_sl):
-    if not lock or old_sl <= 0 or new_sl <= 0 or abs(new_sl - old_sl) < 1e-9:
+    if not lock or old_sl <= 0:
+        return True
+    if new_sl <= 0:
+        return False
+    if abs(new_sl - old_sl) < 1e-9:
         return True
     return new_sl >= old_sl if is_buy else new_sl <= old_sl
 
@@ -83,6 +87,11 @@ class TradeLabelsTest(unittest.TestCase):
         self.assertFalse(sl_move_allowed(True, False, 3700.0, 3701.0))
         self.assertTrue(sl_move_allowed(True, False, 3700.0, 3699.0))
         self.assertTrue(sl_move_allowed(True, True, 3712.50, 3712.50))
+        # Removing an existing stop is never a closer move when locked.
+        self.assertFalse(sl_move_allowed(True, True, 3712.50, 0.0))
+        self.assertFalse(sl_move_allowed(True, False, 3700.0, 0.0))
+        self.assertTrue(sl_move_allowed(False, True, 3712.50, 0.0))
+        self.assertTrue(sl_move_allowed(True, True, 0.0, 0.0))
 
     def test_mql5_helpers_and_runtime_callers_are_wired(self):
         """R-1/R-2: runtime labels/DD/lock helpers are called by lifecycle and chart events."""
@@ -101,8 +110,35 @@ class TradeLabelsTest(unittest.TestCase):
             self.assertIn(token, ui)
         track = TRACK.read_text(encoding="utf-8")
         for token in ("RtTradeTrackInitialSl", "RtTradeTrackSync", "InpLockSLAfterEntry",
-                      "TradeSlMoveAllowed", "OrderGatewayModifyPosition", "RtTradeTrackPrune"):
+                      "TradeSlMoveAllowed", "OrderGatewayModifyPosition", "RtTradeTrackPrune",
+                      "TradeSlMoveAllowed(InpLockSLAfterEntry, isBuy, oldSl, currentSl)",
+                      "OrderGatewayModifyPosition(ticket, oldSl, tp, retcode)",
+                      "if(currentSl > 0.0 && MathAbs(currentSl - oldSl) <= eps)"):
             self.assertIn(token, track)
+        self.assertIn("if(newSl <= 0.0)", trade)
+        self.assertIn("return false;", trade)
+        self.assertIn("if(!TradeSlMoveAllowed(InpLockSLAfterEntry, isBuy, oldSl, currentSl))", track)
+        sync = track[track.index("void RtTradeTrackSync"):]
+        self.assertNotIn("if(currentSl <= 0.0)\n         continue;", sync)
+        self.assertLess(sync.index("if(oldSl <= 0.0)"), sync.index("TradeSlMoveAllowed"))
+        self.assertLess(sync.index("if(!TradeSlMoveAllowed"), sync.index("OrderGatewayModifyPosition"))
+        # Runtime behavior mirror: removal/farther move under lock requests restore of old SL; closer passes.
+        def sync_step(lock, is_buy, old_sl, current_sl, eps=0.001):
+            if old_sl <= 0:
+                return ("adopt" if current_sl > 0 else "hold", current_sl if current_sl > 0 else old_sl)
+            if current_sl > 0 and abs(current_sl - old_sl) <= eps:
+                return ("keep", old_sl)
+            if not sl_move_allowed(lock, is_buy, old_sl, current_sl):
+                return ("restore", old_sl)
+            return ("accept", current_sl)
+        self.assertEqual(sync_step(True, True, 3712.50, 0.0), ("restore", 3712.50))
+        self.assertEqual(sync_step(True, False, 3700.00, 0.0), ("restore", 3700.00))
+        self.assertEqual(sync_step(True, True, 3712.50, 3711.00), ("restore", 3712.50))
+        self.assertEqual(sync_step(True, True, 3712.50, 3720.00), ("accept", 3720.00))
+        self.assertEqual(sync_step(True, False, 3700.00, 3690.00), ("accept", 3690.00))
+        self.assertEqual(sync_step(False, True, 3712.50, 0.0), ("accept", 0.0))
+        self.assertEqual(sync_step(True, True, 0.0, 3712.50), ("adopt", 3712.50))
+        self.assertEqual(sync_step(True, True, 3712.50, 3712.5005), ("keep", 3712.50))
         rt = RT.read_text(encoding="utf-8")
         for token in ("RtTradeTrackReset();", "RtTradeLabelsRefresh();", "RtTradeUiSync();"):
             self.assertIn(token, rt)

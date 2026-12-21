@@ -104,16 +104,34 @@ class SetupStyleTest(unittest.TestCase):
         self.assertNotAlmostEqual(geometric, live_rr, places=2)
         line = LINE.read_text(encoding="utf-8")
         for token in ("InpRRBasis == 0", "LineSetupRrBasisValue",
-                      "MathAbs(setup.tp - setup.entry) / risk",
+                      "double ref = setup.hasEntryLine ? setup.entry : setup.refEntry;",
+                      "MathAbs(setup.tp - ref) / risk",
                       "RrRatio(setup.isBuy, livePrice, setup.sl, setup.tp)",
                       'StringFormat("R:R %.2f"'):
             self.assertIn(token, line)
         risk = RISK.read_text(encoding="utf-8")
         for token in ("InpCommissionPerLot", "RiskFreeExtraCostPrice", "contractSize",
                       "commissionPerLot / contractSize", "extraCostPoints * point",
-                      "SYMBOL_TRADE_CONTRACT_SIZE"):
+                      "return extraPointsPrice + commissionPrice;", "SYMBOL_TRADE_CONTRACT_SIZE"):
             self.assertIn(token, risk)
-        self.assertAlmostEqual(7.0 / 100.0 + 10.0 * 0.01, 0.17, places=6)
+        # Bounded non-parity derivation (Q-012): per-lot commission / contract size + extra cost points.
+        def extra_cost_price(commission_per_lot, contract_size, extra_points, point):
+            commission_price = commission_per_lot / contract_size if contract_size > 0 else 0.0
+            return extra_points * point + commission_price
+        self.assertAlmostEqual(extra_cost_price(7.0, 100.0, 10.0, 0.01), 0.17, places=6)
+        self.assertAlmostEqual(extra_cost_price(0.0, 100.0, 10.0, 0.01), 0.10, places=6)
+        self.assertAlmostEqual(extra_cost_price(7.0, 0.0, 10.0, 0.01), 0.10, places=6)
+        # Bounded dark-theme soft blend (Q-012): same capped slope over dark base/background.
+        dark_base = {0: 12498354, 1: 5264367, 2: 10135078}
+        dark_bg = 2234131
+        def dark_soft(role, pct):
+            alpha = max(0, min(80, pct)) / 80.0 * 0.258
+            return mix(dark_base[role], dark_bg, alpha)
+        style = STYLE.read_text(encoding="utf-8")
+        self.assertIn("double alpha = (double)MathMax(0, MathMin(80, softPct)) / 80.0 * 0.258;", style)
+        self.assertEqual(dark_soft(0, 0), 12498354)
+        self.assertEqual(dark_soft(0, 80), mix(12498354, dark_bg, 0.258))
+        self.assertNotEqual(dark_soft(0, 35), line_color(0, 4294967295, 35))
 
 
 if __name__ == "__main__":

@@ -10,10 +10,12 @@ TIME = ROOT / "src" / "core" / "TimeMath.mqh"
 class SessionCountdownTest(unittest.TestCase):
     def test_format_two_spaces_and_uncapped_minutes(self):
         """FR-051/R-23: `<Session> closes in  MM:SS` two spaces, minutes uncapped, per-second helpers."""
-        self.assertEqual("London closes in  209:35", "London" + " closes in  " + f"{12575 // 60:02d}:{12575 % 60:02d}")
-        self.assertEqual("73:20", f"{4400 // 60:02d}:{4400 % 60:02d}")
-        self.assertEqual("05:07", f"{307 // 60:02d}:{307 % 60:02d}")
-        self.assertEqual("New York closes in  01:05", "New York closes in  01:05")
+        clock = lambda seconds: f"{seconds // 60:02d}:{seconds % 60:02d}"
+        text = lambda session, seconds: f"{session} closes in  {clock(seconds)}"
+        self.assertEqual(text("London", 12575), "London closes in  209:35")
+        self.assertEqual(clock(4400), "73:20")
+        self.assertEqual(clock(307), "05:07")
+        self.assertEqual(text("New York", 65), "New York closes in  01:05")
 
     def test_threshold_boundaries_and_visibility_contract(self):
         """FR-051: min5 hides ~73m; min600 shows; min70 hides / min80 shows; countdown false removes text."""

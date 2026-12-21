@@ -7,6 +7,7 @@
 #include "RuntimeTradeTrack.mqh"
 #include "RuntimeTradeUi.mqh"
 #include "RuntimeScalp.mqh"
+#include "RuntimeTfLines.mqh"
 #include "RuntimePointer.mqh"
 #include "RuntimePanel.mqh"
 #include "RuntimeAutoClose.mqh"
@@ -26,6 +27,7 @@ void RtRuntimeInit()
    RtAutoCloseReset();
    RtTradeTrackReset();
    RtScalpResetInteraction();
+   RtTfLinesReset();
    g_rtPriceLockOn = false;
    g_rtQuickRrActive = 0;
    g_rtDragMode = 0;
@@ -38,6 +40,7 @@ void RtRuntimeInit()
    RtSyncPanelTexts();
    RtSyncPanelButtons();
    RtSyncLockIndicators();
+   RtTfLinesInit();
    RtTradeLabelsRefresh();
    RtScalpSyncPendingLines();
    RtToolEngineRefreshAll(ChartID());
@@ -109,6 +112,7 @@ void RtRuntimeTick()
    if(g_rtAutoCloseOn)
       RtAutoCloseTick();
    RtScalpSyncPendingLines();
+   RtTfLinesTick();
    RtSyncLockIndicators();
    RtCheckTrailReset();
 }

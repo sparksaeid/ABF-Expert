@@ -12,7 +12,11 @@ class SessionsTest(unittest.TestCase):
         """FR-051: 39 bands offsets -3..+9 colors; DST false closes -1h; Tokyo 9->7 open 02->00."""
         offsets = list(range(-3, 10))
         self.assertEqual(len(offsets) * 3, 39)
-        self.assertEqual([16441037, 14216395, 12903162], [16441037, 14216395, 12903162])
+        src = SESS.read_text(encoding="utf-8")
+        body = src[src.index("long SessionBandColor"):src.index("string SessionCountdownName")]
+        expected_colors = [16441037, 14216395, 12903162]
+        for color in expected_colors:
+            self.assertIn(f"return {color};", body)
         self.assertEqual(120, 9 * 60 - 420)          # Tokyo open 02:00
         self.assertEqual(0, 7 * 60 - 420)            # TokyoOpen 7 -> 00:00
         self.assertEqual(660, 18 * 60 - 420)         # Tokyo close 11:00

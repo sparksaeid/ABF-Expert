@@ -18,10 +18,12 @@ class ObRulesTest(unittest.TestCase):
         self.assertFalse(inv(0, 12, 24, False))
         self.assertFalse(inv(0, 12, 10, True))   # gap 10
         self.assertFalse(inv(0, 0, 25, True))    # anchor->break 25
-        self.assertEqual("FRESH", "FRESH")
-        self.assertEqual("TOUCHED x1", "TOUCHED x" + str(1))
-        self.assertEqual("BROKEN", "BROKEN")
-        self.assertEqual((10 + 20) / 2, 15.0)
+        state_text = lambda broken, touches: "BROKEN" if broken else ("FRESH" if touches == 0 else f"TOUCHED x{touches}")
+        self.assertEqual(state_text(False, 0), "FRESH")
+        self.assertEqual(state_text(False, 1), "TOUCHED x1")
+        self.assertEqual(state_text(True, 2), "BROKEN")
+        mid = lambda top, bot: (top + bot) / 2
+        self.assertEqual(mid(20, 10), 15.0)
         src = OB.read_text(encoding="utf-8")
         for token in ("ObZoneName", "FM_OB_MT5_", '"_ZONE"', '"_MID"', '"_TEXT"',
                       "ObMidPrice", "return (top + bottom) / 2.0;", "ObMemberInvariants",

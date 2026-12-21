@@ -14,11 +14,13 @@ def be(is_buy, entry, spread_price, extra_cost_price=0.0):
 class RiskFreeTest(unittest.TestCase):
     def test_break_even_prices_and_too_close_rule(self):
         """FR-024: spread-safe BE for BUY/SELL; default zero costs; too-close positions skipped."""
+        too_close = lambda be_price, market, stop_level: abs(market - be_price) < stop_level
         self.assertAlmostEqual(be(True, 100.0, 0.42), 100.42)
         self.assertAlmostEqual(be(False, 100.0, 0.42), 99.58)
         self.assertAlmostEqual(be(True, 100.0, 0.42, 1.0), 101.42)
-        self.assertTrue(abs(100.0 - 100.1) < 0.5)
-        self.assertFalse(abs(100.0 - 101.0) < 0.5)
+        self.assertTrue(too_close(100.1, 100.0, 0.5))
+        self.assertFalse(too_close(101.0, 100.0, 0.5))
+        self.assertFalse(too_close(100.5, 100.0, 0.5))  # exact stop-level distance is allowed
 
     def test_mql5_risk_free_contract_and_templates(self):
         """FR-024: RiskFree filters owned positions, modifies SL and logs exact success/skip templates."""

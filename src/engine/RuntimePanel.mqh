@@ -7,6 +7,7 @@
 #include "RuntimeControls.mqh"
 #include "RuntimeSetupUi.mqh"
 #include "RuntimePersist.mqh"
+#include "RuntimeTradeUi.mqh"
 #include "../entry/RiskWarning.mqh"
 
 void RtHandleToolButton(const string name)
@@ -18,6 +19,7 @@ void RtHandleToolButton(const string name)
    {
       g_rtTfLineOn[tfIndex] = !g_rtTfLineOn[tfIndex];
       PanelSetButtonActiveColor(ChartID(), name, g_rtTfLineOn[tfIndex]);
+      RtTfLinesSetEnabled(tfIndex, g_rtTfLineOn[tfIndex]);
       return;
    }
    string multiFamily = "";
@@ -146,6 +148,7 @@ void RtHandlePanelClick(const string name)
       ulong cancelled[];
       OrderGatewayCancelAllPending(_Symbol, InpMagic, cancelled);
       RtScalpSyncPendingLines();
+      RtTradeSyncLabels();
       return;
    }
    if(name == "PPUI_BTN_SET")

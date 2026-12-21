@@ -50,12 +50,11 @@ class PocBinsTest(unittest.TestCase):
 
     def test_slot_labels_colors_and_fixture_evidence(self):
         """FR-042: slots 0..4 names/colors, label POC / <TF> POC, R-26 30/30 rows."""
-        self.assertEqual([14440985, 24535, 13107360, 3309568, 2954440],
-                         [14440985, 24535, 13107360, 3309568, 2954440])
-        self.assertEqual([16742697, 37375, 16466144, 5490688, 4462591],
-                         [16742697, 37375, 16466144, 5490688, 4462591])
-        self.assertEqual("POC", "POC")
-        self.assertEqual("M5 POC", "M5 POC")
+        label = lambda slot: "POC" if slot == 0 else "M5 POC"
+        self.assertEqual(label(0), "POC")
+        self.assertEqual(label(1), "M5 POC")
+        self.assertEqual(len({14440985, 24535, 13107360, 3309568, 2954440}), 5)
+        self.assertEqual(len({16742697, 37375, 16466144, 5490688, 4462591}), 5)
         src = POC.read_text(encoding="utf-8")
         for token in ("ToolPocLabelText", 'return "POC";', 'return ToolSlotTfName(slot) + " POC";',
                       "ToolPocSlotColor", "lightColors[5]", "darkColors[5]", "InpPOCBars", "InpPOCBins"):

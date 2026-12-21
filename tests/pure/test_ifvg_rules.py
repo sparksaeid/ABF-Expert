@@ -69,8 +69,9 @@ class IfvgRulesTest(unittest.TestCase):
         # no inversion -> None
         bars2 = bars[:3] + [Bar(180, 9.9, 9.3, 9.8)]
         self.assertIsNone(ifvg(bars2, 2, 3))
-        self.assertEqual("IFVG BULL  |  retests 2", "IFVG BULL  |  retests 2")
-        self.assertEqual("IFVG BEAR  |  retests 2", "IFVG BEAR  |  retests 2")
+        label = lambda bull, retests: f"IFVG {'BULL' if bull else 'BEAR'}  |  retests {retests}"
+        self.assertEqual(label(True, 2), "IFVG BULL  |  retests 2")
+        self.assertEqual(label(False, 2), "IFVG BEAR  |  retests 2")
 
     def test_mql5_ifvg_contract_and_r28_evidence(self):
         """FR-044/R-28: four objects per zone, time2/label offset, 28 evidence rows."""

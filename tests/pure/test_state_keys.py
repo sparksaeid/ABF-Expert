@@ -18,7 +18,6 @@ class StateKeysTest(unittest.TestCase):
                       '+ suffix', '"ABF_ACC_" + IntegerToString(account) + "_" + IntegerToString(magic) + "_initbal"',
                       "GlobalVariableCheck", "GlobalVariableGet", "GlobalVariableSet"):
             self.assertIn(token, src)
-            self.assertIn(token, src)
         self.assertNotIn("chart_id", src)
 
     def test_panel_state_keys_and_restore_functions(self):
@@ -30,8 +29,10 @@ class StateKeysTest(unittest.TestCase):
                       "state.hidden = !visible"):
             self.assertIn(token, src)
         self.assertNotIn('"ABF_PANELSCALE"', src)
-        for i in range(4):
-            self.assertEqual(f"sect{i}", f"sect{i}")
+        self.assertIn('for(int i = 0; i < 4; i++)', src)
+        sections = [f"sect{i}" for i in range(4)]
+        self.assertEqual(sections, ["sect0", "sect1", "sect2", "sect3"])
+        self.assertTrue(all('"' + key + '"' in STATE.read_text(encoding="utf-8") for key in sections))
 
 
 if __name__ == "__main__":

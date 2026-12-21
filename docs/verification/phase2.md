@@ -8,7 +8,7 @@
 - Added 7 pure contract test files (`test_partial_volume/selective_close/risk_free/trailing/profit_trail/auto_close/auto_close_pct.py`) covering FR-022…FR-028; total pure tests now 72 pass.
 - MetaEditor temp-wrapper compile of Inputs + State + Log + OrderGateway + all exit modules: `Result: 0 errors, 0 warnings`.
 - Source policy scans 24 MQL5 files clean; exit modules contain no direct trade API calls (all through `OrderGateway.mqh`).
-- Evidence limit: contract/compile only. Live/sequence traces C145–C161/C257/C260/C261/R-01/R-02/R-10/R-33 and broker fill behavior remain pending MT5 runtime fixture/probe evidence; RiskFree commission-per-lot price conversion is unobserved (default 0) and marked `shortcut`.
+- Evidence limit: contract/compile only. Live/sequence traces C145-C161/C257/C260/C261/R-01/R-02/R-10/R-33 and broker fill behavior are recorded in later live/completion evidence; RiskFree non-zero commission-per-lot conversion remains bounded/non-parity (`Q-012`, `tests/parity/bounded_residuals.json`).
 
 ## Feature 008 — drawdown overlay and risk protection (T-008-01…07)
 
@@ -19,4 +19,4 @@
 ## Not tested / limitations
 
 - Runtime MT5 parity dump diff, contact sheet, independent verification and live owner-present smoke tests are pending release qualification (`1.0.0`).
-- Q-005 historical license-row text deviation remains owner-accepted only for Phase 0 PR; final publication history gate still needs owner decision.
+- Q-004/Q-005/Q-009 historical redaction deviations are owner-accepted for 1.0.0 (Q-005 2026-12-16; Q-004/Q-009 2026-12-21) without history rewrite; current tree scans clean.

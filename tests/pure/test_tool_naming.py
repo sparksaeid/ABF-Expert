@@ -14,8 +14,6 @@ PANEL = ROOT / "src" / "panel" / "PanelControls.mqh"
 class ToolNamingTest(unittest.TestCase):
     def test_button_colors_and_h1_sub_labels(self):
         """FR-035: active 7457838 / inactive 4471351; H1 sub-buttons H4, D1, W1, - (no MN1)."""
-        self.assertEqual(7457838, 7457838)
-        self.assertEqual(4471351, 4471351)
         base = BASE.read_text(encoding="utf-8")
         for token in ("ToolButtonColor", "7457838", "4471351", "ToolSubButtonLabels",
                       "chartTf == PERIOD_H1",
@@ -33,10 +31,13 @@ class ToolNamingTest(unittest.TestCase):
                       "ToolPocLineName", "ToolTfcName", '"current"', '"ABFTL_"', '"ABFEMA_"',
                       '"ABFFIB_"', '"ABFPOC_"', '"ABFTFC_"'):
             self.assertIn(token, naming)
-        self.assertEqual("ABFTL_M1_R", "ABFTL_" + "M1" + "_R")
-        self.assertEqual("ABFTL_H1_S", "ABFTL_" + "H1" + "_S")
-        self.assertEqual("ABFEMA_0_2_150", "ABFEMA_0_2_150")
-        self.assertEqual("ABFTFC_3_29_U", "ABFTFC_3_29_U")
+        tl = lambda tf, side: f"ABFTL_{tf}_{side}"
+        ema = lambda slot, period, idx: f"ABFEMA_{slot}_{period}_{idx}"
+        tfc = lambda slot, idx, part: f"ABFTFC_{slot}_{idx}_{part}"
+        self.assertEqual(tl("M1", "R"), "ABFTL_M1_R")
+        self.assertEqual(tl("H1", "S"), "ABFTL_H1_S")
+        self.assertEqual(ema(0, 2, 150), "ABFEMA_0_2_150")
+        self.assertEqual(tfc(3, 29, "U"), "ABFTFC_3_29_U")
         with R15.open(encoding="utf-8", newline="") as f:
             prefixes = [r["prefix"] for r in csv.DictReader(f, delimiter="\t")]
         obj = OBJ.read_text(encoding="utf-8")

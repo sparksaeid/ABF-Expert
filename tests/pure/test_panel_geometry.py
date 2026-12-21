@@ -16,14 +16,24 @@ class PanelGeometryTest(unittest.TestCase):
             rows = [{k: (int(v) if k in {"x", "y", "width", "height"} else v) for k, v in r.items()}
                     for r in csv.DictReader(f, delimiter="\t")]
         dx, dy = 37, -12
+
+        def drag(row, ddx, ddy):
+            if row["name"].startswith("DDH_"):
+                return (row["x"], row["y"])
+            return (row["x"] + ddx, row["y"] + ddy)
+
+        by_name = {r["name"]: r for r in rows}
+        self.assertEqual(drag(by_name["PPUI_BG"], dx, dy), (36, -4))
+        self.assertEqual(drag(by_name["DDH_BOX"], dx, dy), (1442, 819))
         for r in rows:
             is_ddh = r["name"].startswith("DDH_")
             is_panel = r["name"].startswith("PPUI_") or r["name"] in HEADERS
             self.assertTrue(is_ddh or is_panel)
             if is_panel:
-                self.assertEqual((r["x"] + dx, r["y"] + dy), (r["x"] + dx, r["y"] + dy))
+                self.assertEqual(drag(r, dx, dy), (r["x"] + dx, r["y"] + dy), r["name"])
+                self.assertNotEqual(drag(r, dx, dy), (r["x"], r["y"]))
             if is_ddh:
-                self.assertEqual((r["x"], r["y"]), (r["x"], r["y"]))
+                self.assertEqual(drag(r, dx, dy), (r["x"], r["y"]), r["name"])
         self.assertEqual(len([r for r in rows if r["name"].startswith("DDH_")]), 4)
 
     def test_mql5_drag_contract(self):

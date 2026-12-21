@@ -15,7 +15,8 @@ class RestingPendingTest(unittest.TestCase):
         self.assertEqual((round(ne, 2), round(ns, 2), round(nt, 2)), (3709.50, 3708.12, 3713.52))
         ns2 = 3707.69
         self.assertEqual((entry, ns2, tp), (3708.94, 3707.69, 3712.96))
-        self.assertEqual("ABF-Quick#1234", "ABF-Quick#1234")
+        self.assertTrue("ABF-Quick#1234".startswith("ABF-Quick#"))
+        self.assertEqual(len("ABF-Quick#1234") - len("ABF-Quick#"), 4)
 
     def test_mql5_resting_and_modify_contract(self):
         """FR-021: drag helpers, comment passthrough and OrderGatewayModifyPending exist."""
@@ -32,13 +33,13 @@ class RestingPendingTest(unittest.TestCase):
                       "RestingEntryLineDrag(oldEntry", "RestingSlLineDrag(oldEntry",
                       "RestingPendingComment(OrderGetString(ORDER_COMMENT))",
                       "OrderGatewayModifyPending(ticket, newEntry, newSl, newTp, comment, retcode)",
-                      "RtScalpSyncPendingLines"):
+                      "RtScalpSyncPendingLines();\n   RtTradeSyncLabels();"):
             self.assertIn(token, runtime)
         rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
         for token in ("if(!RtScalpHandlePendingDrag(sparam))", "RtScalpSyncPendingLines();"):
             self.assertIn(token, rt)
         panel = (ROOT / "src" / "engine" / "RuntimePanel.mqh").read_text(encoding="utf-8")
-        self.assertIn("OrderGatewayCancelAllPending(_Symbol, InpMagic, cancelled);\n      RtScalpSyncPendingLines();", panel)
+        self.assertIn("OrderGatewayCancelAllPending(_Symbol, InpMagic, cancelled);\n      RtScalpSyncPendingLines();\n      RtTradeSyncLabels();", panel)
 
 
 if __name__ == "__main__":

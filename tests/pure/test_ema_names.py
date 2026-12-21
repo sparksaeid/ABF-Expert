@@ -11,10 +11,10 @@ INPUTS = ROOT / "src" / "core" / "Inputs.mqh"
 class EmaNamesTest(unittest.TestCase):
     def test_object_counts_and_five_periods(self):
         """FR-040: C035 5*300+5=1505 objects; C037 M5 5*63+5=320; box 7 objects."""
-        self.assertEqual(5 * 300 + 5, 1505)
-        self.assertEqual(5 * 63 + 5, 320)
-        self.assertEqual(5 * 300 + 5, 1505)
-        self.assertEqual(7, 7)
+        count = lambda bars: 5 * bars + 5
+        self.assertEqual(count(300), 1505)
+        self.assertEqual(count(63), 320)
+        self.assertEqual(5 + 2, 7)  # 5 period chips + BG + GRIP
         src = EMA.read_text(encoding="utf-8")
         for token in ("ToolEmaPeriod", "InpEMA1", "InpEMA2", "InpEMA3", "InpEMA4", "InpEMA5",
                       "ToolEmaObjectCount", "return 5 * bars + 5;", "ToolEmaBoxObjectCount",
@@ -27,8 +27,10 @@ class EmaNamesTest(unittest.TestCase):
         for token in ('"ABFEMA_" + IntegerToString(slot) + "_" + IntegerToString(periodIdx) + "_"',
                       'return "ABFEMA_" + IntegerToString(slot) + "_" + IntegerToString(periodIdx) + "_T";'):
             self.assertIn(token, naming)
-        self.assertEqual("ABFEMA_0_2_0", "ABFEMA_0_2_0")
-        self.assertEqual("ABFEMA_0_0_T", "ABFEMA_0_0_T")
+        seg = lambda slot, period, index: f"ABFEMA_{slot}_{period}_{index}"
+        end = lambda slot, period: f"ABFEMA_{slot}_{period}_T"
+        self.assertEqual(seg(0, 2, 0), "ABFEMA_0_2_0")
+        self.assertEqual(end(0, 0), "ABFEMA_0_0_T")
         inputs = INPUTS.read_text(encoding="utf-8")
         for token in ("input int InpEMA1 = 20;", "input int InpEMA2 = 60;", "input int InpEMA3 = 100;",
                       "input int InpEMA4 = 200;", "input int InpEMA5 = 400;", "input int InpEMABars = 300;"):

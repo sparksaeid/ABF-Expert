@@ -30,8 +30,10 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   AUTO-CLOSE DD and PROFIT LIMIT locks, FR-034 no-enforcement, FF News live fetch/cache,
   themes, multi-TF slots, OBJECTS, hotkeys/tooltip, persistence, drag/free scroll and
   hide/show/zoom header fixes; controlled-test disclosures, residuals and final 0/0 cleanup.
-- Automated gates on remediated main `d2db924`: compile 0/0; 167 pure + 23 process tests;
-  14 fixture pairs / 0 diffs; source policy 90 MQL5 files; all 88 inputs referenced.
+- Automated gates on PR #121-#127 code main `d2db924`: compile 0/0; 167 pure + 23 process
+  tests; 14 fixture pairs / 0 diffs; source policy 90 MQL5 files; all 88 inputs referenced.
+- Automated gates on second-pass PR #129 candidate: compile 0/0; 167 pure + 23 process tests;
+  14 fixture pairs / 0 diffs; source policy 92 MQL5 files; all 88 inputs referenced.
 - `README.md`, `BOARD.md` and automated FR-PRC-017 status-consistency enforcement in
   `scripts/check_state.py`; machine-checked feature readiness matrix
   (`docs/verification/feature-readiness-matrix.md`) and fixture provenance manifest
@@ -39,6 +41,14 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 
 ### Changed
 
+- 2026-12-22 second-pass re-audit remediation (branch/PR #129): SL-removal lock refusal and
+  restore (`InpLockSLAfterEntry`, B-1); tracked alternate TF row evidence
+  `docs/verification/evidence/R-31-tfstyle-row.tsv` and `PP_TFLINE_*` future-close draw/delete
+  runtime (B-2); Q-012 bounded input semantics recorded in `specs/state.json` (B-3); MARKET
+  geometric `InpRRBasis=0` reference price with live screenshot `R:R 10.00` (M-1); tautology
+  cleanup plus behavior/source tests for lock, RR, TFStyle lifecycle and inputs (M-2); explicit
+  label refresh after pending modify/CANCEL, `tfl0..4` taxonomy and stale-doc/matrix sync.
+  B-1 live removal attempt was market-closed (retcode 10018, no order placed; flat 0/0).
 - 2026-12-22 re-audit remediation (#121-#127): FF News init retry ordering; real-newline tooltip
   encoding; open-trade/pending labels + expanded DDH_OPEN/DDH_FLOAT + InpTradeOkSec; SCALP drag
   pending creation/one-shot auto-off/FR-033 lock refusal; resting scalp entry/SL line modify,
@@ -67,7 +77,10 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 
 - Bounded residuals are not claimed as exact parity: FVG/IFVG score/display filter/DASH,
   order-block score/grade/selection, trendline tolerance intervals, RSI recency/selection
-  and scale-dependent label price, and the R-36 post-license owner-layout caveat.
+  and scale-dependent label price, the R-36 post-license owner-layout caveat, and Q-012
+  bounded input semantics (non-zero commission conversion, EMA label/box gating, custom
+  hotkey CSV mapping, quick-snap rounding, dark soft blend, >1 trade plural wording,
+  TFStyle close-line naming/style/lifecycle) recorded as bounded non-parity disclosures.
 - Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
   owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
 - Live smoke evidence is recorded across sessions: 2026-12-18 partial SELL/25% was paused by
@@ -93,7 +106,10 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   QUALIFIED** (`docs/verification/independent-verification-2026-12-21.md`); fresh re-audit on
   `666224a` **REJECT / NOT QUALIFIED** (`docs/verification/independent-verification-2026-12-22.md`,
   findings R-1..R-4 + cleanup remediated in PR #121-#127 and live-verified in
-  `docs/verification/live-remediation-2026-12-22.md`). Contact-sheet visual/masking review signed
-  2026-12-21 (pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag
+  `docs/verification/live-remediation-2026-12-22.md`); second fresh audit on `990050c`
+  **REJECT / NOT QUALIFIED**
+  (`docs/verification/independent-verification-2026-12-22-second.md`, B-1..B-3/M-1/M-2 and
+  cleanup remediated in PR #129). Contact-sheet visual/masking review signed 2026-12-21
+  (pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag
   approval). Fresh independent non-implementer re-audit on the remediated main and
   release-commit CI remain pending; no `v1.0.0` release/tag is claimed.
