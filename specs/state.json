@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 closed and tagged. Third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md); release closure PR #131 merged as 88b1c3c with annotated tag v1.0.0 on release commit ec6e26b. Release-commit PR CI run 50920166558 (head ec6e26b) succeeded and post-merge main CI run 50920250495 (head 88b1c3c) succeeded. VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and tag agree; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory metadata corrected. All SRS 16.3 gates satisfied with bounded/disclosed residuals retained (not exact parity). Deployment remains not_deployed (separate gate). No further release action pending; this post-release docs sync records PR #131 source/main CI runs.",
+  "next_action": "Release 1.0.0 closed and tagged. Third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md); release closure PR #131 merged as 88b1c3c with annotated tag v1.0.0 -> release commit ec6e26b. Release-commit PR CI run 50920166558 (ec6e26b) succeeded; post-merge main CI run 50920250495 (88b1c3c) succeeded. Post-release docs sync PR #132 merged as 4a5f2c1 with main CI run 50920791959 succeeded; this final metadata record PR #133 updates state merge/CI metadata. VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and tag agree; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory metadata corrected. All SRS 16.3 gates satisfied with bounded/disclosed residuals retained (not exact parity). Deployment remains not_deployed (separate gate). No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -975,6 +975,12 @@
         "merge_commit": "88b1c3c",
         "title": "release(1.0.0): close release after independent audit PASS (FR-PRC-016, FR-PRC-017, FR-TST-003)",
         "merged_at": "2026-12-21T22:59:55Z"
+      },
+      {
+        "number": 132,
+        "merge_commit": "4a5f2c1",
+        "title": "docs(release): record PR #131 release CI and tag metadata (FR-PRC-017)",
+        "merged_at": "2026-12-21T23:02:51Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1619,9 +1625,10 @@
       "merge_commit": "88b1c3c",
       "merged_at": "2026-12-21T22:59:55Z",
       "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)",
-      "post_release_docs_sync": "PR #132 records release closure PR #131 merge/CI/tag metadata; deployment remains not_deployed"
+      "post_release_docs_sync": "PR #132 merged as 4a5f2c1 (main CI 50920791959 green) recorded PR #131 release CI/tag metadata; final metadata record PR #133 updates merged-PR/CI fields"
     },
     "pr_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920166558 (success, release commit ec6e26b, tag v1.0.0)",
-    "main_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)"
+    "main_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)",
+    "main_ci_run_pr132": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920791959 (success, merge commit 4a5f2c1)"
   }
 }
