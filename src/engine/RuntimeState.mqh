@@ -27,6 +27,14 @@ bool g_rtPriceLockOn = false;
 int g_rtQuickRrActive = 0;
 datetime g_rtLastBarTime = 0;
 datetime g_rtNewsLastFetch = 0;
+int g_rtDragMode = 0;
+int g_rtDragLastX = 0;
+int g_rtDragLastY = 0;
+int g_rtDdOffsetX = 0;
+int g_rtDdOffsetY = 0;
+double g_rtLastDailyDd = 0.0;
+double g_rtLastTotalDd = 0.0;
+bool g_rtTrailResetPending = false;
 
 long RtAccount() { return AccountInfoInteger(ACCOUNT_LOGIN); }
 string RtKey(const string suffix) { return StatePanelKey(_Symbol, RtAccount(), suffix); }
