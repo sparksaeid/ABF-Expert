@@ -228,13 +228,12 @@ void RtToolEngineRefreshAll(const long chartId)
    {
       string id = g_toolIds[i];
       if(id == "news" || id == "candletimer" || id == "ema" || id == "fibonacci" ||
-         id == "poc" || id == "trendlines" || id == "tfc")
-         continue;
-      if(g_toolEnabled[i])
-         RtToolEngineSync(chartId, id, true);
+         id == "poc" || id == "trendlines" || id == "tfc") continue;
+      if(g_toolEnabled[i]) RtToolEngineSync(chartId, id, true);
+      else RtToolDeletePrefixObjects(chartId, g_toolPrefixes[i]);
    }
+   RtCleanupSimpleToolObjects(chartId);
    RtRefreshMultiToolSlots(chartId);
-   if(g_rtBosOn || g_rtChochOn)
-      RtToolDrawStructure(chartId);
+   if(g_rtBosOn || g_rtChochOn) RtToolDrawStructure(chartId);
 }
 #endif // ABF_TOOL_ENGINE_MQH

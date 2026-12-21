@@ -110,7 +110,7 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "RtHandleMouseMove", "RtHandleChartChange", "RtCheckTrailReset",
                       "PanelSaveState(_Symbol, RtAccount(), g_rtPanelState)", "PPUI_EDIT_INITBAL",
                       "CHARTEVENT_MOUSE_MOVE", "CHARTEVENT_CHART_CHANGE",
-                      "CHART_EVENT_MOUSE_MOVE",
+                      "CHART_EVENT_MOUSE_MOVE", "GlobalVariablesFlush",
                       "g_rtTrailResetPending", "LogTradeClosedTrailReset"):
             self.assertIn(token, rt)
         persist = RT_PERSIST.read_text(encoding="utf-8")
