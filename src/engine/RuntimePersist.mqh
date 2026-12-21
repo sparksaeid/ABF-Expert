@@ -4,6 +4,7 @@
 
 #include "RuntimeState.mqh"
 #include "RuntimePanelSync.mqh"
+#include "RuntimeTools.mqh"
 #include "../core/State.mqh"
 #include "../entry/Sizing.mqh"
 #include "../entry/EntryModes.mqh"
@@ -110,6 +111,7 @@ void RtLoadRuntimeState()
       if(key != "")
          g_toolEnabled[i] = StateGetBool(RtKey(key), false);
    }
+   RtLoadToolSlots();
    string initKey = StateAccountInitBalanceKey(account, InpMagic);
    if(!GlobalVariableCheck(initKey))
       StateSetDouble(initKey, InpInitialBalance > 0.0 ? InpInitialBalance : AccountInfoDouble(ACCOUNT_BALANCE));
@@ -172,6 +174,7 @@ void RtSaveRuntimeState()
       if(key != "")
          StateSetBool(RtKey(key), g_toolEnabled[i]);
    }
+   RtSaveToolSlots();
 }
 
 void RtSizeModeButton(const int mode)

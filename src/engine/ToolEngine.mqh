@@ -2,7 +2,6 @@
 // Contract helpers provide exact names/math; full parity against all golden fixtures remains a release gate.
 #ifndef ABF_TOOL_ENGINE_MQH
 #define ABF_TOOL_ENGINE_MQH
-
 #include "../tools/ToolBase.mqh"
 #include "../tools/Ema.mqh"
 #include "../tools/Fibonacci.mqh"
@@ -12,7 +11,6 @@
 #include "../tools/HigherTfCandles.mqh"
 #include "../tools/ToolRegistry.mqh"
 #include "../core/Inputs.mqh"
-
 bool RtLoadBars(const string symbol, const ENUM_TIMEFRAMES tf, const int count, ToolBar &bars[])
 {
    MqlRates rates[];
@@ -32,7 +30,6 @@ bool RtLoadBars(const string symbol, const ENUM_TIMEFRAMES tf, const int count, 
    }
    return true;
 }
-
 void RtDrawTrendLine(const long chartId, const string name, const datetime t1, const double p1,
                      const datetime t2, const double p2, const long lineColor)
 {
@@ -44,7 +41,6 @@ void RtDrawTrendLine(const long chartId, const string name, const datetime t1, c
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
    ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
 }
-
 void RtDrawTextObj(const long chartId, const string name, const datetime t, const double p,
                    const string text, const long lineColor)
 {
@@ -55,7 +51,6 @@ void RtDrawTextObj(const long chartId, const string name, const datetime t, cons
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 8);
 }
-
 void RtDrawRectObj(const long chartId, const string name, const datetime t1, const double p1,
                    const datetime t2, const double p2, const long lineColor, const bool fill)
 {
@@ -67,7 +62,6 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
    ObjectSetInteger(chartId, name, OBJPROP_FILL, fill);
    ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
-
 #include "ToolEngineTrendlines.mqh"
 #include "ToolEngineEma.mqh"
 #include "ToolEngineOverlay.mqh"
@@ -76,32 +70,36 @@ void RtDrawRectObj(const long chartId, const string name, const datetime t1, con
 #include "ToolEngineRsiSd.mqh"
 #include "ToolEngineTfc.mqh"
 #include "ToolEngineFvg.mqh"
-void RtToolDrawPoc(const long chartId)
+void RtToolDrawPocSlot(const long chartId, const int slot)
 {
+   ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
    ToolBar bars[];
    int count = InpPOCBars > 0 ? InpPOCBars : 1;
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, count, bars))
-      return;
+   if(!RtLoadBars(_Symbol, tf, count, bars)) return;
    int n = ArraySize(bars);
    double poc = PocComputePrice(bars, 0, n, InpPOCBins);
-   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
-   long col = ToolPocSlotColor(0, g_rtDarkTheme);
-   string lineName = ToolPocLineName(0);
+   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
+   long col = ToolPocSlotColor(slot, g_rtDarkTheme);
+   string lineName = ToolPocLineName(slot);
    RtDrawTrendLine(chartId, lineName, bars[0].time, poc, tFuture, poc, col);
    ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 2);
    ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
-   string textName = "ABFPOC_0_T";
-   RtDrawTextObj(chartId, textName, tFuture, poc, ToolPocLabelText(0), col);
+   string textName = "ABFPOC_" + IntegerToString(slot) + "_T";
+   RtDrawTextObj(chartId, textName, tFuture, poc, ToolPocLabelText(slot), col);
    ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI");
    ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
    ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 4);
    ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
 }
-
-void RtToolDrawFib(const long chartId)
+void RtToolDrawPoc(const long chartId)
 {
+   RtToolDrawPocSlot(chartId, 0);
+}
+void RtToolDrawFibSlot(const long chartId, const int slot)
+{
+   ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 500, bars))
+   if(!RtLoadBars(_Symbol, tf, 500, bars))
       return;
    int n = ArraySize(bars);
    int lastClosed = n - 2;
@@ -124,19 +122,19 @@ void RtToolDrawFib(const long chartId)
    datetime tEnd = bars[lowIdx < highIdx ? highIdx : lowIdx].time;
    double pStart = lowIdx < highIdx ? low : high;
    double pEnd = lowIdx < highIdx ? high : low;
-   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(PERIOD_CURRENT);
+   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
    long lineCol = g_rtDarkTheme ? 16742697 : 14440985;
    long softCol = g_rtDarkTheme ? 37375 : 14775100;
    for(int idx = 0; idx < 7; idx++)
    {
       double price = ToolFibLevelPrice(pEnd, pStart, idx);
       long col = idx >= 4 ? lineCol : softCol;
-      string lineName = ToolFibLevelLineName(0, idx);
+      string lineName = ToolFibLevelLineName(slot, idx);
       RtDrawTrendLine(chartId, lineName, tEnd, price, tFuture, price, col);
       ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 2);
       ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
       ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
-      string textName = ToolFibLevelTextName(0, idx);
+      string textName = ToolFibLevelTextName(slot, idx);
       RtDrawTextObj(chartId, textName, tFuture, price,
                     DoubleToString(ToolFibLevelRatio(idx), 3), col);
       ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI");
@@ -144,13 +142,13 @@ void RtToolDrawFib(const long chartId)
       ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 4);
       ObjectSetString(chartId, textName, OBJPROP_TOOLTIP, "\n");
    }
-   string legName = ToolFibLegendName(0);
+   string legName = ToolFibLegendName(slot);
    RtDrawTrendLine(chartId, legName, tStart, pStart, tEnd, pEnd,
                    g_rtDarkTheme ? 16742697 : 15242346);
    ObjectSetInteger(chartId, legName, OBJPROP_STYLE, 2);
    ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
-   string zoneName = ToolFibZoneName(0);
+   string zoneName = ToolFibZoneName(slot);
    // Live build6410 reference evidence: zone corner2 uses InpFibExtendBars as the
    // ratio from leg end toward leg start (default 25x range), and rectangle is filled.
    double zoneUpper = pEnd + (pStart - pEnd) * (double)InpFibExtendBars;
@@ -161,7 +159,10 @@ void RtToolDrawFib(const long chartId)
    ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "\n");
 }
-
+void RtToolDrawFib(const long chartId)
+{
+   RtToolDrawFibSlot(chartId, 0);
+}
 void RtToolDeletePrefixObjects(const long chartId, const string prefix)
 {
    if(prefix == "")
@@ -173,13 +174,11 @@ void RtToolDeletePrefixObjects(const long chartId, const string prefix)
          ObjectDelete(chartId, name);
    }
 }
-
 string RtToolPrefixForId(const string toolId)
 {
    int idx = ToolRegistryFind(toolId);
    return idx >= 0 ? g_toolPrefixes[idx] : "";
 }
-
 void RtToolEngineSync(const long chartId, const string toolId, const bool enabled)
 {
    if(!enabled)
@@ -221,15 +220,21 @@ void RtToolEngineSync(const long chartId, const string toolId, const bool enable
    else if(toolId == "sessions")
       RtToolDrawSessions(chartId);
 }
-
+#include "ToolEngineSlots.mqh"
 void RtToolEngineRefreshAll(const long chartId)
 {
    int count = ArraySize(g_toolIds);
    for(int i = 0; i < count; i++)
-      if(g_toolEnabled[i] && g_toolIds[i] != "news" && g_toolIds[i] != "candletimer")
-         RtToolEngineSync(chartId, g_toolIds[i], true);
+   {
+      string id = g_toolIds[i];
+      if(id == "news" || id == "candletimer" || id == "ema" || id == "fibonacci" ||
+         id == "poc" || id == "trendlines" || id == "tfc")
+         continue;
+      if(g_toolEnabled[i])
+         RtToolEngineSync(chartId, id, true);
+   }
+   RtRefreshMultiToolSlots(chartId);
    if(g_rtBosOn || g_rtChochOn)
       RtToolDrawStructure(chartId);
 }
-
 #endif // ABF_TOOL_ENGINE_MQH

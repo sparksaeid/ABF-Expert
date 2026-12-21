@@ -1,0 +1,87 @@
+// ABF Expert - per-slot chart tool lifecycle and refresh (FR-035..043).
+#ifndef ABF_TOOL_ENGINE_SLOTS_MQH
+#define ABF_TOOL_ENGINE_SLOTS_MQH
+
+string RtSlotPrefix(const string family, const int slot)
+{
+   if(family == "ema") return "ABFEMA_" + IntegerToString(slot) + "_";
+   if(family == "fibonacci") return "ABFFIB_" + IntegerToString(slot) + "_";
+   if(family == "poc") return "ABFPOC_" + IntegerToString(slot) + "_";
+   if(family == "tfc") return "ABFTFC_" + IntegerToString(slot) + "_";
+   if(family == "trendlines")
+   {
+      ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
+      string tfName = ToolTfName(tf);
+      if(tfName == "")
+         tfName = EnumToString(tf);
+      return "ABFTL_" + tfName + "_";
+   }
+   return "";
+}
+
+bool RtEmaSlotsActive()
+{
+   for(int s = 0; s < 5; s++)
+      if(g_rtEmaSlot[s])
+         return true;
+   return false;
+}
+
+void RtToolSlotSync(const long chartId, const string family, const int slot, const bool enabled)
+{
+   string prefix = RtSlotPrefix(family, slot);
+   if(prefix == "")
+      return;
+   RtToolDeletePrefixObjects(chartId, prefix);
+   if(!enabled)
+   {
+      if(family == "trendlines" && slot == 0)
+         RtToolDeletePrefixObjects(chartId, "ABFTL_ROW_");
+      if(family == "ema" && !RtEmaSlotsActive())
+         RtToolDeletePrefixObjects(chartId, "ABFEMB");
+      return;
+   }
+   if(family == "ema")
+   {
+      RtToolDrawEmaSlot(chartId, slot);
+      RtToolDrawEmaBox(chartId);
+   }
+   else if(family == "fibonacci")
+      RtToolDrawFibSlot(chartId, slot);
+   else if(family == "poc")
+      RtToolDrawPocSlot(chartId, slot);
+   else if(family == "tfc")
+      RtToolDrawTfcSlot(chartId, slot);
+   else if(family == "trendlines")
+      RtToolDrawTrendlinesSlot(chartId, slot);
+}
+
+void RtRefreshMultiToolSlots(const long chartId)
+{
+   string allPrefixes[] = {"ABFEMA_", "ABFEMB", "ABFFIB_", "ABFPOC_", "ABFTFC_", "ABFTL_"};
+   for(int i = 0; i < ArraySize(allPrefixes); i++)
+      RtToolDeletePrefixObjects(chartId, allPrefixes[i]);
+   bool anyEma = false;
+   for(int s = 0; s < 5; s++)
+   {
+      if(g_rtEmaSlot[s])
+      {
+         RtToolDrawEmaSlot(chartId, s);
+         anyEma = true;
+      }
+      if(g_rtFibSlot[s])
+         RtToolDrawFibSlot(chartId, s);
+      if(g_rtPocSlot[s])
+         RtToolDrawPocSlot(chartId, s);
+      if(g_rtTlSlot[s])
+         RtToolDrawTrendlinesSlot(chartId, s);
+   }
+   if(anyEma)
+      RtToolDrawEmaBox(chartId);
+   for(int s = 0; s < 4; s++)
+      if(g_rtTfcSlot[s])
+         RtToolDrawTfcSlot(chartId, s);
+}
+
+
+#endif // ABF_TOOL_ENGINE_SLOTS_MQH

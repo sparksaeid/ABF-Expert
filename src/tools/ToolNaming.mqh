@@ -72,4 +72,30 @@ string ToolTfcName(const int slot, const int index, const string part)
    return "ABFTFC_" + IntegerToString(slot) + "_" + IntegerToString(index) + "_" + part;
 }
 
+// EMA/FIB/POC/TL slots 0..4: slot0 = chart TF, 1..4 = M5/M15/M30/H1.
+ENUM_TIMEFRAMES ToolSlotTimeframe(const int slot)
+{
+   switch(slot)
+   {
+      case 1: return PERIOD_M5;
+      case 2: return PERIOD_M15;
+      case 3: return PERIOD_M30;
+      case 4: return PERIOD_H1;
+   }
+   return (ENUM_TIMEFRAMES)Period();
+}
+
+// Higher-TF candles slots 0..3 = M5/M15/M30/H1.
+ENUM_TIMEFRAMES ToolTfcSlotTimeframe(const int slot)
+{
+   switch(slot)
+   {
+      case 0: return PERIOD_M5;
+      case 1: return PERIOD_M15;
+      case 2: return PERIOD_M30;
+      case 3: return PERIOD_H1;
+   }
+   return PERIOD_M5;
+}
+
 #endif // ABF_TOOL_NAMING_MQH

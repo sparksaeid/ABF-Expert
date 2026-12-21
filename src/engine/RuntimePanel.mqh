@@ -11,6 +11,15 @@
 
 void RtHandleToolButton(const string name)
 {
+   if(RtHandleEmaChipClick(name))
+      return;
+   string multiFamily = "";
+   int multiSlot = 0;
+   if(RtMultiToolButtonInfo(name, multiFamily, multiSlot))
+   {
+      RtToggleMultiToolButton(name);
+      return;
+   }
    string toolId = "";
    if(name == "PPUI_BTN_TLINES") toolId = "trendlines";
    else if(name == "PPUI_BTN_EMA") toolId = "ema";

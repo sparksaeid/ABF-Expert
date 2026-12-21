@@ -14,6 +14,7 @@
 #include "../diag/Sound.mqh"
 #include "../objects/ObjectVisibility.mqh"
 #include "../tools/ToolRegistry.mqh"
+#include "RuntimeTools.mqh"
 #include "../themes/Themes.mqh"
 
 string RtLayoutText(const string name)
@@ -75,11 +76,10 @@ void RtSetButtonStyle(const string name, const bool active)
 
 bool RtToolActive(const string name)
 {
-   if(name == "PPUI_BTN_TLINES" || StringFind(name, "PPUI_BTN_TLH") == 0) return ToolRegistryIsEnabled("trendlines");
-   if(name == "PPUI_BTN_EMA" || StringFind(name, "PPUI_BTN_EMAH") == 0) return ToolRegistryIsEnabled("ema");
-   if(name == "PPUI_BTN_FIBO" || StringFind(name, "PPUI_BTN_FIBH") == 0) return ToolRegistryIsEnabled("fibonacci");
-   if(name == "PPUI_BTN_POC" || StringFind(name, "PPUI_BTN_POCH") == 0) return ToolRegistryIsEnabled("poc");
-   if(StringFind(name, "PPUI_BTN_TFC") == 0) return ToolRegistryIsEnabled("tfc");
+   string family = "";
+   int slot = 0;
+   if(RtMultiToolButtonInfo(name, family, slot))
+      return RtSlotGet(family, slot);
    if(name == "PPUI_BTN_FVG") return ToolRegistryIsEnabled("fvg");
    if(name == "PPUI_BTN_IFVG") return ToolRegistryIsEnabled("ifvg");
    if(name == "PPUI_BTN_OB") return ToolRegistryIsEnabled("orderblock");
