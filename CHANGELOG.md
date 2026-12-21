@@ -48,5 +48,7 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Live smoke is partial (external reference-expert interference paused automation after the
   25% partial close); the 2026-12-21 retry preflight was blocked because the licensed reference
   expert remained attached with Allow Algo Trading checked and magic 990011 (no order placed;
-  flat 0/0); independent/owner verifier sign-off and contact-sheet visual review remain
+  flat 0/0); contact-sheet visual/masking review signed 2026-12-21 by independent
+  non-implementer verifier (pass with disclosed caveats; visual only, not forensic/OCR proof;
+  not release/tag approval); final owner/verifier sign-off and release-commit CI remain
   pending. No `v1.0.0` release is claimed.
