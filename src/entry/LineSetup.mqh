@@ -48,13 +48,15 @@ void LineSetupPending(const bool isBuy, const double livePrice, const double slP
    setup.hasEntryLine = true;
    if(isBuy)
    {
-      setup.entry = livePrice - slDist - offset;
+      // P.BUY is a pending BUY STOP: entry above live ask, SL below entry, TP above entry.
+      setup.entry = livePrice + slDist + offset;
       setup.sl = setup.entry - slDist;
       setup.tp = setup.entry + tpDist;
    }
    else
    {
-      setup.entry = livePrice + slDist + offset;
+      // P.SELL is a pending SELL STOP: entry below live bid, SL above entry, TP below entry.
+      setup.entry = livePrice - slDist - offset;
       setup.sl = setup.entry + slDist;
       setup.tp = setup.entry - tpDist;
    }
