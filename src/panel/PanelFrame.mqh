@@ -258,7 +258,8 @@ void PanelLoadState(const string symbol, const long account, const long magic, P
    PanelStateReset(state);
    bool visible = StateGetBool(StatePanelKey(symbol, account, "panelvis"), true);
    state.hidden = !visible;
-   state.zoom = PanelClampZoom((int)StateGetLong("ABF_PANELSCALE", 0));
+   string zoomKey = StatePanelKey(symbol, account, "panelzoom");
+   state.zoom = PanelClampZoom((int)StateGetLong(zoomKey, 0));
    state.offsetX = (int)StateGetLong(StatePanelKey(symbol, account, "panelx"), 0);
    state.offsetY = (int)StateGetLong(StatePanelKey(symbol, account, "panely"), 0);
    for(int i = 0; i < 4; i++)
@@ -268,7 +269,8 @@ void PanelLoadState(const string symbol, const long account, const long magic, P
 void PanelSaveState(const string symbol, const long account, PanelState &state)
 {
    StateSetBool(StatePanelKey(symbol, account, "panelvis"), !state.hidden);
-   StateSetLong("ABF_PANELSCALE", state.zoom);
+   // Reference shares ABF_PANELSCALE with a different 90..0 scale encoding; keep clone zoom scoped.
+   StateSetLong(StatePanelKey(symbol, account, "panelzoom"), state.zoom);
    StateSetLong(StatePanelKey(symbol, account, "panelx"), state.offsetX);
    StateSetLong(StatePanelKey(symbol, account, "panely"), state.offsetY);
    for(int i = 0; i < 4; i++)
