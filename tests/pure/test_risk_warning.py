@@ -31,6 +31,13 @@ class RiskWarningTest(unittest.TestCase):
         for forbidden in ("Alert(", "Print(", "Journal"):
             self.assertNotIn(forbidden, src)
 
+    def test_runtime_set_blocks_on_risk_warning(self):
+        """FR-010: runtime SET computes planned risk and calls modal confirm before sending."""
+        panel = (ROOT / "src" / "engine" / "RuntimePanel.mqh").read_text(encoding="utf-8")
+        for token in ("slPointsActual", "riskUsd", "riskPct", "RiskWarningConfirm(riskPct, riskUsd, InpRiskWarnPct)",
+                      "if(!RiskWarningConfirm(riskPct, riskUsd, InpRiskWarnPct))", "OrderGatewaySend"):
+            self.assertIn(token, panel)
+
 
 if __name__ == "__main__":
     unittest.main()

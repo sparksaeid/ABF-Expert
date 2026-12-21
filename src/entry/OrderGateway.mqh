@@ -107,7 +107,11 @@ bool OrderGatewayRiskLockAllows(const bool profitLocked, const bool ddLocked, co
 
 bool OrderGatewayClosePartial(const ulong ticket, const double volume, int &retcode)
 {
+   if(!PositionSelectByTicket(ticket))
+      return false;
+   long magic = PositionGetInteger(POSITION_MAGIC);
    CTrade trade;
+   trade.SetExpertMagicNumber(magic);
    bool ok = trade.PositionClosePartial(ticket, volume);
    retcode = (int)trade.ResultRetcode();
    return ok;
@@ -115,7 +119,11 @@ bool OrderGatewayClosePartial(const ulong ticket, const double volume, int &retc
 
 bool OrderGatewayCloseFull(const ulong ticket, int &retcode)
 {
+   if(!PositionSelectByTicket(ticket))
+      return false;
+   long magic = PositionGetInteger(POSITION_MAGIC);
    CTrade trade;
+   trade.SetExpertMagicNumber(magic);
    bool ok = trade.PositionClose(ticket);
    retcode = (int)trade.ResultRetcode();
    return ok;
@@ -123,7 +131,11 @@ bool OrderGatewayCloseFull(const ulong ticket, int &retcode)
 
 bool OrderGatewayModifyPosition(const ulong ticket, const double sl, const double tp, int &retcode)
 {
+   if(!PositionSelectByTicket(ticket))
+      return false;
+   long magic = PositionGetInteger(POSITION_MAGIC);
    CTrade trade;
+   trade.SetExpertMagicNumber(magic);
    bool ok = trade.PositionModify(ticket, sl, tp);
    retcode = (int)trade.ResultRetcode();
    return ok;

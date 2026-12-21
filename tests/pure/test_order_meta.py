@@ -33,6 +33,14 @@ class OrderMetaTest(unittest.TestCase):
         inputs = INPUTS.read_text(encoding="utf-8")
         self.assertIn("input long InpMagic = 990011;", inputs)
 
+    def test_gateway_close_and_modify_preserve_position_magic(self):
+        """FR-011/SEC-004: gateway close/modify CTrade orders carry the owned position magic."""
+        gw = (ROOT / "src" / "entry" / "OrderGateway.mqh").read_text(encoding="utf-8")
+        for token in ("PositionSelectByTicket(ticket)", "PositionGetInteger(POSITION_MAGIC)",
+                      "trade.SetExpertMagicNumber(magic)", "PositionClosePartial",
+                      "PositionClose(ticket)", "PositionModify(ticket, sl, tp)"):
+            self.assertIn(token, gw)
+
 
 if __name__ == "__main__":
     unittest.main()
