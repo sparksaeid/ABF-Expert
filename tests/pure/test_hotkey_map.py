@@ -19,6 +19,7 @@ class HotkeyMapTest(unittest.TestCase):
         self.assertEqual(mapping["4"], "CLOSE 100%")
         self.assertEqual(mapping["L"], "CLOSE LOSS")
         src = HK.read_text(encoding="utf-8")
+        base_tip = r'Keyboard shortcuts: OFF (click to switch ON)\\nShortcuts:\\n  P.BUY  =  B\\n  P.SELL  =  S'
         for key, action in mapping.items():
             if action == "P.BUY":
                 self.assertIn('if(key == "B") return "P.BUY";', src)
@@ -26,8 +27,10 @@ class HotkeyMapTest(unittest.TestCase):
                 self.assertIn('if(key == "L") return "CLOSE LOSS";', src)
         for token in ("HotkeyActionForKey", "HotkeyShouldActivate", "if(!keysOn)",
                       "HotkeyKeysButtonColor", "7457838", "4471351", "HotkeyKeysTooltip",
-                      '"Keyboard shortcuts: ON"', '"Keyboard shortcuts: OFF (click to switch ON)"'):
+                      base_tip, "ON (click to switch OFF)", "StringReplace"):
             self.assertIn(token, src)
+        layout = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
+        self.assertIn(base_tip, layout)
         inputs = INPUTS.read_text(encoding="utf-8")
         self.assertIn("input int InpHotkeyMod = 3;", inputs)
         self.assertIn("input string InpHotkeys = \"B,S,M,D,E,1,2,3,4,R,T,P,A,Q,C,W,L\";", inputs)
