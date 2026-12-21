@@ -186,7 +186,7 @@ Two 0.04-lot live probes were opened to attempt the 25/75 partial observation. B
 
 An isolated portable MT5 instance was created outside the live data folder (copied `terminal64.exe`/`metatester64.exe`, the reference `.ex5` under its `ABF_Expert_96_<account>` name, M1 history for the symbol, live config with `[Experts] AllowLiveTrading=0` and tester-only startup config). The live terminal was not used for testing. Results:
 
-- **Non-visual run** (XAUUSD_l, M1, OHLC ticks, 2025-11-25 to 2025-11-26, deposit 10000 USD, leverage 1:100): the reference loaded, the agent test **passed and finished**, `final balance 10000.00 USD`, 5503 ticks / 1377 bars generated. No trades were placed automatically.
+- **Non-visual run** (XAUUSD_l, M1, OHLC ticks, 2025-11-25 to 2025-11-26, synthetic deposit `<synthetic-deposit>` USD, leverage 1:100): the reference loaded, the agent test **passed and finished**, `final balance <synthetic-final-balance>`, 5503 ticks / 1377 bars generated. No trades were placed automatically. (Synthetic tester values redacted 2026-12-21 to match this file's sanitization statement.)
 - **Visual run** (same inputs, `Visual=1`): the visualization window opened and the reference panel rendered, but the panel displayed:
   - `NOT AVAILABLE IN STRATEGY TESTER` in place of the license/spread row;
   - a red `LICENSE INACTIVE` banner over the drawdown rows;
