@@ -7,6 +7,7 @@
 #include "RuntimeControls.mqh"
 #include "RuntimeSetupUi.mqh"
 #include "RuntimePersist.mqh"
+#include "../entry/RiskWarning.mqh"
 
 void RtHandleToolButton(const string name)
 {
@@ -159,6 +160,12 @@ void RtHandlePanelClick(const string name)
       if(!parsed)
          return;
       double price = g_rtSetup.mode == ABF_ENTRY_MARKET ? RtLivePrice(g_rtSetup.isBuy) : g_rtSetup.entry;
+      double slPointsActual = MathAbs(price - g_rtSetup.sl) / RtPoint();
+      double riskUsd = lots * slPointsActual * valuePerPoint;
+      double balance = AccountInfoDouble(ACCOUNT_BALANCE);
+      double riskPct = balance > 0.0 ? riskUsd / balance * 100.0 : 0.0;
+      if(!RiskWarningConfirm(riskPct, riskUsd, InpRiskWarnPct))
+         return;
       string comment = OrderComment(g_rtSetup.mode == ABF_ENTRY_MARKET ? ABF_COMMENT_MARKET:
                                     (g_rtSetup.isBuy ? ABF_COMMENT_PENDBUY : ABF_COMMENT_PENDSELL),
                                     RtAccount());
