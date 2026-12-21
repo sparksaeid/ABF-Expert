@@ -45,7 +45,7 @@ class RetcodeTemplatesTest(unittest.TestCase):
         self.assertIn('return "ABF Expert: the order was NOT placed - the broker answered: " + brokerText', log)
         self.assertIn("Alert(text);", log)
         self.assertIn("Print(text);", log)
-        self.assertEqual(gw.count("OrderSend(req, res)"), 3)  # send + modify + cancel remove; no retry loop
+        self.assertEqual(gw.count("OrderSend(req, res)"), 4)  # send + scalp send + modify + cancel remove; no retry loop
 
 
 if __name__ == "__main__":

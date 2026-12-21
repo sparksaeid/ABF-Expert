@@ -37,6 +37,45 @@ bool ScalpArmShouldTurnOff(const bool orderPlaced)
    return orderPlaced;
 }
 
+// R-32/F-020: drag pixel delta is quantized to InpQuickSnapPx after InpQuickMinPx acceptance.
+int ScalpSnapDyPx(const int dyPx, const int snapPx)
+{
+   if(snapPx <= 0 || dyPx == 0)
+      return dyPx;
+   int sign = dyPx < 0 ? -1 : 1;
+   int units = (MathAbs(dyPx) + snapPx / 2) / snapPx;
+   if(units < 1)
+      units = 1;
+   return sign * units * snapPx;
+}
+
+bool ScalpIsQuickComment(const string comment)
+{
+   return StringFind(comment, "ABF-Quick#") == 0;
+}
+
+string ScalpPendingEntryLineName(const ulong ticket)
+{
+   return "PP_QLINE_ENTRY_" + IntegerToString((long)ticket);
+}
+
+string ScalpPendingSlLineName(const ulong ticket)
+{
+   return "PP_QLINE_SL_" + IntegerToString((long)ticket);
+}
+
+ulong ScalpPendingTicketFromLineName(const string name)
+{
+   string prefixes[2] = {"PP_QLINE_ENTRY_", "PP_QLINE_SL_"};
+   for(int i = 0; i < 2; i++)
+   {
+      int len = StringLen(prefixes[i]);
+      if(StringFind(name, prefixes[i]) == 0)
+         return (ulong)StringToInteger(StringSubstr(name, len));
+   }
+   return 0;
+}
+
 void RestingEntryLineDrag(const double oldEntry, const double oldSl, const double oldTp,
                           const double deltaPrice, double &newEntry, double &newSl, double &newTp)
 {

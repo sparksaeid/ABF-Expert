@@ -42,6 +42,14 @@ int g_rtDdOffsetY = 0;
 double g_rtLastDailyDd = 0.0;
 double g_rtLastTotalDd = 0.0;
 bool g_rtTrailResetPending = false;
+bool g_rtScalpDragging = false;
+int g_rtScalpStartX = 0;
+int g_rtScalpStartY = 0;
+double g_rtScalpEntryPrice = 0.0;
+int g_rtMouseX = 0;
+int g_rtMouseY = 0;
+bool g_rtMouseKnown = false;
+bool g_rtMouseLeftDown = false;
 
 long RtAccount() { return AccountInfoInteger(ACCOUNT_LOGIN); }
 string RtKey(const string suffix) { return StatePanelKey(_Symbol, RtAccount(), suffix); }

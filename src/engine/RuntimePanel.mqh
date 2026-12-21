@@ -81,6 +81,8 @@ void RtHandlePanelClick(const string name)
    {
       g_rtScalpOn = !g_rtScalpOn;
       PanelSetButtonActiveColor(ChartID(), name, g_rtScalpOn);
+      if(!g_rtScalpOn)
+         RtScalpCancelDrag();
       return;
    }
    if(name == "PP_RRLOCK" || StringFind(name, "PP_RR_") == 0)
@@ -136,6 +138,7 @@ void RtHandlePanelClick(const string name)
    {
       ulong cancelled[];
       OrderGatewayCancelAllPending(_Symbol, InpMagic, cancelled);
+      RtScalpSyncPendingLines();
       return;
    }
    if(name == "PPUI_BTN_SET")

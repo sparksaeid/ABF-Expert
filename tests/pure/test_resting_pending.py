@@ -21,11 +21,24 @@ class RestingPendingTest(unittest.TestCase):
         """FR-021: drag helpers, comment passthrough and OrderGatewayModifyPending exist."""
         scalp = SCALP.read_text(encoding="utf-8")
         for token in ("RestingEntryLineDrag", "RestingSlLineDrag", "RestingPendingComment",
-                      "return existingComment;"):
+                      "return existingComment;", "ScalpPendingEntryLineName", "ScalpPendingSlLineName",
+                      "ScalpPendingTicketFromLineName", "ScalpIsQuickComment"):
             self.assertIn(token, scalp)
         gw = GATEWAY.read_text(encoding="utf-8")
         for token in ("OrderGatewayModifyPending", "TRADE_ACTION_MODIFY", "req.comment = comment"):
             self.assertIn(token, gw)
+        runtime = (ROOT / "src" / "engine" / "RuntimeScalp.mqh").read_text(encoding="utf-8")
+        for token in ("RtScalpHandlePendingDrag", "PP_QLINE_", "OBJ_HLINE", "OBJPROP_SELECTABLE",
+                      "RestingEntryLineDrag(oldEntry", "RestingSlLineDrag(oldEntry",
+                      "RestingPendingComment(OrderGetString(ORDER_COMMENT))",
+                      "OrderGatewayModifyPending(ticket, newEntry, newSl, newTp, comment, retcode)",
+                      "RtScalpSyncPendingLines"):
+            self.assertIn(token, runtime)
+        rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
+        for token in ("if(!RtScalpHandlePendingDrag(sparam))", "RtScalpSyncPendingLines();"):
+            self.assertIn(token, rt)
+        panel = (ROOT / "src" / "engine" / "RuntimePanel.mqh").read_text(encoding="utf-8")
+        self.assertIn("OrderGatewayCancelAllPending(_Symbol, InpMagic, cancelled);\n      RtScalpSyncPendingLines();", panel)
 
 
 if __name__ == "__main__":

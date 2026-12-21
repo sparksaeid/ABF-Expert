@@ -72,6 +72,37 @@ bool OrderGatewaySend(const bool isBuy, const bool market, const double lots, co
    return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
 }
 
+// Pending scalp orders use a LIMIT when the pressed entry is on the passive side of the market, else STOP.
+bool OrderGatewaySendScalp(const bool isBuy, const double lots, const double price, const double sl,
+                           const double tp, const string symbol, const string comment, const long magic,
+                           int &retcode, string &brokerText, ulong &ticket)
+{
+   MqlTradeRequest req;
+   MqlTradeResult res;
+   ZeroMemory(req);
+   ZeroMemory(res);
+   double ask = SymbolInfoDouble(symbol, SYMBOL_ASK);
+   double bid = SymbolInfoDouble(symbol, SYMBOL_BID);
+   bool stopOrder = isBuy ? price > ask : price < bid;
+   req.action = TRADE_ACTION_PENDING;
+   req.symbol = symbol;
+   req.volume = lots;
+   if(isBuy)
+      req.type = stopOrder ? ORDER_TYPE_BUY_STOP : ORDER_TYPE_BUY_LIMIT;
+   else
+      req.type = stopOrder ? ORDER_TYPE_SELL_STOP : ORDER_TYPE_SELL_LIMIT;
+   req.price = price;
+   req.sl = sl;
+   req.tp = tp;
+   req.magic = (ulong)magic;
+   req.comment = comment;
+   bool sent = OrderSend(req, res);
+   retcode = (int)res.retcode;
+   brokerText = OrderGatewayBrokerText(retcode);
+   ticket = res.order;
+   return sent && (res.retcode == TRADE_RETCODE_DONE || res.retcode == TRADE_RETCODE_PLACED);
+}
+
 int OrderGatewayCloseAllOwned(const string symbol, const long magic)
 {
    int closed = 0;

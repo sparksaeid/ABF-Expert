@@ -29,12 +29,36 @@ class ScalpTpTest(unittest.TestCase):
         src = SCALP.read_text(encoding="utf-8")
         for token in ("ScalpDragAccepted", "MathAbs(dyPx) >= minPx", "ScalpTpPrice",
                       "InpQuickDefaultR", "(useRr + 1.0) * spreadPrice", "ScalpActionRr",
-                      "InputRrActionValue", "ScalpArmShouldTurnOff", "ABF_COMMENT_QUICK"):
-            if token == "ABF_COMMENT_QUICK":
-                continue
+                      "InputRrActionValue", "ScalpArmShouldTurnOff",
+                      "ScalpSnapDyPx", "ScalpPendingEntryLineName", "ScalpPendingSlLineName",
+                      "ScalpPendingTicketFromLineName", "ScalpIsQuickComment"):
             self.assertIn(token, src)
         gateway = (ROOT / "src" / "entry" / "OrderGateway.mqh").read_text(encoding="utf-8")
-        self.assertIn("OrderGatewaySend", gateway)
+        for token in ("OrderGatewaySendScalp", "TRADE_ACTION_PENDING", "ORDER_TYPE_BUY_LIMIT",
+                      "ORDER_TYPE_SELL_LIMIT", "ORDER_TYPE_BUY_STOP", "ORDER_TYPE_SELL_STOP",
+                      "req.comment = comment"):
+            self.assertIn(token, gateway)
+        runtime = (ROOT / "src" / "engine" / "RuntimeScalp.mqh").read_text(encoding="utf-8")
+        for token in ("RtScalpHandleMouseMove", "RtScalpHandleClick", "RtScalpCancelDrag",
+                      "ScalpDragAccepted(dy, InpQuickMinPx)", "ScalpSnapDyPx(dy, InpQuickSnapPx)",
+                      "ChartXYToTimePrice", "ScalpDragBlockedByRiskLocks(profitLocked, ddLocked)",
+                      "OrderGatewayRiskLockAllows", "OrderGatewaySendScalp",
+                      "OrderGatewayEmitFailure", "OrderComment(ABF_COMMENT_QUICK, RtAccount())",
+                      "ScalpActionRr(qrRaw)", "ScalpTpPrice(isBuy, entryPrice, slPrice, rr, point, spreadPoints)",
+                      "ScalpArmShouldTurnOff(ok)", "g_rtScalpOn = false", "RtSaveRuntimeState"):
+            self.assertIn(token, runtime)
+        rt = (ROOT / "src" / "engine" / "Runtime.mqh").read_text(encoding="utf-8")
+        for token in ("RtScalpHandleMouseMove(lparam, dparam, sparam)", "RtScalpHandleClick(lparam, dparam)",
+                      "lparam == 27", "RtScalpCancelDrag()", "RtScalpSyncPendingLines()"):
+            self.assertIn(token, rt)
+        self.assertLessEqual(len(runtime.splitlines()), 300)
+        snap_dy = lambda dy, snap: dy if snap <= 0 or dy == 0 else (-1 if dy < 0 else 1) * max(1, (abs(dy) + snap // 2) // snap) * snap
+        self.assertEqual(snap_dy(8, 8), 8)
+        self.assertEqual(snap_dy(12, 8), 16)
+        self.assertEqual(snap_dy(-6, 8), -8)
+        self.assertFalse(abs(4) >= 6)
+        self.assertTrue(abs(8) >= 6)
+        self.assertFalse(abs(12) >= 20)
 
 
 if __name__ == "__main__":

@@ -30,6 +30,14 @@ class RiskLocksTest(unittest.TestCase):
             self.assertIn(token, gw)
         scalp = SCALP.read_text(encoding="utf-8")
         self.assertIn("ScalpDragBlockedByRiskLocks", scalp)
+        runtime = (ROOT / "src" / "engine" / "RuntimeScalp.mqh").read_text(encoding="utf-8")
+        for token in ("ScalpDragBlockedByRiskLocks(profitLocked, ddLocked)",
+                      "ProfitLimitLocked(_Symbol, RtAccount())",
+                      "AutoCloseDdLocked(_Symbol, RtAccount())",
+                      "OrderGatewayRiskLockAllows(profitLocked, ddLocked",
+                      "OrderGatewayEmitFailure(locks)"):
+            self.assertIn(token, runtime)
+        self.assertNotIn("OrderSend(", runtime)
         log = LOG.read_text(encoding="utf-8")
         for fragment in ("the daily profit limit (PROFIT LIMIT ", "the daily loss limit (AUTO-CLOSE DD ",
                          "has been reached - new trades are blocked until the next trading day."):
