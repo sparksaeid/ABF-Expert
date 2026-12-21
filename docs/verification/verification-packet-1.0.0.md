@@ -1,6 +1,6 @@
 # ABF Expert 1.0.0 - independent verification and owner live-smoke packet
 
-- Status: **not qualified; unreleased; no `v1.0.0` tag** (updated 2026-12-22 after second fresh re-audit and PR #129 remediation; fresh re-audit pending)
+- Status: **not qualified; unreleased; no `v1.0.0` tag** (updated 2026-12-22 after PR #129 merged as `4a45bd9` with green main CI `50916755730`; fresh re-audit pending)
 - Source: `docs/source/SRS.md` v3.13 (SHA-256 in `specs/state.json`)
 - Target: clean-room MQL5 clone of the licensed reference expert; T3 process (`docs/constitution.md`)
 
@@ -29,7 +29,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
 - Fresh 2026-12-22 independent re-audit report: `docs/verification/independent-verification-2026-12-22.md` (commit `666224a`: REJECT / NOT QUALIFIED; R-1..R-4 + cleanup remediated in PR #121-#127; fresh re-audit required)
-- Second fresh 2026-12-22 re-audit report: `docs/verification/independent-verification-2026-12-22-second.md` (commit `990050c`: REJECT / NOT QUALIFIED; B-1..B-3/M-1/M-2 and cleanup remediated in PR #129; fresh re-audit required)
+- Second fresh 2026-12-22 re-audit report: `docs/verification/independent-verification-2026-12-22-second.md` (commit `990050c`: REJECT / NOT QUALIFIED; B-1..B-3/M-1/M-2 and cleanup remediated in PR #129, merged `4a45bd9` with main CI `50916755730`; fresh re-audit required)
 - 2026-12-22 remediation live evidence: `docs/verification/live-remediation-2026-12-22.md` (FR-019/020/021 labels/DD/scalp drag/pending modify live; ShowLiveRR/ShowTradeSLTP, SL lock, RRBasis, line styling, TFStyle/icon presets live; controlled allowances and cleanup)
 - Owner-directed live completion record: `docs/verification/live-completion-2026-12-21.md` (pending/CANCEL/fill, high-risk, selective/RISK FREE/trailing/auto-close, DD/locks, FR-034 no-enforcement, FF News, themes, multi-TF, OBJECTS, hotkeys, persistence, drag/free scroll, hide/show/zoom header fix; controlled disclosures and residuals stated; final flat 0/0, 674 objects, journal 48 PNG/51 restored)
 - Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored), and `docs/verification/live-smoke-2026-12-21-clean.md` (clean isolated sequence: SELL 0.04 / Magic 990011 / SL-TP verified; 25%/75%/skip/100% exact logs; cleanup 0/0 and journal restored; reference restored)
@@ -164,6 +164,6 @@ smoke (`live-smoke-2026-12-21-clean.md`), owner-directed live completion
 (`live-completion-2026-12-21.md`) and 2026-12-22 remediation live evidence
 (`live-remediation-2026-12-22.md`) are recorded; the 2026-12-21 audit on `2ef0028` and fresh
 2026-12-22 audits on `666224a` and `990050c` remain REJECT as history; R-1..R-4 were remediated
-in PR #121-#127 and second-pass B-1..B-3/M-1/M-2/cleanup in PR #129; fresh re-audit is pending. Accepted Q-004/Q-005/Q-006/Q-009/Q-010
+in PR #121-#127 and second-pass B-1..B-3/M-1/M-2/cleanup in PR #129 (merged `4a45bd9`, main CI `50916755730`); fresh re-audit is pending. Accepted Q-004/Q-005/Q-006/Q-009/Q-010
 disclosures, resolved Q-007/Q-008, Q-011 note, bounded residuals and controlled-test
 disclosures remain part of release notes. No VERSION/tag while unreleased.

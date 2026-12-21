@@ -2,7 +2,7 @@
 
 - Release status: `unreleased`
 - Target release: `1.0.0` (Tier 3)
-- Phase: 5 - parity closure and release qualification (in progress; second fresh 2026-12-22 re-audit on `990050c` rejected; PR #129 remediates B-1..B-3/M-1/M-2 and cleanup, pending merge/CI and fresh re-audit)
+- Phase: 5 - parity closure and release qualification (in progress; second fresh 2026-12-22 re-audit on `990050c` rejected; PR #129 merged as `4a45bd9`; fresh independent re-audit pending)
 - Decision: **candidate only**; do not tag `v1.0.0` until every gate below is met or an
   owner-accepted disclosure is recorded. `python scripts/check_state.py` enforces agreement
   between this board, `README.md`, `CHANGELOG.md`, `specs/state.json` and the git tag.
@@ -12,8 +12,8 @@
 | Gate | Status | Evidence / remaining action |
 |---|---|---|
 | Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; Q-007/Q-008 resolved 2026-12-18; Q-004/Q-005/Q-009 historical redaction deviations accepted without rewrite; Q-010 owner presence waived for clean 2026-12-21 smoke; Q-011 clone zoom key isolation recorded; bounded residuals accepted in `specs/state.json` as non-parity disclosures; Q-012 bounded input semantics recorded (state decision `q012_bounded_r2_input_semantics`); live completion controlled-test disclosures recorded |
-| MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings` on PR #129 remediation branch; final release commit must re-run 0/0 |
-| CI green on release commit | Pending final commit | PRs #107-#128 green on main including #114-#117 live fixes, #121-#127 remediation and #128 docs sync; main CI run `50910600145` for #128 recorded; PR #129 pending merge/CI; final release commit must pass all gates after merge |
+| MetaEditor compile 0 errors / 0 warnings | Pass on current code | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings` on PR #129 remediation main `4a45bd9`; final release commit must re-run 0/0 |
+| CI green on release commit | Pending final commit | PRs #107-#129 green on main including #114-#117 live fixes, #121-#127 remediation, #128 docs sync and #129 second-pass remediation; main CI run `50916755730` for `4a45bd9` recorded; final release commit must pass all gates after merge |
 | Fixture suite / independent verification | Automated points pass; fresh independent re-audit pending | 14 fixture pairs / 0 diffs (13 full + scoped R12 RSI segments); 167 pure + 23 process tests; source policy 92 MQL5 files; all 88 inputs referenced. Earlier candidate audit PASS WITH CAVEATS (`independent-verification-1.0.0.md`); 2026-12-21 audit on `2ef0028`, first 2026-12-22 audit on `666224a`, and second fresh 2026-12-22 audit on `990050c` were **REJECT / NOT QUALIFIED** (`independent-verification-2026-12-21.md`, `independent-verification-2026-12-22.md`, `independent-verification-2026-12-22-second.md`). R-1..R-4 were remediated in PR #121-#127; B-1..B-3/M-1/M-2 and cleanup are remediated in PR #129 (`R-31-tfstyle-row.tsv`, TF close-line draw/delete runtime, Q-012 bounded inputs, MARKET `refEntry` RRBasis, SL-removal lock, tautology/behavior tests). Fresh independent non-implementer re-audit on the remediated main is required and is not self-certified |
 | Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `VERSION`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviations | Tree scan clean (current remediation docs included); history scan reports only accepted findings: machine-path old commits (Q-004), license-row text `1b1c4e5` (Q-005), historical image blob `fd2759d` (Q-009), accepted 2026-12-21 without history rewrite; image manifest/metadata checks active |

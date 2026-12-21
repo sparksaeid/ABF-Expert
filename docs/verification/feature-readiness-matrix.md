@@ -6,7 +6,7 @@
   (FR-PRC-016). Fresh independent non-implementer re-audit is required after remediation.
 - Fixture totals: **14 parity pairs / 0 diffs** (`tests/fixtures/parity`): 13 exact tool pairs
   plus the scoped R12 RSI segment pair (`015/rsi_segments_m1_live_r12`).
-- Automated totals on second-pass candidate (PR #129 pending merge/CI): compile **0 errors/0 warnings**;
+- Automated totals on PR #129 remediation main `4a45bd9` (green main CI `50916755730`): compile **0 errors/0 warnings**;
   **167 pure + 23 process tests**; source policy **92 MQL5 files** clean; all 88 inputs referenced.
 
 | Feature | Requirements / scope | Fixtures and evidence present | Remaining gap / verification state |
@@ -35,7 +35,7 @@
 
 ## Release-gate summary
 
-1. **Inside-repo automated evidence:** all gates green on second-pass candidate (PR #129 pending merge/CI): compile 0/0;
+1. **Inside-repo automated evidence:** all gates green on PR #129 remediation main `4a45bd9` (CI run `50916755730`): compile 0/0;
    14 fixture pairs / 0 diffs; **167 pure + 23 process tests**; source policy 92 MQL5 files;
    traceability 97/97; state/constitution/redaction tree clean; history scan reports only
    accepted Q-004/Q-005/Q-009 findings. Independent earlier candidate audit
@@ -46,7 +46,7 @@
    `docs/verification/independent-verification-2026-12-22.md`,
    `docs/verification/independent-verification-2026-12-22-second.md`). Findings R-1..R-4 were
    remediated in PR #121-#127; second-pass B-1..B-3/M-1/M-2 and cleanup were remediated in
-   PR #129; fresh independent non-implementer re-audit is required for the remediated candidate,
+   PR #129 (merged `4a45bd9`, main CI `50916755730`); fresh independent non-implementer re-audit is required for the remediated candidate,
    not self-certified. Contact-sheet
    visual/masking review is signed 2026-12-21 (pass with disclosed caveats; not release/tag
    approval). Clean isolated live-smoke evidence: `docs/verification/live-smoke-2026-12-21-clean.md`;
