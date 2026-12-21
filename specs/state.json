@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 closure: third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md). Release closure PR #131 sets VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and creates annotated tag v1.0.0 under owner blanket authorization 2026-12-19 after FR-TST-003 and all SRS 16.3 gates were satisfied; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory generation corrected. Release-commit CI must be green before merge/publication; all automated gates locally pass (compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 92 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan only accepted Q-004/Q-005/Q-009). Deployment remains not_deployed (separate gate). Post-release docs sync records release PR/main CI run IDs.",
+  "next_action": "Release 1.0.0 closed and tagged. Third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md); release closure PR #131 merged as 88b1c3c with annotated tag v1.0.0 on release commit ec6e26b. Release-commit PR CI run 50920166558 (head ec6e26b) succeeded and post-merge main CI run 50920250495 (head 88b1c3c) succeeded. VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and tag agree; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory metadata corrected. All SRS 16.3 gates satisfied with bounded/disclosed residuals retained (not exact parity). Deployment remains not_deployed (separate gate). No further release action pending; this post-release docs sync records PR #131 source/main CI runs.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -176,10 +176,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-21T22:43:34Z",
-    "codebase_memory_generation": "2026-12-21T22:43:34Z",
-    "codebase_memory_nodes": 3614,
-    "codebase_memory_edges": 7993,
+    "codebase_memory_indexed_at": "2026-12-21T23:01:03Z",
+    "codebase_memory_generation": "2026-12-21T23:01:03Z",
+    "codebase_memory_nodes": 3643,
+    "codebase_memory_edges": 8081,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -187,7 +187,7 @@
     "constitution_canonical": "docs/constitution.md",
     "constitution_mirror": ".specify/memory/constitution.md",
     "traceability": "specs/traceability.md",
-    "redaction_tree": "clean (140+ files; docs/verification/phase0.md)",
+    "redaction_tree": "clean (400 files; docs/verification/phase0.md)",
     "redaction_history": "accepted historical findings only: Q-004 machine paths (commits 422e94e/61a665f/52a8625), Q-005 license-row text (1b1c4e5), Q-009 historical image blobs (fd2759d); owner-accepted 2026-12-21 without history rewrite; gitleaks 0 leaks",
     "commits": [
       "422e94e",
@@ -969,6 +969,12 @@
         "merge_commit": "a243ad0",
         "title": "docs(status): sync PR #129 merge and main CI metadata (FR-PRC-012, FR-PRC-017, FR-TST-003)",
         "merged_at": "2026-12-21T22:42:39Z"
+      },
+      {
+        "number": 131,
+        "merge_commit": "88b1c3c",
+        "title": "release(1.0.0): close release after independent audit PASS (FR-PRC-016, FR-PRC-017, FR-TST-003)",
+        "merged_at": "2026-12-21T22:59:55Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1292,9 +1298,9 @@
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-21T22:43:34Z",
+      "indexed_at": "2026-12-21T23:01:03Z",
       "checked_at": "2026-12-22",
-      "coverage": "index_status/check_index_coverage verified in third independent audit: project ready, 3614 nodes/7993 edges, generation 2026-12-21T22:43:34Z matching; docs/, tools/ and scripts/ excluded; MQL5 parser limitation and changed MQL5 paths not_tracked -> source reads used; parse_partial non-MQL5 common.ps1 lines 421/425",
+      "coverage": "index_status/check_index_coverage: project ready, 3643 nodes/8081 edges, generation 2026-12-21T23:01:03Z; third audit verified previous generation 3614/7993 on a243ad0 and source fallback because MQL5 paths not_tracked; reindexed after post-release docs/test sync; docs/, tools/ and scripts/ excluded; parse_partial non-MQL5 common.ps1 lines 421/425",
       "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; coverage best-effort signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
@@ -1599,16 +1605,23 @@
       "date": "2026-12-22",
       "status": "released",
       "tag": "v1.0.0",
-      "tag_target": "release closure PR #131 commit (VERSION/CHANGELOG/README/BOARD/state released)",
+      "tag_target": "annotated tag v1.0.0 -> release commit ec6e26b (release closure PR #131 head)",
       "authorization": "owner blanket authorization 2026-12-19 release-closure scope, after FR-TST-003 and all SRS 16.3 gates genuinely satisfied and green CI on release commit",
       "independent_verification": "docs/verification/independent-verification-2026-12-22-third.md (PASS / QUALIFIED FOR RELEASE CLOSURE on a243ad0)",
-      "release_commit_ci": "release closure PR #131 tagged v1.0.0; green PR/main CI run IDs recorded in post-release docs sync PR #132",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920166558 (success, head ec6e26b, tag v1.0.0)",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
       "bounded_disclosures": "Q-004/Q-005/Q-009 accepted historical redaction deviations; Q-006/Q-007/Q-008/Q-010/Q-011/Q-012 dispositions; tests/parity/bounded_residuals.json; controlled-test residuals remain disclosed and are not exact parity",
       "minor_audit_notes_remediated": [
         "N-1 final cleanup object composition wording corrected",
         "N-2 Codebase Memory metadata updated to 3614 nodes / 7993 edges generation 2026-12-21T22:43:34Z"
-      ]
-    }
+      ],
+      "release_commit": "ec6e26b",
+      "merge_commit": "88b1c3c",
+      "merged_at": "2026-12-21T22:59:55Z",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)",
+      "post_release_docs_sync": "PR #132 records release closure PR #131 merge/CI/tag metadata; deployment remains not_deployed"
+    },
+    "pr_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920166558 (success, release commit ec6e26b, tag v1.0.0)",
+    "main_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)"
   }
 }

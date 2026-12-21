@@ -31,7 +31,7 @@
 
 ## Decision
 
-**Released 1.0.0** under owner blanket authorization 2026-12-19 after the third fresh non-implementer audit PASS on `a243ad0`, with release closure PR #131 setting `VERSION` `1.0.0`, CHANGELOG `[1.0.0]`, README/BOARD/state `released` and annotated tag `v1.0.0`. Green CI on the release commit and post-merge main CI are verified/recorded in `specs/state.json` via post-release sync; deployment remains `not_deployed` (separate gate).
+**Released 1.0.0** under owner blanket authorization 2026-12-19 after the third fresh non-implementer audit PASS on `a243ad0`, with release closure PR #131 setting `VERSION` `1.0.0`, CHANGELOG `[1.0.0]`, README/BOARD/state `released` and annotated tag `v1.0.0`. Annotated tag `v1.0.0` points to release commit `ec6e26b`; PR CI run `50920166558` succeeded on that release commit, release PR #131 merged as `88b1c3c`, and post-merge main CI run `50920250495` succeeded (recorded in `specs/state.json`); deployment remains `not_deployed` (separate gate).
 
 ## Live capture parity iteration R10-R12/S2/S3B (2026-12-17/18, raw outside Git)
 

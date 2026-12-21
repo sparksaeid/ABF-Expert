@@ -13,7 +13,7 @@
 |---|---|---|
 | Requirements proven or bounded with owner acceptance | Pass with disclosures | All 97 traceability rows mapped; third fresh independent audit PASS on `a243ad0` (`docs/verification/independent-verification-2026-12-22-third.md`); Q-007/Q-008 resolved 2026-12-18; Q-004/Q-005/Q-009 historical redaction deviations accepted without rewrite; Q-010 owner presence waived for clean 2026-12-21 smoke; Q-011 clone zoom key isolation recorded; Q-012 bounded input semantics recorded (`q012_bounded_r2_input_semantics`); bounded residuals and controlled-test disclosures remain non-parity and are not claimed exact parity |
 | MetaEditor compile 0 errors / 0 warnings | Pass | `scripts/compile_mql5.ps1` result `0 errors, 0 warnings` on third-audited code `a243ad0` and re-run locally on release closure PR #131 |
-| CI green on release commit | Pass on release closure PR #131 / main | PRs #107-#130 green on main (latest recorded main CI run `50917216975` on `a243ad0`); release closure PR #131 is tagged `v1.0.0` and passes all gates; PR/main release-commit CI run IDs recorded in `specs/state.json` via post-release sync |
+| CI green on release commit | Pass on release closure PR #131 / main | PR #131 PR CI run `50920166558` succeeded on release commit `ec6e26b` (tag `v1.0.0`); post-merge main CI run `50920250495` succeeded on `88b1c3c`; all gates green (compile 0/0 verified locally on Windows) |
 | Fixture suite / independent verification | PASS on `a243ad0` | 14 fixture pairs / 0 diffs (13 full + scoped R12 RSI segments); 167 pure + 23 process tests; source policy 92 MQL5 files; all 88 inputs referenced. Third fresh 2026-12-22 non-implementer audit on `a243ad0` returned **PASS / QUALIFIED FOR RELEASE CLOSURE** (`independent-verification-2026-12-22-third.md`); earlier audits remain REJECT as history and their R-1..R-4/B-1..B-3/M-1/M-2 findings were remediated in PR #121-#127/#129; Minor N-1/N-2 corrected in release closure PR #131 |
 | Status consistency (FR-PRC-017) | Automated in released state | `README.md`, `BOARD.md`, `CHANGELOG.md` (`[1.0.0]`), `specs/state.json`, `VERSION` (`1.0.0`) and annotated tag `v1.0.0` agree `released`; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviations | Tree scan clean (current remediation docs included); history scan reports only accepted findings: machine-path old commits (Q-004), license-row text `1b1c4e5` (Q-005), historical image blob `fd2759d` (Q-009), accepted 2026-12-21 without history rewrite; image manifest/metadata checks active |
@@ -29,7 +29,8 @@
 2. **Release closure:** PR #131 sets `VERSION` `1.0.0`, CHANGELOG `[1.0.0]`,
    README/BOARD/state `released` and annotated tag `v1.0.0` under owner blanket authorization
    2026-12-19; Minor N-1/N-2 audit notes are corrected in the same docs sync.
-3. **CI and deployment:** release-commit CI and post-merge main CI run IDs are recorded in
+3. **CI and deployment:** release-commit PR CI run `50920166558` (head `ec6e26b`, tag `v1.0.0`) and
+   post-merge main CI run `50920250495` (head `88b1c3c`) both succeeded; metadata recorded in
    `specs/state.json` by post-release docs sync PR #132. `deployment_status` remains
    `not_deployed` (separate gate).
 
