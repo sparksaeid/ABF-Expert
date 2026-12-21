@@ -756,6 +756,12 @@
         "merge_commit": "a385332",
         "title": "docs(state): record 2026-12-21 partial smoke closure and DIR fix",
         "merged_at": "2026-12-21T06:17:50Z"
+      },
+      {
+        "number": 102,
+        "merge_commit": "0cdc5e8",
+        "title": "docs(verification): record clean isolated live-smoke sequence",
+        "merged_at": "2026-12-21T06:39:57Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1200,6 +1206,7 @@
       "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md"
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
+    "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
     "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
     "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",

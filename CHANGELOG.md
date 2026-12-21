@@ -48,15 +48,18 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   and scale-dependent label price, and the R-36 post-license owner-layout caveat.
 - Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
   owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
-- Live smoke is partial (external reference-expert interference paused automation after the
-  25% partial close); the 2026-12-21 morning preflight was blocked because the licensed reference
-  expert remained active with Allow Algo Trading checked and magic 990011 (no order placed;
-  flat 0/0). Later on 2026-12-21, with owner approval for a temporary reference Allow Algo
-  Trading uncheck (restored), a partial attempt opened/closed 0.04 BUY at 3659.85/3659.80
-  with broker SL/TP and Magic 990011 verified; a FR-014 DIR boot-state defect (display SELL,
-  runtime BUY) was exposed and fixed (runtime now initializes SELL with regression guard;
-  compile 0/0; reload/retest pending), reference-expert Alerts paused the session per
-  FR-PRC-019, and cleanup restored 0 positions/0 orders and 48 PNG/51 journal files. Contact-sheet visual/masking review signed 2026-12-21 by independent
-  non-implementer verifier (pass with disclosed caveats; visual only, not forensic/OCR proof;
-  not release/tag approval); final owner/verifier sign-off and release-commit CI remain
-  pending. No `v1.0.0` release is claimed.
+- Live smoke evidence is recorded: 2026-12-18 partial SELL/25% was paused by external
+  reference-expert interference; 2026-12-21 morning preflight was blocked with reference
+  active; a later temporary reference-toggle attempt opened/closed a 0.04 BUY and exposed/fixed
+  the FR-014 DIR boot-state defect (runtime now initializes SELL with regression guard;
+  compile 0/0) before reference-expert Alerts paused it. The clean isolated 2026-12-21 sequence
+  (`docs/verification/live-smoke-2026-12-21-clean.md`) temporarily detached/restored the
+  reference expert, loaded the rebuilt EA, filled market SELL 0.04 XAUUSD_l at 3657.39 with
+  broker SL 3658.40/TP 3647.40 and Magic 990011 verified, observed 25%->0.03, 75%->0.01,
+  below-minimum 25% skip (no deal, stayed 0.01), 100%->0/0 with exact journal templates and
+  4 session screenshots, and restored panel/flat 0/0 and 48 PNG/51 journal files. Pending-order/
+  CANCEL and RISK FREE/trailing/auto-close live sequences remain matrix gaps; contact-sheet
+  visual/masking review signed 2026-12-21 by independent non-implementer verifier (pass with
+  disclosed caveats; visual only, not forensic/OCR proof; not release/tag approval); final
+  independent/owner verifier sign-off and release-commit CI remain pending. No `v1.0.0`
+  release is claimed.
