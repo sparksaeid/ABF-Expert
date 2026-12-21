@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "FR-014 DIR boot-state defect fixed after 2026-12-21 partial smoke (RuntimeState g_rtMarketBuy=false matching panel SELL; regression guard added; recompile/gates green). 2026-12-21 partial session: market BUY 0.04 opened at 3659.85 with broker SL 3657.78/TP 3668.78 and Magic 990011 verified, closed 100% at 3659.80 (EXIT_LOSS); reference expert OrderSend attempts were blocked by Allow Algo Trading uncheck but still raised profit-limit Alerts and duplicate screenshots, pausing automation per FR-PRC-019; cleanup flat 0/0, panel restored, 4 new journal PNGs removed (48 PNG/51 total restored), reference Allow Algo Trading restored checked. FR-TST-003 remains partial; clean retry requires reference expert fully disabled/removed/isolated (or isolated account/terminal) because checkbox alone raised Alerts. Final owner/release sign-off and release-commit CI pending; contact-sheet review signed 2026-12-21; no v1.0.0 tag.",
+  "next_action": "All offline fixes/docs for 2026-12-21 partial smoke are merged (PR #98/#99/#100) with green main CI: FR-014 DIR initial state fixed to SELL matching panel default with regression guard; compile 0/0; 148 pure + 23 process tests; 14 fixtures/0 diffs; contact-sheet review signed 2026-12-21. Remaining external gate: clean live-smoke retry (FR-TST-003 partial) requires owner to fully disable/remove/isolate the licensed reference expert or provide an isolated account/terminal (temporary Allow Algo Trading uncheck still produced blocked OrderSend attempts + Alerts), then reload the rebuilt EA in the local terminal and complete SELL 0.04 -> 25% -> 75% -> below-minimum 25% skip -> 100% with full screenshot review; final owner/verifier release sign-off and release-commit CI remain; no v1.0.0 tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -731,6 +731,18 @@
         "merge_commit": "cb777fe",
         "title": "docs(verification): record partial live-smoke retry and DIR defect",
         "merged_at": "2026-12-21T06:08:55Z"
+      },
+      {
+        "number": 99,
+        "merge_commit": "f904ad9",
+        "title": "fix(runtime): initialize DIR to SELL matching panel default (FR-014)",
+        "merged_at": "2026-12-21T06:12:07Z"
+      },
+      {
+        "number": 100,
+        "merge_commit": "f5e78fc",
+        "title": "docs(verification): sync 2026-12-21 partial smoke and DIR fix across release docs",
+        "merged_at": "2026-12-21T06:15:00Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1054,8 +1066,9 @@
     "codebase_memory_last_verified": {
       "project": "abf-expert",
       "indexed_at": "2026-12-18T20:21:12Z",
-      "coverage": "check_index_coverage: scripts/ and docs/ excluded subtrees (source-read fallback); MQL5 parser limitation persists; no recorded issue for tests/process, specs/state, specs tasks",
-      "edits": "scripts/check_state.py, tests/process/test_release_status_artifacts.py (excluded scripts path read from source; tests/process indexed)",
+      "checked_at": "2026-12-21",
+      "coverage": "check_index_coverage 2026-12-21: project ready; docs/ and scripts/ excluded subtrees; tests/pure/__pycache__ excluded; specs/state.json and tests/pure/test_line_setup.py metadata_changed; src/engine/RuntimeState.mqh no_recorded_issue before edit; MQL5 parser limitation persists; source-read fallback used for docs/state/test and one-line runtime edit",
+      "edits": "src/engine/RuntimeState.mqh (one-line DIR default), tests/pure/test_line_setup.py (regression guard), docs/state/BOARD/release docs (excluded docs read from source)",
       "fallback_disclosed": true
     },
     "rsi_scoped_fixture": {
@@ -1157,6 +1170,8 @@
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
     "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
     "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",
-    "main_ci_run_pr98": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50740615525 (success, merge commit cb777fe)"
+    "main_ci_run_pr98": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50740615525 (success, merge commit cb777fe)",
+    "main_ci_run_pr99": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741035784 (success, merge commit f904ad9)",
+    "main_ci_run_pr100": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741398667 (success, merge commit f5e78fc)"
   }
 }
