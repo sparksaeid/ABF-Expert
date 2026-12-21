@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "2026-12-21 live-smoke retry preflight blocked: licensed reference expert remained attached to XAUUSD_l M1 with Allow Algo Trading checked and magic 990011 (shared account), so precondition failed and no order was placed; terminal flat 0 positions/0 orders, journal count unchanged. Owner/operator must disable or isolate the reference expert (or provide an isolated account/terminal) before retry. Independent candidate audit is PASS WITH DECLARED CAVEATS (not release/tag approval); contact-sheet independent/owner sign-off and final release-commit CI remain; no v1.0.0 tag until all gates genuinely pass.",
+  "next_action": "Contact-sheet visual/masking review signed 2026-12-21 by independent non-implementer verifier: pass with disclosed caveats (not release/tag approval; visual only, not forensic/OCR). Live-smoke retry remains blocked: licensed reference expert active with Allow Algo Trading checked and magic 990011 on XAUUSD_l M1; no order placed; owner/operator must disable or isolate the reference expert (or provide an isolated account/terminal) before retry. Final owner/release sign-off and final release-commit CI remain; no v1.0.0 tag until all gates genuinely pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -713,6 +713,12 @@
         "merge_commit": "df7987d",
         "title": "docs(verification): record independent audit and remediate findings",
         "merged_at": "2026-12-19T04:32:32Z"
+      },
+      {
+        "number": 95,
+        "merge_commit": "288000f",
+        "title": "docs(verification): record blocked live-smoke retry attempt",
+        "merged_at": "2026-12-21T05:40:59Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1084,9 +1090,11 @@
       "worksheet": "docs/verification/contact-sheet-review-worksheet.md",
       "test": "tests/process/test_contact_sheet_manifest.py",
       "sheets": 2,
-      "visual_signoff": "pending (unsigned)",
+      "visual_signoff": "pass with disclosed caveats (independent non-implementer verifier, 2026-12-21; not release/tag approval; visual only, not forensic/OCR)",
+      "signed_by": "Independent non-implementer verifier (read-only audit subagent)",
+      "signed_date": "2026-12-21",
       "process_tests": 23,
-      "verified_date": "2026-12-19"
+      "verified_date": "2026-12-21"
     },
     "owner_authorization_2026_12_19": {
       "artifact": "docs/verification/owner-authorization-2026-12-19.md",
@@ -1120,7 +1128,8 @@
         "legacy state test counts",
         "expanded bounded_residuals manifest"
       ],
-      "remaining": "live smoke retry, owner worksheet/final release sign-off, final release-commit CI"
-    }
+      "remaining": "live smoke retry (blocked by active reference expert), final owner/release sign-off, final release-commit CI"
+    },
+    "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)"
   }
 }
