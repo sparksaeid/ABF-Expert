@@ -18,13 +18,14 @@
 | Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
 | Visual contact sheet review | Pending | Masked sheets generated under `docs/verification/evidence/`; owner/independent visual review not yet signed |
-| Live smoke (FR-TST-003/FR-PRC-019) | Partial - paused | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup to 0 positions/0 orders; external reference-expert daily-profit lock closed remaining 0.03. Clean retry needed for 75%/100%/below-minimum skip and full screenshot review when reference expert is isolated or next session |
-| No leftover test orders/positions/files | Pass for executed session | Before/after counts 0/0; panel restored; new journal files counted and removed |
+| Live smoke (FR-TST-003/FR-PRC-019) | Partial - retry blocked at preflight | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup to 0 positions/0 orders; external reference-expert daily-profit lock closed remaining 0.03. 2026-12-21 retry preflight (`docs/verification/live-smoke-retry-2026-12-21.md`): reference expert still attached with Allow Algo Trading checked and magic 990011, so no order was placed; 75%/100%/below-minimum skip and full screenshot review remain pending |
+| No leftover test orders/positions/files | Pass for executed session; blocked retry placed no order | Before/after counts 0/0; panel restored; new journal files counted and removed in 2026-12-18 session; 2026-12-21 journal count unchanged at 51 |
 
 ## Current blockers
 
-1. **Live smoke completion:** needs an isolated/disabled reference expert or fresh session;
-   market closed after the Friday session, so retry is a next-session owner-coordinated gate.
+1. **Live smoke completion:** needs the licensed reference expert disabled/isolated (or an
+   isolated account/terminal); the 2026-12-21 retry preflight was blocked because the reference
+   expert remained attached with Allow Algo Trading checked and magic 990011 (no order placed).
 2. **Independent verification / owner sign-off:** owner designated self as verifier with agent
    preparation if absent; implementer cannot self-certify FR-PRC-016 sign-off. Owner must
    review/approve the packet or name a non-implementer verifier.
@@ -46,5 +47,6 @@
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`
+- `docs/verification/live-smoke-retry-2026-12-21.md` - blocked preflight record (no order placed)
 - `docs/verification/evidence/R12-live-parity-summary.tsv`
 - `specs/state.json`

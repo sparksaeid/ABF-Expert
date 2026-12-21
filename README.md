@@ -67,7 +67,10 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   layout caveat) are accepted for disclosure only and are not claimed as exact parity;
 - Q-007/Q-008 live dispositions are recorded; Q-005 history deviation and Q-006 R-25 TSV
   basis are owner-accepted disclosures;
-- live smoke on 2026-12-18 is partial and paused by external shared-account activity;
+- live smoke on 2026-12-18 is partial and paused by external shared-account activity; the
+  2026-12-21 retry preflight was blocked because the licensed reference expert remained
+  active (Allow Algo Trading checked, magic 990011), so no order was placed and the account
+  stayed flat 0/0 (`docs/verification/live-smoke-retry-2026-12-21.md`);
 - independent/owner verifier sign-off and contact-sheet visual review:
   independent non-implementer candidate audit completed with **PASS WITH DECLARED CAVEATS**
   (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); owner

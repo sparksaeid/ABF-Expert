@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Independent non-implementer candidate audit completed PASS WITH DECLARED CAVEATS (docs/verification/independent-verification-1.0.0.md; not release/tag approval); its documentation/guard defects fixed in PR branch. Live-smoke retry remains scheduled Monday 2026-12-21 01:40 local with owner blanket authorization; owner worksheet/final release sign-off and final release-commit CI remain; no v1.0.0 tag until genuinely satisfied.",
+  "next_action": "2026-12-21 live-smoke retry preflight blocked: licensed reference expert remained attached to XAUUSD_l M1 with Allow Algo Trading checked and magic 990011 (shared account), so precondition failed and no order was placed; terminal flat 0 positions/0 orders, journal count unchanged. Owner/operator must disable or isolate the reference expert (or provide an isolated account/terminal) before retry. Independent candidate audit is PASS WITH DECLARED CAVEATS (not release/tag approval); contact-sheet independent/owner sign-off and final release-commit CI remain; no v1.0.0 tag until all gates genuinely pass.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -707,6 +707,12 @@
         "merge_commit": "20880a2",
         "title": "docs(verification): record owner blanket authorization and schedule live retry",
         "merged_at": "2026-12-19T04:21:33Z"
+      },
+      {
+        "number": 94,
+        "merge_commit": "df7987d",
+        "title": "docs(verification): record independent audit and remediate findings",
+        "merged_at": "2026-12-19T04:32:32Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1091,7 +1097,17 @@
       ],
       "retry_scheduled_local": "2026-12-21T01:40:00+03:30",
       "automation_id": "aut_28c864ad6001jagmnCoOiJiVAz",
-      "retry_executed": false
+      "retry_executed": false,
+      "retry_attempted_local": "2026-12-21T09:00:00+03:30",
+      "retry_outcome": "blocked at preflight; licensed reference expert active/Allow Algo Trading checked with magic 990011; no order placed"
+    },
+    "live_smoke_retry_2026_12_21": {
+      "artifact": "docs/verification/live-smoke-retry-2026-12-21.md",
+      "status": "blocked at preflight; no order placed; FR-TST-003 remains partial",
+      "preflight": "terminal connected and flat 0 positions/0 orders; market open XAUUSD_l M1; journal count 51 unchanged",
+      "blocker": "licensed reference expert attached with Allow Algo Trading checked and magic 990011; not disabled/isolated",
+      "safety": "read-only UI inspection only; no trade control clicked; no external objects/settings modified; FR-PRC-019",
+      "verified_date": "2026-12-21"
     },
     "independent_verification": {
       "report": "docs/verification/independent-verification-1.0.0.md",

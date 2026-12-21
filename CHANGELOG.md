@@ -46,5 +46,7 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
   owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
 - Live smoke is partial (external reference-expert interference paused automation after the
-  25% partial close); independent/owner verifier sign-off and contact-sheet visual review
-  remain pending. No `v1.0.0` release is claimed.
+  25% partial close); the 2026-12-21 retry preflight was blocked because the licensed reference
+  expert remained attached with Allow Algo Trading checked and magic 990011 (no order placed;
+  flat 0/0); independent/owner verifier sign-off and contact-sheet visual review remain
+  pending. No `v1.0.0` release is claimed.
