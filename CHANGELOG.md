@@ -37,6 +37,9 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   and label offset, and S3B exact trendline selection.
 - Owner dispositions 2026-12-18: Q-007 live Fibonacci zone behavior and Q-008 live FVG state
   model are authoritative for `1.0.0`; SRS archive stays untouched.
+- FR-014 DIR initial-state fix: runtime direction now starts SELL to match the panel/fixture
+  default (previously the panel displayed SELL while runtime armed `MARKET BUY`), with a
+  regression guard in `tests/pure/test_line_setup.py`; compile 0 errors/0 warnings.
 
 ### Known limitations and disclosures
 
@@ -51,9 +54,9 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
   flat 0/0). Later on 2026-12-21, with owner approval for a temporary reference Allow Algo
   Trading uncheck (restored), a partial attempt opened/closed 0.04 BUY at 3659.85/3659.80
   with broker SL/TP and Magic 990011 verified; a FR-014 DIR boot-state defect (display SELL,
-  runtime BUY) is exposed and fixes/retest are pending, reference-expert Alerts paused the
-  session per FR-PRC-019, and cleanup restored 0 positions/0 orders and 48 PNG/51 journal
-  files. Contact-sheet visual/masking review signed 2026-12-21 by independent
+  runtime BUY) was exposed and fixed (runtime now initializes SELL with regression guard;
+  compile 0/0; reload/retest pending), reference-expert Alerts paused the session per
+  FR-PRC-019, and cleanup restored 0 positions/0 orders and 48 PNG/51 journal files. Contact-sheet visual/masking review signed 2026-12-21 by independent
   non-implementer verifier (pass with disclosed caveats; visual only, not forensic/OCR proof;
   not release/tag approval); final owner/verifier sign-off and release-commit CI remain
   pending. No `v1.0.0` release is claimed.

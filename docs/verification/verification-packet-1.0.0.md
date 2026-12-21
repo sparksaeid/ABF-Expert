@@ -28,6 +28,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
+- Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored)
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
 - Latest validation evidence:
@@ -101,6 +102,20 @@ Do not start without per-session owner authorization. Required fields:
   shared account then triggered its daily profit limit, closed the remaining 0.03 and
   raised an Alert; automation paused per FR-PRC-019. Retry needed for 75%/100%/skip and
   full screenshot review with reference expert disabled/isolated or next-day session.
+- **Session 2026-12-21 result (partial/aborted, see `live-smoke-2026-12-21.md`):** morning
+  preflight blocked with reference Allow Algo Trading checked (no order placed). With owner
+  explicit approval for a temporary reference Allow Algo Trading uncheck (restored afterward),
+  clone prepared LOT 0.04/SL 100/TP 1000/SCREENSHOT ON but DIR boot-state defect opened a
+  market **BUY 0.04** at 3659.85 (broker SL 3657.78/TP 3668.78, Magic 990011 verified) instead
+  of SELL; fixed afterward (runtime SELL default + regression guard; compile 0/0). Reference
+  expert OrderSend attempts were blocked (`auto trading disabled by client`) but it still
+  attempted market sell 0.04 repeatedly and raised profit-limit Alerts (0.53%-1.17%) plus
+  duplicate screenshots; automation paused per FR-PRC-019 before 25%/75%/below-minimum/100%
+  sequence. CLOSE100 closed 0.04 at 3659.80 (`closed 100% on 1 position(s)`, EXIT_LOSS);
+  final flat 0 positions/0 orders, panel restored, 4 new journal PNGs counted/removed
+  (48 PNG/51 total restored), Alert dismissed, reference setting restored checked. Clean
+  retry requires full reference expert disable/remove/isolation (checkbox alone insufficient)
+  and reloading the rebuilt EA.
 
 ## Owner dispositions recorded (2026-12-18)
 
@@ -125,5 +140,7 @@ Do not start without per-session owner authorization. Required fields:
 
 Release stays `unreleased` until full live-smoke evidence, final independent/owner verifier
 sign-off, and final release-commit CI are recorded. Contact-sheet visual/masking review is
-signed (2026-12-21, pass with disclosed caveats; not release/tag approval). Accepted Q-005/Q-006 disclosures and
-declaration of bounded residuals remain part of the release notes; Q-007/Q-008 are resolved.
+signed (2026-12-21, pass with disclosed caveats; not release/tag approval). Live smoke is
+partial (2026-12-18 SELL/25% partial; 2026-12-21 BUY/100% close with DIR fix, remainder paused
+by reference-expert Alerts; cleanup 0/0). Accepted Q-005/Q-006 disclosures and declaration of
+bounded residuals remain part of the release notes; Q-007/Q-008 are resolved.

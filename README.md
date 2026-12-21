@@ -68,9 +68,15 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
 - Q-007/Q-008 live dispositions are recorded; Q-005 history deviation and Q-006 R-25 TSV
   basis are owner-accepted disclosures;
 - live smoke on 2026-12-18 is partial and paused by external shared-account activity; the
-  2026-12-21 retry preflight was blocked because the licensed reference expert remained
+  2026-12-21 morning retry preflight was blocked because the licensed reference expert remained
   active (Allow Algo Trading checked, magic 990011), so no order was placed and the account
-  stayed flat 0/0 (`docs/verification/live-smoke-retry-2026-12-21.md`);
+  stayed flat 0/0 (`docs/verification/live-smoke-retry-2026-12-21.md`); later on 2026-12-21,
+  with explicit owner approval for a temporary reference Allow Algo Trading uncheck (restored),
+  a partial attempt opened/closed a 0.04 BUY with broker SL/TP and Magic 990011 verified,
+  exposed and fixed the FR-014 DIR initial-state defect (runtime now starts SELL matching the
+  panel; compile 0/0), but reference-expert blocked OrderSend attempts and Alerts still paused
+  automation (`docs/verification/live-smoke-2026-12-21.md`; cleanup flat 0/0, 4 new journal
+  PNGs removed, 48 PNG/51 total restored); a clean retry still needs full reference isolation;
 - independent/owner verifier sign-off and contact-sheet visual review:
   independent non-implementer candidate audit completed with **PASS WITH DECLARED CAVEATS**
   (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); contact-sheet
