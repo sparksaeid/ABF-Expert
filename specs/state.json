@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Independent final audit on 2ef0028 returned REJECT/NOT QUALIFIED (docs/verification/independent-verification-2026-12-21.md). Redaction remediation merged in PR #104/#105: current tree redacted (R-10 license/balance, R-09 banner, drive paths, synthetic tester numbers), scanner hardened (image manifest/metadata, slash paths, history image/path checks), history accepted findings: license-text 1b1c4e5 (Q-005), machine-path old commits (Q-004 accepted 2026-12-21), historical-image fd2759d (Q-009 accepted 2026-12-21); no history rewrite. Owner also waived FR-TST-003 physical owner-presence for the 2026-12-21 clean isolated smoke (Q-010). Owner directed completing live/complete verification for remaining runtime gaps before release: pending-order/CANCEL, selective/RISK FREE/trailing/auto-close live, DD/risk overlay/locks, multi-TF/toggle parity, theme/live-news visuals, screenshot/OBJECTS runtime, hotkey/persistence diagnostics. Release remains unreleased; no v1.0.0 tag until remaining tests/evidence and independent re-audit pass plus release-commit CI.",
+  "next_action": "Owner-directed live/complete verification is recorded in docs/verification/live-completion-2026-12-21.md after merged remediation PR #107-#117 and live-discovered UI/key fixes #114-#117. Final main b68904d gates: compile 0/0; 152 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 85 MQL5 files; traceability/state/constitution/redaction tree clean. Controlled-test disclosures and residuals (PROFIT LIMIT day-baseline setup, 0.02/60% auto-close with level-2 partial not re-exercised, earlier-build exit tests, higher-TF trendline label/snapshot limits, Q-011 reference zoom trigger unproven) are recorded honestly. Release remains unreleased; no v1.0.0 tag. Next: sync release matrix/status docs, obtain fresh independent non-implementer re-audit PASS on updated main, then release-commit CI green and qualified closure/tag per FR-PRC-016/017.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -141,7 +141,21 @@
       "authorized_by": "owner",
       "date": "2026-12-21",
       "evidence": "docs/verification/independent-verification-2026-12-21.md",
-      "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit"
+      "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit",
+      "status": "live/complete verification recorded in docs/verification/live-completion-2026-12-21.md; remediation PR #107-#117 merged; controlled disclosures and bounded residuals recorded; independent re-audit pending",
+      "completion_record": "docs/verification/live-completion-2026-12-21.md",
+      "live_discovered_fixes": [
+        "PR #107 pending stop geometry",
+        "PR #108 runtime persistence/sync/drag/themes/scroll",
+        "PR #109 high-risk warning + owned magic on close/modify",
+        "PR #110 FF News fetch/cache/retry",
+        "PR #111 independent multi-TF slots",
+        "PR #112 mouse-move event for drag",
+        "PR #113 GlobalVariablesFlush + stale tool cleanup",
+        "PR #114 isolated clone zoom key (Q-011)",
+        "PR #115 full KEYS tooltip",
+        "PR #116/#117 header controls above recreated backgrounds"
+      ]
     }
   },
   "environment": {
@@ -794,6 +808,78 @@
         "merge_commit": "d07a910",
         "title": "test(security): strengthen redaction scan for images and paths",
         "merged_at": "2026-12-21T06:57:54Z"
+      },
+      {
+        "number": 106,
+        "merge_commit": "6a06176",
+        "title": "docs(verification): record final audit rejection and owner remediation decisions",
+        "merged_at": "2026-12-21T07:00:29Z"
+      },
+      {
+        "number": 107,
+        "merge_commit": "4f54636",
+        "title": "fix(entry): place BUY/SELL stop entries above/below live price (FR-012, FR-015)",
+        "merged_at": "2026-12-21T07:11:07Z"
+      },
+      {
+        "number": 108,
+        "merge_commit": "4c0a24b",
+        "title": "feat(runtime): restore/save panel state and sync controls, drag, themes and scroll",
+        "merged_at": "2026-12-21T07:58:07Z"
+      },
+      {
+        "number": 109,
+        "merge_commit": "873403e",
+        "title": "fix(runtime): gate SET behind high-risk warning and keep owned magic on close/modify",
+        "merged_at": "2026-12-21T08:01:12Z"
+      },
+      {
+        "number": 110,
+        "merge_commit": "be4ab93",
+        "title": "fix(runtime): fetch/cache/retry FF News on toggle and restore",
+        "merged_at": "2026-12-21T08:04:02Z"
+      },
+      {
+        "number": 111,
+        "merge_commit": "8894188",
+        "title": "feat(runtime): independent multi-timeframe tool slots and sub-button states",
+        "merged_at": "2026-12-21T08:11:35Z"
+      },
+      {
+        "number": 112,
+        "merge_commit": "6337cb6",
+        "title": "fix(runtime): enable CHART_EVENT_MOUSE_MOVE for panel/DD drag",
+        "merged_at": "2026-12-21T08:57:35Z"
+      },
+      {
+        "number": 113,
+        "merge_commit": "fa913f7",
+        "title": "fix(runtime): flush terminal globals on deinit and clear stale tool objects on refresh",
+        "merged_at": "2026-12-21T09:05:41Z"
+      },
+      {
+        "number": 114,
+        "merge_commit": "9cf9058",
+        "title": "fix(panel): isolate clone zoom state key from reference scale (FR-006)",
+        "merged_at": "2026-12-21T09:29:07Z"
+      },
+      {
+        "number": 115,
+        "merge_commit": "ac80e0f",
+        "title": "fix(diag): preserve full reference KEYS shortcut tooltip (FR-057)",
+        "merged_at": "2026-12-21T20:00:48Z"
+      },
+      {
+        "number": 116,
+        "merge_commit": "ebcbca6",
+        "title": "fix(panel): keep header controls above recreated backgrounds (FR-004)",
+        "merged_at": "2026-12-21T20:03:22Z"
+      },
+      {
+        "number": 117,
+        "merge_commit": "b68904d",
+        "title": "fix(panel): reliably raise header controls after panel render (FR-004)",
+        "merged_at": "2026-12-21T20:45:39Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -880,10 +966,10 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 148,
+    "pure_tests": 152,
     "process_tests": 23,
-    "source_policy": "pass (80 MQL5 files)",
-    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI)",
+    "source_policy": "pass (85 MQL5 files)",
+    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI; final main b68904d)",
     "integration": {
       "file": "src/ABFExpert.mq5",
       "compile_result": "0 errors, 0 warnings",
@@ -1111,16 +1197,15 @@
       "gate": "scripts/check_state.py",
       "state": "unreleased",
       "tag_absent": true,
-      "verified_date": "2026-12-18",
+      "verified_date": "2026-12-22",
       "note": "check_state.py enforces matching release status markers, [Unreleased] changelog with no target heading/VERSION/tag claim while unreleased, and VERSION/CHANGELOG/tag plus board/readme agreement when released."
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-18T20:21:12Z",
-      "checked_at": "2026-12-21",
-      "coverage": "check_index_coverage 2026-12-21: project ready; docs/ and scripts/ excluded subtrees; tests/pure/__pycache__ excluded; specs/state.json and tests/pure/test_line_setup.py metadata_changed; src/engine/RuntimeState.mqh no_recorded_issue before edit; MQL5 parser limitation persists; source-read fallback used for docs/state/test and one-line runtime edit",
-      "edits": "src/engine/RuntimeState.mqh (one-line DIR default), tests/pure/test_line_setup.py (regression guard), docs/state/BOARD/release docs (excluded docs read from source)",
-      "fallback_disclosed": true
+      "indexed_at": "2026-12-21T09:22:27Z",
+      "checked_at": "2026-12-22",
+      "coverage": "check_index_coverage 2026-12-21/22: project ready; docs/ and scripts/ excluded subtrees; source reads used for MQL5 parser limitation and changed paths; tests/process/test_feature_readiness_matrix.py and spec/doc updates pending docs sync",
+      "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; best-effort coverage signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
       "requirements": [
@@ -1141,9 +1226,9 @@
       "test": "tests/process/test_feature_readiness_matrix.py",
       "feature_folders": 21,
       "fixture_pairs": 14,
-      "process_tests": 20,
+      "process_tests": 23,
       "state": "implementer-prepared; independent sign-off pending",
-      "verified_date": "2026-12-19"
+      "verified_date": "2026-12-22"
     },
     "fixture_provenance": {
       "manifest": "docs/verification/fixture-provenance.tsv",
@@ -1227,7 +1312,7 @@
       "report": "docs/verification/independent-verification-1.0.0.md",
       "final_audit_report": "docs/verification/independent-verification-2026-12-21.md",
       "final_audit_commit": "2ef0028",
-      "final_audit_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-21); remediation in progress; re-audit required",
+      "final_audit_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-21, commit 2ef0028); remediation and live completion recorded; fresh independent re-audit required",
       "verifier_role": "independent non-implementer read-only subagent audit",
       "audited_commit": "20880a2",
       "verdict": "PASS WITH DECLARED CAVEATS - candidate evidence only; not release/tag approval",
@@ -1238,7 +1323,9 @@
         "expanded bounded_residuals manifest"
       ],
       "remaining": "independent non-implementer final verification/sign-off on updated candidate (DIR fix + clean live smoke) and final release-commit CI",
-      "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md"
+      "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md",
+      "re_audit_required_after": "PR #107-#117 and docs/verification/live-completion-2026-12-21.md",
+      "re_audit_status": "pending"
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
@@ -1250,6 +1337,70 @@
     "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",
     "main_ci_run_pr98": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50740615525 (success, merge commit cb777fe)",
     "main_ci_run_pr99": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741035784 (success, merge commit f904ad9)",
-    "main_ci_run_pr100": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741398667 (success, merge commit f5e78fc)"
+    "main_ci_run_pr100": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741398667 (success, merge commit f5e78fc)",
+    "live_completion_2026_12_21": {
+      "artifact": "docs/verification/live-completion-2026-12-21.md",
+      "status": "implementer live verification recorded; independent re-audit pending; release unreleased; no v1.0.0 tag",
+      "merged_prs": "#107-#117",
+      "final_main_commit": "b68904d",
+      "controls": [
+        "XAUUSD_l only",
+        "0.01-0.04 lots",
+        "own magic 990011 only",
+        "flat before/after",
+        "never touch magic-0/foreign positions or orders",
+        "sanitized evidence only"
+      ],
+      "verified_areas": [
+        "pending BUY/SELL STOP placement/fill/cancel + broker SL",
+        "high-risk modal Yes/No and owned magic on close/modify",
+        "selective close/CLOSE PROFIT/CLOSE LOSS",
+        "RISK FREE success and skip templates",
+        "TRAIL STOP/PROFIT TRAIL gate and close reset",
+        "AUTO CLOSE R-ladder level-1 partial + break-even stop",
+        "RISK GUARD",
+        "AUTO-CLOSE DD lock/block/release",
+        "PROFIT LIMIT controlled lock/block/release",
+        "FF News live fetch/filter/cache/toggle",
+        "dark/light theme capture stability + R-21 palette",
+        "independent multi-TF slots + toggles",
+        "OBJECTS timeframes visibility reset",
+        "SCALP/SOUND/KEYS button clicks + full KEYS tooltip",
+        "hotkeys plain D/P/Q + Shift+D ignored + no orders",
+        "persistence fields/toggles/tools/news/offset/zoom/collapse across detach+graceful restart",
+        "panel/DD drag",
+        "free scroll scale fix/auto-scroll",
+        "hide/show + zoom header visibility fix #116/#117",
+        "final baseline cleanup 0/0, journal 48 PNG/51 files, 674 objects"
+      ],
+      "controlled_test_disclosures": [
+        "PROFIT LIMIT used temporary local day-baseline setup script; originals backed up/restored; script deleted; no repo script",
+        "AUTO CLOSE used 0.02 lots / 60% due lower account sizing; level-2 partial not re-exercised live; reference C260/C261 prove 0.04/45% level1/level2",
+        "some exit/multi-TF captures were executed on earlier same-day builds before later unrelated PRs; provenance disclosed",
+        "Q-011 reference ABF_PANELSCALE restored to 90.0 and reference baseline keys restored; exact reference zoom trigger not proven from key alone"
+      ],
+      "residuals": [
+        "AUTO CLOSE clone level-2 partial not re-exercised live (bounded)",
+        "higher-TF trendline sub-button label/snapshot parity not independently compared same-tick",
+        "PROFIT LIMIT day-baseline was controlled setup, not market profit move",
+        "earlier-build exit cases not all re-run after #117",
+        "untested InpHotkeyMod values and existing R-21..R-36 bounded residuals unchanged"
+      ],
+      "final_baseline": {
+        "positions": 0,
+        "orders": 0,
+        "alerts": 0,
+        "objects": 674,
+        "panel_bg": "312x785",
+        "header_controls_visible": true,
+        "sound": "green",
+        "keys": "OFF",
+        "tools": "off",
+        "setup": "empty",
+        "journal_png": 48,
+        "journal_files": 51
+      },
+      "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; no v1.0.0 tag/VERSION; release_status unreleased"
+    }
   }
 }
