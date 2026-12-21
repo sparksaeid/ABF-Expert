@@ -46,9 +46,14 @@ all SRS 16.3 qualification gates are satisfied and the owner authorizes the `v1.
 - Q-005 historical license-row text in old commit `1b1c4e5` remains in public history by
   owner decision; Q-006 uses the actual R-25 TSV as authoritative evidence.
 - Live smoke is partial (external reference-expert interference paused automation after the
-  25% partial close); the 2026-12-21 retry preflight was blocked because the licensed reference
-  expert remained attached with Allow Algo Trading checked and magic 990011 (no order placed;
-  flat 0/0); contact-sheet visual/masking review signed 2026-12-21 by independent
+  25% partial close); the 2026-12-21 morning preflight was blocked because the licensed reference
+  expert remained active with Allow Algo Trading checked and magic 990011 (no order placed;
+  flat 0/0). Later on 2026-12-21, with owner approval for a temporary reference Allow Algo
+  Trading uncheck (restored), a partial attempt opened/closed 0.04 BUY at 3659.85/3659.80
+  with broker SL/TP and Magic 990011 verified; a FR-014 DIR boot-state defect (display SELL,
+  runtime BUY) is exposed and fixes/retest are pending, reference-expert Alerts paused the
+  session per FR-PRC-019, and cleanup restored 0 positions/0 orders and 48 PNG/51 journal
+  files. Contact-sheet visual/masking review signed 2026-12-21 by independent
   non-implementer verifier (pass with disclosed caveats; visual only, not forensic/OCR proof;
   not release/tag approval); final owner/verifier sign-off and release-commit CI remain
   pending. No `v1.0.0` release is claimed.

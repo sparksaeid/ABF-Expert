@@ -18,14 +18,12 @@
 | Status consistency (FR-PRC-017) | Automated in unreleased state | `README.md`, `BOARD.md`, `CHANGELOG.md`, `specs/state.json` agree `unreleased`; no `v1.0.0` tag; `check_state.py` blocks contradictions |
 | Redaction tree + history (SEC-001/003) | Tree clean; history accepted deviation | Tree scan clean; history scan reports old commit `1b1c4e5` license-row text, owner-accepted Q-005 deviation for `1.0.0` without history rewrite |
 | Visual contact sheet review | Pass with disclosed caveats (2026-12-21) | Masked sheets under `docs/verification/evidence/`; worksheet signed by independent non-implementer verifier (read-only audit subagent): pass with disclosed caveats, scoped to visual/masking review only, not forensic/OCR proof and not release/tag approval; manifest `visual_signoff` updated |
-| Live smoke (FR-TST-003/FR-PRC-019) | Partial - retry blocked at preflight | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup to 0 positions/0 orders; external reference-expert daily-profit lock closed remaining 0.03. 2026-12-21 retry preflight (`docs/verification/live-smoke-retry-2026-12-21.md`): reference expert still attached with Allow Algo Trading checked and magic 990011, so no order was placed; 75%/100%/below-minimum skip and full screenshot review remain pending |
-| No leftover test orders/positions/files | Pass for executed session; blocked retry placed no order | Before/after counts 0/0; panel restored; new journal files counted and removed in 2026-12-18 session; 2026-12-21 journal count unchanged at 51 |
+| Live smoke (FR-TST-003/FR-PRC-019) | Partial - paused by reference-expert Alerts | 2026-12-18: 0.04 market sell with broker SL/TP, 25% partial deal/log, entry/exit screenshots, cleanup 0/0; external reference-expert daily-profit lock closed remaining 0.03. 2026-12-21 morning preflight blocked (`docs/verification/live-smoke-retry-2026-12-21.md`). Later 2026-12-21 explicit-approval retry (`docs/verification/live-smoke-2026-12-21.md`): opened/closed market BUY 0.04 at 3659.85/3659.80 with broker SL/TP and Magic 990011 verified, but direction was wrong (FR-014 DIR boot-state defect), reference expert raised Alerts/duplicate screenshots despite blocked OrderSend, and cleanup restored flat 0/0; 25%/75%/below-minimum skip/final partial and full screenshot review remain pending |
+| No leftover test orders/positions/files | Pass for executed/cleanup attempt | Before/after 0 positions/0 orders; panel restored; 2026-12-18 new files removed; 2026-12-21 4 new journal PNGs counted/removed, 48 PNG/51 total restored; reference Allow Algo Trading restored checked |
 
 ## Current blockers
 
-1. **Live smoke completion:** needs the licensed reference expert disabled/isolated (or an
-   isolated account/terminal); the 2026-12-21 retry preflight was blocked because the reference
-   expert remained attached with Allow Algo Trading checked and magic 990011 (no order placed).
+1. **Live smoke completion:** 2026-12-21 later retry opened/closed 0.04 BUY (wrong direction: FR-014 DIR boot-state defect to fix) with SL/TP/Magic 990011 verified and cleanup 0/0; reference expert still raised Alerts/attempted trades even with Allow Algo Trading unchecked. Fix DIR initial state, then a clean retry needs the reference expert fully disabled/removed/isolated (or an isolated account/terminal), not only its Allow Algo Trading checkbox.
 2. **Final release sign-off and closure:** independent candidate audit passed with declared
    caveats (2026-12-19) and contact-sheet visual/masking review signed by independent
    non-implementer verifier (2026-12-21, pass with disclosed caveats); both are candidate/
@@ -49,5 +47,6 @@
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`
 - `docs/verification/live-smoke-retry-2026-12-21.md` - blocked preflight record (no order placed)
+- `docs/verification/live-smoke-2026-12-21.md` - partial authorized retry/cleanup and DIR defect
 - `docs/verification/evidence/R12-live-parity-summary.tsv`
 - `specs/state.json`

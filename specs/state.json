@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Contact-sheet visual/masking review signed 2026-12-21 by independent non-implementer verifier: pass with disclosed caveats (not release/tag approval; visual only, not forensic/OCR). Live-smoke retry remains blocked: licensed reference expert active with Allow Algo Trading checked and magic 990011 on XAUUSD_l M1; no order placed; owner/operator must disable or isolate the reference expert (or provide an isolated account/terminal) before retry. Final owner/release sign-off and final release-commit CI remain; no v1.0.0 tag until all gates genuinely pass.",
+  "next_action": "2026-12-21 later authorized retry was partial: clone opened market BUY 0.04 at 3659.85 (broker SL 3657.78/TP 3668.78, Magic 990011 verified) instead of SELL because DIR panel default SELL conflicts with runtime boot BUY; CLOSE100 closed 0.04 at 3659.80 (EXIT_LOSS); reference expert OrderSend attempts were blocked (auto trading disabled) but raised profit-limit Alerts and duplicate screenshots, pausing automation per FR-PRC-019; cleanup flat 0 positions/0 orders, panel restored, 4 new journal PNGs removed (48 PNG/51 total restored), reference Allow Algo Trading restored checked. Fix DIR initial state (FR-014) with regression guard, recompile/gates, then clean retry requires reference expert fully disabled/removed/isolated (not only Allow Algo Trading) or isolated account/terminal. FR-TST-003 remains partial; final owner/release sign-off and release-commit CI pending; no v1.0.0 tag.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -725,6 +725,12 @@
         "merge_commit": "ce5ef19",
         "title": "docs(verification): record independent contact-sheet sign-off",
         "merged_at": "2026-12-21T05:44:04Z"
+      },
+      {
+        "number": 97,
+        "merge_commit": "31fcaa1",
+        "title": "docs(verification): sync contact-sheet sign-off across release docs",
+        "merged_at": "2026-12-21T05:46:29Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1111,9 +1117,9 @@
       ],
       "retry_scheduled_local": "2026-12-21T01:40:00+03:30",
       "automation_id": "aut_28c864ad6001jagmnCoOiJiVAz",
-      "retry_executed": false,
+      "retry_executed": "partial (later 2026-12-21 session: market BUY 0.04 opened/closed 100%; partial-close/skip/full screenshot review not completed)",
       "retry_attempted_local": "2026-12-21T09:00:00+03:30",
-      "retry_outcome": "blocked at preflight; licensed reference expert active/Allow Algo Trading checked with magic 990011; no order placed"
+      "retry_outcome": "preflight blocked with reference active; later explicit approval allowed temporary Allow Algo Trading uncheck; partial BUY 0.04 open/close then paused by reference-expert Alerts"
     },
     "live_smoke_retry_2026_12_21": {
       "artifact": "docs/verification/live-smoke-retry-2026-12-21.md",
@@ -1121,6 +1127,18 @@
       "preflight": "terminal connected and flat 0 positions/0 orders; market open XAUUSD_l M1; journal count 51 unchanged",
       "blocker": "licensed reference expert attached with Allow Algo Trading checked and magic 990011; not disabled/isolated",
       "safety": "read-only UI inspection only; no trade control clicked; no external objects/settings modified; FR-PRC-019",
+      "verified_date": "2026-12-21"
+    },
+    "live_smoke_2026_12_21": {
+      "artifact": "docs/verification/live-smoke-2026-12-21.md",
+      "status": "partial; paused by external reference-expert Alerts; FR-TST-003 remains incomplete",
+      "authorization": "owner blanket 2026-12-19 + owner explicit chat approval 2026-12-21 to temporarily uncheck reference expert Allow Algo Trading (restored after)",
+      "entry": "market BUY 0.04 XAUUSD_l filled 3659.85, broker SL 3657.78/TP 3668.78, Magic 990011 verified; planned SELL blocked by DIR boot-state defect (display SELL, runtime BUY)",
+      "exit": "CLOSE100 closed 0.04 at 3659.80; EXIT_LOSS screenshot; log 'closed 100% on 1 position(s).'",
+      "external": "reference expert OrderSend attempts blocked (auto trading disabled) but daily-profit Alerts/popups (0.53%-1.17%) and duplicate screenshots appeared; paused FR-PRC-019",
+      "not_executed": "25% partial, 75% partial, below-minimum 25% skip, final 100% partial sequence, full screenshot review",
+      "cleanup": "flat 0 positions/0 orders; panel restored (LOT 0.01, SL 100, TP 1000, SCREENSHOT off, setup empty); 4 new journal PNGs counted/removed; 48 PNG/51 total restored; reference Allow Algo Trading restored checked",
+      "defect": "FR-014 DIR initial state: RuntimeState g_rtMarketBuy=true (BUY) vs panel default SELL; click MARKET armed MARKET BUY",
       "verified_date": "2026-12-21"
     },
     "independent_verification": {
@@ -1137,6 +1155,7 @@
       "remaining": "live smoke retry (blocked by active reference expert), final owner/release sign-off, final release-commit CI"
     },
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
-    "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)"
+    "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
+    "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)"
   }
 }

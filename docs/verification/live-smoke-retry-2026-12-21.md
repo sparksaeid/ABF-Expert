@@ -28,3 +28,12 @@
 ## Non-claims
 
 - This is a blocked-attempt record, not live-smoke completion or parity evidence; FR-TST-003 stays partial; no `v1.0.0` release/tag.
+
+## Later same-day authorized retry (2026-12-21)
+
+Owner explicitly authorized temporarily unchecking `Allow Algo Trading` on the reference expert
+for a retry and restoring it afterward. A partial session followed; see
+`docs/verification/live-smoke-2026-12-21.md`. It opened/closed a 0.04 BUY (DIR boot-state defect
+to fix), reference-expert Alerts paused automation per FR-PRC-019, cleanup restored flat 0/0
+and the reference setting. The morning blocked-preflight record above remains valid for its own
+pre-authorization check; full retry still requires DIR fix and full reference isolation.
