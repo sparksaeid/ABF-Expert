@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Owner-directed live/complete verification and docs sync are recorded (PR #107-#119; docs/verification/live-completion-2026-12-21.md; feature matrix/release/verification packet). Final code main b68904d gates: compile 0/0; 152 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 85 MQL5 files; traceability/state/constitution/redaction tree clean. Controlled-test disclosures/residuals are recorded (ProfitLimit day-baseline setup; AutoClose 0.02/60% level-2 residual; earlier-build exits; Q-011 reference zoom trigger unproven; higher-TF trendline snapshot limits). Release remains unreleased; no v1.0.0 tag. Next: fresh independent non-implementer re-audit PASS on updated main, then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
+  "next_action": "Fresh independent non-implementer re-audit of 666224a returned REJECT / NOT QUALIFIED docs/verification/independent-verification-2026-12-22.md. Blocking findings R-1..R-4 and non-blocking cleanup were remediated in PR #121-#127; live remediation verification is recorded in docs/verification/live-remediation-2026-12-22.md. Remediated main d2db924 gates: compile 0/0; 167 pure + 23 process tests; 14 parity pairs/0 diffs; source policy 90 MQL5 files; all 88 inputs referenced; traceability/state/constitution/redaction tree clean; history scan reports only accepted Q-004/Q-005/Q-009. Release remains unreleased; no v1.0.0 tag. Next: fresh independent non-implementer re-audit PASS on remediated main, then release-commit CI green and qualified release closure/tag per FR-PRC-016/017.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -55,7 +55,7 @@
       "decision": "owner accepted known historical license-row text deviation in old commit 1b1c4e5 for 1.0.0; public history retains it, no history rewrite, current tree redacted",
       "authorized_by": "owner",
       "date": "2026-12-16",
-      "detail": "History scan found a license-row countdown text (value omitted per SEC-001) in old docs/product/SRS.md (commit 1b1c4e5). Current tree uses <redacted> and tree scan is clean; gitleaks 0 leaks. Per owner choice, recorded as accepted deviation Q-005; no force-push/history rewrite performed; SEC-003 release gate still requires owner decision before 1.0.0.",
+      "detail": "History scan found a license-row countdown text (value omitted per SEC-001) in old docs/product/SRS.md (commit 1b1c4e5). Current tree uses <redacted> and tree scan is clean; gitleaks 0 leaks. Per owner choice, recorded as accepted deviation Q-005; no force-push/history rewrite performed; owner accepted Q-004/Q-005/Q-009 historical deviations for 1.0.0 on 2026-12-21.",
       "open_question": "Q-005",
       "status": "accepted for 1.0.0",
       "release_acceptance_date": "2026-12-16"
@@ -142,7 +142,7 @@
       "date": "2026-12-21",
       "evidence": "docs/verification/independent-verification-2026-12-21.md",
       "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit",
-      "status": "live/complete verification recorded in docs/verification/live-completion-2026-12-21.md; remediation PR #107-#117 merged; controlled disclosures and bounded residuals recorded; independent re-audit pending",
+      "status": "live/complete verification recorded; remediation PR #107-#117 merged; fresh 2026-12-22 audit found R-1..R-4; remediation PR #121-#127 merged and live-verified in docs/verification/live-remediation-2026-12-22.md; fresh independent re-audit pending",
       "completion_record": "docs/verification/live-completion-2026-12-21.md",
       "live_discovered_fixes": [
         "PR #107 pending stop geometry",
@@ -155,7 +155,9 @@
         "PR #114 isolated clone zoom key (Q-011)",
         "PR #115 full KEYS tooltip",
         "PR #116/#117 header controls above recreated backgrounds"
-      ]
+      ],
+      "post_audit_remediation_prs": "#121-#127",
+      "post_audit_live_record": "docs/verification/live-remediation-2026-12-22.md"
     }
   },
   "environment": {
@@ -165,10 +167,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-14T14:41:18Z",
-    "codebase_memory_generation": "2026-12-14T14:41:18Z",
-    "codebase_memory_nodes": 2,
-    "codebase_memory_edges": 1,
+    "codebase_memory_indexed_at": "2026-12-21T22:01:37Z",
+    "codebase_memory_generation": "2026-12-21T22:01:37Z",
+    "codebase_memory_nodes": 2173,
+    "codebase_memory_edges": 5120,
     "codebase_memory_limitations": "docs/ and tools/ excluded; MQL5 parser limitation documented; source read fallback required."
   },
   "evidence": {
@@ -177,7 +179,7 @@
     "constitution_mirror": ".specify/memory/constitution.md",
     "traceability": "specs/traceability.md",
     "redaction_tree": "clean (140+ files; docs/verification/phase0.md)",
-    "redaction_history": "1 known owner-accepted historical license-row text finding (commit 1b1c4e5; Q-005; gitleaks 0 leaks)",
+    "redaction_history": "accepted historical findings only: Q-004 machine paths (commits 422e94e/61a665f/52a8625), Q-005 license-row text (1b1c4e5), Q-009 historical image blobs (fd2759d); owner-accepted 2026-12-21 without history rewrite; gitleaks 0 leaks",
     "commits": [
       "422e94e",
       "f96f957",
@@ -892,6 +894,54 @@
         "merge_commit": "eb99d6e",
         "title": "docs(verification): sync matrix and qualification packet with live completion (FR-TST-003, FR-PRC-012)",
         "merged_at": "2026-12-21T20:56:28Z"
+      },
+      {
+        "number": 120,
+        "merge_commit": "666224a",
+        "title": "docs(status): sync unreleased release docs with live completion and re-audit gate (FR-PRC-017)",
+        "merged_at": "2026-12-21T20:58:37Z"
+      },
+      {
+        "number": 121,
+        "merge_commit": "e60ab59",
+        "title": "fix(runtime): preserve news failure retry state on init (FR-054)",
+        "merged_at": "2026-12-21T21:24:10Z"
+      },
+      {
+        "number": 122,
+        "merge_commit": "a3903b7",
+        "title": "fix(panel): encode tooltip newlines as real newlines (FR-001, FR-057, FR-044)",
+        "merged_at": "2026-12-21T21:27:10Z"
+      },
+      {
+        "number": 123,
+        "merge_commit": "eff9ebd",
+        "title": "feat(runtime): wire open-trade labels, DD overlay and SL lock (FR-019, FR-029, FR-032)",
+        "merged_at": "2026-12-21T21:31:57Z"
+      },
+      {
+        "number": 124,
+        "merge_commit": "02ad2b5",
+        "title": "feat(runtime): wire scalp drag gesture and resting pending modify (FR-020, FR-021, FR-033)",
+        "merged_at": "2026-12-21T21:36:21Z"
+      },
+      {
+        "number": 125,
+        "merge_commit": "ad77093",
+        "title": "feat(entry): honor setup line, RR basis and cost inputs (FR-012, FR-018, FR-024)",
+        "merged_at": "2026-12-21T21:39:35Z"
+      },
+      {
+        "number": 126,
+        "merge_commit": "2a25b28",
+        "title": "feat(panel): honor icon, TF style, hotkey, EMA label and font-scale inputs (FR-001, FR-040, FR-057)",
+        "merged_at": "2026-12-21T21:44:47Z"
+      },
+      {
+        "number": 127,
+        "merge_commit": "d2db924",
+        "title": "fix(exit): align auto-close percent key and cleanup test/comment drift (FR-028, FR-058)",
+        "merged_at": "2026-12-21T21:46:39Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -978,10 +1028,10 @@
       "verification": "docs/verification/phase1.md",
       "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
     },
-    "pure_tests": 152,
+    "pure_tests": 167,
     "process_tests": 23,
-    "source_policy": "pass (85 MQL5 files)",
-    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI; final main b68904d)",
+    "source_policy": "pass (90 MQL5 files; all 88 declared inputs referenced)",
+    "compile": "0 errors, 0 warnings for integrated src/ABFExpert.mq5 (MetaEditor CLI; remediated main d2db924)",
     "integration": {
       "file": "src/ABFExpert.mq5",
       "compile_result": "0 errors, 0 warnings",
@@ -1214,9 +1264,9 @@
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-21T09:22:27Z",
+      "indexed_at": "2026-12-21T22:01:37Z",
       "checked_at": "2026-12-22",
-      "coverage": "check_index_coverage 2026-12-21/22: project ready; docs/ and scripts/ excluded subtrees; source reads used for MQL5 parser limitation and changed paths; tests/process/test_feature_readiness_matrix.py and spec/doc updates pending docs sync",
+      "coverage": "index_status/check_index_coverage: project ready, 2173 nodes/5120 edges; docs/ and scripts/ excluded subtrees; source reads used for MQL5 parser limitation and changed paths; reindexed after PR #127 source changes",
       "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; best-effort coverage signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
@@ -1239,7 +1289,7 @@
       "feature_folders": 21,
       "fixture_pairs": 14,
       "process_tests": 23,
-      "state": "implementer-prepared; updated 2026-12-22 for live completion; fresh independent re-audit pending",
+      "state": "implementer-prepared; updated 2026-12-22 for re-audit remediation PR #121-#127; fresh independent re-audit pending",
       "verified_date": "2026-12-22"
     },
     "fixture_provenance": {
@@ -1337,7 +1387,12 @@
       "remaining": "independent non-implementer final verification/sign-off on updated candidate (DIR fix + clean live smoke) and final release-commit CI",
       "live_smoke_clean_record": "docs/verification/live-smoke-2026-12-21-clean.md",
       "re_audit_required_after": "PR #107-#117 and docs/verification/live-completion-2026-12-21.md",
-      "re_audit_status": "pending"
+      "re_audit_status": "pending after PR #121-#127 remediation",
+      "reaudit_2026_12_22_report": "docs/verification/independent-verification-2026-12-22.md",
+      "reaudit_2026_12_22_commit": "666224a",
+      "reaudit_2026_12_22_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-22, commit 666224a); blocking R-1..R-4 and non-blocking cleanup recorded; remediation PR #121-#127 and live remediation verification recorded; fresh independent re-audit required",
+      "remediation_prs": "#121-#127",
+      "live_remediation_record": "docs/verification/live-remediation-2026-12-22.md"
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
@@ -1415,8 +1470,70 @@
       "cleanup": "temporary local scripts/files removed; raw logs/captures local-only and uncommitted; no v1.0.0 tag/VERSION; release_status unreleased",
       "docs_sync_prs": [
         "#118",
-        "#119"
-      ]
+        "#119",
+        "#120"
+      ],
+      "post_completion_remediation_prs": "#121-#127",
+      "residuals_disposition": "Verification limitations disclosed for independent audit judgement; no separate owner acceptance is claimed for the new AutoClose clone level-2 live-coverage residual or higher-TF trendline same-tick snapshot/label limit."
+    },
+    "main_ci_run_pr120": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50897606487 (success)",
+    "main_ci_run_pr121": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50902552586 (success)",
+    "main_ci_run_pr122": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50903121020 (success)",
+    "main_ci_run_pr123": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50904022433 (success)",
+    "main_ci_run_pr124": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50904873725 (success)",
+    "main_ci_run_pr125": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50905474103 (success)",
+    "main_ci_run_pr126": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50906458301 (success)",
+    "main_ci_run_pr127": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50906822194 (success)",
+    "live_remediation_2026_12_22": {
+      "artifact": "docs/verification/live-remediation-2026-12-22.md",
+      "status": "implementer live remediation verification recorded; fresh independent re-audit pending; release unreleased; no v1.0.0 tag",
+      "code_main": "d2db924",
+      "prs": "#121-#127",
+      "build": "rebuilt ABFExpert.ex5 loaded by UI remove/attach; terminal log loaded successfully; compile 0 errors/0 warnings",
+      "allowlist": [
+        "XAUUSD_l only",
+        "0.01-0.04 lots",
+        "own magic 990011 only",
+        "flat before/after",
+        "never touch magic-0/foreign positions or orders",
+        "sanitized evidence only"
+      ],
+      "verified_areas": [
+        "FR-019 pending/open PP_RTXT labels + SL_H + TP + RR and expanded DDH_OPEN/DDH_FLOAT; cleanup after close/cancel",
+        "InpShowLiveRR=false hides only RR; InpShowTradeSLTP=false hides only SL/TP labels (presets restored)",
+        "FR-020 SCALP drag pressed/dragged/released on blank chart placed own-magic ABF-Quick# pending order and switched SCALP off",
+        "FR-021 resting pending entry-line drag shifted entry/SL/TP together preserving comment; SL-line drag changed only SL; CANCEL removed order and custom lines/labels",
+        "InpLockSLAfterEntry=true restored farther external SL move and allowed closer move (presets restored)",
+        "InpRRBasis=0 produced R:R 10.00 setup label",
+        "line preset explicit colors 255/65280/16711680, style 0, width 5, text fontsize 14",
+        "InpTFStyle=0 alternate TF0..4 row geometry/text/active colors; InpIconButtons=false KEYS/SOUND text/font/geometry",
+        "R-3 init retry ordering and R-4 rendered tooltip newline tests; 167 pure + 23 process tests; 14 parity pairs/0 diffs; 90 MQL5 files; all 88 inputs referenced"
+      ],
+      "controlled_disclosures": [
+        "controlled own-magic market round-trips via local Python MT5 helper: 0.01 lots, own magic 990011, fixed own SL/TP; closed immediately; flat 0/0 before/after",
+        "no foreign/magic-0 orders or objects touched; temporary local preset ABF_tmp_emalfalse.set deleted",
+        "EMA-labels=false live preset run did not yield an attributable capture and is not claimed as live-verified; covered by source/contract tests"
+      ],
+      "residuals": [
+        "AUTO CLOSE clone level-2 partial not re-exercised live (carried; reference proves level1/level2)",
+        "higher-TF trendline same-tick snapshot/label parity not independently compared (carried)",
+        "scalp FR-033 lock-path live refusal not re-triggered (SET lock blocking live-verified 2026-12-21; path contract/code verified)",
+        "InpLineSoftPct sampled interpolation and InpFontScalePct no-effect host observation remain bounded per R-31"
+      ],
+      "final_cleanup": {
+        "positions": 0,
+        "orders": 0,
+        "alerts": 0,
+        "chart_objects": 686,
+        "ea_baseline_objects": 674,
+        "terminal_autotrade_history_objects": 12,
+        "panel_default_preset_restored": true,
+        "scalp_off": true,
+        "ema_tools_off": true,
+        "setup_empty": true,
+        "no_leftover_label_or_pending_objects": true,
+        "note": "12 extra chart objects are terminal autotrade-history entries from sanitized own-magic test round-trips; raw logs/captures stay local"
+      }
     }
   }
 }

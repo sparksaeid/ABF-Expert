@@ -1,6 +1,6 @@
 # ABF Expert 1.0.0 - independent verification and owner live-smoke packet
 
-- Status: **not qualified; unreleased; no `v1.0.0` tag** (updated 2026-12-22 after PR #118 live completion record)
+- Status: **not qualified; unreleased; no `v1.0.0` tag** (updated 2026-12-22 after PR #121-#127 remediation of the fresh re-audit)
 - Source: `docs/source/SRS.md` v3.13 (SHA-256 in `specs/state.json`)
 - Target: clean-room MQL5 clone of the licensed reference expert; T3 process (`docs/constitution.md`)
 
@@ -28,6 +28,8 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
+- Fresh 2026-12-22 independent re-audit report: `docs/verification/independent-verification-2026-12-22.md` (commit `666224a`: REJECT / NOT QUALIFIED; R-1..R-4 + cleanup remediated in PR #121-#127; fresh re-audit required)
+- 2026-12-22 remediation live evidence: `docs/verification/live-remediation-2026-12-22.md` (FR-019/020/021 labels/DD/scalp drag/pending modify live; ShowLiveRR/ShowTradeSLTP, SL lock, RRBasis, line styling, TFStyle/icon presets live; controlled allowances and cleanup)
 - Owner-directed live completion record: `docs/verification/live-completion-2026-12-21.md` (pending/CANCEL/fill, high-risk, selective/RISK FREE/trailing/auto-close, DD/locks, FR-034 no-enforcement, FF News, themes, multi-TF, OBJECTS, hotkeys, persistence, drag/free scroll, hide/show/zoom header fix; controlled disclosures and residuals stated; final flat 0/0, 674 objects, journal 48 PNG/51 restored)
 - Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored), and `docs/verification/live-smoke-2026-12-21-clean.md` (clean isolated sequence: SELL 0.04 / Magic 990011 / SL-TP verified; 25%/75%/skip/100% exact logs; cleanup 0/0 and journal restored; reference restored)
 - Release review: `docs/verification/release-candidate-1.0.0.md`
@@ -52,7 +54,7 @@ python scripts\check_redaction.py --tree
 ```
 
 Expected current results: compile 0 errors/0 warnings; 14 fixture pairs / 0 diffs;
-152 pure + 23 process tests; 85 MQL5 files policy clean; redaction tree clean. Raw captures are
+167 pure + 23 process tests; 90 MQL5 files policy clean; all 88 inputs referenced; redaction tree clean. Raw captures are
 local-only and must never be committed; check mask integrity visually on the two contact sheets.
 
 ## Independent verifier checklist (FR-PRC-016/017)
@@ -75,7 +77,7 @@ local-only and must never be committed; check mask integrity visually on the two
       FVG/IFVG score/display-filter/DASH, OB score/grade/selection, trendline tolerance
       intervals, RSI recency/selection/chart-scale label, key-level MN1/future-D1,
       supply/demand lookback, line-soft/font-scale, untested hotkey modifiers, R-36 owner layout.
-- [ ] Review independent non-implementer audit reports: `docs/verification/independent-verification-1.0.0.md` (candidate PASS WITH DECLARED CAVEATS) and `docs/verification/independent-verification-2026-12-21.md` (2ef0028 REJECT / NOT QUALIFIED); review remediation PR #104-#118 and live-completion disclosures; fresh independent re-audit PASS is required.
+- [ ] Review independent non-implementer audit reports: `docs/verification/independent-verification-1.0.0.md` (candidate PASS WITH DECLARED CAVEATS), `docs/verification/independent-verification-2026-12-21.md` (2ef0028 REJECT / NOT QUALIFIED) and `docs/verification/independent-verification-2026-12-22.md` (666224a REJECT / NOT QUALIFIED); review remediation PR #104-#120/#121-#127 and live-completion/live-remediation disclosures; fresh independent re-audit PASS is required.
 - [ ] Review evidence discrepancies Q-007/Q-008 (resolved by owner), Q-004/Q-005/Q-009 (accepted historical deviations), Q-010 (owner presence waived for clean smoke) and Q-011 (clone zoom key isolation; exact reference zoom trigger not claimed).
 - [ ] Confirm no raw captures, account data, tickets, balances or machine paths are tracked.
 - [ ] Record verifier identity/date/decision (pass with declared bounded residuals, or reject).
@@ -146,10 +148,12 @@ Do not start without per-session owner authorization. Required fields:
 ## Release decision state
 
 Release stays `unreleased` until a fresh independent non-implementer re-audit PASS on the
-updated main and green CI on the final release commit are recorded. Contact-sheet review is
+remediated main and green CI on the final release commit are recorded. Contact-sheet review is
 signed 2026-12-21 (pass with disclosed caveats; not release/tag approval). Clean isolated live
-smoke (`live-smoke-2026-12-21-clean.md`) and owner-directed live completion
-(`live-completion-2026-12-21.md`) are recorded; the earlier 2026-12-21 audit on `2ef0028`
-remains REJECT as history and fresh re-audit is pending. Accepted Q-004/Q-005/Q-006/Q-009/
-Q-010 disclosures, resolved Q-007/Q-008, Q-011 note, bounded residuals and controlled-test
+smoke (`live-smoke-2026-12-21-clean.md`), owner-directed live completion
+(`live-completion-2026-12-21.md`) and 2026-12-22 remediation live evidence
+(`live-remediation-2026-12-22.md`) are recorded; the 2026-12-21 audit on `2ef0028` and fresh
+2026-12-22 audit on `666224a` remain REJECT as history, their R-1..R-4 findings were remediated
+in PR #121-#127, and fresh re-audit is pending. Accepted Q-004/Q-005/Q-006/Q-009/Q-010
+disclosures, resolved Q-007/Q-008, Q-011 note, bounded residuals and controlled-test
 disclosures remain part of release notes. No VERSION/tag while unreleased.

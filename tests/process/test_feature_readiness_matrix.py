@@ -33,10 +33,10 @@ class FeatureReadinessMatrixTest(unittest.TestCase):
         for needle in ("not independent verification or sign-off", "unreleased candidate",
                        "no `v1.0.0` tag", "External gates still open"):
             self.assertIn(needle, text)
-        self.assertIn("152 pure + 23 process", text)
+        self.assertIn("167 pure + 23 process", text)
         for rel in ("docs/verification/verification-packet-1.0.0.md",
                     "docs/verification/release-candidate-1.0.0.md"):
-            self.assertIn("152 pure + 23 process", (ROOT / rel).read_text(encoding="utf-8"))
+            self.assertIn("167 pure + 23 process", (ROOT / rel).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
