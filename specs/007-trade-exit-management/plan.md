@@ -19,7 +19,7 @@ Each exit control gets a small module that queries CTrade positions filtered by 
 - `tests/pure/test_partial_volume.py`, `test_trailing.py`, `test_auto_close.py` — pure logic tests
 
 ## Data and persistence notes
-- No new persistent keys beyond state feature; auto-close percent displayed value comes from persisted panel state (`acpct`/`autoclose` family R-05) overriding input default on re-attach.
+- No new persistent keys beyond state feature; auto-close partial percent displayed value comes from persisted panel state `ABF_<symbol>_<account>_appct` (R-05: `appct` 45 partial %, `acpct` 4.8 AUTO-CLOSE DD limit %) overriding input default on re-attach.
 
 ## Fixture tolerances
 - Default FR-TST-001 tolerances; exact log templates and volume-step rounding; prices within 1 tick; toggles reset OFF on close.

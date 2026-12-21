@@ -278,7 +278,7 @@ void PanelLoadState(const string symbol, const long account, const long magic, P
 void PanelSaveState(const string symbol, const long account, PanelState &state)
 {
    StateSetBool(StatePanelKey(symbol, account, "panelvis"), !state.hidden);
-   // Reference shares ABF_PANELSCALE with a different 90..0 scale encoding; keep clone zoom scoped.
+   // Reference baseline keeps ABF_PANELSCALE=90.0000; clone stores zoom in account-scoped panelzoom (Q-011).
    StateSetLong(StatePanelKey(symbol, account, "panelzoom"), state.zoom);
    StateSetLong(StatePanelKey(symbol, account, "panelx"), state.offsetX);
    StateSetLong(StatePanelKey(symbol, account, "panely"), state.offsetY);

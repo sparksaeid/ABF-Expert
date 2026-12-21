@@ -17,9 +17,10 @@ class AutoClosePctTest(unittest.TestCase):
         self.assertEqual(persisted if persisted is not None else default_pct, 45.0)
         src = AUTO.read_text(encoding="utf-8")
         for token in ("AutoCloseLoadPercent", "AutoCloseSavePercent", "InpAutoPartialPct",
-                      'StatePanelKey(symbol, account, "acpct")', "StateGetDouble",
+                      'StatePanelKey(symbol, account, "appct")', "StateGetDouble",
                       "StateSetDouble", "AutoCloseLevelVolume"):
             self.assertIn(token, src)
+        self.assertNotIn('StatePanelKey(symbol, account, "acpct")', src)
         inputs = INPUTS.read_text(encoding="utf-8")
         self.assertIn("input double InpAutoPartialPct = 50.0;", inputs)
         self.assertIn("input string InpShotFolder", inputs)  # sanity inputs file present

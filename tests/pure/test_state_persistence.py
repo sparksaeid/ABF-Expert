@@ -18,7 +18,9 @@ class StatePersistenceTest(unittest.TestCase):
         self.assertEqual(f"ABF_XAUUSD_l_12345678_{suffixes[0]}", "ABF_XAUUSD_l_12345678_panelvis")
         self.assertEqual("ABF_ACC_12345678_990011_initbal", "ABF_ACC_12345678_990011_initbal")
         self.assertEqual("ABF_12345678_DAYBAL", "ABF_12345678_DAYBAL")
-        self.assertEqual("ABF_PANELSCALE", "ABF_PANELSCALE")
+        self.assertEqual("ABF_XAUUSD_l_12345678_panelzoom", "ABF_XAUUSD_l_12345678_panelzoom")
+        self.assertEqual("ABF_XAUUSD_l_12345678_appct", "ABF_XAUUSD_l_12345678_appct")
+        self.assertNotEqual("ABF_XAUUSD_l_12345678_appct", "ABF_XAUUSD_l_12345678_acpct")
         src = STATE.read_text(encoding="utf-8")
         for token in ("StatePanelKey", "StateAccountKey", "StateAccountInitBalanceKey",
                       "StateKnownSuffixCount", "return 29;", "StateSuffixIsKnown",

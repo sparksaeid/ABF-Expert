@@ -52,7 +52,7 @@ Toggle + percent edit (captured 45). Tooltip contract: at every R level below fi
 - **Source:** 001-C001 tooltip, 002-C161, live journal/captures C257/C260/C261, runtime evidence R-01/R-02/R-33. **Status:** proven.
 
 ### **FR-028** Auto-close percent default
-`InpAutoPartialPct=50.0` is the input default, while the captured reference panel shows 45 because persisted panel state (`ABF_<symbol>_<account>_acpct`/`autoclose` family, R-05) overrides the input default on re-attach; applying a preset with `InpAutoPartialPct=50.0` did not overwrite the displayed 45 in live tests. The auto-close percent edit accepts typed raw values with no entry filter; its action value is used floor-to-volume-step for partial closes (R-10/R-32).
+`InpAutoPartialPct=50.0` is the input default, while the captured reference panel shows 45 because persisted panel state `ABF_<symbol>_<account>_appct` (R-05: `appct` partial %, `acpct` 4.8 AUTO-CLOSE DD limit %) overrides the input default on re-attach; applying a preset with `InpAutoPartialPct=50.0` did not overwrite the displayed 45 in live tests. The auto-close percent edit accepts typed raw values with no entry filter; its action value is used floor-to-volume-step for partial closes (R-10/R-32).
 - **Acceptance:** Input default 50.0 preserved; persisted panel value 45 restored across re-attach; raw edit accepted; action value floored to volume step for partials.
 - **Source:** preset, 002-C108, runtime evidence R-05/R-10/R-32. **Status:** proven persistence precedence and edit behavior (fresh-profile first-run initialization not separately observed; clean-state initial value follows input default).
 

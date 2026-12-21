@@ -58,6 +58,17 @@ class InputsContractTest(unittest.TestCase):
         for forbidden in ("autotrade", "License:", "D:" + "\\", "D:/"):
             self.assertNotIn(forbidden, fixture_text)
 
+    def test_all_inputs_are_referenced_outside_declarations(self):
+        """R-2/FR-ENV-002: every one of the 88 inputs has at least one runtime/module reference."""
+        root = ROOT / "src"
+        sources = [p for p in root.rglob("*") if p.suffix.lower() in (".mqh", ".mq5") and p.name != "Inputs.mqh"]
+        texts = {p: p.read_text(encoding="utf-8") for p in sources}
+        declared = [name for _, name, _ in declared_inputs()]
+        unreferenced = [name for name in declared
+                        if not any(re.search(r"\b" + re.escape(name) + r"\b", text) for text in texts.values())]
+        self.assertEqual(unreferenced, [])
+        self.assertEqual(len(declared), 88)
+
     def test_mql5_declarations_match_fixture_order_and_defaults(self):
         """FR-ENV-002: Inputs.mqh declares every input once, in order, with identical defaults."""
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
