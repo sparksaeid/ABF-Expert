@@ -73,5 +73,7 @@ The candidate is not ready to tag. Current evidence and blockers are tracked in
   stayed flat 0/0 (`docs/verification/live-smoke-retry-2026-12-21.md`);
 - independent/owner verifier sign-off and contact-sheet visual review:
   independent non-implementer candidate audit completed with **PASS WITH DECLARED CAVEATS**
-  (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); owner
-  worksheet sign-off and final release sign-off remain pending.
+  (`docs/verification/independent-verification-1.0.0.md`; not release/tag approval); contact-sheet
+  visual/masking review signed 2026-12-21 by independent non-implementer verifier: **pass with
+  disclosed caveats** (visual only, not forensic/OCR proof; not release/tag approval:
+  `docs/verification/contact-sheet-review-worksheet.md`); final release sign-off remains pending.

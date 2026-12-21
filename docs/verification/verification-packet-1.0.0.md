@@ -20,8 +20,8 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Redacted contact sheets:
   - `docs/verification/evidence/contact-sheet-1.0.0-core.png`
   - `docs/verification/evidence/contact-sheet-1.0.0-price-action.png`
-  - Hash/dimension manifest: `docs/verification/evidence/contact-sheet-manifest.tsv` (sign-off pending)
-  - Unsigned review worksheet: `docs/verification/contact-sheet-review-worksheet.md`
+  - Hash/dimension manifest: `docs/verification/evidence/contact-sheet-manifest.tsv` (`visual_signoff=pass-with-disclosed-caveats-2026-12-21`)
+  - Signed review worksheet: `docs/verification/contact-sheet-review-worksheet.md` (independent non-implementer verifier sign-off 2026-12-21; pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag approval)
 - Sanitized live summary: `docs/verification/evidence/R12-live-parity-summary.tsv`
 - Per-feature readiness map: `docs/verification/feature-readiness-matrix.md` (implementer-prepared evidence map, not sign-off)
 - Independent non-implementer candidate audit: `docs/verification/independent-verification-1.0.0.md` (PASS WITH DECLARED CAVEATS; not release/tag approval)
@@ -64,9 +64,11 @@ local-only and must never be committed; check mask integrity visually on the two
 - [ ] Inspect fixture tolerances: `tfc_m1_live` 2 ticks forming-bar snapshot; `sessions_m1_live`
       full-height sentinel-bound; `sessions_m1_live_r12` 20000 ticks snapshot-price delta;
       `mask_countdown` and `mask_candle_timer` mask per-second text only.
-- [ ] Inspect both contact sheets for license/account redaction and visual parity within the
+- [x] Inspect both contact sheets for license/account redaction and visual parity within the
       documented caveats (reference panel license rows masked; reference chart visible range
       is zoomed-in vs clone, so absolute chart-scale labels are not visually identical).
+      Closed by independent non-implementer sign-off 2026-12-21: pass with disclosed caveats;
+      visual only, not forensic/OCR proof; not release/tag approval.
 - [ ] Review bounded residuals and confirm they are not claimed as parity:
       FVG/IFVG score/display-filter/DASH, OB score/grade/selection, trendline tolerance
       intervals, RSI recency/selection/chart-scale label, key-level MN1/future-D1,
@@ -114,10 +116,14 @@ Do not start without per-session owner authorization. Required fields:
   absent). The agent completed this packet/checklists; per FR-PRC-016 the implementer does
   not self-certify independent parity/release sign-off, so owner/independent sign-off is
   still pending.
-- **Contact sheets:** generated/masked; owner/independent visual review sign-off pending.
+- **Contact sheets:** generated/masked; independent non-implementer visual/masking review
+  signed 2026-12-21: **pass with disclosed caveats** (`docs/verification/contact-sheet-review-worksheet.md`)
+  - scoped to visual/masking checklist only, visual inspection only (not forensic/OCR proof),
+  not release/tag approval.
 
 ## Release decision state
 
-Release stays `unreleased` until full live-smoke evidence, independent/owner verifier
-sign-off, and contact-sheet visual review are recorded. Accepted Q-005/Q-006 disclosures and
+Release stays `unreleased` until full live-smoke evidence, final independent/owner verifier
+sign-off, and final release-commit CI are recorded. Contact-sheet visual/masking review is
+signed (2026-12-21, pass with disclosed caveats; not release/tag approval). Accepted Q-005/Q-006 disclosures and
 declaration of bounded residuals remain part of the release notes; Q-007/Q-008 are resolved.

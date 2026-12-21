@@ -719,6 +719,12 @@
         "merge_commit": "288000f",
         "title": "docs(verification): record blocked live-smoke retry attempt",
         "merged_at": "2026-12-21T05:40:59Z"
+      },
+      {
+        "number": 96,
+        "merge_commit": "ce5ef19",
+        "title": "docs(verification): record independent contact-sheet sign-off",
+        "merged_at": "2026-12-21T05:44:04Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1130,6 +1136,7 @@
       ],
       "remaining": "live smoke retry (blocked by active reference expert), final owner/release sign-off, final release-commit CI"
     },
-    "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)"
+    "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
+    "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)"
   }
 }
