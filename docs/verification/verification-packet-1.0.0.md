@@ -28,7 +28,7 @@ and what still needs the owner (FR-TST-003/FR-PRC-019). It is a checklist, not a
 - Fixture provenance manifest: `docs/verification/fixture-provenance.tsv` (capture IDs, filters, tolerances for all 14 pairs)
 - Live-smoke retry plan (not executed): `docs/verification/live-smoke-retry-plan.md`
 - Owner blanket authorization 2026-12-19: `docs/verification/owner-authorization-2026-12-19.md`
-- Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored)
+- Live-smoke records: `docs/verification/live-smoke-2026-12-18.md` (partial SELL/25%), `docs/verification/live-smoke-retry-2026-12-21.md` (morning blocked preflight), `docs/verification/live-smoke-2026-12-21.md` (partial BUY 0.04 open/close, Magic 990011/SL/TP verified, DIR fix, reference-expert Alerts paused, cleanup 0/0 and journal restored), and `docs/verification/live-smoke-2026-12-21-clean.md` (clean isolated sequence: SELL 0.04 / Magic 990011 / SL-TP verified; 25%/75%/skip/100% exact logs; cleanup 0/0 and journal restored; reference restored)
 - Release review: `docs/verification/release-candidate-1.0.0.md`
 - Bounded residuals: `tests/parity/bounded_residuals.json` and the per-feature specs.
 - Latest validation evidence:
@@ -102,6 +102,14 @@ Do not start without per-session owner authorization. Required fields:
   shared account then triggered its daily profit limit, closed the remaining 0.03 and
   raised an Alert; automation paused per FR-PRC-019. Retry needed for 75%/100%/skip and
   full screenshot review with reference expert disabled/isolated or next-day session.
+- **Session 2026-12-21 clean isolated result (see `live-smoke-2026-12-21-clean.md`):** owner
+  explicitly authorized full disable/remove/isolate/reload; reference expert temporarily
+  detached and clone reloaded with rebuilt DIR-fixed EA. Market SELL 0.04 at 3657.39 with
+  broker SL 3658.40/TP 3647.40, Magic 990011 verified; 25% -> 0.03 (`closed 25%`), 75% -> 0.01
+  (`closed 75%`), below-minimum 25% stayed 0.01/no deal (`1 position(s) skipped ...`), 100% ->
+  0/0 (`closed 100%`). 4 session PNGs created; panel restored; all 7 day PNGs removed (48 PNG/51
+  restored); reference EA reattached loaded successfully; no external activity/Alerts.
+  Independent/final verifier sign-off on this updated candidate and release-commit CI remain.
 - **Session 2026-12-21 result (partial/aborted, see `live-smoke-2026-12-21.md`):** morning
   preflight blocked with reference Allow Algo Trading checked (no order placed). With owner
   explicit approval for a temporary reference Allow Algo Trading uncheck (restored afterward),
@@ -138,9 +146,9 @@ Do not start without per-session owner authorization. Required fields:
 
 ## Release decision state
 
-Release stays `unreleased` until full live-smoke evidence, final independent/owner verifier
-sign-off, and final release-commit CI are recorded. Contact-sheet visual/masking review is
-signed (2026-12-21, pass with disclosed caveats; not release/tag approval). Live smoke is
-partial (2026-12-18 SELL/25% partial; 2026-12-21 BUY/100% close with DIR fix, remainder paused
-by reference-expert Alerts; cleanup 0/0). Accepted Q-005/Q-006 disclosures and declaration of
-bounded residuals remain part of the release notes; Q-007/Q-008 are resolved.
+Release stays `unreleased` until final independent/owner verifier sign-off and final
+release-commit CI are recorded. Contact-sheet visual/masking review is signed (2026-12-21,
+pass with disclosed caveats; not release/tag approval). Clean isolated live-smoke evidence is
+recorded (`live-smoke-2026-12-21-clean.md`: SELL 0.04, Magic 990011, SL/TP, 25/75/skip/100,
+cleanup 0/0, 48 PNG/51 restored); earlier partial attempts retained in history. Accepted
+Q-005/Q-006 disclosures and bounded residuals remain part of release notes; Q-007/Q-008 resolved.
