@@ -42,5 +42,5 @@ These are **not** active OPEN blockers; they are known limitations copied into t
 ## Provenance limitations to retain
 
 - Reference `.ex5` is recorded **unsupported** by REA; no source/decompilation exists or may be claimed (FR-PRC-007).
-- Codebase Memory index project `abf-expert` is ready (generation `2026-12-21T22:43:34Z`, 3614 nodes / 7993 edges; non-MQL5 parse_partial `.specify/scripts/powershell/common.ps1` lines 421/425) but excludes `docs/`, `tools/` and `scripts/`; MQL5 symbols are not exposed by the parser - source reads are the documented fallback (FR-PRC-006).
+- Codebase Memory index project `abf-expert` is ready (generation `2026-12-21T23:01:03Z`, 3643 nodes / 8081 edges after post-release sync; third audit verified `2026-12-21T22:43:34Z`/3614 nodes/7993 edges on `a243ad0`; non-MQL5 parse_partial `.specify/scripts/powershell/common.ps1` lines 421/425) but excludes `docs/`, `tools/` and `scripts/`; MQL5 symbols are not exposed by the parser - source reads are the documented fallback (FR-PRC-006).
 - Strategy Tester is not a valid oracle for the reference (R-09, ASM-025 closed); live smoke/fixture parity are the acceptance paths (FR-TST-003).

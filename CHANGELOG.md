@@ -118,6 +118,7 @@ with declared bounded/disclosed residuals; annotated tag `v1.0.0`.
   (pass with disclosed caveats; visual only, not forensic/OCR proof; not release/tag
   approval). Third fresh 2026-12-22 audit on `a243ad0` returned **PASS / QUALIFIED FOR RELEASE
   CLOSURE** (`docs/verification/independent-verification-2026-12-22-third.md`, minor N-1/N-2
-  corrected); release closure PR #131 creates `VERSION` `1.0.0`, this `[1.0.0]` section and
-  annotated tag `v1.0.0` under owner blanket authorization 2026-12-19. Final release-commit CI
-  and post-release main CI are verified/recorded in `specs/state.json`.
+  corrected); release closure PR #131 merged as `88b1c3c` with `VERSION` `1.0.0`, this `[1.0.0]`
+  section and annotated tag `v1.0.0` on release commit `ec6e26b` under owner blanket
+  authorization 2026-12-19. Release-commit PR CI run `50920166558` and post-merge main CI run
+  `50920250495` succeeded; metadata recorded in `specs/state.json`.

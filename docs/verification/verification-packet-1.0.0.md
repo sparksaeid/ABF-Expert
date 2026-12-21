@@ -1,6 +1,6 @@
 # ABF Expert 1.0.0 - independent verification and owner live-smoke packet
 
-- Status: **released 1.0.0; annotated tag `v1.0.0`** (updated 2026-12-22 after third fresh independent audit PASS on `a243ad0` and release closure PR #131; bounded/disclosed residuals remain non-parity)
+- Status: **released 1.0.0; annotated tag `v1.0.0`** (updated 2026-12-22 after third fresh independent audit PASS on `a243ad0` and release closure PR #131 merged as `88b1c3c`; release commit `ec6e26b`, PR CI `50920166558`, main CI `50920250495`; bounded/disclosed residuals remain non-parity)
 - Source: `docs/source/SRS.md` v3.13 (SHA-256 in `specs/state.json`)
 - Target: clean-room MQL5 clone of the licensed reference expert; T3 process (`docs/constitution.md`)
 
