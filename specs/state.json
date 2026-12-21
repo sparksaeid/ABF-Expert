@@ -5,7 +5,7 @@
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
-  "next_action": "Clean isolated live-smoke sequence completed and recorded (docs/verification/live-smoke-2026-12-21-clean.md): rebuilt DIR-fixed EA loaded; reference expert temporarily detached/restored, no external activity/alerts; market SELL 0.04 XAUUSD_l filled 3657.39 with broker SL 3658.40/TP 3647.40 and Magic 990011 verified; 25% -> 0.03, 75% -> 0.01, below-minimum 25% skip stayed 0.01/no deal, 100% -> 0 positions/0 orders; exact journal templates and 4 session PNGs observed; panel restored; all 7 day PNGs removed (48 PNG/51 total restored); reference EA reattached. FR-TST-003 live evidence recorded. Remaining gates: independent non-implementer final verification/sign-off on updated candidate and green CI on release commit; do not tag v1.0.0 until those genuinely pass.",
+  "next_action": "Independent final audit on 2ef0028 returned REJECT/NOT QUALIFIED (docs/verification/independent-verification-2026-12-21.md). Redaction remediation merged in PR #104/#105: current tree redacted (R-10 license/balance, R-09 banner, drive paths, synthetic tester numbers), scanner hardened (image manifest/metadata, slash paths, history image/path checks), history accepted findings: license-text 1b1c4e5 (Q-005), machine-path old commits (Q-004 accepted 2026-12-21), historical-image fd2759d (Q-009 accepted 2026-12-21); no history rewrite. Owner also waived FR-TST-003 physical owner-presence for the 2026-12-21 clean isolated smoke (Q-010). Owner directed completing live/complete verification for remaining runtime gaps before release: pending-order/CANCEL, selective/RISK FREE/trailing/auto-close live, DD/risk overlay/locks, multi-TF/toggle parity, theme/live-news visuals, screenshot/OBJECTS runtime, hotkey/persistence diagnostics. Release remains unreleased; no v1.0.0 tag until remaining tests/evidence and independent re-audit pass plus release-commit CI.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -123,11 +123,25 @@
       "constraints": "own magic 990011 only, 0.01-0.04 lots, never touch foreign/magic-0, pause on external activity, no secrets/machine paths, no self-certification/fabrication, no history rewrite/force-push, no tag before qualification"
     },
     "live_smoke_clean_2026_12_21_authorization": {
-      "decision": "owner explicitly authorized on 2026-12-21 full disable/remove/isolate/reload steps needed for a clean live smoke and approved changing FR-011/magic if desired; engineering retained magic 990011 for parity and isolated by detaching reference expert and reloading rebuilt DIR-fixed clone, restoring reference afterward",
+      "decision": "owner explicitly authorized on 2026-12-21 full disable/remove/isolate/reload steps needed for a clean live smoke and approved changing FR-011/magic if desired; engineering retained magic 990011 for parity and isolated by detaching reference expert and reloading rebuilt DIR-fixed clone, restoring reference afterward; owner also waived physical owner presence for this clean isolated run and confirmed explicit chat authorization/coordination was sufficient (Q-010)",
       "authorized_by": "owner",
       "date": "2026-12-21",
       "evidence": "docs/verification/live-smoke-2026-12-21-clean.md",
       "constraints": "XAUUSD_l M1, 0.01-0.04 lots, own magic 990011 only, one position at a time, never touch magic-0/foreign objects or positions, sanitized evidence only, no self-certification or tag before qualification"
+    },
+    "historical_redaction_deviations_2026_12_21": {
+      "decision": "owner explicitly accepted public historical exposures (Q-004 old drive paths in commits 422e94e/61a665f/52a8625; Q-005 old license row 1b1c4e5; Q-009 raw R-09/R-10 image blobs in fd2759d) as documented 1.0.0 deviations without history rewrite or force-push; current tree redacted, scanner strengthened, image manifest pinned",
+      "authorized_by": "owner",
+      "date": "2026-12-21",
+      "evidence": "docs/verification/redaction-2026-12-21.md",
+      "constraints": "no new private/license/balance/machine-path data in tracked files; history scan reports only known accepted findings; no force-push/history rewrite"
+    },
+    "runtime_gap_closure_2026_12_21": {
+      "decision": "owner rejected accepting remaining runtime gaps as deferred bounded disclosures and directed completing live/complete verification before release for pending-order/CANCEL, selective/RISK FREE/trailing/auto-close live, DD/risk overlay and account locks, multi-TF/toggle parity, themes/live-news visuals, screenshot/OBJECTS runtime toggles, and hotkey/persistence diagnostics",
+      "authorized_by": "owner",
+      "date": "2026-12-21",
+      "evidence": "docs/verification/independent-verification-2026-12-21.md",
+      "constraints": "same live allowlist/safety/redaction rules; no self-certification; release only after evidence and independent re-audit"
     }
   },
   "environment": {
@@ -762,6 +776,24 @@
         "merge_commit": "0cdc5e8",
         "title": "docs(verification): record clean isolated live-smoke sequence",
         "merged_at": "2026-12-21T06:39:57Z"
+      },
+      {
+        "number": 103,
+        "merge_commit": "2ef0028",
+        "title": "docs(verification): sync clean live-smoke evidence across release docs",
+        "merged_at": "2026-12-21T06:42:59Z"
+      },
+      {
+        "number": 104,
+        "merge_commit": "cf85b31",
+        "title": "docs(security): redact tracked license/balance/path evidence",
+        "merged_at": "2026-12-21T06:53:40Z"
+      },
+      {
+        "number": 105,
+        "merge_commit": "d07a910",
+        "title": "test(security): strengthen redaction scan for images and paths",
+        "merged_at": "2026-12-21T06:57:54Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1193,6 +1225,9 @@
     },
     "independent_verification": {
       "report": "docs/verification/independent-verification-1.0.0.md",
+      "final_audit_report": "docs/verification/independent-verification-2026-12-21.md",
+      "final_audit_commit": "2ef0028",
+      "final_audit_verdict": "REJECT / NOT QUALIFIED for v1.0.0 release (2026-12-21); remediation in progress; re-audit required",
       "verifier_role": "independent non-implementer read-only subagent audit",
       "audited_commit": "20880a2",
       "verdict": "PASS WITH DECLARED CAVEATS - candidate evidence only; not release/tag approval",
@@ -1207,6 +1242,9 @@
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
     "main_ci_run_pr102": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50744743961 (success, merge commit 0cdc5e8)",
+    "main_ci_run_pr103": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50745164716 (success, merge commit 2ef0028)",
+    "main_ci_run_pr104": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50746629464 (success, merge commit cf85b31)",
+    "main_ci_run_pr105": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50747204613 (success, merge commit d07a910)",
     "main_ci_run_pr95": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737097056 (success, merge commit 288000f)",
     "main_ci_run_pr96": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737476680 (success, merge commit ce5ef19)",
     "main_ci_run_pr97": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50737789289 (success, merge commit 31fcaa1)",
