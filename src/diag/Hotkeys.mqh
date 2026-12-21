@@ -69,7 +69,11 @@ long HotkeyKeysButtonColor(const bool keysOn)
 
 string HotkeyKeysTooltip(const bool keysOn)
 {
-   return keysOn ? "Keyboard shortcuts: ON" : "Keyboard shortcuts: OFF (click to switch ON)";
+   // Preserve the reference shortcut-list tooltip (captures truncate after 167 chars).
+   string tip = "Keyboard shortcuts: OFF (click to switch ON)\\nShortcuts:\\n  P.BUY  =  B\\n  P.SELL  =  S\\n  MARKET  =  M\\n  BUY/SELL  =  D\\n  SET  =  E\\n  CLOSE 25%  =  1\\n  CLOSE 50% ";
+   if(keysOn)
+      StringReplace(tip, "OFF (click to switch ON)", "ON (click to switch OFF)");
+   return tip;
 }
 
 #endif // ABF_HOTKEYS_MQH
