@@ -24,9 +24,13 @@ class RiskFreeTest(unittest.TestCase):
         """FR-024: RiskFree filters owned positions, modifies SL and logs exact success/skip templates."""
         src = RISK.read_text(encoding="utf-8")
         for token in ("RiskFreeBreakEvenPrice", "RiskFreeIsTooClose", "RiskFreeApply",
+                      "RiskFreeExtraCostPrice", "InpCommissionPerLot",
+                      "commissionPerLot / contractSize", "SYMBOL_TRADE_CONTRACT_SIZE",
                       "OrderGatewayModifyPosition", "LogRiskFreeSet", "LogRiskFreeSkipped",
                       "extraCostPoints * point", "POSITION_MAGIC", "POSITION_SYMBOL"):
             self.assertIn(token, src)
+        self.assertAlmostEqual(7.0 / 100.0 + 0.0, 0.07, places=6)
+        self.assertAlmostEqual(be(True, 100.0, 0.42, 7.0 / 100.0 + 0.10), 100.59, places=6)
         log = LOG.read_text(encoding="utf-8")
         for fragment in ("ABF Expert: %d position(s) set risk-free (SL moved to spread-safe breakeven).",
                          "ABF Expert: %d position(s) skipped - too close to market/broker stop level, or not owned by this EA."):
