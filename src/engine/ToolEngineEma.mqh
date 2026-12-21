@@ -53,6 +53,11 @@ void RtEmaBoxGrip(const long chartId, const string name)
 }
 void RtToolDrawEmaBox(const long chartId)
 {
+   if(!InpEMALabels)
+   {
+      EmaDeleteBoxObjects(chartId);
+      return;
+   }
    RtEmaBoxBg(chartId, ToolEmaBoxName("BG"), 330, 40, 202, 24, 4997180, 2169368,
               "EMA box - drag it by the dots");
    for(int p = 0; p < 5; p++)
@@ -105,13 +110,7 @@ void RtToolDrawEmaSlot(const long chartId, const int slot)
          ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
       string labelName = ToolEmaEndLabelName(slot, p);
-      RtDrawTextObj(chartId, labelName, bars[lastBar].time, emaVals[lastBar],
-                    DoubleToString(period, 0), emaCol);
-      ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
-      ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);
-      ObjectSetInteger(chartId, labelName, OBJPROP_ANCHOR, 1);
-      ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1);
-      ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, "\n");
+      EmaDrawEndLabel(chartId, labelName, bars[lastBar].time, emaVals[lastBar], period, emaCol);
    }
 }
 void RtToolDrawEma(const long chartId)

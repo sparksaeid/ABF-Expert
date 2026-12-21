@@ -26,6 +26,69 @@ string HotkeyActionForKey(const string key)
    return "";
 }
 
+string HotkeyConfigActionAt(const int index)
+{
+   string actions[17] = {"P.BUY", "P.SELL", "MARKET", "DIR", "SET", "CLOSE 25%",
+                         "CLOSE 50%", "CLOSE 75%", "CLOSE 100%", "RISK FREE", "TRAIL STOP",
+                         "PROFIT TRAIL", "AUTO CLOSE", "SCALP DRAG", "CANCEL",
+                         "CLOSE PROFIT", "CLOSE LOSS"};
+   if(index < 0 || index >= 17)
+      return "";
+   return actions[index];
+}
+
+string HotkeyTrimText(const string text)
+{
+   int a = 0;
+   int b = StringLen(text);
+   while(a < b && StringGetCharacter(text, a) == ' ')
+      a++;
+   while(b > a && StringGetCharacter(text, b - 1) == ' ')
+      b--;
+   return StringSubstr(text, a, b - a);
+}
+
+string HotkeyKeyForActionConfig(const string action, const string csv)
+{
+   string parts[];
+   int count = StringSplit(csv, (ushort)StringGetCharacter(",", 0), parts);
+   if(count <= 0)
+      return "";
+   for(int i = 0; i < count && i < 17; i++)
+   {
+      if(HotkeyConfigActionAt(i) != action)
+         continue;
+      string key = HotkeyTrimText(parts[i]);
+      StringToUpper(key);
+      return key;
+   }
+   return "";
+}
+
+string HotkeyActionForKeyConfig(const string key, const string csv)
+{
+   string normalized = key;
+   StringToUpper(normalized);
+   for(int i = 0; i < 17; i++)
+   {
+      string action = HotkeyConfigActionAt(i);
+      string mapped = HotkeyKeyForActionConfig(action, csv);
+      if(mapped != "" && mapped == normalized)
+         return action;
+   }
+   return "";
+}
+
+bool HotkeyShouldActivateConfig(const bool keysOn, const string key, const bool ctrl, const bool shift,
+                                const bool alt, const int inpHotkeyMod, const string csv)
+{
+   if(!keysOn)
+      return false;
+   if(HotkeyActionForKeyConfig(key, csv) == "")
+      return false;
+   return HotkeyModifierAllows(inpHotkeyMod, ctrl, shift, alt);
+}
+
 // R-31 tested set: 0 disabled; 1 Ctrl+Shift; 2 Alt; {3,4,5,6,7,8,16,17,31} unmodified only.
 bool HotkeyModifierIsTestedUnmodifiedOnly(const int mod)
 {

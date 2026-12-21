@@ -4,6 +4,8 @@
 #ifndef ABF_PANEL_LAYOUT_MQH
 #define ABF_PANEL_LAYOUT_MQH
 
+#include "../core/Inputs.mqh"
+
 struct PanelObject
 {
    string name;
@@ -49,6 +51,7 @@ void AddPanelObject(PanelObject &objects[], int index, string name, int type, in
    objects[index].widthPx = widthPx;
 }
 
+void PanelApplyTfStyle(PanelObject &objects[]);
 void BuildPanelLayout(PanelObject &objects[])
 {
    ArrayResize(objects, 139);
@@ -191,6 +194,53 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 136, "PPUI_STP_TRAIL_M", 103, 0, 78, 321, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 137, "PPUI_STP_TRAIL_P", 103, 0, 132, 321, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 138, "PPUI_TITLE", 102, 0, 10, 16, 87, 21, "ABF EXPERT", "", "Segoe UI Semibold", 12, 1688816, 0, 0, 1);
+   if(!InpIconButtons)
+   {
+      objects[36].text = "KEYS";
+      objects[36].font = "Segoe UI";
+      objects[59].text = "SOUND";
+      objects[59].font = "Segoe UI";
+   }
+   PanelApplyTfStyle(objects);
+}
+
+// R-31/R-32: InpTFStyle=0/2 replaces the TFC row with TF0..4 vertical-close toggles (TF0/TF1 active).
+void PanelApplyTfStyle(PanelObject &objects[])
+{
+   if(InpTFStyle == 1)
+      return;
+   string oldNames[5] = {"PPUI_L_TFC", "PPUI_BTN_TFC0", "PPUI_BTN_TFC1", "PPUI_BTN_TFC2", "PPUI_BTN_TFC3"};
+   string newNames[5] = {"PPUI_BTN_TF0", "PPUI_BTN_TF1", "PPUI_BTN_TF2", "PPUI_BTN_TF3", "PPUI_BTN_TF4"};
+   string texts[5] = {"M5", "M15", "M30", "H1", "H4"};
+   int xs[5] = {10, 65, 120, 175, 230};
+   string tips[5] = {"A vertical line at the close of every M5 candle",
+                     "A vertical line at the close of every M15 candle",
+                     "A vertical line at the close of every M30 candle",
+                     "A vertical line at the close of every H1 candle",
+                     "A vertical line at the close of every H4 candle"};
+   for(int k = 0; k < ArraySize(objects); k++)
+   {
+      for(int i = 0; i < 5; i++)
+      {
+         if(objects[k].name != oldNames[i])
+            continue;
+         objects[k].name = newNames[i];
+         objects[k].type = 103;
+         objects[k].anchor = 0;
+         objects[k].x = xs[i];
+         objects[k].y = 593;
+         objects[k].width = 53;
+         objects[k].height = 22;
+         objects[k].text = texts[i];
+         objects[k].tooltip = tips[i];
+         objects[k].font = "Segoe UI";
+         objects[k].fontsize = 8;
+         objects[k].textColor = i < 2 ? 0 : 12828350;
+         objects[k].bgColor = i < 2 ? 7457838 : 4471351;
+         objects[k].style = 0;
+         objects[k].widthPx = 1;
+      }
+   }
 }
 
 #endif // ABF_PANEL_LAYOUT_MQH

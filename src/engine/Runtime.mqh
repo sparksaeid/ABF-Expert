@@ -21,6 +21,7 @@ void RtRuntimeInit()
    ThemeApplyChart(ChartID(), g_rtDarkTheme);
    PanelDeletePanelObjects(ChartID());
    PanelRender(ChartID(), g_rtPanelBase, g_rtPanelState);
+   PanelApplyFontScale(ChartID(), InpFontScalePct);
    RtSetupDeleteAll(ChartID());
    RtAutoCloseReset();
    RtTradeTrackReset();
@@ -201,7 +202,7 @@ void RtRuntimeChartEvent(const int id, const long &lparam, const double &dparam,
       bool ctrl = (TerminalInfoInteger(TERMINAL_KEYSTATE_CONTROL) & 0x8000) != 0;
       bool shift = (TerminalInfoInteger(TERMINAL_KEYSTATE_SHIFT) & 0x8000) != 0;
       bool alt = (TerminalInfoInteger(TERMINAL_KEYSTATE_MENU) & 0x8000) != 0;
-      if(HotkeyShouldActivate(true, key, ctrl, shift, alt, InpHotkeyMod))
+      if(HotkeyShouldActivateConfig(true, key, ctrl, shift, alt, InpHotkeyMod, InpHotkeys))
       {
          RtHandleHotkeyAction(key);
          RtSyncPanelTexts();

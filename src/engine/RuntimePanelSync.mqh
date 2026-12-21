@@ -3,6 +3,7 @@
 #define ABF_RUNTIME_PANEL_SYNC_MQH
 
 #include "RuntimeState.mqh"
+#include "../core/Inputs.mqh"
 #include "../core/Log.mqh"
 #include "../core/State.mqh"
 #include "../panel/PanelFrame.mqh"
@@ -74,12 +75,24 @@ void RtSetButtonStyle(const string name, const bool active)
    ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bg);
 }
 
+bool RtTfLineButtonIndex(const string name, int &index)
+{
+   index = -1;
+   if(StringFind(name, "PPUI_BTN_TF") != 0 || StringLen(name) != 12)
+      return false;
+   index = (int)StringGetCharacter(name, 11) - (int)'0';
+   return index >= 0 && index < 5;
+}
+
 bool RtToolActive(const string name)
 {
    string family = "";
    int slot = 0;
    if(RtMultiToolButtonInfo(name, family, slot))
       return RtSlotGet(family, slot);
+   int tfIndex = -1;
+   if(RtTfLineButtonIndex(name, tfIndex))
+      return g_rtTfLineOn[tfIndex];
    if(name == "PPUI_BTN_FVG") return ToolRegistryIsEnabled("fvg");
    if(name == "PPUI_BTN_IFVG") return ToolRegistryIsEnabled("ifvg");
    if(name == "PPUI_BTN_OB") return ToolRegistryIsEnabled("orderblock");
@@ -127,6 +140,8 @@ void RtSyncPanelButtons()
                            "PPUI_BTN_ICHI", "PPUI_BTN_LEVELS", "PPUI_BTN_SESSIONS", "PPUI_BTN_SCALP"};
    for(int i = 0; i < ArraySize(toolButtons); i++)
       RtSetButtonStyle(toolButtons[i], RtToolActive(toolButtons[i]));
+   for(int i = 0; i < 5; i++)
+      RtSetButtonStyle("PPUI_BTN_TF" + IntegerToString(i), g_rtTfLineOn[i]);
    if(ObjectFind(chartId, "ABF_OBJ_BTN") >= 0)
       ObjectSetInteger(chartId, "ABF_OBJ_BTN", OBJPROP_BGCOLOR, ObjectVisibilityButtonColor(g_rtObjectsVisible));
    if(ObjectFind(chartId, "ABF_TELEGRAM_TAG") >= 0)
@@ -152,6 +167,14 @@ void RtApplyTheme(const bool dark)
    RtToolEngineRefreshAll(ChartID());
    RtSyncPanelButtons();
    ChartRedraw(ChartID());
+}
+
+// R-31 bounded: InpFontScalePct 5/50/150 showed no panel font/geometry change on the 1920x1080 host.
+void PanelApplyFontScale(const long chartId, const int scalePct)
+{
+   if(scalePct == 0 || chartId == 0)
+      return;
+   // shortcut: no host-visible scaling law observed beyond tested auto(0); upgrade when scaling evidence exists.
 }
 
 #endif // ABF_RUNTIME_PANEL_SYNC_MQH

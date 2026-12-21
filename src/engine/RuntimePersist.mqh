@@ -112,6 +112,9 @@ void RtLoadRuntimeState()
          g_toolEnabled[i] = StateGetBool(RtKey(key), false);
    }
    RtLoadToolSlots();
+   bool tfDefaults[5] = {true, true, false, false, false};
+   for(int s = 0; s < 5; s++)
+      g_rtTfLineOn[s] = StateGetBool(RtKey("tfl" + IntegerToString(s)), tfDefaults[s]);
    string initKey = StateAccountInitBalanceKey(account, InpMagic);
    if(!GlobalVariableCheck(initKey))
       StateSetDouble(initKey, InpInitialBalance > 0.0 ? InpInitialBalance : AccountInfoDouble(ACCOUNT_BALANCE));
@@ -175,6 +178,8 @@ void RtSaveRuntimeState()
          StateSetBool(RtKey(key), g_toolEnabled[i]);
    }
    RtSaveToolSlots();
+   for(int s = 0; s < 5; s++)
+      StateSetBool(RtKey("tfl" + IntegerToString(s)), g_rtTfLineOn[s]);
 }
 
 void RtSizeModeButton(const int mode)
