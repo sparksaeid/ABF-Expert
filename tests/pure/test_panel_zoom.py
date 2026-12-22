@@ -33,16 +33,28 @@ class PanelZoomTest(unittest.TestCase):
         self.assertEqual((WIDTHS[zoom], HEIGHTS[zoom]), (312, 800))
 
     def test_mql5_zoom_contract_functions(self):
-        """FR-003: PanelClampZoom/PanelZoomWidth/Height/Step encode the exact ladder."""
+        """FR-003: PanelClampZoom/PanelZoomWidth/Height/Step encode R-17 ladder + live enlarge levels."""
         src = FRAME.read_text(encoding="utf-8")
         for token in ("int PanelClampZoom(", "int PanelZoomWidth(", "int PanelZoomHeight(",
                       "void PanelZoomStep("):
             self.assertIn(token, src)
-        for w in WIDTHS:
-            self.assertIn(f"return {w};", src)
-        for h in HEIGHTS:
-            self.assertIn(f"return {h};", src)
+        for w in WIDTHS + [341, 369, 398]:
+            self.assertIn(str(w), src)
+        for h in HEIGHTS + [872, 945, 1018]:
+            self.assertIn(str(h), src)
+        self.assertIn("int widths[9] = {398, 369, 341, 312, 284, 256, 227, 199, 170};", src)
+        self.assertIn("int heights[9] = {1018, 945, 872, 800, 727, 654, 582, 509, 436};", src)
+        self.assertIn("if(level < -3)\n      return -3;", src)
         self.assertIn("if(level > 5)\n      return 5;", src)
+        # Behavioral mirror: live reference + enlarges 110->120->130->140 (341,369,398) and clamps at -3.
+        enlarged = [341, 369, 398]
+        zoom = 0
+        sizes = []
+        for _ in range(3):
+            zoom = max(-3, zoom - 1)
+            sizes.append(enlarged[-zoom - 1])
+        self.assertEqual(sizes, [341, 369, 398])
+        self.assertEqual(max(-3, zoom - 1), -3)
 
 
 if __name__ == "__main__":

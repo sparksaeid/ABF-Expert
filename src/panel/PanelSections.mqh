@@ -15,9 +15,15 @@ int PanelSectionOf(PanelObject &obj)
       return 1;
    if(obj.y >= 373 && obj.y < 473)
       return 2;
-   if(obj.y >= 496 && obj.y < 738)
+   if(obj.y >= 496 && obj.y < 764)
       return 3;
    return -1;
+}
+
+bool PanelIsSectionHeaderObject(const string name, const int section)
+{
+   return name == "PPUI_SECB_" + IntegerToString(section) ||
+          name == "PPUI_SEC_" + IntegerToString(section);
 }
 
 int PanelSectionHeaderY(const int section)
@@ -32,15 +38,15 @@ int PanelSectionHeaderY(const int section)
    return -1;
 }
 
-// Collapse deallocations sum to 592 = 785 - 193 (FR-002 all-collapsed PPUI_BG height).
+// Collapse deallocations sum to 607; reference 800-607=193, R-36 clone 785-607=178.
 int PanelSectionShift(const int section)
 {
    switch(section)
    {
-      case 0: return 152;
-      case 1: return 100;
-      case 2: return 100;
-      case 3: return 240;
+      case 0: return 148;
+      case 1: return 97;
+      case 2: return 96;
+      case 3: return 266;
    }
    return 0;
 }

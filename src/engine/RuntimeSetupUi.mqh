@@ -188,7 +188,7 @@ void RtSetupRender()
    ObjectSetInteger(chartId, "PP_RRLBL", OBJPROP_COLOR, 3417635);
    ObjectSetString(chartId, "PP_RRLBL", OBJPROP_TEXT, LineSetupRrLabel(g_rtSetup, live));
    long lockBg = g_rtRrState.locked ? 7457838 : 4471351;
-   RtSetupButtonObj(chartId, "PP_RRLOCK", 1491, 0, 20, 18, "??", "Segoe UI Emoji", 9, lockBg,
+   RtSetupButtonObj(chartId, "PP_RRLOCK", 1491, 0, 20, 18, "🔓", "Segoe UI Emoji", 9, lockBg,
                     "Click to lock the TP at its current R:R (stays locked for all next trades).");
    for(int n = 1; n <= 5; n++)
    {
@@ -198,7 +198,7 @@ void RtSetupRender()
       RtSetupButtonObj(chartId, btnName, x, 0, 22, 18, IntegerToString(n), "Segoe UI", 8, bg, "");
    }
    if(g_rtSetup.mode == ABF_ENTRY_MARKET)
-      RtSetupButtonObj(chartId, "PP_PFLOCK", 1409, 80, 22, 20, "??", "Segoe UI Emoji", 9,
+      RtSetupButtonObj(chartId, "PP_PFLOCK", 1409, 80, 22, 20, "🔓", "Segoe UI Emoji", 9,
                        g_rtPriceLockOn ? 7457838 : 4471351,
                        "PRICE LOCK OFF: the SL and the TP stay where they are. Click to make them follow the live market price.");
    else if(ObjectFind(chartId, "PP_PFLOCK") >= 0)

@@ -56,7 +56,7 @@ void BuildPanelLayout(PanelObject &objects[])
 {
    ArrayResize(objects, 139);
    AddPanelObject(objects, 0, "ABF_OBJ_BTN", 103, 0, 175, 10, 66, 24, "OBJECTS", "Show / hide ALL chart objects of the chart tools at once (FVG, IFVG, BOS, CHOCH, key levels, order blocks, supply/demand, sessions, session-close lines, news, ", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 1, "ABF_SHIFTMARK", 102, 7, 1075, 10, 16, 18, "?", "", "Arial", 12, 39167, 0, 0, 1);
+   AddPanelObject(objects, 1, "ABF_SHIFTMARK", 102, 7, 1075, 10, 16, 18, "▼", "Chart shift: drag MetaTrader's handle just above this triangle", "Arial", 12, 39167, 0, 0, 1);
    AddPanelObject(objects, 2, "ABF_TELEGRAM_TAG", 102, 6, 10, 22, 120, 13, "Telegram: @abf_expert", "ABF Expert - https://t.me/abf_expert", "Segoe UI Semibold", 8, 6905434, 0, 0, 1);
    AddPanelObject(objects, 3, "ABF_TOGGLE_BTN", 103, 0, 245, 10, 66, 24, "HIDE PANEL", "", "Segoe UI", 8, 0, 7457838, 0, 1);
    AddPanelObject(objects, 4, "DDH_BOX", 110, 0, 1442, 819, 170, 62, "", "Drag with the mouse to move this box (and the lines above it) anywhere on the chart", "", 0, 4997180, 2169368, 0, 1);
@@ -91,7 +91,7 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 33, "PPUI_BTN_FVG", 103, 0, 10, 617, 68, 22, "FVG", "", "Segoe UI", 9, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 34, "PPUI_BTN_ICHI", 103, 0, 204, 689, 92, 22, "ICHIMOKU", "Ichimoku on the chart: ON / OFF. Which parts are drawn (Tenkan, Kijun, cloud, span lines, Chikou), the periods and the colours are in the EA inputs.", "Segoe UI", 9, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 35, "PPUI_BTN_IFVG", 103, 0, 83, 617, 68, 22, "IFVG", "Inverse Fair Value Gap: a gap that price closed through, now acting as the opposite support / resistance", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 36, "PPUI_BTN_KEYS", 103, 0, 173, 764, 26, 17, "?", "Keyboard shortcuts: OFF (click to switch ON)\nShortcuts:\n  P.BUY  =  B\n  P.SELL  =  S\n  MARKET  =  M\n  BUY/SELL  =  D\n  SET  =  E\n  CLOSE 25%  =  1\n  CLOSE 50% ", "Segoe UI Symbol", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 36, "PPUI_BTN_KEYS", 103, 0, 173, 764, 26, 17, "⌨", "Keyboard shortcuts: OFF (click to switch ON)\nShortcuts:\n  P.BUY  =  B\n  P.SELL  =  S\n  MARKET  =  M\n  BUY/SELL  =  D\n  SET  =  E\n  CLOSE 25%  =  1\n  CLOSE 50% ", "Segoe UI Symbol", 8, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 37, "PPUI_BTN_LEVELS", 103, 0, 10, 714, 140, 22, "KEY LEVELS", "Previous day / week / month high-low and the last Asia / London / NY session high-low", "Segoe UI", 9, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 38, "PPUI_BTN_LOT", 103, 0, 10, 72, 59, 22, "LOT", "", "Segoe UI", 9, 0, 7457838, 0, 1);
    AddPanelObject(objects, 39, "PPUI_BTN_MARKET", 103, 0, 155, 169, 68, 22, "MARKET", "Market order: SL / TP lines around the live price. Then press SET.\nShortcut: M   (keyboard shortcuts are OFF - click the keyboard button)", "Segoe UI", 9, 16777215, 16750848, 0, 1);
@@ -114,7 +114,7 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 56, "PPUI_BTN_SESSIONS", 103, 0, 154, 714, 142, 22, "SESSIONS", "", "Segoe UI", 9, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 57, "PPUI_BTN_SET", 103, 0, 84, 194, 212, 24, "SET (place order from lines)", "Place the order from the lines (entry, SL, TP, lot size).\nShortcut: E   (keyboard shortcuts are OFF - click the keyboard button)", "Segoe UI", 10, 16777215, 16750848, 0, 1);
    AddPanelObject(objects, 58, "PPUI_BTN_SHOT", 103, 0, 107, 689, 92, 22, "SCREENSHOT", "ON: a screenshot of the chart is saved at every trade ENTRY and EXIT, for your journal.\nFolder (inside MQL5\\Files): ABF_Journal", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 59, "PPUI_BTN_SOUND", 103, 0, 144, 764, 26, 17, "??", "Robot voice ON (green) / OFF (grey = silent)", "Segoe UI Emoji", 8, 0, 7457838, 0, 1);
+   AddPanelObject(objects, 59, "PPUI_BTN_SOUND", 103, 0, 144, 764, 26, 17, "🔊", "Robot voice ON (green) / OFF (grey = silent)", "Segoe UI Emoji", 8, 0, 7457838, 0, 1);
    AddPanelObject(objects, 60, "PPUI_BTN_TFC0", 103, 0, 107, 593, 44, 22, "M5", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 61, "PPUI_BTN_TFC1", 103, 0, 155, 593, 44, 22, "M15", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 62, "PPUI_BTN_TFC2", 103, 0, 204, 593, 44, 22, "M30", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
@@ -160,10 +160,10 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 102, "PPUI_SECB_3", 103, 0, 10, 473, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
    AddPanelObject(objects, 103, "PPUI_SECX_CLOSE", 103, 0, 252, 764, 44, 17, "- ALL", "Collapse every section (only the headers stay)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 104, "PPUI_SECX_OPEN", 103, 0, 206, 764, 44, 17, "+ ALL", "Expand every section", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 105, "PPUI_SEC_0", 102, 0, 17, 52, 177, 15, "?  SIZE + SL/TP + ORDER ENTRY", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 106, "PPUI_SEC_1", 102, 0, 17, 228, 80, 15, "?  TRADE EXIT", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 107, "PPUI_SEC_2", 102, 0, 17, 353, 165, 15, "?  DRAWDOWN PROTECTION", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 108, "PPUI_SEC_3", 102, 0, 17, 476, 95, 15, "?  CHART TOOLS", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 105, "PPUI_SEC_0", 102, 0, 17, 52, 177, 15, "▼  SIZE + SL/TP + ORDER ENTRY", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 106, "PPUI_SEC_1", 102, 0, 17, 228, 80, 15, "▼  TRADE EXIT", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 107, "PPUI_SEC_2", 102, 0, 17, 353, 165, 15, "▼  DRAWDOWN PROTECTION", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 108, "PPUI_SEC_3", 102, 0, 17, 476, 95, 15, "▼  CHART TOOLS", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
    AddPanelObject(objects, 109, "PPUI_SEP0", 110, 0, 10, 45, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
    AddPanelObject(objects, 110, "PPUI_SEP1", 110, 0, 10, 121, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
    AddPanelObject(objects, 111, "PPUI_SPREAD", 102, 0, 206, 42, 31, 15, "42 pts", "", "Segoe UI", 9, 10195084, 0, 0, 1);

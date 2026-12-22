@@ -127,6 +127,18 @@ class PanelLayoutTest(unittest.TestCase):
             self.assertEqual({k: got[k] for k in fields}, fixture[idx], f"row {idx}")
         self.assertIn("\nShortcut: C", fixture[12]["tooltip"])
         self.assertNotIn("\\n", fixture[12]["tooltip"])
+        by_name = {r["name"]: r for r in fixture}
+        self.assertEqual(by_name["ABF_SHIFTMARK"]["text"], "\u25bc")
+        self.assertEqual(by_name["PPUI_BTN_KEYS"]["text"], "\u2328")
+        self.assertEqual(by_name["PPUI_BTN_SOUND"]["text"], "\U0001f50a")
+        for i in range(4):
+            self.assertTrue(by_name[f"PPUI_SEC_{i}"]["text"].startswith("\u25bc  "))
+        self.assertIn("Chart shift: drag MetaTrader's handle just above this triangle",
+                      by_name["ABF_SHIFTMARK"]["tooltip"])
+        frame_src = (ROOT / "src" / "panel" / "PanelFrame.mqh").read_text(encoding="utf-8")
+        self.assertIn("ChartGetInteger(0, CHART_WIDTH_IN_PIXELS)", frame_src)
+        self.assertIn("ChartGetDouble(0, CHART_SHIFT_SIZE)", frame_src)
+        self.assertIn("MathRound(chartWidth * (1.0 - shiftPct / 100.0))", frame_src)
 
     def test_tooltip_literals_produce_real_newlines(self):
         """FR-001/FR-057/R-4: MQL5 tooltip escapes encode actual newlines, not literal backslash-n."""

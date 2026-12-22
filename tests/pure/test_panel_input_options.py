@@ -10,6 +10,7 @@ SYNC = ROOT / "src" / "engine" / "RuntimePanelSync.mqh"
 PANEL = ROOT / "src" / "engine" / "RuntimePanel.mqh"
 PERSIST = ROOT / "src" / "engine" / "RuntimePersist.mqh"
 RT = ROOT / "src" / "engine" / "Runtime.mqh"
+SETUP_UI = ROOT / "src" / "engine" / "RuntimeSetupUi.mqh"
 HK = ROOT / "src" / "diag" / "Hotkeys.mqh"
 EMA_ENGINE = ROOT / "src" / "engine" / "ToolEngineEma.mqh"
 EMA_TOOLS = ROOT / "src" / "tools" / "Ema.mqh"
@@ -132,8 +133,24 @@ class PanelInputOptionsTest(unittest.TestCase):
                       "PPUI_BTN_TF4", "objects[k].y = 593", "objects[k].width = 53",
                       "objects[k].height = 22", 'texts[5] = {"M5", "M15", "M30", "H1", "H4"}',
                       "i < 2 ? 0 : 12828350", "i < 2 ? 7457838 : 4471351",
-                      "A vertical line at the close of every M5 candle"):
+                      "A vertical line at the close of every M5 candle",
+                      "\u25bc", "\u2328", "\U0001f50a",
+                      "Chart shift: drag MetaTrader's handle just above this triangle"):
             self.assertIn(token, layout)
+        self.assertIn("\U0001f513", SETUP_UI.read_text(encoding="utf-8"))
+        pointer_src = (ROOT / "src" / "engine" / "RuntimePointer.mqh").read_text(encoding="utf-8")
+        for token in ('"ABF_SHIFTMARK"', "ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS)",
+                      "ChartGetDouble(chartId, CHART_SHIFT_SIZE)",
+                      "MathRound(chartPixels * (1.0 - shiftPct / 100.0))"):
+            self.assertIn(token, pointer_src)
+        sync_src = SYNC.read_text(encoding="utf-8")
+        for token in ("OBJPROP_STATE, active ? 1 : 0", "OBJPROP_STATE, 0",
+                      "OBJPROP_STATE, g_rtObjectsVisible ? 0 : 1", "OBJPROP_STATE, 1",
+                      'RtSetModeButtonStyle("PPUI_BTN_PBUY"', 'RtSetModeButtonStyle("PPUI_BTN_PSELL"',
+                      'RtSetModeButtonStyle("PPUI_BTN_MARKET"',
+                      'ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_STATE, 0)',
+                      "OBJPROP_STATE, (locked || g_rtProfitLimitOn) ? 1 : 0"):
+            self.assertIn(token, sync_src)
         self.assertLessEqual(len(layout.splitlines()), 300)
 
     def test_tf_buttons_state_route_persistence_and_draw_delete(self):
