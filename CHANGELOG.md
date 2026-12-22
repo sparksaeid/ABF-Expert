@@ -22,7 +22,7 @@ declared bounded/disclosed residuals; annotated tags `v1.0.3`, `v1.0.2`, `v1.0.1
 
 - Live side-by-side reference sweep evidence: `docs/verification/live-parity-sweep-2026-12-22.md` (reference preset magic 990011 untouched; clone 990012; flat 0 positions / 0 orders; tools off final).
 - Fresh independent non-implementer final re-audit: `docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `b81358a`); first audit FAIL on `91d72ee` (B-1/B-2/N-1..N-6) and re-audit FAIL on `2dc0a1a` (R-1/R-2 documentation residuals) were resolved in PR #151/#152 and preserved as `-first`/`-reaudit-first` history.
-- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.3`; PR/main CI and tag target recorded in post-release sync.
+- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.3` -> release commit `ec74843`; PR #153 CI `51138664672` and post-merge main CI `51138787224` succeeded; closure PR merged as `7e40100`.
 - Bounded residuals retained and disclosed (not parity-claimed): FVG D/C/S component formulas/display filter/DASH numeric; IFVG proxy display filter; Order Block score/grade/selection; panel/theme/OBJECTS/hotkey interactions not re-exercised in this sweep.
 
 ## [1.0.2] - 2026-12-22
