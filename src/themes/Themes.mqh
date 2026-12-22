@@ -38,6 +38,15 @@ int ThemeChartPropertyCount()
    return 11;
 }
 
+long ThemeBlendColor(const long c0, const long c1, const double t)
+{
+   double u = MathMax(0.0, MathMin(1.0, t));
+   int r = (int)MathRound((c0 & 0xFF) * (1.0 - u) + (c1 & 0xFF) * u);
+   int g = (int)MathRound(((c0 >> 8) & 0xFF) * (1.0 - u) + ((c1 >> 8) & 0xFF) * u);
+   int b = (int)MathRound(((c0 >> 16) & 0xFF) * (1.0 - u) + ((c1 >> 16) & 0xFF) * u);
+   return (long)r | ((long)g << 8) | ((long)b << 16);
+}
+
 long ThemeActiveTimeframeColor(const int roleIndex, const bool dark)
 {
    long lightRoles[5] = {14440985, 24535, 13107360, 3309568, 2954440};

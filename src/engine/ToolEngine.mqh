@@ -78,7 +78,9 @@ void RtToolDrawPocSlot(const long chartId, const int slot)
    if(!RtLoadBars(_Symbol, tf, count, bars)) return;
    int n = ArraySize(bars);
    double poc = PocComputePrice(bars, 0, n, InpPOCBins);
-   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
+   datetime tFuture = iTime(_Symbol, PERIOD_CURRENT, 0);
+   if(tFuture > 0) tFuture += (datetime)(InpFibExtendBars * PeriodSeconds(PERIOD_CURRENT));
+   else tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
    long col = ToolPocSlotColor(slot, g_rtDarkTheme);
    string lineName = ToolPocLineName(slot);
    RtDrawTrendLine(chartId, lineName, bars[0].time, poc, tFuture, poc, col);
@@ -122,21 +124,26 @@ void RtToolDrawFibSlot(const long chartId, const int slot)
    datetime tEnd = bars[lowIdx < highIdx ? highIdx : lowIdx].time;
    double pStart = lowIdx < highIdx ? low : high;
    double pEnd = lowIdx < highIdx ? high : low;
-   datetime tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
-   long lineCol = g_rtDarkTheme ? 16742697 : 14440985;
-   long softCol = g_rtDarkTheme ? 37375 : 14775100;
+   datetime tFuture = iTime(_Symbol, PERIOD_CURRENT, 0);
+   if(tFuture > 0) tFuture += (datetime)(InpFibExtendBars * PeriodSeconds(PERIOD_CURRENT));
+   else tFuture = bars[n - 1].time + 100 * PeriodSeconds(tf);
+   long lineCol = ThemeActiveTimeframeColor(slot, g_rtDarkTheme);
+   long softCol = ToolFibSoftColor(slot, g_rtDarkTheme);
+   string tfName = ToolTfName(tf);
    for(int idx = 0; idx < 7; idx++)
    {
       double price = ToolFibLevelPrice(pEnd, pStart, idx);
-      long col = idx >= 4 ? lineCol : softCol;
+      long col = (idx == 4 || idx == 5) ? lineCol : softCol;
       string lineName = ToolFibLevelLineName(slot, idx);
       RtDrawTrendLine(chartId, lineName, tEnd, price, tFuture, price, col);
       ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 2);
       ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
       ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP, "\n");
       string textName = ToolFibLevelTextName(slot, idx);
-      RtDrawTextObj(chartId, textName, tFuture, price,
-                    DoubleToString(ToolFibLevelRatio(idx), 3), col);
+      string labelText = DoubleToString(ToolFibLevelRatio(idx), 3);
+      if(slot > 0 && tfName != "")
+         labelText = tfName + " " + labelText;
+      RtDrawTextObj(chartId, textName, tFuture, price, labelText, col);
       ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI");
       ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
       ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 4);
@@ -144,17 +151,14 @@ void RtToolDrawFibSlot(const long chartId, const int slot)
    }
    string legName = ToolFibLegendName(slot);
    RtDrawTrendLine(chartId, legName, tStart, pStart, tEnd, pEnd,
-                   g_rtDarkTheme ? 16742697 : 15242346);
+                   ToolFibLegendColor(slot, g_rtDarkTheme));
    ObjectSetInteger(chartId, legName, OBJPROP_STYLE, 2);
    ObjectSetInteger(chartId, legName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, legName, OBJPROP_TOOLTIP, "\n");
    string zoneName = ToolFibZoneName(slot);
-   // Live build6410 reference evidence: zone corner2 uses InpFibExtendBars as the
-   // ratio from leg end toward leg start (default 25x range), and rectangle is filled.
-   double zoneUpper = pEnd + (pStart - pEnd) * (double)InpFibExtendBars;
    RtDrawRectObj(chartId, zoneName, tEnd, ToolFibLevelPrice(pEnd, pStart, 4),
-                 tFuture, zoneUpper,
-                 g_rtDarkTheme ? 5490688 : 16309969, true);
+                 tFuture, ToolFibLevelPrice(pEnd, pStart, 5),
+                 ToolFibZoneColor(slot, g_rtDarkTheme), true);
    ObjectSetInteger(chartId, zoneName, OBJPROP_STYLE, 0);
    ObjectSetInteger(chartId, zoneName, OBJPROP_WIDTH, 1);
    ObjectSetString(chartId, zoneName, OBJPROP_TOOLTIP, "\n");

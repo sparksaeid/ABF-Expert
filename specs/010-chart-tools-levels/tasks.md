@@ -62,3 +62,14 @@
 - **Requirements**: FR-040, FR-039
 - **Depends**: T-010-02, T-009-05
 - **Parallel**: no
+
+### T-010-07 - Match live FIB/POC endpoints, colors, labels and golden zone
+- **Status**: done 2026-12-22
+- **Goal**: Match live reference FIB/POC time2=current chart bar time, FIB slot-role soft/legend/zone colors, higher-slot TF-prefixed labels, normal 0.618?0.786 golden zone and level6 soft color; keep leg prediction/levels.
+- **Files**: `src/themes/Themes.mqh`, `src/tools/Fibonacci.mqh`, `src/engine/ToolEngine.mqh`, `tests/pure/test_fib_swing.py`, `tests/pure/test_tool_engine.py`, `specs/010-chart-tools-levels/spec.md`, `specs/010-chart-tools-levels/plan.md`, `specs/010-chart-tools-levels/tasks.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone FIBH0 H4 has 16 objects matching reference times/prices/colors (`H4 0.000..1.000`, soft 2521053 non-golden incl L6, 24535 golden L4/L5, legend 5871589, zone 13426679 between levels, time2 current chart bar time), main FIBO H1 existing fixture times/colors match live; POCH0 H4 time2 current chart bar time and label `H4 POC`; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_fib_swing tests.pure.test_tool_engine tests.pure.test_poc_bins tests.pure.test_theme_palettes`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-041, FR-042, FR-040
+- **Depends**: T-010-02, T-010-03, T-010-04, T-009-05
+- **Parallel**: no
