@@ -26,6 +26,10 @@ class FibSwingTest(unittest.TestCase):
         for token in ("ToolFibLevelPrice", "return high + (low - high) * ratio;",
                       "ToolFibGoldenZoneLower", "ToolFibGoldenZoneUpper"):
             self.assertIn(token, src)
+        for token in ("ToolFibSoftColor", "ToolFibLegendColor", "ToolFibZoneColor",
+                      "ThemeBlendColor", 'ThemeChartColor("background", dark)',
+                      "dark ? 0.55 : 0.15", "dark ? 0.60 : 0.35", "dark ? 0.86 : 0.80"):
+            self.assertIn(token, FIB.read_text(encoding="utf-8"))
 
     def test_mql5_fib_contract_and_extend_inputs(self):
         """FR-041: strict +/-8 swing, object names, 16 objects, extend bars input; C111 extension only."""

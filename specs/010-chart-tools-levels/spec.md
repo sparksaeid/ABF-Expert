@@ -32,9 +32,12 @@ Seven levels (0.000/0.236/0.382/0.500/0.618/0.786/1.000) on the last confirmed s
 - **Source:** 002-C045–C054, C111/C112, preset, runtime evidence R-18. **Status:** proven.
 - **Acceptance:** 16 ABFFIB objects per slot; all seven levels/zone formulas; leg endpoints equal the last confirmed ±8-bar opposite fractal pair in all five timeframe fixtures; extend 25→100 changes line length only.
 
+- **Live H1 rule (2026-12-23 black-box reference):** levels/labels/zone extend to current chart bar time (not future target-TF offset); slot colors are role-based (line levels 0.618/0.786=role color, other levels soft blend; legend 35% light/60% dark blend; zone rectangle spans 0.618?0.786 level prices filled with 80% light/86% dark blend); labels prefix `<TF> <ratio>` for higher slots (`H4 0.000`, `D1 0.618`). This live observation supersedes the earlier archived 25x zone-extension capture for clone behavior.
+
 ### **FR-042** POC
 One horizontal POC line `ABFPOC_<slot>_L` + label `ABFPOC_<slot>_T` (text `POC` for current slot, `<TF> POC` for higher slots) per slot, slot0 = chart TF and slots1..4 = M5/M15/M30/H1.
 - **Fixture-verified rule (R-26):** window = `InpPOCBars` bars (default100; C115 variation300) starting at object `time1` inclusive (live M1 snapshots can be one bar stale); `lo=min(low)`, `hi=max(high)`, `step=(hi-lo)/InpPOCBins` (default120); each bar's `tick_volume` is split equally among every integer bin from `floor((low-lo)/step)` to `floor((high-lo)/step)` inclusive (clamped `[0,B-1]`); POC price = `round(lo + (argmax_bin+0.5)*step, 2)`. Exact match 30/30 prices across fixture+live slots; other attribution methods fail. Geometry/colors: line type2 style0 width2 tooltip literal `\n`, time1=oldest window bar, time2=shared redraw/current timestamp; text type101 anchor4 Segoe UI 8; light colors slot0..4 `14440985,24535,13107360,3309568,2954440`, dark `16742697,37375,16466144,5490688,4462591`.
+- **Live 2026-12-23:** line/label time2 equals current chart bar time (`iTime(PERIOD_CURRENT,0)`), not a future bar offset; slot1 H4 output matches reference price/time2/text/colors.
 - **Acceptance:** 30/30 POC prices and objects match `R-26-poc-objects.tsv`; 100?300 bars moves POC price.
 - **Source:** 002-C055?C064, C115/C116, preset, runtime evidence R-26. **Status:** proven.
 

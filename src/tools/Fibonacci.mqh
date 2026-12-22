@@ -5,6 +5,7 @@
 #include "FibonacciLevels.mqh"
 #include "ToolNaming.mqh"
 #include "../core/Inputs.mqh"
+#include "../themes/Themes.mqh"
 
 // Strict +/-8-bar fractal pivot pair (high/low opposite), last confirmed pair (R-18).
 int ToolFibSwingWing()
@@ -45,6 +46,24 @@ int ToolFibExtendBars()
 bool ToolFibGoldenMatchesInputs()
 {
    return InpFibGoldenFrom == 0.618 && InpFibGoldenTo == 0.786;
+}
+
+long ToolFibSoftColor(const int slot, const bool dark)
+{
+   long base = ThemeActiveTimeframeColor(slot, dark);
+   return ThemeBlendColor(base, ThemeChartColor("background", dark), dark ? 0.55 : 0.15);
+}
+
+long ToolFibLegendColor(const int slot, const bool dark)
+{
+   long base = ThemeActiveTimeframeColor(slot, dark);
+   return ThemeBlendColor(base, ThemeChartColor("background", dark), dark ? 0.60 : 0.35);
+}
+
+long ToolFibZoneColor(const int slot, const bool dark)
+{
+   long base = ThemeActiveTimeframeColor(slot, dark);
+   return ThemeBlendColor(base, ThemeChartColor("background", dark), dark ? 0.86 : 0.80);
 }
 
 #endif // ABF_FIBONACCI_MQH
