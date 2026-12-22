@@ -7,7 +7,7 @@ Tiny independent overlay modules; `CandleTimer` draws/updates one DDH text; `Key
 
 ## Interfaces and contracts
 - `CandleTimer.OnTick(serverTime, barSeconds)` updates `DDH_CTIMER` text `Candle MM:SS`; toggle creates/deletes object.
-- `KeyLevels.Draw(tf)` switches: M1 no objects; live H1 four highs lines/labels (archived C130 5+5 superseded); H4/D1 retained C017/C018 eight lines + merged labels; colors styles per R-19/C130/C017/C018; prefix `ABFKL`.
+- `KeyLevels.Draw(tf)` switches: M1 no objects; live H1 dynamic 4/5 entries (PDH + last completed NY/Asia/London highs + London low below price; sorted price descending; archived C130 5+5 superseded); H4/D1 retained C017/C018 eight lines + merged labels; colors styles per R-19/C130/C017/C018; prefix `ABFKL`.
 
 ## Files and modules
 - `src/tools/CandleTimer.mqh` — DDH_CTIMER overlay
@@ -35,4 +35,4 @@ Tiny independent overlay modules; `CandleTimer` draws/updates one DDH text; `Key
 - Key Levels future-D1/MN1 behavior left unclaimed per SRS R-19 boundary.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
 
-- Live 2026-12-22 H1 Key Levels: `KeyLevelsData` H1=4 highs (PDH/Lon H/NY H/Asia H), object names `ABFKL_L_i/T_i`; M15 session high/time helper; t2=current chart bar+20 chart-TF bars; tooltip/format/labels match live reference.
+- Live 2026-12-22 H1 Key Levels: `KeyLevelsData` H1 dynamic 4/5 entries (PDH + last completed NY/Asia/London highs + London low when below current price), sorted by price descending; object names `ABFKL_L_i/T_i`; M15 session extreme/time helper; t2=current chart bar + `(floor(CHART_WIDTH_IN_BARS*CHART_SHIFT_SIZE/100)-1)` chart-TF bars; tooltip/format/labels match live reference.
