@@ -143,27 +143,35 @@ void RtToolDrawKeyLevels(const long chartId)
    dt.hour = 0; dt.min = 0; dt.sec = 0;
    datetime today = StructToTime(dt);
    datetime prevDay = today - 86400;
-   datetime pdhTime = prevDay, lonTime = prevDay, nyTime = prevDay;
-   double pdhM15 = RtKeyLevelSessionHighTime(prevDay, 0, 24, pdh, pdhTime);
-   double lonH = RtKeyLevelSessionHighTime(prevDay, 10, 19, pdhM15, lonTime);
-   double nyH = RtKeyLevelSessionHighTime(prevDay, 15, 24, pdhM15, nyTime);
-   datetime asiaTime = today;
-   double asiaH = RtKeyLevelSessionHighTime(today, 2, 11, pdhM15, asiaTime);
    double prices[8];
    double labelPrices[8];
    datetime lineTimes[8];
+   datetime t1 = TimeCurrent() - 30 * 86400;
+   datetime t2 = TimeCurrent() + 2 * 86400;
+   double asiaH = 0.0, lonH = 0.0, lonL = 0.0, nyH = 0.0, asiaL = 0.0;
    if(tf == PERIOD_H1)
    {
+      datetime pdhTime = prevDay, lonTime = prevDay, nyTime = prevDay, asiaTime = today;
+      double pdhM15 = RtKeyLevelSessionHighTime(prevDay, 0, 24, pdh, pdhTime);
+      lonH = RtKeyLevelSessionHighTime(prevDay, 10, 19, pdhM15, lonTime);
+      nyH = RtKeyLevelSessionHighTime(prevDay, 15, 24, pdhM15, nyTime);
+      asiaH = RtKeyLevelSessionHighTime(today, 2, 11, pdhM15, asiaTime);
       prices[0] = pdhM15; prices[1] = lonH; prices[2] = nyH; prices[3] = asiaH;
       lineTimes[0] = pdhTime; lineTimes[1] = lonTime; lineTimes[2] = nyTime; lineTimes[3] = asiaTime;
       for(int i = 0; i < labels; i++)
          labelPrices[i] = prices[i];
+      t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 20 * PeriodSeconds(PERIOD_CURRENT);
    }
    else
    {
+      asiaH = RtKeyLevelSessionPrice(prevDay, 2, 11, true, pdh);
+      lonH = RtKeyLevelSessionPrice(prevDay, 10, 19, true, pdh);
+      lonL = RtKeyLevelSessionPrice(prevDay, 10, 19, false, pdl);
+      nyH = RtKeyLevelSessionPrice(prevDay, 15, 24, true, pdh);
+      asiaL = RtKeyLevelSessionPrice(prevDay, 2, 11, false, pdl);
       prices[0] = pmh; prices[1] = pwh; prices[2] = pdh; prices[3] = asiaH;
       prices[4] = lonH; prices[5] = nyH; prices[6] = pwl; prices[7] = pml;
-      for(int i = 0; i < 8; i++) lineTimes[i] = TimeCurrent() - 30 * 86400;
+      for(int i = 0; i < 8; i++) lineTimes[i] = t1;
       if(tf == PERIOD_H4)
       {
          labelPrices[0] = pmh; labelPrices[1] = pwh; labelPrices[2] = pdh;
@@ -175,7 +183,6 @@ void RtToolDrawKeyLevels(const long chartId)
          labelPrices[3] = pwl; labelPrices[4] = pml;
       }
    }
-   datetime t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 20 * PeriodSeconds(PERIOD_CURRENT);
    string tooltips[4] = {"Previous day high", "Last London session high",
                          "Last New York session high", "Last Asia session high"};
    for(int i = 0; i < lines; i++)

@@ -84,7 +84,7 @@ class ToolEngineTest(unittest.TestCase):
         for filename, tokens in files.items():
             path = root / filename
             src = path.read_text(encoding="utf-8")
-            self.assertLessEqual(len(src.splitlines()), 300, filename)
+            self.assertLess(len(src.splitlines()), 300, filename)
             for token in tokens:
                 self.assertIn(token, src, f"{filename}: {token}")
             for forbidden in ("OrderSend(", "PositionClose", "PositionModify(", "WebRequest("):

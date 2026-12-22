@@ -1,30 +1,117 @@
 {
   "source": "docs/source/SRS.md v3.13 bounded residuals; never claimed as exact parity",
   "fvg": {
-    "D_component_formula": {"status": "bounded", "evidence": "R-27/R-27b"},
-    "C_component_formula": {"status": "bounded", "evidence": "R-27"},
-    "S_component_formula": {"status": "bounded", "evidence": "R-27"},
-    "residual_display_filter": {"status": "bounded", "evidence": "R-27"},
-    "dash_numeric_value": {"status": "bounded", "evidence": "R-27"}
+    "D_component_formula": {
+      "status": "bounded",
+      "evidence": "R-27/R-27b"
+    },
+    "C_component_formula": {
+      "status": "bounded",
+      "evidence": "R-27"
+    },
+    "S_component_formula": {
+      "status": "bounded",
+      "evidence": "R-27"
+    },
+    "residual_display_filter": {
+      "status": "bounded",
+      "evidence": "R-27"
+    },
+    "dash_numeric_value": {
+      "status": "bounded",
+      "evidence": "R-27"
+    }
   },
   "orderblock": {
-    "exact_score_formula": {"status": "bounded", "evidence": "R-29/R-35"},
-    "dynamic_grade_thresholds": {"status": "bounded", "evidence": "R-29/R-35"},
-    "residual_selection_filter": {"status": "bounded", "evidence": "R-29/R-35"}
+    "exact_score_formula": {
+      "status": "bounded",
+      "evidence": "R-29/R-35"
+    },
+    "dynamic_grade_thresholds": {
+      "status": "bounded",
+      "evidence": "R-29/R-35"
+    },
+    "residual_selection_filter": {
+      "status": "bounded",
+      "evidence": "R-29/R-35"
+    }
   },
-  "trendlines": {"atr_tolerance_factor_intervals": {"status": "bounded", "evidence": "R-25"}},
-  "rsi_divergence": {"recency_lookback_constant": {"status": "bounded", "evidence": "R-22"}},
-  "ifvg_width_heuristic": {"status": "bounded", "evidence": "R-28/live R11-R12 display-filter residual"},
-  "line_soft_and_font_scale": {"status": "bounded", "evidence": "R-31"},
-  "commission_conversion": {"status": "bounded", "evidence": "R-32 default 0 only; non-zero uses per-lot/contract-size derivation, non-parity"},
-  "ema_labels_gating": {"status": "bounded", "evidence": "FR-040 names/counts; R-31 did not vary InpEMALabels; box+end-label gating is a non-parity implementation default"},
-  "hotkeys_csv_mapping": {"status": "bounded", "evidence": "FR-057/R-31 default mapping proven; custom InpHotkeys CSV mapping not live-observed"},
-  "quick_snap_px_quantization": {"status": "bounded", "evidence": "R-31/R-32 min/snap threshold samples only; rounding law is a non-parity implementation default"},
-  "dark_soft_color_blend": {"status": "bounded", "evidence": "R-31 sampled light theme only; dark soft blend uses same saturation slope, non-parity"},
-  "plural_trade_wording": {"status": "bounded", "evidence": "R-31/R-32 captured one open trade only; >1 trades wording is a non-parity extrapolation"},
-  "tfstyle_close_line_style": {"status": "bounded", "evidence": "R-31-tfstyle-row.tsv records row/tooltip/geometry; PP_TFLINE naming/color/style and future-close-only lifecycle are implementation defaults"},
-  "hotkey_modifier_untested_values": {"status": "bounded", "evidence": "R-31"},
-  "key_levels_future_transitions": {"status": "bounded", "evidence": "R-19"},
-  "supply_demand_active_lookback": {"status": "bounded", "evidence": "R-30"},
-  "r36_panel_layout": {"owner_derived_post_license_fixture": {"status": "owner-derived", "evidence": "R-36"}}
+  "trendlines": {
+    "atr_tolerance_factor_intervals": {
+      "status": "bounded",
+      "evidence": "R-25"
+    },
+    "live_2026_12_22_rule": {
+      "status": "bounded",
+      "evidence": "R-25 historical fit plus live 5-line H1/H4/D1/W1 198-bar touch window, 1x wick validity and higher-anchor1 tie-break; five-line live fit, not an executable replay of R-25 M1 rows"
+    }
+  },
+  "rsi_divergence": {
+    "recency_lookback_constant": {
+      "status": "bounded",
+      "evidence": "R-22"
+    }
+  },
+  "ifvg_width_heuristic": {
+    "status": "bounded",
+    "evidence": "R-28/live R11-R12 display-filter residual"
+  },
+  "line_soft_and_font_scale": {
+    "status": "bounded",
+    "evidence": "R-31"
+  },
+  "commission_conversion": {
+    "status": "bounded",
+    "evidence": "R-32 default 0 only; non-zero uses per-lot/contract-size derivation, non-parity"
+  },
+  "ema_labels_gating": {
+    "status": "bounded",
+    "evidence": "FR-040 names/counts; R-31 did not vary InpEMALabels; box+end-label gating is a non-parity implementation default"
+  },
+  "hotkeys_csv_mapping": {
+    "status": "bounded",
+    "evidence": "FR-057/R-31 default mapping proven; custom InpHotkeys CSV mapping not live-observed"
+  },
+  "quick_snap_px_quantization": {
+    "status": "bounded",
+    "evidence": "R-31/R-32 min/snap threshold samples only; rounding law is a non-parity implementation default"
+  },
+  "dark_soft_color_blend": {
+    "status": "bounded",
+    "evidence": "R-31 sampled light theme only; dark soft blend uses same saturation slope, non-parity"
+  },
+  "plural_trade_wording": {
+    "status": "bounded",
+    "evidence": "R-31/R-32 captured one open trade only; >1 trades wording is a non-parity extrapolation"
+  },
+  "tfstyle_close_line_style": {
+    "status": "bounded",
+    "evidence": "R-31-tfstyle-row.tsv records row/tooltip/geometry; PP_TFLINE naming/color/style and future-close-only lifecycle are implementation defaults"
+  },
+  "hotkey_modifier_untested_values": {
+    "status": "bounded",
+    "evidence": "R-31"
+  },
+  "key_levels_future_transitions": {
+    "status": "bounded",
+    "evidence": "R-19"
+  },
+  "supply_demand_active_lookback": {
+    "status": "bounded",
+    "evidence": "R-30"
+  },
+  "r36_panel_layout": {
+    "owner_derived_post_license_fixture": {
+      "status": "owner-derived",
+      "evidence": "R-36"
+    }
+  },
+  "ema_history_warmup": {
+    "status": "bounded",
+    "evidence": "live 2026-12-22 H1/H4/D1/W1 calibration sourceBars+1609 (1910/1687/1625/1614) tied to observed terminal/server history depth; 5-decimal historical values matched but depth dependence is non-portable"
+  },
+  "key_levels_live_h1_override": {
+    "status": "bounded",
+    "evidence": "live 2026-12-22 H1 build6416 4 highs/4 labels overrides archived C130/R-19 H1 5+5 capture; H4/D1 implementation retained prior C017/C018 behavior, live H4/D1 not re-exercised"
+  }
 }

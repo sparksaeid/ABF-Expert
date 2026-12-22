@@ -6,9 +6,9 @@
 Split FVG and IFVG into separate small tools; isolate pure detection/state/score math from drawing; encode bounded residuals as explicit config/report so fixture harness flags them as known deviations rather than failures hidden.
 
 ## Interfaces and contracts
-- `Fvg.Detect(bars)` finds 3-bar bull/bear gaps, assigns suffix id among last 200 raw candidates, computes state fill cutoffs and bounds/time1/time2.
+- `Fvg.Detect(bars)` scans PERIOD_CURRENT bars, finds 3-bar bull/bear gaps, assigns suffix id among last 200 raw candidates, computes state fill cutoffs and bounds/time1/time2 scaled by PeriodSeconds(PERIOD_CURRENT).
 - `FvgScore` computes total = D+V+C+S (V exact per R-27b, D/C/S bounded proxies), grade A iff C>=12 AND S>=15 else B; labels/DASH/tooltip formatted exactly.
-- `Ifvg.Detect(bars)` consumes original FVG opposite direction, inversion first close cross, invalidation later close beyond original side, retest episodes, 4 objects per zone.
+- `Ifvg.Detect(bars)` consumes current-TF original FVG opposite direction, inversion first close cross, invalidation later close beyond original side, retest episodes, time2/label scaled by PeriodSeconds(PERIOD_CURRENT), 4 objects per zone; old M1 original-candidate age<=260 filter removed in 1.0.3 (bounded display-filter residual remains).
 
 ## Files and modules
 - `src/tools/Fvg.mqh` — FVG detection/state/objects/labels/DASH

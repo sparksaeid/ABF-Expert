@@ -1,6 +1,6 @@
 feature	case	capture	expected_filter	actual_filter	tolerance	notes
 010	ema_m1_live	CAP-20261217-001-R12-EMA	--prefix ABFEMA --prefix ABFEMB	--prefix ABFEMA --prefix ABFEMB	none	R12 live exact 1512 objects
-010	fibo_m1_live	CAP-20261217-001-R12-FIBO	--prefix ABFFIB	--prefix ABFFIB	none	R12 live exact 16 objects (levels/legs/zone)
+010	fibo_m1_live	CAP-20261217-001-R12-FIBO	--prefix ABFFIB	--prefix ABFFIB	none	R12 live exact 16 objects (levels/legs/zone) | 2026-12-22 live sweep: ZONE expectation updated from historical 25x to live 0.618-0.786 (price2=3715.56184); see live-parity-sweep evidence
 010	poc_m1_live	CAP-20261217-001-R12C-POC	--prefix ABFPOC	--prefix ABFPOC	none	R12C safe-minute POC exact 2 objects
 010	tfc_m1_live	CAP-20261216-003-TFC	--prefix ABFTFC	--prefix ABFTFC	010/tfc_m1_live.tolerances.json	forming-bar snapshot tolerance 2 ticks
 010	tfc_m1_live_r12	CAP-20261217-001-R12-TFC	--prefix ABFTFC	--prefix ABFTFC	none	R12 live exact 90 objects

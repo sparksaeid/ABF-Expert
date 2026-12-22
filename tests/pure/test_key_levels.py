@@ -35,7 +35,7 @@ class KeyLevelsTest(unittest.TestCase):
             self.assertIn(token, kl)
         self.assertNotIn("ABFKA", data + kl)
         rows = [l for l in R19.read_text(encoding="utf-8").splitlines() if l.strip()]
-        self.assertEqual(len(rows) - 1, 4)
+        self.assertEqual(len(rows) - 1, 5)
 
 
 if __name__ == "__main__":

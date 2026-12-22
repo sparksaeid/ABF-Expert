@@ -3,3 +3,4 @@ M1	C092/C099	none	M1 draws no ABFKL objects
 H1	C130	5 lines + 5 texts	PDH, NY H, Lon H, Lon L, Asia L; labels text PDH / NY H / Lon H / Lon L / Asia L
 H4	C017	8 lines + 6 labels	PMH, PWH, PDH, Asia H, Lon H, NY H, PWL, PML; labels merge co-located PDH+Asia H and Lon H+NY H
 D1	C018	8 lines + 5 labels	PMH, PWH, PDH, Asia H, Lon H, NY H, PWL, PML; label text merges Asia H | Lon H | NY H +1 at the shared-level label
+H1	LIVE-20261222	4 lines + 4 texts	LIVE build6416 H1 override of archived C130: highs only PDH, Lon H, NY H, Asia H; objects ABFKL_L_0..3/T_0..3; t1 exact M15 high bar, t2 current chart bar+20 chart-TF periods; tooltips/labels Segoe UI 8 anchor4
