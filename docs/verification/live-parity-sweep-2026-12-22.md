@@ -44,6 +44,15 @@
 - Fixed: `EmaHigherWindowBars` (ceil scaled bars +3), `EmaHistoryBars` (sourceBars+1609), slot-aware source window/startIndex in `RtToolDrawEmaSlot`, keeping slot0 `iTime(PERIOD_CURRENT, InpEMABars)` anchor, higher-slot labels/colors and live tail.
 - Clone live after fix: EMAH0/1/2 counts 402/92/37 objects exact (78/16/5 segments per line + labels/box), names/times/historical prices exact; only current forming target bar EMA/last-segment live tick and label price differed by tick timing between sequential captures. Main EMA 300 segments/period; all historical prices exact; reference capture transiently missed 9-10 line3 objects (clone retains full 300). Compile 0/0; targeted tests/gates green.
 
+## Finding 8 - Trendline touch window, validity threshold and tie-break (T-010-10)
+
+- Live reference H1/H4/D1/W1 trendlines after T-010-08 exposed 3 mismatches:
+  - H1 main R: same anchor line (`2026.12.17 20:00 -> 2026.12.21 03:00`) but reference x3, clone x4; clone counted an extra pivot 202 bars back.
+  - W1 S: clone selected `2024.04.28 2277.08 -> 2026.11.22 3426.54` x6; reference selected `2024.12.15 2583.73 -> 2026.11.22 3426.54` x4.
+  - W1 row labels reflected those counts; H4/D1/W1 R matched.
+- Live rule fit on all five active lines (H1 R, H4 R, D1 R, W1 R, W1 S): touch window 198 closed bars (excludes pivots aged 198+), wick overshoot validity `<= 1 * tolerance` (rejects W1 Apr28 max wick 52.09 > 34.19), tie-break after max touches and latest anchor2 by higher anchor1 price (selects H1 Dec17 over Dec18, W1 R Jan25 over Mar1, W1 S Dec15 over Nov10).
+- Fixed: `TOOL_TL_TOUCH_WINDOW = 198`, `ToolTrendlineTouchCount` window, `RtTrendlinePairValid` limit, `ToolTrendlineBetter` anchor1-price tie-break. Live clone after fix: TLINES 2/2, TLH0 2/2, TLH1 2/2, TLH2 4/4 objects field-identical to reference (anchors, prices, touch counts x3/x3/x3/x3/x4, tooltips, row labels). Compile 0/0; targeted tests/gates green.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.

@@ -15,14 +15,14 @@ bool RtTrendlinePairValid(ToolBar &bars[], const int i1, const int i2, const int
       double line = ToolTrendlinePriceAt(p1, p2, i1, i2, k);
       if(resistance)
       {
-         if(bars[k].high - line > 2.0 * tolerance)
+         if(bars[k].high - line > tolerance)
             return false;
          if(k > i2 && bars[k].close > line)
             return false;
       }
       else
       {
-         if(line - bars[k].low > 2.0 * tolerance)
+         if(line - bars[k].low > tolerance)
             return false;
          if(k > i2 && bars[k].close < line)
             return false;
@@ -80,7 +80,7 @@ bool RtTrendlineSelect(ToolBar &bars[], const int lastClosed, const bool resista
                                                pivPrice, pivIdx, nPiv, lastClosed, tol);
          if(touches < TOOL_TL_MIN_TOUCHES)
             continue;
-         if(bestI1 >= 0 && !ToolTrendlineBetter(touches, pivIdx[b], bestTouch, bestA2))
+         if(bestI1 >= 0 && !ToolTrendlineBetter(touches, pivIdx[b], p1, bestTouch, bestA2, bestP1))
             continue;
          bestTouch = touches;
          bestA2 = pivIdx[b];

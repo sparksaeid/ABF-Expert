@@ -4,6 +4,8 @@
 
 #include "ToolBase.mqh"
 
+const int TOOL_TL_TOUCH_WINDOW = 198;
+
 double ToolTrendlinePriceAt(const double p1, const double p2, const int i1, const int i2, const int index)
 {
    if(i2 == i1)
@@ -33,7 +35,7 @@ int ToolTrendlineTouchCount(const double p1, const double p2, const int i1, cons
                             const int lastClosedIndex, const double tolerance)
 {
    int touches = 0;
-   int windowStart = lastClosedIndex - 219;
+   int windowStart = lastClosedIndex - (TOOL_TL_TOUCH_WINDOW - 1);
    for(int k = 0; k < pivotCount; k++)
    {
       int idx = pivotIndices[k];
@@ -46,11 +48,14 @@ int ToolTrendlineTouchCount(const double p1, const double p2, const int i1, cons
    return touches;
 }
 
-bool ToolTrendlineBetter(const int touches, const int anchor2Index, const int oldTouches, const int oldAnchor2Index)
+bool ToolTrendlineBetter(const int touches, const int anchor2Index, const double anchor1Price,
+                         const int oldTouches, const int oldAnchor2Index, const double oldAnchor1Price)
 {
    if(touches != oldTouches)
       return touches > oldTouches;
-   return anchor2Index > oldAnchor2Index;
+   if(anchor2Index != oldAnchor2Index)
+      return anchor2Index > oldAnchor2Index;
+   return anchor1Price > oldAnchor1Price;
 }
 
 #endif // ABF_TRENDLINE_FIT_MQH

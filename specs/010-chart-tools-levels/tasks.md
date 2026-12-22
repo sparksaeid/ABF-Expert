@@ -95,3 +95,14 @@
 - **Requirements**: FR-040
 - **Depends**: T-010-06
 - **Parallel**: no
+
+### T-010-10 - Match live trendline touch window, validity and tie-break
+- **Status**: done 2026-12-22
+- **Goal**: Match live reference trendline selection/counts: 198-bar touch window, wick overshoot validity <=1x tolerance, tie-break higher anchor1 price after touch count and anchor2 recency.
+- **Files**: `src/tools/TrendlineFit.mqh`, `src/tools/Trendlines.mqh`, `src/engine/ToolEngineTrendlines.mqh`, `tests/pure/test_trendlines_fit.py`, `specs/010-chart-tools-levels/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone TLINES/TLH0/TLH1/TLH2 lines, row labels and tooltips match reference exactly (H1 R x3, H4 R x3, D1 R x3, W1 R x3 + W1 S x4 with Dec15 anchor); compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_trendlines_fit tests.pure.test_tool_engine`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-039
+- **Depends**: T-010-08
+- **Parallel**: no
