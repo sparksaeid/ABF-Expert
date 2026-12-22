@@ -5,7 +5,7 @@
   "release": "1.0.4",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.4 closed and tagged. Follow-up owner-authorized live side-by-side sweep refined H1 Key Levels to the observed dynamic rule (PDH + last completed NY/Asia/London highs + London low below current bid, sorted by price descending, dynamic chart right-edge t2) in PR #155 (T-016-04) and recorded additional live theme/section/hotkey/OBJECTS/residual probe notes in PR #156. Live record docs/verification/live-parity-sweep-2026-12-22.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md PASS; VERSION 1.0.4, CHANGELOG [1.0.4], README/BOARD/state released and annotated tag v1.0.4 agree; deployment remains not_deployed. Bounded residuals retained honestly (FVG/IFVG/OB score/selection/filter, reference OBJECTS probe, SHIFTMARK tooltip probe, H4/D1 live non-reexercise, cross-day Key Levels edge cases); not claimed exact parity.",
+  "next_action": "Patch release 1.0.4 closed and tagged. Release closure PR #157 merged as 5d76b1b with annotated tag v1.0.4 -> release commit d5a0281 (PR CI 51150307397 and post-merge main CI 51150508086 succeeded). Follow-up owner-authorized live side-by-side sweep refined H1 Key Levels to the observed dynamic rule (PDH + last completed NY/Asia/London highs + London low below current bid, sorted by price descending, dynamic chart right-edge t2) in PR #155 (T-016-04) and recorded additional live theme/section/hotkey/OBJECTS/residual probe notes in PR #156. Live record docs/verification/live-parity-sweep-2026-12-22.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md PASS; VERSION 1.0.4, CHANGELOG [1.0.4], README/BOARD/state released and annotated tag v1.0.4 agree; deployment remains not_deployed. Bounded residuals retained honestly (FVG/IFVG/OB score/selection/filter, reference OBJECTS probe, SHIFTMARK tooltip probe, H4/D1 live non-reexercise, cross-day Key Levels edge cases); not claimed exact parity. No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -1135,6 +1135,12 @@
         "number": 156,
         "merge_commit": "2d7efad",
         "title": "docs(verification): record live theme, hotkey, OBJECTS and residual probe notes (FR-PRC-012, FR-050)"
+      },
+      {
+        "number": 157,
+        "merge_commit": "5d76b1b",
+        "title": "release(1.0.4): close H1 Key Levels live refinement patch after independent audit PASS",
+        "merged_at": "2026-12-22T19:34:19Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1936,7 +1942,7 @@
       "prior_audits": "docs/verification/independent-verification-2026-12-22-live-sweep-patch-first.md (FAIL on 91d72ee, B-1/B-2/N-1..N-6) and docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit-first.md (FAIL on 2dc0a1a, R-1/R-2), both remediated in PR #151/#152 and preserved as history",
       "release": "1.0.3 closed and tagged v1.0.3; closure PR #153 merged as 7e40100",
       "notes_after_1_0_3": "PR #155 H1 Key Levels dynamic rule (PDH + last completed NY/Asia/London highs + London low below bid, price-sorted, right-edge t2) plus PR #156 theme/section-collapse/hotkey/OBJECTS/residual probe evidence",
-      "release_1_0_4": "1.0.4 closed and tagged v1.0.4; closure PR recorded in post-release sync"
+      "release_1_0_4": "1.0.4 closed and tagged v1.0.4; closure PR #157 merged as 5d76b1b; release commit d5a0281"
     },
     "patch_release_closure_1_0_3": {
       "version": "1.0.3",
@@ -1964,12 +1970,20 @@
       "date": "2026-12-22",
       "status": "released",
       "tag": "v1.0.4",
-      "tag_target": "annotated tag v1.0.4 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.4 -> release commit d5a0281 (release closure PR #157 head)",
       "authorization": "owner 2026-12-22 live parity sweep authorization and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md",
       "source_fix": "PR #155 T-016-04 H1 Key Levels live refinement; PR #156 live-parity probe notes; live record docs/verification/live-parity-sweep-2026-12-22.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.3 disclosures retained; 1.0.4 bounded notes: H4/D1 Key Levels live not re-exercised, cross-day/high-side edge cases, FVG/IFVG/OB internals, reference OBJECTS/SHIFTMARK live-probe residuals, panel/theme interactions not re-swept"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.3 disclosures retained; 1.0.4 bounded notes: H4/D1 Key Levels live not re-exercised, cross-day/high-side edge cases, FVG/IFVG/OB internals, reference OBJECTS/SHIFTMARK live-probe residuals, panel/theme interactions not re-swept",
+      "closure_pr": 157,
+      "release_commit": "d5a0281",
+      "merge_commit": "5d76b1b",
+      "merged_at": "2026-12-22T19:34:19Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150307397 (success, head d5a0281, tag v1.0.4)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150508086 (success, merge commit 5d76b1b)"
+    },
+    "pr_ci_run_pr157": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150307397 (success, head d5a0281, tag v1.0.4)",
+    "main_ci_run_pr157": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150508086 (success, merge commit 5d76b1b)"
   }
 }
