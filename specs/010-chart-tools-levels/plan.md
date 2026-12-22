@@ -44,3 +44,4 @@ One small module per tool plus tiny pure math helpers for trendline/pivot, Fibon
 - Live 2026-12-22 H1 EMA: `RtToolDrawEmaSlot` clips higher-TF segments to target bars >= current-TF bar `InpEMABars` back, appends live tail to current chart bar time, prefixes higher slot labels `<TF> <period>`, and indexes colors by slot; trendline colors/width also index by slot.
 
 - Live 2026-12-23 FIB/POC: lines/labels/zone end at current chart bar time; FIB role-based soft/legend/zone colors via `ThemeBlendColor` (light 15/35/80%, dark 55/60/86%); zone is the 0.618?0.786 level rectangle; higher-slot labels prefix TF; POC time2 uses current chart bar time.
+- Live 2026-12-23 trendlines: row labels are emitted for every active trendline slot (not only slot0) and removed when any trendline slot is disabled.

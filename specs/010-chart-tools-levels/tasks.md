@@ -73,3 +73,14 @@
 - **Requirements**: FR-041, FR-042, FR-040
 - **Depends**: T-010-02, T-010-03, T-010-04, T-009-05
 - **Parallel**: no
+
+### T-010-08 - Emit/clean trendline row labels for higher-TF slots
+- **Status**: done 2026-12-22
+- **Goal**: Draw `ABFTL_ROW_*` labels for higher trendline slots like live reference (H4 `H4 res  x3`, slot color) and delete row labels when any trendline slot turns off.
+- **Files**: `src/engine/ToolEngineTrendlines.mqh`, `src/engine/ToolEngineSlots.mqh`, `tests/pure/test_tool_engine.py`, `specs/010-chart-tools-levels/spec.md`, `specs/010-chart-tools-levels/plan.md`, `specs/010-chart-tools-levels/tasks.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone TLH0 H4 produces `ABFTL_H4_R` + `ABFTL_ROW_0` matching reference text/color/font/position; toggling off removes both; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_tool_engine tests.pure.test_trendlines_fit`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-039
+- **Depends**: T-010-01, T-009-05, T-010-06
+- **Parallel**: no

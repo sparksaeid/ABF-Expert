@@ -39,7 +39,7 @@ void RtToolSlotSync(const long chartId, const string family, const int slot, con
    RtToolDeletePrefixObjects(chartId, prefix);
    if(!enabled)
    {
-      if(family == "trendlines" && slot == 0)
+      if(family == "trendlines")
          RtToolDeletePrefixObjects(chartId, "ABFTL_ROW_");
       if(family == "ema" && !RtEmaSlotsActive())
          RtToolDeletePrefixObjects(chartId, "ABFEMB");
