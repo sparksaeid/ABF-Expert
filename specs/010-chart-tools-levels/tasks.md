@@ -84,3 +84,14 @@
 - **Requirements**: FR-039
 - **Depends**: T-010-01, T-009-05, T-010-06
 - **Parallel**: no
+
+### T-010-09 - Match live EMA higher-TF window, history warmup and main precision
+- **Status**: done 2026-12-22
+- **Goal**: Draw higher-slot EMA over `ceil(InpEMABars*PeriodSeconds(chartTF)/PeriodSeconds(tf))+3` target bars and seed custom EMA over `sourceBars+1609` bars so H1/H4/D1/W1 historical values and counts match live reference.
+- **Files**: `src/tools/Ema.mqh`, `src/engine/ToolEngineEma.mqh`, `tests/pure/test_ema_names.py`, `specs/010-chart-tools-levels/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone EMAH0/1/2 draw 78/16/5 segments per line with exact label prefixes/colors and exact historical prices; main EMA historical prices exact; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_ema_names`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-040
+- **Depends**: T-010-06
+- **Parallel**: no

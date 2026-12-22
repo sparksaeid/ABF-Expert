@@ -1,4 +1,5 @@
 """EMA group/sub-button names, counts and inputs tests (FR-040; C035/C037/C109/C110)."""
+import math
 import unittest
 from pathlib import Path
 
@@ -19,11 +20,22 @@ class EmaNamesTest(unittest.TestCase):
         src = EMA.read_text(encoding="utf-8")
         for token in ("ToolEmaPeriod", "InpEMA1", "InpEMA2", "InpEMA3", "InpEMA4", "InpEMA5",
                       "ToolEmaObjectCount", "return 5 * bars + 5;",
+                      "EmaHigherWindowBars", "MathCeil((double)barsOut * (double)chartSec / (double)targetSec) + 3",
+                      "EmaHistoryBars", "return sourceBars + 1609;",
                       "EmaWindowStartIndex", "EmaNeedsLiveTail", "EmaValues", "EmaEndLabelText",
                       "bars[startIndex].time < chartStart", "chartNow > lastTime",
                       "alpha * bars[i].close", "slot <= 0", 'tfName + " " + text',
                       "ToolEmaBoxObjectCount", "return 7;", 'return "ABFEMB_" + suffix;', "InpEMABars"):
             self.assertIn(token, src)
+        window = lambda bars, chart_sec, target_sec: math.ceil(bars * chart_sec / target_sec) + 3
+        self.assertEqual(window(300, 3600, 14400), 78)   # H1 -> H4 live window
+        self.assertEqual(window(300, 3600, 86400), 16)   # H1 -> D1 live window
+        self.assertEqual(window(300, 3600, 604800), 5)   # H1 -> W1 live window
+        self.assertEqual(window(300, 60, 300), 63)       # M1 -> M5 C037
+        self.assertEqual(78 + 1609, 1687)
+        self.assertEqual(16 + 1609, 1625)
+        self.assertEqual(5 + 1609, 1614)
+        self.assertEqual(301 + 1609, 1910)
 
     def test_names_and_ema_inputs(self):
         """FR-040: segment/end-label names, EMA1 change updates label; inputs defaults 20/60/100/200/400."""

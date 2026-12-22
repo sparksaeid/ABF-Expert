@@ -47,6 +47,22 @@ bool ToolEmaBarCountInput()
    return InpEMABars > 0;
 }
 
+int EmaHigherWindowBars(const int barsOut, const ENUM_TIMEFRAMES chartTf, const ENUM_TIMEFRAMES tf)
+{
+   if(barsOut <= 0)
+      return 0;
+   int chartSec = PeriodSeconds(chartTf);
+   int targetSec = PeriodSeconds(tf);
+   if(chartSec <= 0 || targetSec <= 0)
+      return barsOut;
+   return (int)MathCeil((double)barsOut * (double)chartSec / (double)targetSec) + 3;
+}
+
+int EmaHistoryBars(const int sourceBars)
+{
+   return sourceBars + 1609;
+}
+
 int EmaWindowStartIndex(const datetime chartStart, ToolBar &bars[], const int count)
 {
    int startIndex = 0;
