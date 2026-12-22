@@ -50,6 +50,7 @@ void RtSyncPanelTexts()
    double initFallback = InpInitialBalance > 0.0 ? InpInitialBalance : AccountInfoDouble(ACCOUNT_BALANCE);
    RtSetTextIfPresent("PPUI_EDIT_INITBAL", DoubleToString(StateGetDouble(initKey, initFallback), 2));
    RtSetTextIfPresent("PPUI_BTN_DIR", EntryDirText(g_rtMarketBuy));
+   RtSyncSubButtonLabels();
    if(ObjectFind(chartId, "PPUI_BTN_KEYS") >= 0)
       ObjectSetString(chartId, "PPUI_BTN_KEYS", OBJPROP_TOOLTIP, HotkeyKeysTooltip(g_rtKeysOn));
 }

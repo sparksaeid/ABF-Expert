@@ -121,6 +121,22 @@ bool RtToolActive(const string name)
    return false;
 }
 
+void RtSyncSubButtonLabels()
+{
+   string labels[];
+   ToolSubButtonLabels((ENUM_TIMEFRAMES)Period(), labels);
+   long chartId = ChartID();
+   string prefixes[5] = {"PPUI_BTN_TLH", "PPUI_BTN_EMAH", "PPUI_BTN_FIBH",
+                         "PPUI_BTN_POCH", "PPUI_BTN_TFC"};
+   for(int p = 0; p < 5; p++)
+      for(int i = 0; i < 4; i++)
+      {
+         string name = prefixes[p] + IntegerToString(i);
+         if(ObjectFind(chartId, name) >= 0)
+            ObjectSetString(chartId, name, OBJPROP_TEXT, labels[i]);
+      }
+}
+
 void RtSyncPanelButtons()
 {
    long chartId = ChartID();

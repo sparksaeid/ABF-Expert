@@ -29,6 +29,10 @@ bool RtEmaSlotsActive()
 
 void RtToolSlotSync(const long chartId, const string family, const int slot, const bool enabled)
 {
+   ENUM_TIMEFRAMES chartTf = (ENUM_TIMEFRAMES)Period();
+   bool valid = family == "tfc" ? ToolTfcSlotValid(chartTf, slot) : ToolSubSlotValid(chartTf, slot);
+   if(!valid)
+      return;
    string prefix = RtSlotPrefix(family, slot);
    if(prefix == "")
       return;
@@ -72,9 +76,12 @@ void RtRefreshMultiToolSlots(const long chartId)
    string allPrefixes[] = {"ABFEMA_", "ABFEMB", "ABFFIB_", "ABFPOC_", "ABFTFC_", "ABFTL_"};
    for(int i = 0; i < ArraySize(allPrefixes); i++)
       RtToolDeletePrefixObjects(chartId, allPrefixes[i]);
+   ENUM_TIMEFRAMES chartTf = (ENUM_TIMEFRAMES)Period();
    bool anyEma = false;
    for(int s = 0; s < 5; s++)
    {
+      if(!ToolSubSlotValid(chartTf, s))
+         continue;
       if(g_rtEmaSlot[s])
       {
          RtToolDrawEmaSlot(chartId, s);
@@ -90,7 +97,7 @@ void RtRefreshMultiToolSlots(const long chartId)
    if(anyEma)
       RtToolDrawEmaBox(chartId);
    for(int s = 0; s < 4; s++)
-      if(g_rtTfcSlot[s])
+      if(ToolTfcSlotValid(chartTf, s) && g_rtTfcSlot[s])
          RtToolDrawTfcSlot(chartId, s);
 }
 

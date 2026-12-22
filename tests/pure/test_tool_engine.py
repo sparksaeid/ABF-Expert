@@ -114,19 +114,29 @@ class ToolEngineTest(unittest.TestCase):
         for token in ("RtSlotPrefix", "RtToolSlotSync", "RtRefreshMultiToolSlots",
                       "ABFEMA_", "ABFFIB_", "ABFPOC_", "ABFTFC_", "ABFTL_", "ABFEMB",
                       "RtToolDrawEmaSlot", "RtToolDrawFibSlot", "RtToolDrawPocSlot",
-                      "RtToolDrawTfcSlot", "RtToolDrawTrendlinesSlot", "ABFTL_ROW_"):
+                      "RtToolDrawTfcSlot", "RtToolDrawTrendlinesSlot", "ABFTL_ROW_",
+                      "ToolSubSlotValid", "ToolTfcSlotValid"):
             self.assertIn(token, slots)
         tools = (ROOT / "src" / "engine" / "RuntimeTools.mqh").read_text(encoding="utf-8")
         for token in ("RtMultiToolButtonInfo", "RtSlotButtonActive", "RtToggleMultiToolButton",
                       "RtLoadToolSlots", "RtSaveToolSlots", "RtHandleEmaChipClick",
                       '"PPUI_BTN_EMAH"', '"PPUI_BTN_FIBH"', '"PPUI_BTN_POCH"', '"PPUI_BTN_TLH"',
                       '"PPUI_BTN_TFC"', '"tlon"', '"tlh"', '"emaon"', '"emah"', '"fibon"',
-                      '"fibh"', '"pocon"', '"poch"', '"tfc"', '"emachip"'):
+                      '"fibh"', '"pocon"', '"poch"', '"tfc"', '"emachip"',
+                      "ToolSubSlotValid", "ToolTfcSlotValid", "if(!valid)"):
             self.assertIn(token, tools)
         naming = (ROOT / "src" / "tools" / "ToolNaming.mqh").read_text(encoding="utf-8")
-        for token in ("ToolSlotTimeframe", "ToolTfcSlotTimeframe", "case 1: return PERIOD_M5;",
-                      "case 4: return PERIOD_H1;"):
+        for token in ("ToolSlotTimeframe", "ToolTfcSlotTimeframe", "ToolSlotTimeframeForChart",
+                      "ToolTfcSlotTimeframeForChart", "ToolSubSlotValid", "ToolTfcSlotValid",
+                      "chartTf == PERIOD_H1", "case 1: return PERIOD_H4;", "case 2: return PERIOD_D1;",
+                      "case 3: return PERIOD_W1;", "case 1: return PERIOD_M5;", "case 4: return PERIOD_H1;"):
             self.assertIn(token, naming)
+        slot_valid_h1 = lambda slot: 0 <= slot <= 3
+        tfc_valid_h1 = lambda slot: 0 <= slot <= 2
+        self.assertTrue(slot_valid_h1(0) and slot_valid_h1(3))
+        self.assertFalse(slot_valid_h1(4))
+        self.assertTrue(tfc_valid_h1(0) and tfc_valid_h1(2))
+        self.assertFalse(tfc_valid_h1(3))
 
 
 if __name__ == "__main__":

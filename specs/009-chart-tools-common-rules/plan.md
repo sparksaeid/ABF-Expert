@@ -9,6 +9,7 @@ Central tool registry/base abstraction owns toggle state, lifecycle hooks (enabl
 - `ToolRegistry.Register(toolId, prefixes, onEnable, onDisable, onNewBar)`; `Toggle(toolId, on)` runs synchronously and deletes only its prefixes on off.
 - `ToolNaming` encodes slot/tf naming contracts: EMA/FIB/POC 0..4, Trendlines `ABFTL_<TF>_*`, ABFTFC slots 0..3.
 - `PanelControls` renders active/inactive color states per button and sub-button text including H1 `H4/D1/W1/-`.
+- Live 2026-12-22: `PanelLayout.PanelApplySubButtonLabels` and `RtSyncSubButtonLabels` derive sub-button texts from `ToolSubButtonLabels(Period())`; `ToolNaming` maps H1 sub-slots to H4/D1/W1 and rejects `-` slots; `RtToggleMultiToolButton`/draw/sync guards reject invalid slots.
 
 ## Files and modules
 - `src/tools/ToolRegistry.mqh` — registry, lifecycle, prefix cleanup

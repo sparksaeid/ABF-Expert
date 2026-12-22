@@ -5,6 +5,7 @@
 #define ABF_PANEL_LAYOUT_MQH
 
 #include "../core/Inputs.mqh"
+#include "../tools/ToolBase.mqh"
 
 struct PanelObject
 {
@@ -52,6 +53,26 @@ void AddPanelObject(PanelObject &objects[], int index, string name, int type, in
 }
 
 void PanelApplyTfStyle(PanelObject &objects[]);
+void PanelApplySubButtonLabels(PanelObject &objects[])
+{
+   string labels[];
+   ToolSubButtonLabels((ENUM_TIMEFRAMES)Period(), labels);
+   string prefixes[5] = {"PPUI_BTN_TLH", "PPUI_BTN_EMAH", "PPUI_BTN_FIBH",
+                         "PPUI_BTN_POCH", "PPUI_BTN_TFC"};
+   for(int k = 0; k < ArraySize(objects); k++)
+   {
+      for(int p = 0; p < 5; p++)
+      {
+         int len = StringLen(prefixes[p]);
+         if(StringLen(objects[k].name) != len + 1 ||
+            StringFind(objects[k].name, prefixes[p]) != 0)
+            continue;
+         int idx = (int)StringGetCharacter(objects[k].name, len) - (int)'0';
+         if(idx >= 0 && idx < 4)
+            objects[k].text = labels[idx];
+      }
+   }
+}
 void BuildPanelLayout(PanelObject &objects[])
 {
    ArrayResize(objects, 139);
@@ -202,6 +223,7 @@ void BuildPanelLayout(PanelObject &objects[])
       objects[59].font = "Segoe UI";
    }
    PanelApplyTfStyle(objects);
+   PanelApplySubButtonLabels(objects);
 }
 
 // R-31/R-32: InpTFStyle=0/2 replaces the TFC row with TF0..4 vertical-close toggles (TF0/TF1 active).

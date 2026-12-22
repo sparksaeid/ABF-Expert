@@ -133,6 +133,7 @@ void RtHandleChartChange()
    datetime current = iTime(_Symbol, PERIOD_CURRENT, 0);
    bool inPast = lastVisible > 0 && current > 0 && lastVisible < current;
    PanelHandleAutoScrollPast(chartId, inPast);
+   RtSyncSubButtonLabels();
    if(ObjectFind(chartId, "ABF_SHIFTMARK") >= 0)
    {
       int chartPixels = (int)ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS);
