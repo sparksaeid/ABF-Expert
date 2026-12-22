@@ -45,6 +45,15 @@ void RtToolDrawSessions(const long chartId)
    }
 }
 
+datetime RtIchimokuShiftedTime(ToolBar &bars[], const int index, const int kijun, const int periodSec)
+{
+   int n = ArraySize(bars);
+   int target = index + kijun;
+   if(target < n)
+      return bars[target].time;
+   return bars[n - 1].time + (datetime)((target - (n - 1)) * periodSec);
+}
+
 void RtDrawCloudTriangle(const long chartId, const string name, const datetime t1,
                          const double p1, const datetime t2, const double p2,
                          const datetime t3, const double p3, const long lineColor)
@@ -114,8 +123,11 @@ void RtToolDrawIchimoku(const long chartId)
       int b = a + 1;
       if(b >= n || a < maxP)
          break;
-      datetime ta = bars[a].time + kijun * periodSec;
-      datetime tb = bars[b].time + kijun * periodSec;
+      datetime ta = RtIchimokuShiftedTime(bars, a, kijun, periodSec);
+      datetime tb = RtIchimokuShiftedTime(bars, b, kijun, periodSec);
+      int segSec = (int)(tb - ta);
+      if(segSec <= 0)
+         segSec = periodSec;
       double aTen = IchimokuMidPrice(bars, a, tenkanP);
       double aKij = IchimokuMidPrice(bars, a, kijun);
       double aSpanA = IchimokuSpanA(aTen, aKij);
@@ -144,7 +156,7 @@ void RtToolDrawIchimoku(const long chartId)
             // Live evidence: CB splits at the intra-segment A/B intersection, rounding
             // the crossing offset to the nearest second and keeping (tb,bA),(tb,bB) order.
             double frac = diffA / (diffA - diffB);
-            datetime tCross = ta + (int)MathRound(frac * (double)periodSec);
+            datetime tCross = ta + (int)MathRound(frac * (double)segSec);
             double pCross = aSpanA + (bSpanA - aSpanA) * frac;
             RtDrawCloudTriangle(chartId, nameB, tCross, pCross, tb, bSpanA, tb, bSpanB, colB);
          }

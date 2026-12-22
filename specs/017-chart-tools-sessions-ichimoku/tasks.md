@@ -31,3 +31,14 @@
 - **Requirements**: FR-052
 - **Depends**: none
 - **Parallel**: no
+
+### T-017-04 - Match live Ichimoku bar-index cloud displacement
+- **Status**: done 2026-12-22
+- **Goal**: Displace Ichimoku cloud timestamps by Kijun bars along the loaded bar timeline, extrapolating future bars from the last bar; use actual segment duration for CB crossing split.
+- **Files**: `src/engine/ToolEngineIchimoku.mqh`, `tests/pure/test_ichimoku.py`, `specs/017-chart-tools-sessions-ichimoku/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone ICHIMOKU matches reference 652/652 objects across daily/weekend gaps and future tail (names/times/prices/colors/tooltips); compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_ichimoku`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-052
+- **Depends**: T-017-03
+- **Parallel**: no
