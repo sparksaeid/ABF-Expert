@@ -54,7 +54,7 @@
   },
   "ifvg_width_heuristic": {
     "status": "bounded",
-    "evidence": "R-28/live R11-R12 display-filter residual"
+    "evidence": "R-28 core 28/28 rules retained; live 2026-12-22 H1 probe: proxy preTouch/wick heuristics exclude 2 reference zones but removing them admits 4 extras; threshold tweaks would exclude earlier R-28 M1 zones (proxy total min 42, width/ATR min 0.176); no overfit change"
   },
   "line_soft_and_font_scale": {
     "status": "bounded",
@@ -113,5 +113,13 @@
   "key_levels_live_h1_override": {
     "status": "bounded",
     "evidence": "live 2026-12-22 H1 build6416: 18:40 four highs; 20:57/21:00 five levels PDH/NY H/Asia H/Lon H/Lon L sorted desc with t2 chart-right-edge formula; archived C130 5+5 superseded; H4/D1 retained prior C017/C018 behavior and live H4/D1 not re-exercised; cross-day high-side/hidden-level edge cases remain bounded"
+  },
+  "objects_toggle_reference_probe": {
+    "status": "bounded",
+    "evidence": "live 2026-12-22 H1/POC probe: reference ABF_OBJ_BTN state toggled but tool timeframes stayed 2097151 in hidden snapshot and second click cleared tool; clone follows prior documented OBJECTS visibility timeframes=0; not parity-certified"
+  },
+  "shiftmark_tooltip_reference_probe": {
+    "status": "bounded",
+    "evidence": "live 2026-12-22 reference probe returned empty ABF_SHIFTMARK tooltip while R-37 recorded live reference tooltip text; clone retains R-37/owner fixture tooltip; transient not changed"
   }
 }
