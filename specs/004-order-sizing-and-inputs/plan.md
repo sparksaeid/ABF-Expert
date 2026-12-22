@@ -9,7 +9,7 @@ Put pure sizing/RR/risk-threshold calculations in `MoneyMath.mqh`; keep input UI
 - `MoneyMath.LotForMode(mode, editValue, equity, slPoints, valuePerPointPerLot, brokerLimits)` returns floored lots and riskUSD/TP text.
 - `InputBoxes` exposes SL/TP/RR values and edit events without mutating already-drawn setup lines; steppers apply +10 points (SL/TP) and ±0.5 (RR); fallbacks `InpDefaultSL/TP=500`, `InpQuickDefaultR=2.0`.
 - `RiskWarning.Confirm(riskPct, riskUSD, thresholdPct)` shows exact four-line modal; boolean Yes/No.
-- `OrderMeta.Build(kind, suffix, magic)` emits `ABF-Market#`, `ABF-PendBuy#`, `ABF-Quick#` with magic 990011.
+- `OrderMeta.Build(kind, suffix, magic)` emits `ABF-Market#`, `ABF-PendBuy#`, `ABF-Quick#` with configured `InpMagic` (clone default 990012; reference preset 990011).
 
 ## Files and modules
 - `src/core/MoneyMath.mqh` — pure sizing/RR/risk formulas
@@ -35,4 +35,5 @@ Put pure sizing/RR/risk-threshold calculations in `MoneyMath.mqh`; keep input UI
 
 ## Decisions and open items
 - FR-011 suffix rule recorded as proven-on-one-account / ASSUMED-generalize in spec and plan; no extra account data stored.
+- Clone default magic 990012 per owner decision 2026-12-22 separates clone orders from the reference expert (990011); fixture/SRS baseline remains reference preset 990011.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.

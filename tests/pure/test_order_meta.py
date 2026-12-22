@@ -14,7 +14,7 @@ def suffix(account):
 
 class OrderMetaTest(unittest.TestCase):
     def test_magic_and_comment_patterns_on_mock_account(self):
-        """FR-011: magic 990011; Market/PendBuy/Quick comments; close orders empty; suffix last4 ASSUMED."""
+        """FR-011: clone default magic 990012; Market/PendBuy/Quick comments; close orders empty; suffix last4 ASSUMED."""
         self.assertEqual(suffix(12345678), "5678")
         self.assertEqual("ABF-Market#" + suffix(12345678), "ABF-Market#5678")
         self.assertEqual("ABF-PendBuy#" + suffix(12345678), "ABF-PendBuy#5678")
@@ -32,7 +32,7 @@ class OrderMetaTest(unittest.TestCase):
                       "return \"\";"):
             self.assertIn(token, src)
         inputs = INPUTS.read_text(encoding="utf-8")
-        self.assertIn("input long InpMagic = 990011;", inputs)
+        self.assertIn("input long InpMagic = 990012;", inputs)
 
     def test_gateway_close_and_modify_preserve_position_magic(self):
         """FR-011/SEC-004: gateway close/modify CTrade orders carry the owned position magic."""

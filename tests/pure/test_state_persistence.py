@@ -30,7 +30,8 @@ class StatePersistenceTest(unittest.TestCase):
                     "tfl0", "tfl1", "tfl2", "tfl3", "tfl4"]
         self.assertEqual(len(suffixes), 34)
         self.assertEqual(panel_key("XAUUSD_l", 12345678, suffixes[0]), "ABF_XAUUSD_l_12345678_panelvis")
-        self.assertEqual(account_init_key(12345678, 990011), "ABF_ACC_12345678_990011_initbal")
+        self.assertEqual(account_init_key(12345678, 990012), "ABF_ACC_12345678_990012_initbal")
+        self.assertNotEqual(account_init_key(12345678, 990012), account_init_key(12345678, 990011))
         self.assertEqual(account_day_key(12345678, "DAYBAL"), "ABF_12345678_DAYBAL")
         self.assertEqual(panel_key("XAUUSD_l", 12345678, "appct"), "ABF_XAUUSD_l_12345678_appct")
         self.assertNotEqual(panel_key("XAUUSD_l", 12345678, "appct"),

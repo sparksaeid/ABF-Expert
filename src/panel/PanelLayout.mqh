@@ -144,7 +144,7 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 86, "PPUI_EDIT_SL", 107, 0, 53, 96, 70, 22, "100", "", "Segoe UI", 9, 0, 16777215, 0, 1);
    AddPanelObject(objects, 87, "PPUI_EDIT_TP", 107, 0, 194, 96, 84, 22, "1000", "", "Segoe UI", 9, 0, 16777215, 0, 1);
    AddPanelObject(objects, 88, "PPUI_EDIT_TRAIL", 107, 0, 97, 321, 33, 22, "150", "Trailing stop distance (points)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 89, "PPUI_FOOT", 102, 0, 10, 766, 136, 13, "XAUUSD_l  |  Magic 990011", "", "Segoe UI", 8, 10195084, 0, 0, 1);
+   AddPanelObject(objects, 89, "PPUI_FOOT", 102, 0, 10, 766, 136, 13, "XAUUSD_l  |  Magic 990012", "", "Segoe UI", 8, 10195084, 0, 0, 1);
    AddPanelObject(objects, 90, "PPUI_HEAD", 110, 0, -1, 8, 312, 29, "", "", "", 0, 4997180, 2169368, 0, 1);
    AddPanelObject(objects, 91, "PPUI_L2A", 102, 0, 10, 100, 15, 15, "SL:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
    AddPanelObject(objects, 92, "PPUI_L2B", 102, 0, 151, 100, 16, 15, "TP:", "", "Segoe UI", 9, 14802140, 0, 0, 1);

@@ -44,7 +44,7 @@
 
 ### T-005-05 - Implement CANCEL for all EA pending orders only
 - **Status**: done 2026-12-16
-- **Goal**: Delete all pending orders for magic 990011 on this symbol and nothing else; emit exact count journal template.
+- **Goal**: Delete all pending orders for configured `InpMagic` (clone default 990012; reference 990011 foreign) on this symbol and nothing else; emit exact count journal template.
 - **Files**: `src/entry/OrderGateway.mqh`, `src/core/Log.mqh`, `tests/pure/test_cancel_filter.py`
 - **Acceptance**: C162 two scalp pendings → C163 zero; magic-0/foreign orders untouched; template `ABF Expert: <n> pending order(s) cancelled ...` exact.
 - **Test**: `python -m unittest tests.pure.test_cancel_filter` + fixture trace C162/C163/R-01/R-10

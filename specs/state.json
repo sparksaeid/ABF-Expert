@@ -173,6 +173,13 @@
       "authorized_by": "owner",
       "date": "2026-12-22",
       "release_closure_scope": "release 1.0.1 docs/state/VERSION/CHANGELOG and annotated tag v1.0.1 after fresh independent patch audit PASS and green CI on release commit; deployment not performed"
+    },
+    "clone_magic_990012": {
+      "decision": "owner directed clone default InpMagic=990012 (2026-12-22) so clone orders/state never mix with the licensed reference expert preset magic 990011; clone filters use configured InpMagic and treat 990011/magic-0/foreign as foreign; archived SRS/reference input fixture remain 990011",
+      "authorized_by": "owner",
+      "date": "2026-12-22",
+      "task": "T-004-07",
+      "evidence": "docs/verification/clone-magic-990012-2026-12-22.md"
     }
   },
   "environment": {
@@ -1062,10 +1069,11 @@
         "T-004-03",
         "T-004-04",
         "T-004-05",
-        "T-004-06"
+        "T-004-06",
+        "T-004-07"
       ],
-      "verification": "docs/verification/phase1.md",
-      "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
+      "verification": "docs/verification/phase1.md; docs/verification/clone-magic-990012-2026-12-22.md",
+      "note": "contract/compile/live verification closed; T-004-07 separates clone default magic to 990012 (reference preset/SRS baseline 990011 unchanged); runtime fixture/contact-sheet residuals remain bounded"
     },
     "feature_005": {
       "status": "done",
@@ -1706,6 +1714,15 @@
       "merged_at": "2026-12-22T07:38:25Z"
     },
     "pr_ci_run_pr135": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002073457 (success, release commit 45ade1d, tag v1.0.1)",
-    "main_ci_run_pr135": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002169155 (success, merge commit 96267bf)"
+    "main_ci_run_pr135": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002169155 (success, merge commit 96267bf)",
+    "clone_magic_990012_2026_12_22": {
+      "artifact": "docs/verification/clone-magic-990012-2026-12-22.md",
+      "task": "T-004-07",
+      "status": "implementer live verification recorded; 1.0.2 patch candidate",
+      "owner_direction": "clone default InpMagic=990012; reference preset 990011 remains foreign/baseline untouched",
+      "live": "Expert properties Inputs tab showed InpMagic=990012 after reattach; PPUI_FOOT shows Magic 990012; ABF_ACC_<account>_990012_initbal key present; MT5 API 0 positions / 0 orders; reference untouched",
+      "fixture_baseline": "tests/fixtures/inputs/asfound-inputs.json still matches archived SRS Appendix A InpMagic=990011; test_inputs_contract allows only InpMagic clone-default override 990012 and asserts all other 87 inputs equal",
+      "gates": "compile 0/0; targeted contract tests green; full gates recorded on fix PR"
+    }
   }
 }

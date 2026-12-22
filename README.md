@@ -19,7 +19,7 @@ clean-room parity baseline described here (compatible panel parity patch over `1
 - news panel using the single allowlisted WebRequest URL, screenshots and OBJECTS control.
 
 The project has no DLL imports and no license emulation (D-03; FR-PRC-007). It acts only on
-its own magic (`990011`); magic-0 and foreign positions are never touched.
+its own configured magic (clone default `990012`; the licensed reference preset uses `990011`); magic-0, reference and foreign positions are never touched.
 
 ## Repository map
 

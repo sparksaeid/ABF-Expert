@@ -5,7 +5,7 @@
 #define ABF_INPUTS_MQH
 
 // Identity/limits
-input long InpMagic = 990011;
+input long InpMagic = 990012;
 input bool InpShowLiveRR = true;
 input double InpDailyProfitLimit = 3.0;
 

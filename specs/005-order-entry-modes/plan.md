@@ -8,8 +8,8 @@ Separate line/setup drawing from order gateway. `LineSetup` owns visual objects 
 ## Interfaces and contracts
 - `EntryModes` state: none/P.BUY/P.SELL/MARKET + DIR BUY/SELL; emits setup redraw/removal and SET/CANCEL actions.
 - `LineSetup` exposes entry/SL/TP prices, drag handlers and live-RR label computation (shared pure formula in `MoneyMath`).
-- `OrderGateway.Place(kind)` sends with magic 990011 and returns broker retcode; on failure retains lines and calls `Log.BrokerError(template)`.
-- `OrderGateway.CancelAllPending(symbol, magic)` filters exactly magic 990011 orders and logs cancelled count.
+- `OrderGateway.Place(kind)` sends with configured `InpMagic` (clone default 990012; reference preset 990011) and returns broker retcode; on failure retains lines and calls `Log.BrokerError(template)`.
+- `OrderGateway.CancelAllPending(symbol, magic)` filters exactly configured `InpMagic` orders (clone default 990012; 990011 foreign) and logs cancelled count.
 
 ## Files and modules
 - `src/entry/LineSetup.mqh`, `src/entry/EntryModes.mqh` — setup objects, drag, mode/DIR state
@@ -19,7 +19,7 @@ Separate line/setup drawing from order gateway. `LineSetup` owns visual objects 
 - `tests/fixtures/entry/` — sanitized golden traces for C134–C145/C162/C163
 
 ## Data and persistence notes
-- All orders carry magic `InpMagic=990011`; close orders have empty EA comment; no chart id in persistence.
+- All orders carry configured `InpMagic` (clone default 990012; reference preset 990011); close orders have empty EA comment; no chart id in persistence.
 
 ## Fixture tolerances
 - Default FR-TST-001 tolerances; setup object names/colors/texts exact; entry/SL/TP prices within 1 tick; broker template text exact (values substituted).
