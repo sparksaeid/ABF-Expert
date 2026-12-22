@@ -78,7 +78,7 @@ class IfvgRulesTest(unittest.TestCase):
         src = IFVG.read_text(encoding="utf-8")
         for token in ("IfvgDetect", "originalBull", "bars[j].close > original.top",
                       "bars[j].close < original.bottom", "zone.isBull = !originalBull;",
-                      "zone.time2 = bars[lastClosedIndex].time + 40 * 60;",
+                      "zone.time2 = bars[lastClosedIndex].time + 40 * PeriodSeconds(PERIOD_CURRENT);",
                       "zone.mid = (zone.top + zone.bottom) / 2.0;", "inTouch = touch;",
                       "zone.inversionIndex = inversion;",
                       "IfvgZoneName", "IfvgLabelName", "IfvgMidName", "IfvgOutlineName",

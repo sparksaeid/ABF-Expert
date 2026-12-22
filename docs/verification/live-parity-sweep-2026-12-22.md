@@ -66,6 +66,12 @@
 - Fixed: skip TF slots whose `PeriodSeconds(tf) < PeriodSeconds(PERIOD_CURRENT)`; `t2 = iTime(PERIOD_CURRENT,0) + 40 * PeriodSeconds(PERIOD_CURRENT)`.
 - Clone live after fix: 45/45 ABFZ objects field-identical to reference (names/order, geometry, time1/time2, styles, colors, fonts, labels, tooltips). Compile 0/0; targeted tests/gates green.
 
+## Finding 11 - FVG/IFVG chart-TF scanning and time extensions (T-011-05, partial)
+
+- Live reference H1 FVG/IFVG clearly operate on H1 bars (time1 H1 timestamps), with FVG `time2 = current chart bar +20 H1 periods`, IFVG `time2 = current bar +40 H1 periods` and label at `time2 -36 H1 periods`; clone was hardcoded to PERIOD_M1 and `20*60`/`40*60`/`36*60` seconds, yielding M1 zones on the H1 chart.
+- Fixed: FVG/IFVG load PERIOD_CURRENT; FvgDetectAt/IfvgDetect time2 use `PeriodSeconds(PERIOD_CURRENT)`; IFVG engine t2/labelTime use 40/36 current-TF periods; removed M1-tuned `snapshot - c > 260` pattern-age filter that excluded reference H1 IFVG zones.
+- Clone live after fix: FVG reference 5 zones (ids 50/52/56/61/166) are a subset of clone zones with matching names/time1/time2/bounds/state/tooltip template; remaining differences are D/C/S component scores/grade-derived colors and label totals, DASH nearest distance, and 8 extra clone zones from the bounded display filter. DASH xsize differs due text width (`? 136.26 away` vs shorter). IFVG clone zone `2026.12.18 04:00` matches reference geometry/tooltip/retests/label/time2; reference Dec10 H1 zones remain filtered by proxy score/wick/preTouch heuristics. These residual internals remain bounded, not parity-claimed. Compile 0/0; targeted tests/gates green.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.

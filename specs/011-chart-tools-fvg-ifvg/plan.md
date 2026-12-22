@@ -36,3 +36,4 @@ Split FVG and IFVG into separate small tools; isolate pure detection/state/score
 ## Decisions and open items
 - No exact D/C/S/filter/DASH formulas are claimed; deviations tracked in `tests/parity/bounded_residuals.json` and verification record.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
+- Live 2026-12-22: FVG/IFVG scan PERIOD_CURRENT bars; time2/label extensions scale with PeriodSeconds(PERIOD_CURRENT) (20/40/36); D/C/S, display filter and DASH numeric remain bounded residuals.
