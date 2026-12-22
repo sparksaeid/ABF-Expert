@@ -25,7 +25,7 @@
 
 1. **Follow-up live sweep fix and notes:** PR #155 (T-016-04) refines H1 Key Levels to the live dynamic rule (PDH + last completed NY/Asia/London highs + London low when below current bid, sorted by price descending; t2 from chart right margin `floor(CHART_WIDTH_IN_BARS*CHART_SHIFT_SIZE/100)-1`); PR #156 records theme/section-collapse/hotkey/OBJECTS probes and bounded residual analysis. Live evidence: `docs/verification/live-parity-sweep-2026-12-22.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `2d7efad` (`docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with bounded residuals recorded.
-3. **Release closure:** sets `VERSION` `1.0.4`, `CHANGELOG [1.0.4]`, README/BOARD/state released and annotated tag `v1.0.4` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.4`, `CHANGELOG [1.0.4]`, README/BOARD/state released and annotated tag `v1.0.4` -> release commit `d5a0281`; PR #157 merged as `5d76b1b`; PR CI `51150307397` and post-merge main CI `51150508086` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.3 closure status
 
