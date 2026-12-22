@@ -44,14 +44,19 @@ class TrendlinesFitTest(unittest.TestCase):
         fit = FIT.read_text(encoding="utf-8")
         for token in ("ToolTrendlinePriceAt", "ToolTrendlineAnchorsOrdered",
                       "ToolTrendlineTolerance", "ToolTrendlineTouchCount", "ToolTrendlineBetter",
-                      "0.20", "0.16", "0.15"):
+                      "TOOL_TL_TOUCH_WINDOW = 198", "TOOL_TL_TOUCH_WINDOW - 1",
+                      "anchor1Price > oldAnchor1Price", "0.20", "0.16", "0.15"):
             self.assertIn(token, fit)
         tl = TL.read_text(encoding="utf-8")
         for token in ("TOOL_TL_PIVOT_WING = 3", "TOOL_TL_MAX_ANCHOR_AGE = 140",
-                      "TOOL_TL_TOUCH_WINDOW = 220", "TOOL_TL_MIN_TOUCHES = 2",
+                      "TOOL_TL_MIN_TOUCHES = 2",
                       "ToolTrendlinesRowLabel", "resistance ? \" res  x\" : \" sup  x\"",
                       "InpTLShowTouches", "ToolTrendlineAgeValid"):
             self.assertIn(token, tl)
+        eng = (ROOT / "src" / "engine" / "ToolEngineTrendlines.mqh").read_text(encoding="utf-8")
+        for token in ("bars[k].high - line > tolerance", "line - bars[k].low > tolerance",
+                      "ToolTrendlineBetter(touches, pivIdx[b], p1, bestTouch, bestA2, bestP1)"):
+            self.assertIn(token, eng)
 
 
 if __name__ == "__main__":

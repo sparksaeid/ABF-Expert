@@ -8,7 +8,6 @@
 
 const int TOOL_TL_PIVOT_WING = 3;
 const int TOOL_TL_MAX_ANCHOR_AGE = 140;
-const int TOOL_TL_TOUCH_WINDOW = 220;
 const int TOOL_TL_MIN_TOUCHES = 2;
 
 string ToolTrendlinesRowLabel(const bool resistance, const string tfLabel, const int touches)
