@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.3",
+  "current_feature": "release-1.0.4",
   "phase_status": "complete",
-  "release": "1.0.3",
+  "release": "1.0.4",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.3 closed and tagged. Release closure PR #153 merged as 7e40100 with annotated tag v1.0.3 -> release commit ec74843 (PR CI 51138664672 and post-merge main CI 51138787224 succeeded). Live black-box parity sweep against the licensed reference H1 expert (owner-authorized) fixed H1 sub-buttons/chart-aware slot mapping, FIB/POC endpoints/colors/labels/zone, trendline higher-slot row labels and live touch/validity/tie-break rules, EMA higher-TF windows/warmup history, H1 Key Levels names/highs/times/tooltips, Ichimoku bar-index cloud displacement, FF News timezone/country-prefix/styling/stacking, Supply/Demand current+higher TF filter/right edge, and FVG/IFVG chart-TF scanning/time extensions. Live record docs/verification/live-parity-sweep-2026-12-22.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit.md; VERSION 1.0.3, CHANGELOG [1.0.3], README/BOARD/state released and annotated tag v1.0.3 agree; deployment remains not_deployed. Bounded residuals retained honestly: FVG D/C/S/display filter/DASH numeric, IFVG proxy display filter, OB score/grade/selection, plus untested panel/theme interactions; not claimed exact parity. No further release action pending.",
+  "next_action": "Patch release 1.0.4 closed and tagged. Follow-up owner-authorized live side-by-side sweep refined H1 Key Levels to the observed dynamic rule (PDH + last completed NY/Asia/London highs + London low below current bid, sorted by price descending, dynamic chart right-edge t2) in PR #155 (T-016-04) and recorded additional live theme/section/hotkey/OBJECTS/residual probe notes in PR #156. Live record docs/verification/live-parity-sweep-2026-12-22.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md PASS; VERSION 1.0.4, CHANGELOG [1.0.4], README/BOARD/state released and annotated tag v1.0.4 agree; deployment remains not_deployed. Bounded residuals retained honestly (FVG/IFVG/OB score/selection/filter, reference OBJECTS probe, SHIFTMARK tooltip probe, H4/D1 live non-reexercise, cross-day Key Levels edge cases); not claimed exact parity.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -192,7 +192,7 @@
       "decision": "owner authorized black-box live side-by-side comparison of every observable front-end/back-end feature against the licensed reference expert as primary oracle, with continuous fixes, SemVer patch/PR chain and full autonomy through completion",
       "authorized_by": "owner",
       "date": "2026-12-22",
-      "status": "recorded; live sweep fixes released in 1.0.3 (closure PR #153/tag v1.0.3)",
+      "status": "recorded; initial live sweep fixes released in 1.0.3; follow-up H1 Key Levels refinement and probe notes released in 1.0.4",
       "constraints": "XAUUSD_l only, 0.01-0.04 controlled lots if trading, clone own magic 990012 only, never touch reference 990011 or magic-0/foreign objects/positions, flat 0/0 before/after, raw captures/dialogs local-only and sanitized evidence only, no secrets/machine paths/account data"
     }
   },
@@ -203,10 +203,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-22T18:34:04Z",
-    "codebase_memory_generation": "2026-12-22T18:34:04Z",
-    "codebase_memory_nodes": 3791,
-    "codebase_memory_edges": 8516,
+    "codebase_memory_indexed_at": "2026-12-22T19:28:14Z",
+    "codebase_memory_generation": "2026-12-22T19:28:14Z",
+    "codebase_memory_nodes": 3814,
+    "codebase_memory_edges": 8587,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -1120,6 +1120,21 @@
         "merge_commit": "7e40100",
         "title": "release(1.0.3): close live reference parity sweep patch after independent audit PASS",
         "merged_at": "2026-12-22T18:39:58Z"
+      },
+      {
+        "number": 154,
+        "merge_commit": "5471421",
+        "title": "docs(release): record 1.0.3 closure PR #153 CI and tag metadata (FR-PRC-017)"
+      },
+      {
+        "number": 155,
+        "merge_commit": "656341c",
+        "title": "fix(keylevels): match live H1 London low, price sorting and chart right-edge t2 (FR-050)"
+      },
+      {
+        "number": 156,
+        "merge_commit": "2d7efad",
+        "title": "docs(verification): record live theme, hotkey, OBJECTS and residual probe notes (FR-PRC-012, FR-050)"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1882,17 +1897,17 @@
       "specify_integration": "generic",
       "codebase_memory_project": "abf-expert",
       "codebase_memory_status": "ready",
-      "codebase_memory_indexed_at": "2026-12-22T18:34:04Z",
-      "codebase_memory_generation": "2026-12-22T18:34:04Z",
-      "codebase_memory_nodes": 3791,
-      "codebase_memory_edges": 8516,
+      "codebase_memory_indexed_at": "2026-12-22T19:28:14Z",
+      "codebase_memory_generation": "2026-12-22T19:28:14Z",
+      "codebase_memory_nodes": 3814,
+      "codebase_memory_edges": 8587,
       "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
     },
     "live_parity_sweep_2026_12_22": {
       "artifact": "docs/verification/live-parity-sweep-2026-12-22.md",
-      "status": "implementer live side-by-side verification recorded; fixes merged PRs #140-#150; release 1.0.3 patch closure; bounded residuals honestly retained",
+      "status": "implementer live side-by-side verification recorded; fixes merged PRs #140-#150; follow-up #155 T-016-04 and notes #156; releases 1.0.3/1.0.4 patch closures; bounded residuals honestly retained",
       "reference_oracle": "owner-authorized live licensed reference expert on side-by-side XAUUSD_l,H1 charts (reference preset magic 990011 untouched; clone magic 990012; flat 0/0; tools off final)",
-      "prs": "#140-#152 (fixes #140-#150; audit remediation #151-#152)",
+      "prs": "#140-#156 (fixes #140-#150, #155; audit/notes #151-#152, #156)",
       "tasks": [
         "T-009-05",
         "T-010-06",
@@ -1903,6 +1918,7 @@
         "T-011-05",
         "T-014-03",
         "T-016-03",
+        "T-016-04",
         "T-017-04",
         "T-018-05"
       ],
@@ -1918,7 +1934,9 @@
       "first_audit": "docs/verification/independent-verification-2026-12-22-live-sweep-patch-first.md (FAIL B-1/B-2; remediation PR #151 merged before re-audit)",
       "source_fix": "PRs #140-#150 fixes; #151 audit remediation; #152 docs reconciliation",
       "prior_audits": "docs/verification/independent-verification-2026-12-22-live-sweep-patch-first.md (FAIL on 91d72ee, B-1/B-2/N-1..N-6) and docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit-first.md (FAIL on 2dc0a1a, R-1/R-2), both remediated in PR #151/#152 and preserved as history",
-      "release": "1.0.3 closed and tagged v1.0.3; closure PR #153 merged as 7e40100"
+      "release": "1.0.3 closed and tagged v1.0.3; closure PR #153 merged as 7e40100",
+      "notes_after_1_0_3": "PR #155 H1 Key Levels dynamic rule (PDH + last completed NY/Asia/London highs + London low below bid, price-sorted, right-edge t2) plus PR #156 theme/section-collapse/hotkey/OBJECTS/residual probe evidence",
+      "release_1_0_4": "1.0.4 closed and tagged v1.0.4; closure PR recorded in post-release sync"
     },
     "patch_release_closure_1_0_3": {
       "version": "1.0.3",
@@ -1940,6 +1958,18 @@
       "audit_history": "docs/verification/independent-verification-2026-12-22-live-sweep-patch-first.md (FAIL on 91d72ee), docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit-first.md (FAIL on 2dc0a1a), docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit.md (PASS on b81358a)"
     },
     "pr_ci_run_pr153": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51138664672 (success, release commit ec74843, tag v1.0.3)",
-    "main_ci_run_pr153": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51138787224 (success, merge commit 7e40100)"
+    "main_ci_run_pr153": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51138787224 (success, merge commit 7e40100)",
+    "patch_release_closure_1_0_4": {
+      "version": "1.0.4",
+      "date": "2026-12-22",
+      "status": "released",
+      "tag": "v1.0.4",
+      "tag_target": "annotated tag v1.0.4 -> release closure PR head (recorded in post-release sync)",
+      "authorization": "owner 2026-12-22 live parity sweep authorization and owner blanket authorization 2026-12-19 release-closure scope",
+      "independent_verification": "docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md",
+      "source_fix": "PR #155 T-016-04 H1 Key Levels live refinement; PR #156 live-parity probe notes; live record docs/verification/live-parity-sweep-2026-12-22.md",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.3 disclosures retained; 1.0.4 bounded notes: H4/D1 Key Levels live not re-exercised, cross-day/high-side edge cases, FVG/IFVG/OB internals, reference OBJECTS/SHIFTMARK live-probe residuals, panel/theme interactions not re-swept"
+    }
   }
 }
