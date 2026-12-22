@@ -22,6 +22,17 @@ class ToolNamingTest(unittest.TestCase):
         self.assertNotIn('"MN1"', base)
         panel = PANEL.read_text(encoding="utf-8")
         self.assertIn("PanelSetButtonActiveColor", panel)
+        layout = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
+        for token in ("PanelApplySubButtonLabels", "PanelApplyTfStyle", "PanelApplySubButtonLabels(objects);",
+                      "ToolSubButtonLabels((ENUM_TIMEFRAMES)Period(), labels)"):
+            self.assertIn(token, layout)
+        h1_labels = ["H4", "D1", "W1", "-"]
+        self.assertEqual(h1_labels[:3], ["H4", "D1", "W1"])
+        self.assertEqual(h1_labels[3], "-")
+        sync = (ROOT / "src" / "engine" / "RuntimePanelSync.mqh").read_text(encoding="utf-8")
+        self.assertIn("void RtSyncSubButtonLabels()", sync)
+        self.assertIn("RtSyncSubButtonLabels();", (ROOT / "src" / "engine" / "RuntimePersist.mqh").read_text(encoding="utf-8"))
+        self.assertIn("RtSyncSubButtonLabels();", (ROOT / "src" / "engine" / "RuntimePointer.mqh").read_text(encoding="utf-8"))
 
     def test_slot_and_prefix_naming(self):
         """FR-037: EMA/FIB/POC slots 0..4, TFC 0..3 no current slot, TL TF names, prefix contract."""

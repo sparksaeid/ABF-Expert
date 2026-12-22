@@ -123,6 +123,10 @@ bool RtSlotButtonActive(const string name)
    int slot = 0;
    if(!RtMultiToolButtonInfo(name, family, slot))
       return false;
+   ENUM_TIMEFRAMES chartTf = (ENUM_TIMEFRAMES)Period();
+   bool valid = family == "tfc" ? ToolTfcSlotValid(chartTf, slot) : ToolSubSlotValid(chartTf, slot);
+   if(!valid)
+      return false;
    return RtSlotGet(family, slot);
 }
 
@@ -131,6 +135,10 @@ void RtToggleMultiToolButton(const string name)
    string family = "";
    int slot = 0;
    if(!RtMultiToolButtonInfo(name, family, slot))
+      return;
+   ENUM_TIMEFRAMES chartTf = (ENUM_TIMEFRAMES)Period();
+   bool valid = family == "tfc" ? ToolTfcSlotValid(chartTf, slot) : ToolSubSlotValid(chartTf, slot);
+   if(!valid)
       return;
    bool next = !RtSlotGet(family, slot);
    RtSlotSet(family, slot, next);

@@ -41,3 +41,14 @@
 - **Requirements**: FR-038
 - **Depends**: T-009-02
 - **Parallel**: no
+
+### T-009-05 - Fix live H1 sub-button labels and chart-aware timeframe slots
+- **Status**: done 2026-12-22
+- **Goal**: Match live reference H1 panel row labels `H4/D1/W1/-` and map H1 sub-slots to H4/D1/W1 (EMA/FIB/POC/TL slots 1..3; TFC slots 0..2), with `-` slot a no-op; keep M1 baseline mapping and update labels on render/chart change.
+- **Files**: `src/tools/ToolNaming.mqh`, `src/panel/PanelLayout.mqh`, `src/engine/RuntimeTools.mqh`, `src/engine/ToolEngineSlots.mqh`, `src/engine/RuntimePanelSync.mqh`, `src/engine/RuntimePersist.mqh`, `src/engine/RuntimePointer.mqh`, `tests/pure/test_tool_naming.py`, `tests/pure/test_tool_engine.py`, `specs/009-chart-tools-common-rules/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live clone H1 panel shows H4/D1/W1/- on all five rows; EMAH0/1/2 draw H4/D1/W1 with matching prefixes and active colors; EMAH3/TFC3 do nothing; TFC0..2 draw H4/D1/W1; compile 0/0; tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_tool_naming tests.pure.test_tool_engine tests.pure.test_poc_bins tests.pure.test_tfc_objects`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-035, FR-037
+- **Depends**: T-009-01, T-009-02, T-009-03
+- **Parallel**: no

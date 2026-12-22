@@ -16,8 +16,9 @@ Defines the shared chart-tool contract: active/inactive button colors, H1 sub-bu
 ## Requirements
 ### **FR-035** Buttons and sub-buttons
 Each tool is toggled by its panel button (coordinates in Appendix B at zoom 1.0). Active = green background 7457838; inactive = gray 4471351. Multi-timeframe tools have a group button plus independent sub-buttons. On an H1 chart the four sub-button texts are `H4`, `D1`, `W1`, `-` (no `MN1`; the meaning of `-` is unresolved).
-- **Source:** 001-C001–C003/C014, 002-C025, C130. **Status:** proven.
-- **Acceptance:** Button on/off colors and sub-button labels match dumps including H4/D1/W1/- on H1
+- Black-box live comparison (2026-12-22): on an H1 chart the reference shows `H4/D1/W1/-` on all five higher-TF sub-button rows (TLH/EMAH/FIBH/POCH/TFC); clicking EMAH0/EMAH1 activates H4/D1 slots (prefix `ABFEMA_1`/`ABFEMA_2`), clicking `-` is a no-op; TFC0..2 draw H4/D1/W1 (`ABFTFC_0..2`) and TFC3 `-` is a no-op. Clone MUST apply these chart-TF-aware labels and slot mappings dynamically at init/render/chart-change and reject invalid `-` slots.
+- **Source:** 001-C001–C003/C014, 002-C025, C130; live reference UI-DIAG-20261222. **Status:** proven H1 labels plus M1 slot baseline; other chart-TF labels remain bounded.
+- **Acceptance:** Button on/off colors and sub-button labels match dumps including H4/D1/W1/- on H1; clicking H4/D1/W1 sub-buttons draws those timeframes and clicking `-` changes neither state nor objects.
 
 ### **FR-036** Draw, refresh, cleanup
 Tools draw on toggle-on and refresh on each new bar of the chart timeframe. Toggle-off MUST delete exactly that tool's own objects (ON/OFF dump diffs return to baseline). Per-tool object **name prefixes are a contract** (OBJECTS visibility and cleanup key off them; fixtures compare names), so the clone MUST use the same prefixes.
