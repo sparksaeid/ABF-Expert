@@ -51,3 +51,14 @@
 - **Requirements**: FR-043
 - **Depends**: none
 - **Parallel**: no
+
+### T-010-06 - Match live higher-TF EMA window, labels and slot colors
+- **Status**: done 2026-12-22
+- **Goal**: Clip higher-TF EMA segments to target bars at/after the current-TF `InpEMABars` window, append live tail to current chart bar time, prefix higher-slot labels `<TF> <period>`, and color EMA/Trendlines by slot role like reference.
+- **Files**: `src/tools/Ema.mqh`, `src/engine/ToolEngineEma.mqh`, `src/engine/ToolEngineTrendlines.mqh`, `tests/pure/test_ema_names.py`, `tests/pure/test_tool_engine.py`, `specs/010-chart-tools-levels/spec.md`, `specs/010-chart-tools-levels/plan.md`, `specs/010-chart-tools-levels/tasks.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone EMAH0 H4 draws 78 segments from Dec3 20:00 to live tail 18:00, labels `H4 20/60/100/200/400`, color 24535; EMAH1 D1 labels `D1 ...`, color 13107360; main EMA group H1 remains 300 segments/labels 20..400 color 14440985; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_ema_names tests.pure.test_tool_engine tests.pure.test_panel_input_options`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-040, FR-039
+- **Depends**: T-010-02, T-009-05
+- **Parallel**: no

@@ -40,3 +40,5 @@ One small module per tool plus tiny pure math helpers for trendline/pivot, Fibon
 ## Decisions and open items
 - Trendline feasibility bounds kept as documented tolerance intervals; no exactness claim beyond cited fixtures.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
+
+- Live 2026-12-22 H1 EMA: `RtToolDrawEmaSlot` clips higher-TF segments to target bars >= current-TF bar `InpEMABars` back, appends live tail to current chart bar time, prefixes higher slot labels `<TF> <period>`, and indexes colors by slot; trendline colors/width also index by slot.

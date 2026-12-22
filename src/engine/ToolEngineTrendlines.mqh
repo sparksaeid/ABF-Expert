@@ -144,7 +144,7 @@ void RtToolDrawTrendlinesSlot(const long chartId, const int slot)
    string tfName = ToolTfName(tf);
    if(tfName == "")
       tfName = EnumToString(tf);
-   int role = RtTfRole(tf);
+   int role = slot;
    long lineCol = ThemeActiveTimeframeColor(role, g_rtDarkTheme);
    int lineWidth = RtTfRoleWidth(role);
    string rowText[2];

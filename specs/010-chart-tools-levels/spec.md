@@ -22,8 +22,9 @@ One resistance ray `ABFTL_<TF>_R` and one support ray `ABFTL_<TF>_S` per enabled
 
 ### **FR-040** EMA
 The group button draws all five EMAs (`InpEMA1..5` = 20/60/100/200/400) on the current TF as per-bar segments `ABFEMA_0_<periodIdx 0..4>_<segIdx>` plus end labels `ABFEMA_0_<periodIdx>_T` (≈300 segments per period at `InpEMABars=300`; C035 has 1505 objects = 5×301) and a movable labels box `ABFEMB_BG`, `ABFEMB_GRIP`, `ABFEMB_C0..C4` (7 objects). A higher-TF sub-button draws **all five** EMAs of that TF (C037, M5: 320 objects = 5×63 segments + 5 `_T`; not EMA1 only). Changing `InpEMA1` 20→50 updates box and label names (C109). Colors are per-object from fixtures.
-- **Source:** 002-C035–C044, C109/C110, preset. **Status:** proven.
-- **Acceptance:** Group C035 objects and M5 sub-button C037 all-five-period objects match; EMA1→50 updates labels
+- **Live H1 rule (2026-12-22 black-box reference):** slot0 draws the last `InpEMABars` current-TF bars (300 segments, label text period only, role color slot0); a higher-TF sub-button draws all five EMAs only over target-TF bars whose time is >= the current TF bar `InpEMABars` bars back (H1 300-bar window -> 78 H4 bars -> 78 segments including a live flat tail to current chart bar time), with end labels prefixed `<TF> <period>` (e.g. `H4 20`, `D1 20`) and role colors indexed by slot (slot1=H4/Light 24535, slot2=D1/13107360, slot3=W1/3309568); M1 fixture behavior remains compatible.
+- **Source:** 002-C035?C044, C109/C110, preset; live reference side-by-side 2026-12-22. **Status:** proven H1/M1 live; other chart-TF windows bounded.
+- **Acceptance:** Group C035 objects and M5 sub-button C037 all-five-period objects match; EMA1?50 updates labels; H1 higher-TF window/count, labels and colors match live reference.
 
 ### **FR-041** Fibonacci
 Seven levels (0.000/0.236/0.382/0.500/0.618/0.786/1.000) on the last confirmed swing: `ABFFIB_<slot>_L0..L6`, texts `ABFFIB_<slot>_L<idx>T`, legend `ABFFIB_<slot>_LEG`, golden-zone rectangle `ABFFIB_<slot>_ZONE` between `InpFibGoldenFrom..To` (.618/.786) — 16 objects per slot (C045). Lines extend `InpFibExtendBars` bars past the swing end (C111: 25→100 verified).

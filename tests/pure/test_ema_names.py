@@ -14,11 +14,15 @@ class EmaNamesTest(unittest.TestCase):
         count = lambda bars: 5 * bars + 5
         self.assertEqual(count(300), 1505)
         self.assertEqual(count(63), 320)
+        self.assertEqual(count(78), 395)
         self.assertEqual(5 + 2, 7)  # 5 period chips + BG + GRIP
         src = EMA.read_text(encoding="utf-8")
         for token in ("ToolEmaPeriod", "InpEMA1", "InpEMA2", "InpEMA3", "InpEMA4", "InpEMA5",
-                      "ToolEmaObjectCount", "return 5 * bars + 5;", "ToolEmaBoxObjectCount",
-                      "return 7;", 'return "ABFEMB_" + suffix;', "InpEMABars"):
+                      "ToolEmaObjectCount", "return 5 * bars + 5;",
+                      "EmaWindowStartIndex", "EmaNeedsLiveTail", "EmaValues", "EmaEndLabelText",
+                      "bars[startIndex].time < chartStart", "chartNow > lastTime",
+                      "alpha * bars[i].close", "slot <= 0", 'tfName + " " + text',
+                      "ToolEmaBoxObjectCount", "return 7;", 'return "ABFEMB_" + suffix;', "InpEMABars"):
             self.assertIn(token, src)
 
     def test_names_and_ema_inputs(self):
