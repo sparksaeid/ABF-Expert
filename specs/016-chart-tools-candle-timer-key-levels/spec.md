@@ -22,7 +22,7 @@ When ON add `DDH_CTIMER` (text e.g. `Candle 00:54`, at 1456,800) above the DD ov
 ### **FR-050** Key Levels
 Key Levels behavior is timeframe-gated and now captured at M1, H1, H4 and D1 (R-19):
 - **M1:** no `ABFKL` objects at all (C092/C099; live M1 capture C003 also has none).
-- **H1:** five lines + five texts: `PDH`, `NY H`, `Lon H`, `Lon L`, `Asia L`; line 0 style 1 solid color 31671, lines 1–4 style 2 dashed color 8222311 (C130).
+- **H1:** archived C130/R-19 H1 capture had five lines + five texts (including lows); live 2026-12-22 build6416 reference draws four highs lines + four labels (`PDH`, `Lon H`, `NY H`, `Asia H`; see live rule below). Archived row retained as historical superseded evidence.
 - **H4/D1:** eight lines: `PMH`, `PWH`, `PDH` (same price as `Asia H` in the captured session), `Asia H`, `Lon H`, `NY H`, `PWL`, `PML`; labels collapse co-located levels (H4: `Asia H | PDH`, `Lon H | NY H`; D1 additionally shows the Asia/Lon/NY merged label). Month colour 9456261, week colour 11564591, PDH colour 31671, session colour 8222311; styles 1 for PDH and 2 for the others.
 - The tooltip's previous day/week/month and last Asia/London/NY level families are therefore all represented on H4/D1; H1 uses its live four-high live set. H4/D1 implementation retained prior C017/C018 behavior in 1.0.3 (live H4/D1 not re-exercised); exact D1/MN1 future transitions remain captured only for D1; M1 is a definite no-draw.
 - **Source:** 002-C092/C099, C130/C131, live captures C017 (H4) and C018 (D1), 001-C001 tooltip, runtime evidence R-19. **Status:** proven (M1/H1/H4/D1 gating and week/month levels).
