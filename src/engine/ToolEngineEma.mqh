@@ -73,44 +73,41 @@ void RtToolDrawEmaBox(const long chartId)
 void RtToolDrawEmaSlot(const long chartId, const int slot)
 {
    ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
-   int barsRequired = InpEMABars + 1;
-   int count = barsRequired + 2500;
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, tf, count, bars)) return;
+   if(!RtLoadBars(_Symbol, tf, InpEMABars + 2501, bars)) return;
    int n = ArraySize(bars);
    int lastBar = n - 1;
-   int startPoint = lastBar - InpEMABars;
-   if(startPoint < 0) return;
-   int role = RtTfRole(tf);
-   long emaCol = ThemeActiveTimeframeColor(role, g_rtDarkTheme);
+   if(InpEMABars < 1 || lastBar < 1) return;
+   datetime chartStart = iTime(_Symbol, PERIOD_CURRENT, InpEMABars);
+   int startIndex = EmaWindowStartIndex(chartStart, bars, n);
+   if(startIndex >= lastBar) return;
+   long emaCol = ThemeActiveTimeframeColor(slot, g_rtDarkTheme);
    int periodWidths[5] = {1, 1, 2, 3, 3};
+   datetime chartNow = iTime(_Symbol, PERIOD_CURRENT, 0);
+   bool appendTail = EmaNeedsLiveTail(chartNow, bars[lastBar].time);
+   int segCount = (lastBar - startIndex) + (appendTail ? 1 : 0);
    for(int p = 0; p < 5; p++)
    {
-      if(!g_rtEmaChip[p])
-         continue;
+      if(!g_rtEmaChip[p]) continue;
       double period = ToolEmaPeriod(p);
-      double alpha = 2.0 / (period + 1.0);
       double emaVals[];
-      ArrayResize(emaVals, lastBar + 1);
-      double ema = bars[0].close;
-      emaVals[0] = ema;
-      for(int i = 1; i <= lastBar; i++)
+      EmaValues(period, bars, lastBar, emaVals);
+      for(int seg = 0; seg < segCount; seg++)
       {
-         ema = alpha * bars[i].close + (1.0 - alpha) * ema;
-         emaVals[i] = ema;
-      }
-      for(int seg = 0; seg < InpEMABars; seg++)
-      {
-         int a = startPoint + seg;
-         int b = a + 1;
+         int a = startIndex + seg;
+         int b = (a < lastBar) ? a + 1 : a;
+         datetime t1 = bars[a].time;
+         datetime t2 = (a < lastBar) ? bars[b].time : chartNow;
          string name = ToolEmaSegmentName(slot, p, seg);
-         RtDrawTrendLine(chartId, name, bars[a].time, emaVals[a], bars[b].time, emaVals[b], emaCol);
+         RtDrawTrendLine(chartId, name, t1, emaVals[a], t2, emaVals[b], emaCol);
          ObjectSetInteger(chartId, name, OBJPROP_WIDTH, periodWidths[p]);
          ObjectSetInteger(chartId, name, OBJPROP_STYLE, 0);
          ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
       }
       string labelName = ToolEmaEndLabelName(slot, p);
-      EmaDrawEndLabel(chartId, labelName, bars[lastBar].time, emaVals[lastBar], period, emaCol);
+      datetime labelTime = appendTail ? chartNow : bars[lastBar].time;
+      EmaDrawEndLabel(chartId, labelName, labelTime, emaVals[lastBar],
+                      EmaEndLabelText(slot, tf, period), emaCol);
    }
 }
 void RtToolDrawEma(const long chartId)

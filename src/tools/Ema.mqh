@@ -3,6 +3,7 @@
 #define ABF_EMA_MQH
 
 #include "ToolNaming.mqh"
+#include "ToolBase.mqh"
 #include "../core/Inputs.mqh"
 
 double ToolEmaPeriod(const int periodIdx)
@@ -46,15 +47,51 @@ bool ToolEmaBarCountInput()
    return InpEMABars > 0;
 }
 
+int EmaWindowStartIndex(const datetime chartStart, ToolBar &bars[], const int count)
+{
+   int startIndex = 0;
+   if(chartStart > 0)
+      while(startIndex < count && bars[startIndex].time < chartStart)
+         startIndex++;
+   return startIndex;
+}
+
+bool EmaNeedsLiveTail(const datetime chartNow, const datetime lastTime)
+{
+   return chartNow > lastTime;
+}
+
+void EmaValues(const double period, ToolBar &bars[], const int lastBar, double &values[])
+{
+   double alpha = 2.0 / (period + 1.0);
+   ArrayResize(values, lastBar + 1);
+   double ema = bars[0].close;
+   values[0] = ema;
+   for(int i = 1; i <= lastBar; i++)
+   {
+      ema = alpha * bars[i].close + (1.0 - alpha) * ema;
+      values[i] = ema;
+   }
+}
+
+string EmaEndLabelText(const int slot, const ENUM_TIMEFRAMES tf, const double period)
+{
+   string text = DoubleToString(period, 0);
+   if(slot <= 0)
+      return text;
+   string tfName = ToolTfName(tf);
+   return tfName == "" ? text : tfName + " " + text;
+}
+
 void EmaDrawEndLabel(const long chartId, const string labelName, const datetime t, const double price,
-                     const double period, const long textColor)
+                     const string labelText, const long textColor)
 {
    if(!InpEMALabels)
       return;
    if(ObjectFind(chartId, labelName) < 0)
       ObjectCreate(chartId, labelName, OBJ_TEXT, 0, t, price);
    ObjectMove(chartId, labelName, 0, t, price);
-   ObjectSetString(chartId, labelName, OBJPROP_TEXT, DoubleToString(period, 0));
+   ObjectSetString(chartId, labelName, OBJPROP_TEXT, labelText);
    ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
    ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);
    ObjectSetInteger(chartId, labelName, OBJPROP_COLOR, textColor);
