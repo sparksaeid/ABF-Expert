@@ -38,7 +38,7 @@ class PanelRenderContractTest(unittest.TestCase):
             self.assertIn(token, frame)
         self.assertIn("return 139;", LAYOUT.read_text(encoding="utf-8"))
         for path in (CONTROLS, FRAME):
-            self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
+            self.assertLess(len(path.read_text(encoding="utf-8").splitlines()), 300)
 
 
 if __name__ == "__main__":

@@ -146,11 +146,24 @@ class PanelInputOptionsTest(unittest.TestCase):
         sync_src = SYNC.read_text(encoding="utf-8")
         for token in ("OBJPROP_STATE, active ? 1 : 0", "OBJPROP_STATE, 0",
                       "OBJPROP_STATE, g_rtObjectsVisible ? 0 : 1", "OBJPROP_STATE, 1",
-                      'RtSetModeButtonStyle("PPUI_BTN_PBUY"', 'RtSetModeButtonStyle("PPUI_BTN_PSELL"',
-                      'RtSetModeButtonStyle("PPUI_BTN_MARKET"',
+                      'RtSetModeButtonStyle("PPUI_BTN_PBUY", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PBUY, 7457838, 0)',
+                      'RtSetModeButtonStyle("PPUI_BTN_PSELL", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PSELL, 3951847, 16777215)',
+                      'RtSetModeButtonStyle("PPUI_BTN_MARKET", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_MARKET, 16750848, 16777215)',
                       'ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_STATE, 0)',
                       "OBJPROP_STATE, (locked || g_rtProfitLimitOn) ? 1 : 0"):
             self.assertIn(token, sync_src)
+
+        def mode_style(active, mode, target, active_bg, active_color):
+            is_active = active and mode == target
+            return (active_bg if is_active else 4471351,
+                    active_color if is_active else 12828350,
+                    1 if is_active else 0)
+
+        self.assertEqual(mode_style(True, "PBUY", "PBUY", 7457838, 0), (7457838, 0, 1))
+        self.assertEqual(mode_style(True, "PSELL", "PSELL", 3951847, 16777215), (3951847, 16777215, 1))
+        self.assertEqual(mode_style(True, "MARKET", "MARKET", 16750848, 16777215), (16750848, 16777215, 1))
+        self.assertEqual(mode_style(True, "PBUY", "MARKET", 16750848, 16777215), (4471351, 12828350, 0))
+        self.assertEqual(mode_style(False, "MARKET", "MARKET", 16750848, 16777215), (4471351, 12828350, 0))
         self.assertLessEqual(len(layout.splitlines()), 300)
 
     def test_tf_buttons_state_route_persistence_and_draw_delete(self):

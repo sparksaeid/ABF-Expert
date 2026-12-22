@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.0",
+  "current_feature": "release-1.0.1",
   "phase_status": "complete",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Release 1.0.0 closed and tagged. Third fresh independent non-implementer audit on a243ad0 returned PASS / QUALIFIED FOR RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-third.md); release closure PR #131 merged as 88b1c3c with annotated tag v1.0.0 -> release commit ec6e26b. Release-commit PR CI run 50920166558 (ec6e26b) succeeded; post-merge main CI run 50920250495 (88b1c3c) succeeded. Post-release docs sync PR #132 merged as 4a5f2c1 with main CI run 50920791959 succeeded; this final metadata record PR #133 updates state merge/CI metadata. VERSION 1.0.0, CHANGELOG [1.0.0], README/BOARD/state released and tag agree; Minor N-1 cleanup object wording and Minor N-2 Codebase Memory metadata corrected. All SRS 16.3 gates satisfied with bounded/disclosed residuals retained (not exact parity). Deployment remains not_deployed (separate gate). No further release action pending.",
+  "next_action": "Patch release 1.0.1 prepared and ready for closure. T-003-09 live panel parity fix PR #134 (branch d10e46f, merge 9e2ab94) restores Unicode glyphs/tooltips, flat active button states/mode colors, section collapse shifts/arrows/FREE membership, dynamic shift marker and enlarge zoom 120/130/140; PR CI 50999472384 and main CI 50999579827 succeeded. Fresh independent non-implementer patch audit on 9e2ab94 returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-patch.md); non-blocking minor findings M-1..M-4 remediated/synced in this closure (PanelFrame 299 lines, parsed-array zoom/mode checks, R-37/live evidence precision, metadata). VERSION 1.0.1, CHANGELOG [1.0.1], README/BOARD/state released and annotated tag v1.0.1 agree; release-closure PR CI and post-merge main CI metadata recorded in follow-up sync. Deployment remains not_deployed (separate gate).",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -167,6 +167,12 @@
       ],
       "post_audit_remediation_prs": "#121-#127",
       "post_audit_live_record": "docs/verification/live-remediation-2026-12-22.md"
+    },
+    "patch_release_1_0_1": {
+      "decision": "owner directed compatible post-1.0.0 panel bug fixes to follow SemVer patch 1.0.1 and authorized autonomous debugging/continuation; T-003-09 live panel parity fix released as 1.0.1 with bounded disclosures retained",
+      "authorized_by": "owner",
+      "date": "2026-12-22",
+      "release_closure_scope": "release 1.0.1 docs/state/VERSION/CHANGELOG and annotated tag v1.0.1 after fresh independent patch audit PASS and green CI on release commit; deployment not performed"
     }
   },
   "environment": {
@@ -176,10 +182,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-21T23:01:03Z",
-    "codebase_memory_generation": "2026-12-21T23:01:03Z",
-    "codebase_memory_nodes": 3643,
-    "codebase_memory_edges": 8081,
+    "codebase_memory_indexed_at": "2026-12-22T07:21:49Z",
+    "codebase_memory_generation": "2026-12-22T07:21:49Z",
+    "codebase_memory_nodes": 3659,
+    "codebase_memory_edges": 8115,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -981,6 +987,18 @@
         "merge_commit": "4a5f2c1",
         "title": "docs(release): record PR #131 release CI and tag metadata (FR-PRC-017)",
         "merged_at": "2026-12-21T23:02:51Z"
+      },
+      {
+        "number": 133,
+        "merge_commit": "d2d41da",
+        "title": "docs(release): record post-release sync merge and final main CI (FR-PRC-017)",
+        "merged_at": "2026-12-21T23:04:36Z"
+      },
+      {
+        "number": 134,
+        "merge_commit": "9e2ab94",
+        "title": "fix(panel): restore live glyphs, pressed states, section collapse and enlarge zoom (FR-001, FR-002, FR-003, FR-004)",
+        "merged_at": "2026-12-22T07:23:05Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1022,10 +1040,11 @@
         "T-003-05",
         "T-003-06",
         "T-003-07",
-        "T-003-08"
+        "T-003-08",
+        "T-003-09"
       ],
-      "verification": "docs/verification/phase1.md",
-      "note": "contract/compile evidence closed; runtime MT5 fixture diff/contact sheet pending release-gate evidence"
+      "verification": "docs/verification/phase1.md; docs/verification/live-panel-parity-2026-12-22.md",
+      "note": "contract/compile/live evidence closed; T-003-09 live panel parity fix released in 1.0.1 (PR #134, 9e2ab94); R-36 owner layout and enlarge font/metrics residuals remain bounded/disclosed"
     },
     "ci_run_pr21": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49748326787 (success, spec-gates, PR head adefead)",
     "merge_commit_pr21": "9f525d7",
@@ -1299,14 +1318,14 @@
       "state": "released",
       "tag_absent": false,
       "verified_date": "2026-12-22",
-      "note": "check_state.py enforces matching release status markers and [1.0.0] changelog with VERSION 1.0.0 and v1.0.0 tag when released; contradiction blocks tagging.",
-      "tag": "v1.0.0"
+      "note": "check_state.py enforces matching release status markers and [1.0.1] changelog with VERSION 1.0.1 and v1.0.1 tag when released; contradiction blocks tagging. Historical [1.0.0]/v1.0.0 remains as prior release.",
+      "tag": "v1.0.1"
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-21T23:01:03Z",
+      "indexed_at": "2026-12-22T07:21:49Z",
       "checked_at": "2026-12-22",
-      "coverage": "index_status/check_index_coverage: project ready, 3643 nodes/8081 edges, generation 2026-12-21T23:01:03Z; third audit verified previous generation 3614/7993 on a243ad0 and source fallback because MQL5 paths not_tracked; reindexed after post-release docs/test sync; docs/, tools/ and scripts/ excluded; parse_partial non-MQL5 common.ps1 lines 421/425",
+      "coverage": "index_status/check_index_coverage: project ready, 3659 nodes/8115 edges, generation 2026-12-22T07:21:49Z; refreshed after T-003-09 panel parity fix and verified by independent patch audit on 9e2ab94; changed MQL5 paths no_recorded_issue / freshness not_tracked / read_source_and_reindex; source read fallback required; docs/, tools/ and scripts/ excluded; parse_partial non-MQL5 common.ps1 lines 421/425",
       "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; coverage best-effort signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
@@ -1446,6 +1465,16 @@
       "third_audit_minor_findings_remediated": {
         "N-1": "final cleanup wording split to 686 total = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history) + 12 new terminal autotrade-history objects",
         "N-2": "Codebase Memory metadata updated to generation 2026-12-21T22:43:34Z, 3614 nodes / 7993 edges"
+      },
+      "patch_audit_report": "docs/verification/independent-verification-2026-12-22-patch.md",
+      "patch_audit_commit": "9e2ab94",
+      "patch_audit_date": "2026-12-22",
+      "patch_audit_verdict": "PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (with non-blocking minor findings M-1..M-4) on audited merge commit 9e2ab94 (PR #134); M-1..M-3 remediated and M-4 metadata synced in release closure",
+      "patch_audit_minor_findings_remediated": {
+        "M-1": "PanelFrame.mqh compacted to 299 lines (<300) and test_panel_render.py tightened to assertLess(...,300)",
+        "M-2": "test_panel_zoom.py parses widths/heights arrays and clamp bounds then independently steps enlarge/restore geometry; test_panel_input_options.py asserts exact mode-button branch signatures and active/inactive color/state mirror; negative zoom clone BG heights 856/927/999 covered",
+        "M-3": "R-37/live record clarify PPUI_BTN_FREE membership in CHART TOOLS, static R-36 fixture MARKET colors vs runtime override, and ABF_* header wording",
+        "M-4": "release 1.0.1 metadata/version/tag closure prepared; T-003-09/PR #133/#134, CI runs and Codebase Memory generation 2026-12-22T07:21:49Z / 3659 nodes / 8115 edges synced"
       }
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
@@ -1629,6 +1658,42 @@
     },
     "pr_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920166558 (success, release commit ec6e26b, tag v1.0.0)",
     "main_ci_run_pr131": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920250495 (success, merge commit 88b1c3c)",
-    "main_ci_run_pr132": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920791959 (success, merge commit 4a5f2c1)"
+    "main_ci_run_pr132": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50920791959 (success, merge commit 4a5f2c1)",
+    "main_ci_run_pr133": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50921100001 (success, merge commit d2d41da)",
+    "pr_ci_run_pr134": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50999472384 (success, PR head d10e46f)",
+    "main_ci_run_pr134": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50999579827 (success, merge commit 9e2ab94)",
+    "live_panel_parity_2026_12_22": {
+      "artifact": "docs/verification/live-panel-parity-2026-12-22.md",
+      "evidence": "docs/verification/evidence/R-37-panel-live-glyphs-states.tsv",
+      "status": "implementer live verification recorded; task T-003-09; 1.0.1 patch closure",
+      "pr": 134,
+      "branch_commit": "d10e46f",
+      "merge_commit": "9e2ab94",
+      "live_checks": [
+        "Unicode glyph codepoints verified in live clone metadata: U+25BC shift/section expanded, U+25B6 collapsed, U+2328 KEYS, U+1F50A SOUND, U+1F513 setup locks",
+        "Shift marker x=1359 (1704 px width, CHART_SHIFT_SIZE 20.23) with live tooltip; recalculated on chart-change events",
+        "Active button OBJPROP_STATE=1 with active colors: LOT/SOUND/toggles, P.BUY green, P.SELL red, MARKET orange; inactive gray state 0; DIR state 0; OBJECTS hidden green/state 1 then visible gray/state 0; HIDE/SHOW PANEL green/state 1",
+        "Sections: segment 0/3 collapse and expand verified; CHART TOOLS collapse removed TLINES/TV DARK/LIGHT/FREE; clone baseline all-collapsed BG 312x178 with headers 49/77/104/132/footer 159 and navigation arrows U+25B6; + ALL restored BG 312x785 and U+25BC",
+        "Zoom: + steps baseline 312x785 -> 341x856 -> 369x927 -> 398x999, clamp at 140%, three - clicks restored 312x785; account-scoped panelzoom only"
+      ],
+      "safety": "UI-only clicks; no SET/CANCEL/trade/close/modify; MT5 API 0 positions / 0 orders before and after; raw screenshots/captures local-only",
+      "final_baseline": "light theme, zoom 0, all sections expanded, LOT/SOUND/HIDE active, OBJECTS visible, DIR SELL, P.BUY/P.SELL/MARKET inactive, no setup/tool leftovers",
+      "gates": "compile 0/0; 167 pure + 23 process; 14 fixture pairs/0 diffs; source policy 92 files; traceability/state/constitution/redaction-tree clean",
+      "audit": "docs/verification/independent-verification-2026-12-22-patch.md (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on 9e2ab94; minor M-1..M-4 remediated/synced)"
+    },
+    "patch_release_closure": {
+      "version": "1.0.1",
+      "date": "2026-12-22",
+      "status": "released",
+      "tag": "v1.0.1",
+      "tag_target": "annotated tag v1.0.1 -> release closure PR head (hash/CI recorded in follow-up post-merge sync)",
+      "authorization": "owner blanket authorization 2026-12-19 and owner 2026-12-22 SemVer patch direction for compatible 1.0.x bug fixes",
+      "independent_verification": "docs/verification/independent-verification-2026-12-22-patch.md (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on 9e2ab94; non-blocking minor M-1..M-4 remediated/synced)",
+      "source_fix": "PR #134 (branch d10e46f, merge 9e2ab94) task T-003-09; live record docs/verification/live-panel-parity-2026-12-22.md; R-37 evidence",
+      "release_commit_ci": "recorded in follow-up post-merge docs sync",
+      "main_ci_after_merge": "recorded in follow-up post-merge docs sync",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0 disclosures/residuals retained; clone D-03 post-license enlarge heights/font metrics and raw captures local-only disclosed; R-36 remains static owner-derived layout table"
+    }
   }
 }

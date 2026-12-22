@@ -1,7 +1,39 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Release `1.0.0` is qualified under SRS 16.3
-with declared bounded/disclosed residuals; annotated tag `v1.0.0`.
+All notable changes to ABF Expert are recorded here. Releases `1.0.1` (compatible panel parity
+patch) and `1.0.0` are qualified under SRS 16.3 with declared bounded/disclosed residuals;
+annotated tags `v1.0.1` and `v1.0.0`.
+
+## [1.0.1] - 2026-12-22
+
+### Fixed
+
+- Restored live reference panel glyphs and tooltips (FR-001): U+25BC/U+25B6 section arrows and
+  `ABF_SHIFTMARK`, U+2328 KEYS, U+1F50A SOUND, U+1F513 setup lock buttons; shift marker follows
+  chart width/`CHART_SHIFT_SIZE` on render and chart-change events with the live tooltip.
+- Synchronized `OBJPROP_STATE` and colors for active/inactive toggles, P.BUY/P.SELL/MARKET
+  modes, DIR (state stays false), OBJECTS hidden/visible, HIDE/SHOW PANEL and setup locks.
+- Corrected section collapse/expand geometry (FR-002): live shifts 148/97/96/266 subtract
+  upward, own header stays fixed, clicked title arrow flips U+25BC/U+25B6, CHART TOOLS includes
+  TV DARK/LIGHT and FREE, clone all-collapsed BG 312x178 and `+ ALL` restores 312x785.
+- Added enlarge zoom levels -1..-3 (FR-003): reference widths 341/369/398, transformed clone
+  post-license BG heights 856/927/999, clamped at 140% and persisted in account-scoped
+  `panelzoom`; baseline 0..5 shrink ladder and restore behavior unchanged.
+- Tightened panel source/test contracts (`PanelFrame.mqh` 299 lines; parsed-array zoom checks
+  and mode-style branch checks) and clarified sanitized R-36/R-37 evidence notes.
+
+### Verification
+
+- Live implementer verification: `docs/verification/live-panel-parity-2026-12-22.md` and
+  `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv` (UI-only clicks; flat
+  `0 positions / 0 orders`; raw screenshots/captures remain local-only).
+- Fresh independent non-implementer patch audit on `9e2ab94`:
+  `docs/verification/independent-verification-2026-12-22-patch.md` returned **PASS / QUALIFIED
+  FOR PATCH RELEASE CLOSURE** with non-blocking minor findings M-1..M-4 remediated/synced in
+  this closure.
+- PR #134 CI run `50999472384` and main CI run `50999579827` succeeded; MetaEditor compile
+  `0 errors, 0 warnings`; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source
+  policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean.
 
 ## [1.0.0] - 2026-12-22
 

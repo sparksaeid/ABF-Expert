@@ -62,14 +62,14 @@ class ReleaseStatusConsistencyTest(unittest.TestCase):
         proc = run_check(ROOT)
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         self.assertIn("state OK", proc.stdout)
+        release = state["release"]
         tag = subprocess.run(
-            ["git", "tag", "--list", "v1.0.0"], cwd=ROOT, capture_output=True, text=True
+            ["git", "tag", "--list", f"v{release}"], cwd=ROOT, capture_output=True, text=True
         ).stdout.strip()
         if status == "released":
-            self.assertEqual(state["release"], "1.0.0")
-            self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.0.0")
-            self.assertEqual(tag, "v1.0.0")
-            self.assertIn("## [1.0.0]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+            self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), release)
+            self.assertEqual(tag, f"v{release}")
+            self.assertIn(f"## [{release}]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         else:
             self.assertEqual(tag, "")
 

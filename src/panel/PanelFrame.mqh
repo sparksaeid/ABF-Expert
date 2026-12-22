@@ -7,7 +7,6 @@
 #include "PanelControls.mqh"
 #include "PanelSections.mqh"
 #include "../core/State.mqh"
-
 struct PanelState
 {
    int zoom;

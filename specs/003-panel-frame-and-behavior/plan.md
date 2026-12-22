@@ -41,6 +41,6 @@ Represent Appendix B/R-36 layout as data, render chart label objects from a geom
 
 ## Live parity correction plan (2026-12-22, release 1.0.1 candidate)
 - Update `PanelLayout.mqh` and R-36 fixture/evidence with live Unicode glyphs/tooltip and dynamic SHIFTMARK x formula; update `RuntimeSetupUi.mqh` lock glyphs.
-- Update `PanelControls.mqh`/`RuntimePanelSync.mqh`/`RuntimePanel.mqh` to synchronize OBJPROP_STATE + colors for active modes/toggles/OBJECTS/HIDE; expand `PanelSections.mqh`/`PanelFrame.mqh` shifts, signed collapse geometry, header arrow text and section3 TV membership.
+- Update `PanelControls.mqh`/`RuntimePanelSync.mqh`/`RuntimePointer.mqh` to synchronize OBJPROP_STATE + colors for active modes/toggles/OBJECTS/HIDE and keep the shift marker mapped to chart width/shift on chart changes; expand `PanelSections.mqh`/`PanelFrame.mqh` shifts, signed collapse geometry, header arrow text and section3 TV/FREE membership.
 - Extend `PanelFrame.mqh` zoom ladder with enlarge levels -1..-3 while preserving baseline 0..5 and persistence; update pure contract tests and sanitized evidence.
 - Verify live against the two open MT5 charts (no orders), reload clone, compare object dumps/screenshots, restore reference/clone states; record result in live remediation/readiness docs and release 1.0.1 after independent/gates per workflow.

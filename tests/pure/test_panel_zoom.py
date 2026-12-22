@@ -1,5 +1,6 @@
 """Panel six-level zoom ladder contract tests (FR-003; R-17)."""
 import csv
+import re
 import unittest
 from pathlib import Path
 
@@ -42,19 +43,47 @@ class PanelZoomTest(unittest.TestCase):
             self.assertIn(str(w), src)
         for h in HEIGHTS + [872, 945, 1018]:
             self.assertIn(str(h), src)
-        self.assertIn("int widths[9] = {398, 369, 341, 312, 284, 256, 227, 199, 170};", src)
-        self.assertIn("int heights[9] = {1018, 945, 872, 800, 727, 654, 582, 509, 436};", src)
-        self.assertIn("if(level < -3)\n      return -3;", src)
-        self.assertIn("if(level > 5)\n      return 5;", src)
-        # Behavioral mirror: live reference + enlarges 110->120->130->140 (341,369,398) and clamps at -3.
-        enlarged = [341, 369, 398]
+        widths_match = re.search(r"int widths\[9\] = \{([0-9, ]+)\};", src)
+        heights_match = re.search(r"int heights\[9\] = \{([0-9, ]+)\};", src)
+        self.assertIsNotNone(widths_match)
+        self.assertIsNotNone(heights_match)
+        widths = [int(v) for v in widths_match.group(1).split(",")]
+        heights = [int(v) for v in heights_match.group(1).split(",")]
+        self.assertEqual(widths, [398, 369, 341] + WIDTHS)
+        self.assertEqual(heights, [1018, 945, 872] + HEIGHTS)
+        min_clamp = int(re.search(r"if\(level < (-\d+)\)\s+return \1;", src).group(1))
+        max_clamp = int(re.search(r"if\(level > (\d+)\)\s+return \1;", src).group(1))
+        self.assertEqual((min_clamp, max_clamp), (-3, 5))
+        offset = abs(min_clamp)
+
+        def clamp(level):
+            return max(min_clamp, min(max_clamp, level))
+
+        def size(level):
+            index = clamp(level) + offset
+            return widths[index], heights[index]
+
+        # Live enlarge ladder 110->120->130->140 and clamp/restore using parsed source arrays/bounds.
         zoom = 0
-        sizes = []
+        enlarged = []
         for _ in range(3):
-            zoom = max(-3, zoom - 1)
-            sizes.append(enlarged[-zoom - 1])
-        self.assertEqual(sizes, [341, 369, 398])
-        self.assertEqual(max(-3, zoom - 1), -3)
+            zoom = clamp(zoom - 1)
+            enlarged.append(size(zoom))
+        self.assertEqual(enlarged, [(341, 872), (369, 945), (398, 1018)])
+        self.assertEqual(size(clamp(zoom - 1)), (398, 1018))
+        for _ in range(3):
+            zoom = clamp(zoom + 1)
+        self.assertEqual(size(zoom), (312, 800))
+        for _ in range(5):
+            zoom = clamp(zoom + 1)
+        self.assertEqual(size(zoom), (170, 436))
+        self.assertEqual(size(clamp(zoom + 1)), (170, 436))
+        # Clone enlarge BG heights use transformed R-36 base height (license row omitted).
+        for level, expected_height in ((-1, 856), (-2, 927), (-3, 999)):
+            sy = heights[clamp(level) + offset] / 800.0
+            self.assertEqual(round(785 * sy), expected_height)
+        self.assertIn("if(zoom < 0 || PanelHasAnyCollapsed(state))", src)
+        self.assertIn("MathRound((785 - PanelCollapsedShiftSum(state)) * sy)", src)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 # Release board - ABF Expert
 
 - Release status: `released`
-- Target release: `1.0.0` (Tier 3)
-- Phase: 5 - parity closure and release complete (release `1.0.0`, annotated tag `v1.0.0`; third fresh independent audit PASS on `a243ad0`)
-- Decision: **released 1.0.0**; all gates below are met with the recorded bounded/disclosed
+- Target release: `1.0.1` (Tier 3; compatible panel parity patch over `1.0.0`)
+- Phase: 5 - parity closure and release complete (release `1.0.1`, annotated tag `v1.0.1`; prior release `1.0.0` tag `v1.0.0`; fresh independent patch audit PASS on `9e2ab94`)
+- Decision: **released 1.0.1**; all gates below are met with the recorded bounded/disclosed
   residuals. `python scripts/check_state.py` enforces agreement between this board, `README.md`,
   `CHANGELOG.md`, `specs/state.json`, `VERSION` and the git tag.
 
@@ -20,6 +20,29 @@
 | Visual contact sheet review | Pass with disclosed caveats (2026-12-21) | Masked sheets under `docs/verification/evidence/`; worksheet signed by independent non-implementer verifier: pass with disclosed caveats, scoped to visual/masking review only, not forensic/OCR proof and not release/tag approval; manifest updated |
 | Live smoke (FR-TST-003/FR-PRC-019) | Clean isolated sequence + owner-directed live completion + remediation live verification recorded; third audit PASS | `docs/verification/live-smoke-2026-12-21-clean.md`: SELL 0.04, Magic 990011, SL/TP, 25/75/skip/100, 4 screenshots, cleanup 0/0, 48 PNG/51 restored. `docs/verification/live-completion-2026-12-21.md`: pending BUY/SELL STOP + CANCEL + fill/broker SL; high-risk modal Yes/No; selective profit/loss; RISK FREE success/skip; TRAIL/PROFIT TRAIL gate + close reset; AUTO CLOSE level-1 partial + break-even; RISK GUARD; AUTO-CLOSE DD + PROFIT LIMIT lock/block/release; FR-034 no-enforcement; FF News fetch/filter/cache; themes; multi-TF slots; OBJECTS visibility/reset; hotkeys + full KEYS tooltip; persistence across detach + graceful restart; drag/free-scroll; hide/show/zoom header fix #114/#116/#117. Controlled disclosures/residuals: ProfitLimit day-baseline setup script; AutoClose 0.02/60% with level-2 partial not re-exercised; earlier-build exits; Q-011 reference zoom trigger unproven; higher-TF trendline snapshot/label limits. `docs/verification/live-remediation-2026-12-22.md`: FR-019 labels/visibility/DD expanded, FR-020 scalp drag pending + one-shot off, FR-021 resting entry/SL modify + comment/CANCEL, InpLockSLAfterEntry restore/closer, InpRRBasis=0, line colors/dotted/width/font, TFStyle/icon presets; flat 0/0; 686 total chart objects = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history objects) + 12 new terminal autotrade-history objects from sanitized test round-trips. Second-pass checks: B-1 live removal attempt blocked by market-closed retcode 10018 (no order placed; source/behavior tests added), MARKET `InpRRBasis=0` screenshot showed `R:R 10.00`, tracked `R-31-tfstyle-row.tsv` evidence, TF close-line draw/delete runtime, final 0/0 and default preset restored |
 | No leftover test orders/positions/files | Pass for executed/cleanup sessions | Final MT5 API/log check: 0 positions / 0 orders; no alerts/dialogs; clone baseline restored with default preset (SCALP/EMA/tools off, setup empty, no `PP_RTXT_*`/`PP_QLINE_*`/`PP_TFLINE_*`/`PP_LINE_*`/`ABFEMA_*`/`ABFEMB_*`), BG 312x785, header controls visible/clickable, fields/colors restored, temporary test objects/scripts/files removed; journal 48 PNG/51 files from clean smoke; raw logs/captures stay local; final remediation capture 686 total chart objects = 674 baseline chart objects (140 EA + 534 pre-existing terminal autotrade-history objects) + 12 new terminal autotrade-history objects from own-magic test round-trips; zero EA test/tool leftovers |
+
+## Patch release 1.0.1 closure status
+
+1. **Fix and live verification:** PR #134 (branch `d10e46f`, merge `9e2ab94`) implements
+   T-003-09 per `specs/003-panel-frame-and-behavior/` (FR-001/FR-002/FR-003/FR-004): live
+   reference glyphs/tooltips, flat active button states/mode colors including OBJECTS/HIDE,
+   signed section collapse shifts/arrows/CHART TOOLS membership, dynamic shift marker, and
+   enlarge zoom levels 120/130/140. Live implementer evidence is recorded in
+   `docs/verification/live-panel-parity-2026-12-22.md` and
+   `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`; UI-only checks left MT5 flat
+   `0 positions / 0 orders` and raw captures local-only.
+2. **Independent patch audit:** fresh non-implementer read-only audit on `9e2ab94` returned
+   **PASS / QUALIFIED FOR PATCH RELEASE CLOSURE** with non-blocking minor findings M-1..M-4
+   (`docs/verification/independent-verification-2026-12-22-patch.md`). Closure remediated M-1
+   (`PanelFrame.mqh` 299 lines; test limit `<300`), M-2 (parsed-array zoom ladder/enlarge
+   geometry checks; mode-style branch checks), M-3 (R-37/live record FREE membership, static
+   fixture note, HIDE wording) and synced M-4 release metadata/state/current graph generation
+   `2026-12-22T07:21:49Z` / 3659 nodes / 8115 edges.
+3. **Release closure:** `VERSION` `1.0.1`, `CHANGELOG [1.0.1]`, README/BOARD/state released
+   and annotated tag `v1.0.1`; PR #134 CI run `50999472384` and main CI run `50999579827`
+   succeeded; release-closure commit CI/main post-merge metadata is recorded in the follow-up
+   sync. `deployment_status` remains `not_deployed` (separate gate). Historical 1.0.0 closure
+   details below remain as recorded.
 
 ## Release closure status
 
@@ -56,7 +79,12 @@
   `docs/verification/independent-verification-2026-12-22-third.md` (third-pass PASS / qualified for release closure on `a243ad0`),
   `docs/verification/evidence/R-31-tfstyle-row.tsv` (tracked C057/C152/C153 alternate TF row evidence),
   `docs/verification/live-remediation-2026-12-22.md` (live verification after #121-#127 + second-pass checks).
-- `VERSION` (`1.0.0`) and annotated tag `v1.0.0` (release closure PR #131).
+- `VERSION` (`1.0.1`) and annotated tag `v1.0.1` (patch closure); historical `1.0.0`/`v1.0.0`
+  release closure PR #131 retained below.
+- `docs/verification/live-panel-parity-2026-12-22.md`,
+  `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv` and
+  `docs/verification/independent-verification-2026-12-22-patch.md` - live panel parity fix
+  T-003-09, sanitized observations and independent patch audit.
 - `docs/verification/release-candidate-1.0.0.md`
 - `docs/verification/verification-packet-1.0.0.md`
 - `docs/verification/live-smoke-2026-12-18.md`
