@@ -28,7 +28,9 @@ declared bounded/disclosed residuals; annotated tags `v1.0.2`, `v1.0.1` and `v1.
   `docs/verification/independent-verification-2026-12-22-magic-patch.md` returned **PASS /
   QUALIFIED FOR PATCH RELEASE CLOSURE**; non-blocking M-1 metadata/graph sync and M-2 scope note
   addressed in this closure; old `990011` clone globals left untouched (O-1).
-- PR #137 CI run `51005340658` and main CI run `51005471376` succeeded; MetaEditor compile
+- PR #137 CI run `51005340658` and main CI run `51005471376` succeeded; release closure
+  PR #138 merged as `3e6aed5` with CI run `51007766921` and post-merge main CI run
+  `51007895352` green, annotated tag `v1.0.2` -> release commit `24ff429`; MetaEditor compile
   `0 errors, 0 warnings`; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source
   policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean.
 

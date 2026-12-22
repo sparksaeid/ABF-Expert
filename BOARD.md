@@ -36,11 +36,12 @@
    (`docs/verification/independent-verification-2026-12-22-magic-patch.md`); non-blocking M-1
    graph/PR/CI metadata sync and M-2 scope note are addressed in this closure; O-1 old `990011`
    clone globals remain untouched to avoid disturbing the reference expert.
-3. **Release closure:** PR #137 CI run `51005340658` and main CI run `51005471376` succeeded;
-   this closure sets `VERSION` `1.0.2`, `CHANGELOG [1.0.2]`, README/BOARD/state released and
-   annotated tag `v1.0.2`; release-closure commit CI/main post-merge metadata follows in the
-   sync PR; `deployment_status` remains `not_deployed` (separate gate). Historical 1.0.1 and
-   1.0.0 closure details remain below.
+3. **Release closure:** PR #138 merged as `3e6aed5` sets `VERSION` `1.0.2`,
+   `CHANGELOG [1.0.2]`, README/BOARD/state released and annotated tag `v1.0.2` -> release
+   commit `24ff429`; PR #138 CI run `51007766921` and post-merge main CI run `51007895352`
+   succeeded; PR #137 CI run `51005340658` and main CI run `51005471376` also succeeded.
+   `deployment_status` remains `not_deployed` (separate gate). Historical 1.0.1 and 1.0.0
+   closure details remain below.
 
 ## Patch release 1.0.1 closure status
 
