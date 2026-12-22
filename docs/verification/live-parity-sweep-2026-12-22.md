@@ -60,6 +60,12 @@
 - Fixed: ISO offset + `TimeCurrent()-TimeGMT()` conversion, country+title text, line style1, text font/size/anchor, pixel-based price stacking; shared fetch/filter/cache/retry behavior unchanged.
 - Clone live after fix: 6/6 object names and all non-price fields identical to reference (times, texts, styles, fonts, anchors); price pixel offsets match exactly for both charts' own autoscale ranges (6/96/296 px; numeric prices differ only because reference/clone chart autoscale ranges differ). Compile 0/0; targeted tests/gates green.
 
+## Finding 10 - Supply/Demand higher-slot filtering and right-edge time (T-014-03)
+
+- Live reference H1 SUPPLY/DEMAND draws 45 objects = 15 zones ×3 (H1 3, H4 4, D1 6, W1 2); no M1..M30 zones on an H1 chart. Clone drew all 8 TF slots (81 objects), putting lower-TF zones first and leaving higher-TF indices offset. Reference zone/label right edge `time2 = 2026.12.24 11:00` = current H1 chart bar `2026.12.22 19:00` + 40 * 3600s; clone used `+40*60` (40 minutes).
+- Fixed: skip TF slots whose `PeriodSeconds(tf) < PeriodSeconds(PERIOD_CURRENT)`; `t2 = iTime(PERIOD_CURRENT,0) + 40 * PeriodSeconds(PERIOD_CURRENT)`.
+- Clone live after fix: 45/45 ABFZ objects field-identical to reference (names/order, geometry, time1/time2, styles, colors, fonts, labels, tooltips). Compile 0/0; targeted tests/gates green.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.

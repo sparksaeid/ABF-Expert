@@ -167,10 +167,11 @@ void RtToolDrawSupplyDemand(const long chartId)
    ENUM_TIMEFRAMES tfs[8];
    tfs[0] = PERIOD_M1; tfs[1] = PERIOD_M5; tfs[2] = PERIOD_M15; tfs[3] = PERIOD_M30;
    tfs[4] = PERIOD_H1; tfs[5] = PERIOD_H4; tfs[6] = PERIOD_D1; tfs[7] = PERIOD_W1;
-   datetime t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 40 * 60;
+   int chartPeriodSec = PeriodSeconds(PERIOD_CURRENT); datetime t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 40 * chartPeriodSec;
    int id = 0;
    for(int slot = 0; slot < SdSlotCount(); slot++)
    {
+      if(PeriodSeconds(tfs[slot]) < chartPeriodSec) continue;
       ToolBar bars[];
       if(!RtLoadBars(_Symbol, tfs[slot], 3000, bars))
          continue;

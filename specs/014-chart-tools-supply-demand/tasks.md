@@ -21,3 +21,14 @@
 - **Requirements**: FR-047
 - **Depends**: T-014-01
 - **Parallel**: no
+
+### T-014-03 - Match live H1 Supply/Demand slot filtering and right-edge time
+- **Status**: done 2026-12-22
+- **Goal**: Draw only TF slots >= chart TF and set zone/label time2 to current chart bar + 40 current-TF periods.
+- **Files**: `src/engine/ToolEngineRsiSd.mqh`, `tests/pure/test_tool_engine.py`, `tests/pure/test_sd_rules.py`, `specs/014-chart-tools-supply-demand/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone SUPPLY/DEMAND produces 45/45 objects matching reference (H1 3, H4 4, D1 6, W1 2 zones; geometry, tooltips, styles, colors, labels, time2 Dec24 11:00); compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_sd_rules tests.pure.test_tool_engine`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-047
+- **Depends**: T-014-02
+- **Parallel**: no

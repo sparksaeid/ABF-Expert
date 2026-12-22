@@ -32,4 +32,5 @@ Implement pure mother/opposite/confirmation and touch engine in helper; module r
 
 ## Decisions and open items
 - Lookback boundary recorded as bounded; implementation parameter recorded in verification, not presented as exact proven constant.
+- Live 2026-12-22 Supply/Demand: render only TF slots >= current chart TF; zone/label time2 = current chart bar + 40 * PeriodSeconds(PERIOD_CURRENT) (H1 19:00 -> Dec24 11:00).
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
