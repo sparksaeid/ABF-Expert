@@ -62,8 +62,12 @@ class IchimokuTest(unittest.TestCase):
     def test_live_cloud_crossing_tiebreak_and_session_sentinels(self):
         """Live R6/R7/R10 evidence: CB crossing split, span tie-break, session band sentinels."""
         eng = ICHENG.read_text(encoding="utf-8")
-        for token in ("diffA * diffB < 0.0", "frac = diffA / (diffA - diffB)",
-                      "tCross = ta + (int)MathRound(frac * (double)periodSec)",
+        for token in ("RtIchimokuShiftedTime", "int target = index + kijun;",
+                      "return bars[target].time;",
+                      "return bars[n - 1].time + (datetime)((target - (n - 1)) * periodSec);",
+                      "int segSec = (int)(tb - ta);",
+                      "diffA * diffB < 0.0", "frac = diffA / (diffA - diffB)",
+                      "tCross = ta + (int)MathRound(frac * (double)segSec)",
                       "pCross = aSpanA + (bSpanA - aSpanA) * frac",
                       "(aSpanA == aSpanB && bSpanA >= bSpanB)",
                       "(bSpanA == bSpanB && aSpanA >= aSpanB)",

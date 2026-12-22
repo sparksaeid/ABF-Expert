@@ -34,3 +34,13 @@
 - Clone before fix: names `ABFKL_PERIOD_H1_L0..4/T0..4`, 5 lines+5 labels including lows, t1 30 days back, t2 +2 days, no tooltips, Arial9 labels order PDH/NYH/LonH/LonL/AsiaL.
 - Fixed: H1 counts 4/4 and live label/order/colors; `KeyLevelsLineName/TextName` `ABFKL_L_i/T_i`; M15 session high/time helper; t2 current chart bar +20 chart-TF bars; tooltip/label font/anchor/tooltip fix.
 - Clone live after fix: all 8 objects field-identical to reference (names, times, prices, t2, tooltips, labels, fonts, styles/colors). Compile 0/0; targeted tests/gates green.
+
+## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
+
+- Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.
+- Fixed: `RtIchimokuShiftedTime` (bars[index+kijun].time, future append from last bar); cloud A/B and CB crossing split use bar-index timestamps and actual segment duration; object names use shifted tb; T/K unchanged.
+- Clone live after fix: 652/652 ICHIMOKU objects field-identical to fresh reference dump (names, times, prices, colors, tooltips, geometry). Compile 0/0; targeted tests/gates green.
+
+## Checked with no code change - Sessions bands (2026-12-22)
+
+- Live reference vs clone SESSIONS on H1: both 39 objects `PP_SESS_-3..9_0..2` with identical names/times(open-close)/colors/styles/tooltip/type/anchor. Only price1/price2 differed by 240.24 = 0.24*1001, matching Bid movement between sequential captures (ref bid 3596.11, clone bid 3596.35); formula/sentinel geometry already parity.

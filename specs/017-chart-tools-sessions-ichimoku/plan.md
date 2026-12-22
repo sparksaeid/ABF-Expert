@@ -33,5 +33,6 @@ Pure server-time/DST/countdown math in `TimeMath.mqh`; session bands/countdown r
 - Fixture diff C102–C105/C119–C122/C032–C044 + R-23/R-24 TSVs.
 
 ## Decisions and open items
+- Live 2026-12-22 Ichimoku displacement: use `RtIchimokuShiftedTime` bar-index displacement for cloud A/B times and CB crossing split span; live H1 reference spans daily/weekend gaps exactly.
 - Malformed C102 CB rows with seconds excluded per R-24; no invented fix to imported fixture.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
