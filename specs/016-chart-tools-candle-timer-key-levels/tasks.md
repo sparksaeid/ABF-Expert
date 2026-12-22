@@ -21,3 +21,14 @@
 - **Requirements**: FR-050
 - **Depends**: none
 - **Parallel**: no
+
+### T-016-03 - Match live H1 Key Levels names, highs, times and labels
+- **Status**: done 2026-12-22
+- **Goal**: H1 Key Levels draw 4 high lines +4 labels with live names `ABFKL_L_i/T_i`, M15 high times, t2 current chart bar+20 chart-TF bars, exact tooltip/font/anchor/label text/colors.
+- **Files**: `src/tools/KeyLevelsData.mqh`, `src/tools/KeyLevels.mqh`, `src/engine/ToolEngineOverlay.mqh`, `tests/pure/test_key_levels.py`, `specs/016-chart-tools-candle-timer-key-levels/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 clone KEY LEVELS produces 8 objects matching reference names/prices/times/t2/tooltips/labels/styles/colors; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_key_levels tests.pure.test_tool_engine`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-050
+- **Depends**: T-016-02
+- **Parallel**: no
