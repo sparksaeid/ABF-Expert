@@ -5,7 +5,7 @@
   "release": "1.0.1",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.1 prepared and ready for closure. T-003-09 live panel parity fix PR #134 (branch d10e46f, merge 9e2ab94) restores Unicode glyphs/tooltips, flat active button states/mode colors, section collapse shifts/arrows/FREE membership, dynamic shift marker and enlarge zoom 120/130/140; PR CI 50999472384 and main CI 50999579827 succeeded. Fresh independent non-implementer patch audit on 9e2ab94 returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-patch.md); non-blocking minor findings M-1..M-4 remediated/synced in this closure (PanelFrame 299 lines, parsed-array zoom/mode checks, R-37/live evidence precision, metadata). VERSION 1.0.1, CHANGELOG [1.0.1], README/BOARD/state released and annotated tag v1.0.1 agree; release-closure PR CI and post-merge main CI metadata recorded in follow-up sync. Deployment remains not_deployed (separate gate).",
+  "next_action": "Patch release 1.0.1 closed and tagged. T-003-09 live panel parity fix PR #134 (branch d10e46f, merge 9e2ab94) restores Unicode glyphs/tooltips, flat active button states/mode colors, section collapse shifts/arrows/FREE membership, dynamic shift marker and enlarge zoom 120/130/140; PR CI 50999472384 and main CI 50999579827 succeeded. Fresh independent non-implementer patch audit on 9e2ab94 returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-patch.md); non-blocking minor findings M-1..M-4 remediated/synced in closure. Release closure PR #135 merged as 96267bf with annotated tag v1.0.1 -> release commit 45ade1d; release-commit PR CI 51002073457 and post-merge main CI 51002169155 succeeded. VERSION 1.0.1, CHANGELOG [1.0.1], README/BOARD/state released and tag agree; deployment remains not_deployed (separate gate). No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -999,6 +999,12 @@
         "merge_commit": "9e2ab94",
         "title": "fix(panel): restore live glyphs, pressed states, section collapse and enlarge zoom (FR-001, FR-002, FR-003, FR-004)",
         "merged_at": "2026-12-22T07:23:05Z"
+      },
+      {
+        "number": 135,
+        "merge_commit": "96267bf",
+        "title": "release(1.0.1): close live panel parity patch after independent audit PASS (FR-001, FR-002, FR-003, FR-004, FR-PRC-016, FR-PRC-017)",
+        "merged_at": "2026-12-22T07:38:25Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1686,14 +1692,20 @@
       "date": "2026-12-22",
       "status": "released",
       "tag": "v1.0.1",
-      "tag_target": "annotated tag v1.0.1 -> release closure PR head (hash/CI recorded in follow-up post-merge sync)",
+      "tag_target": "annotated tag v1.0.1 -> release commit 45ade1d (release closure PR #135 head)",
       "authorization": "owner blanket authorization 2026-12-19 and owner 2026-12-22 SemVer patch direction for compatible 1.0.x bug fixes",
       "independent_verification": "docs/verification/independent-verification-2026-12-22-patch.md (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on 9e2ab94; non-blocking minor M-1..M-4 remediated/synced)",
       "source_fix": "PR #134 (branch d10e46f, merge 9e2ab94) task T-003-09; live record docs/verification/live-panel-parity-2026-12-22.md; R-37 evidence",
-      "release_commit_ci": "recorded in follow-up post-merge docs sync",
-      "main_ci_after_merge": "recorded in follow-up post-merge docs sync",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002073457 (success, head 45ade1d, tag v1.0.1)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002169155 (success, merge commit 96267bf)",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0 disclosures/residuals retained; clone D-03 post-license enlarge heights/font metrics and raw captures local-only disclosed; R-36 remains static owner-derived layout table"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0 disclosures/residuals retained; clone D-03 post-license enlarge heights/font metrics and raw captures local-only disclosed; R-36 remains static owner-derived layout table",
+      "closure_pr": 135,
+      "release_commit": "45ade1d",
+      "merge_commit": "96267bf",
+      "merged_at": "2026-12-22T07:38:25Z"
+    },
+    "pr_ci_run_pr135": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002073457 (success, release commit 45ade1d, tag v1.0.1)",
+    "main_ci_run_pr135": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002169155 (success, merge commit 96267bf)"
   }
 }

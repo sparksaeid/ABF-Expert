@@ -69,8 +69,10 @@ Releases `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracke
   `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`; fresh independent
   non-implementer patch audit on `9e2ab94` returned **PASS / QUALIFIED FOR PATCH RELEASE
   CLOSURE** (`docs/verification/independent-verification-2026-12-22-patch.md`) with non-blocking
-  M-1..M-4 remediated/synced in closure; PR #134/main CI `50999472384`/`50999579827` green;
-  compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files.
+  M-1..M-4 remediated/synced in closure; release closure PR #135 merged as `96267bf` with
+  tag `v1.0.1` -> `45ade1d`, PR/main CI `51002073457`/`51002169155` green; PR #134/main CI
+  `50999472384`/`50999579827` green; compile 0/0; 167 pure + 23 process tests; 14 fixture
+  pairs / 0 diffs; source policy 92 files.
 - 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on third-audited candidate `a243ad0` (green main CI `50917216975`; 167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced); release closure PR #131 creates VERSION 1.0.0/tag v1.0.0;
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner

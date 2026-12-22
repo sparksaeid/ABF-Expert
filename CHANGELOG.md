@@ -31,7 +31,9 @@ annotated tags `v1.0.1` and `v1.0.0`.
   `docs/verification/independent-verification-2026-12-22-patch.md` returned **PASS / QUALIFIED
   FOR PATCH RELEASE CLOSURE** with non-blocking minor findings M-1..M-4 remediated/synced in
   this closure.
-- PR #134 CI run `50999472384` and main CI run `50999579827` succeeded; MetaEditor compile
+- PR #134 CI run `50999472384` and main CI run `50999579827` succeeded; release closure
+  PR #135 merged as `96267bf` with CI run `51002073457` and post-merge main CI run
+  `51002169155` green, annotated tag `v1.0.1` -> release commit `45ade1d`; MetaEditor compile
   `0 errors, 0 warnings`; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source
   policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean.
 

@@ -38,10 +38,11 @@
    geometry checks; mode-style branch checks), M-3 (R-37/live record FREE membership, static
    fixture note, HIDE wording) and synced M-4 release metadata/state/current graph generation
    `2026-12-22T07:21:49Z` / 3659 nodes / 8115 edges.
-3. **Release closure:** `VERSION` `1.0.1`, `CHANGELOG [1.0.1]`, README/BOARD/state released
-   and annotated tag `v1.0.1`; PR #134 CI run `50999472384` and main CI run `50999579827`
-   succeeded; release-closure commit CI/main post-merge metadata is recorded in the follow-up
-   sync. `deployment_status` remains `not_deployed` (separate gate). Historical 1.0.0 closure
+3. **Release closure:** PR #135 merged as `96267bf` sets `VERSION` `1.0.1`,
+   `CHANGELOG [1.0.1]`, README/BOARD/state released and annotated tag `v1.0.1` -> release
+   commit `45ade1d`; PR #135 CI run `51002073457` and post-merge main CI run `51002169155`
+   succeeded; PR #134 CI run `50999472384` and main CI run `50999579827` also succeeded.
+   `deployment_status` remains `not_deployed` (separate gate). Historical 1.0.0 closure
    details below remain as recorded.
 
 ## Release closure status
