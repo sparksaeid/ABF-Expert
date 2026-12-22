@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.3` (live reference parity sweep patch), `1.0.2` (clone magic separation
-patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+All notable changes to ABF Expert are recorded here. Releases `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
+declared bounded/disclosed residuals; annotated tags `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.4] - 2026-12-22
+
+### Fixed
+
+- H1 Key Levels now draw PDH + last completed NY/Asia/London session highs + London low only when below current bid, sorted by price descending, with exact M15 extreme times, label-dependent colors/styles/tooltips (`PDH` solid 31671; others dashed 8222311) and t2 derived from the chart right margin (`floor(CHART_WIDTH_IN_BARS*CHART_SHIFT_SIZE/100)-1` chart-TF bars) (PR #155; T-016-04; FR-050).
+
+### Verification
+
+- Live side-by-side recheck evidence: `docs/verification/live-parity-sweep-2026-12-22.md` (finding 13 plus theme, section-collapse, hotkey and OBJECTS probe notes; clone after fix drew 10 matching `ABFKL` objects with clone-geometry t2; final both charts tools off, flat 0 positions / 0 orders).
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `2d7efad`).
+- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.4`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): H4/D1 Key Levels live not re-exercised and cross-day/high-side edge cases; FVG/IFVG/OB internals; reference OBJECTS/SHIFTMARK live-probe residuals.
 
 ## [1.0.3] - 2026-12-22
 
