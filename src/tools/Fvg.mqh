@@ -35,7 +35,7 @@ bool FvgDetectAt(ToolBar &bars[], const int i, const int lastIndex, FvgZone &zon
    else
       return false;
    zone.time1 = bars[a].time;
-   zone.time2 = bars[lastIndex].time + 20 * 60;
+   zone.time2 = bars[lastIndex].time + 20 * PeriodSeconds(PERIOD_CURRENT);
    zone.patternIndex = c;
    return true;
 }

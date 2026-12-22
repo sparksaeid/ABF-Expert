@@ -60,7 +60,7 @@ class FvgRulesTest(unittest.TestCase):
         src = FVG.read_text(encoding="utf-8")
         for token in ("FvgDetectAt", "bars[c].low > bars[a].high", "bars[c].high < bars[a].low",
                       "zone.top = bars[c].low;", "zone.bottom = bars[a].high;",
-                      "zone.time1 = bars[a].time;", "bars[lastIndex].time + 20 * 60",
+                      "zone.time1 = bars[a].time;", "bars[lastIndex].time + 20 * PeriodSeconds(PERIOD_CURRENT)",
                       "FvgFillRatio", "FvgStateAtPrice", "price >= bottom && price <= top",
                       'FVGQS_MT5_R_', 'FVGQS_MT5_S_', 'FVGQS_MT5_DASH'):
             self.assertIn(token, src)

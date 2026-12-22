@@ -99,7 +99,7 @@ void RtFvgScoreProxy(ToolBar &bars[], const int c, const FvgZone &zone, int &d, 
 void RtToolDrawFvg(const long chartId)
 {
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 5000, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 5000, bars))
       return;
    int n = ArraySize(bars);
    int snapshot = n - 1;
@@ -169,7 +169,7 @@ void RtToolDrawFvg(const long chartId)
 void RtToolDrawIfvg(const long chartId)
 {
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, PERIOD_M1, 5000, bars))
+   if(!RtLoadBars(_Symbol, PERIOD_CURRENT, 5000, bars))
       return;
    int n = ArraySize(bars);
    int snapshot = n - 1;
@@ -189,8 +189,6 @@ void RtToolDrawIfvg(const long chartId)
          continue;
       // shortcut: R-28 live display heuristic (inherits bounded FVG filter residual; not an exact formula).
       if(zone.top - zone.bottom < 0.30)
-         continue;
-      if(snapshot - c > 260)
          continue;
       int preTouch = 0;
       for(int j = c + 1; j < zone.inversionIndex; j++)
@@ -241,8 +239,9 @@ void RtToolDrawIfvg(const long chartId)
    }
    if(count > 8)
       count = 8;
-   datetime t2 = bars[snapshot].time + 40 * 60;
-   datetime labelTime = t2 - 36 * 60;
+   int chartPeriodSec = PeriodSeconds(PERIOD_CURRENT);
+   datetime t2 = bars[snapshot].time + 40 * chartPeriodSec;
+   datetime labelTime = t2 - 36 * chartPeriodSec;
    for(int id = 0; id < count; id++)
    {
       bool bull = zones[id].isBull;

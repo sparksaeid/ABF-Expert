@@ -44,7 +44,7 @@ bool IfvgDetect(ToolBar &bars[], const int fvgIndex, const int lastClosedIndex, 
    zone.top = original.top;
    zone.bottom = original.bottom;
    zone.time1 = bars[inversion].time;
-   zone.time2 = bars[lastClosedIndex].time + 40 * 60;
+   zone.time2 = bars[lastClosedIndex].time + 40 * PeriodSeconds(PERIOD_CURRENT);
    zone.mid = (zone.top + zone.bottom) / 2.0;
    zone.retests = 0;
    zone.zoneIndex = fvgIndex;

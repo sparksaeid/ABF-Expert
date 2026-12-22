@@ -41,3 +41,14 @@
 - **Requirements**: FR-044
 - **Depends**: none
 - **Parallel**: no
+
+### T-011-05 - Match live chart-TF FVG/IFVG scanning and time extensions
+- **Status**: done 2026-12-22
+- **Goal**: Scan chart timeframe for FVG/IFVG and scale time2/label extensions by PeriodSeconds(PERIOD_CURRENT); remove M1-only 260-bar pattern-age filter that excludes live H1 IFVG zones.
+- **Files**: `src/tools/Fvg.mqh`, `src/tools/Ifvg.mqh`, `src/engine/ToolEngineFvg.mqh`, `tests/pure/test_fvg_rules.py`, `tests/pure/test_ifvg_rules.py`, `tests/pure/test_fvg_display.py`, `specs/011-chart-tools-fvg-ifvg/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 FVG common zones/time2/suffix ids match reference; IFVG common zone matches reference fields; residual D/C/S/display filter/DASH limits recorded honestly; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_fvg_rules tests.pure.test_ifvg_rules tests.pure.test_fvg_display`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-044
+- **Depends**: T-011-04
+- **Parallel**: no

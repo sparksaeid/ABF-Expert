@@ -26,7 +26,7 @@ class FvgDisplayTest(unittest.TestCase):
         eng = (ROOT / "src" / "engine" / "ToolEngineFvg.mqh").read_text(encoding="utf-8")
         for token in ("zone.top - zone.bottom < 0.40", "midBodyRatio < 0.50",
                       "CHART_WIDTH_IN_PIXELS", "chartWidth - 12", '"None active"',
-                      "zone.top - zone.bottom < 0.30", "snapshot - c > 260",
+                      "zone.top - zone.bottom < 0.30",
                       "preTouch > 20 || zone.retests > 5", "snapshot - 300",
                       "wickInvalid", "bars[j].low < zone.bottom", "bars[j].high > zone.top",
                       "int total = FvgTotalScore(d, v, ctx, str)", "total < 41",
