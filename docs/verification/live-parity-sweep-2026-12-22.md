@@ -53,6 +53,13 @@
 - Live rule fit on all five active lines (H1 R, H4 R, D1 R, W1 R, W1 S): touch window 198 closed bars (excludes pivots aged 198+), wick overshoot validity `<= 1 * tolerance` (rejects W1 Apr28 max wick 52.09 > 34.19), tie-break after max touches and latest anchor2 by higher anchor1 price (selects H1 Dec17 over Dec18, W1 R Jan25 over Mar1, W1 S Dec15 over Nov10).
 - Fixed: `TOOL_TL_TOUCH_WINDOW = 198`, `ToolTrendlineTouchCount` window, `RtTrendlinePairValid` limit, `ToolTrendlineBetter` anchor1-price tie-break. Live clone after fix: TLINES 2/2, TLH0 2/2, TLH1 2/2, TLH2 4/4 objects field-identical to reference (anchors, prices, touch counts x3/x3/x3/x3/x4, tooltips, row labels). Compile 0/0; targeted tests/gates green.
 
+## Finding 9 - FF News timezone, prefix, styling and label stacking (T-018-05)
+
+- Live reference H1 FF NEWS (6 objects = 4 High texts + 2 unique-time vlines) vs clone: reference times `15:30`/`03:05` = ISO `08:30-05:00`/`20:05-05:00` converted to server UTC+2; titles prefixed with `country` (`CAD GDP m\/m`, `USD Core PCE...`); vlines style1; texts Segoe UI Semibold 8 anchor6; same-time event labels stacked at pixel offsets 6, 96, 296 below chart price max. Clone used raw ISO clock times, no country prefix, Arial10 anchor0, solid vlines, and all texts at CHART_PRICE_MAX.
+- Derived from live + old C047/C048 reference captures: stack pixel offset resets to 6 per unique timestamp and increments by `(13 * StringLen(text)) / 2 + 12` (e.g. len12→90, len29→200, len19→135, len34→233); price = `CHART_PRICE_MAX - yPx*(CHART_PRICE_MAX-CHART_PRICE_MIN)/CHART_HEIGHT_IN_PIXELS`.
+- Fixed: ISO offset + `TimeCurrent()-TimeGMT()` conversion, country+title text, line style1, text font/size/anchor, pixel-based price stacking; shared fetch/filter/cache/retry behavior unchanged.
+- Clone live after fix: 6/6 object names and all non-price fields identical to reference (times, texts, styles, fonts, anchors); price pixel offsets match exactly for both charts' own autoscale ranges (6/96/296 px; numeric prices differ only because reference/clone chart autoscale ranges differ). Compile 0/0; targeted tests/gates green.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.

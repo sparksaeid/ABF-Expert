@@ -118,7 +118,26 @@ datetime FfNewsParseDate(const string iso)
    string dateText = StringSubstr(iso, 0, 4) + "." + StringSubstr(iso, 5, 2) + "." +
                      StringSubstr(iso, 8, 2) + " " + StringSubstr(iso, 11, 2) + ":" +
                      StringSubstr(iso, 14, 2) + ":" + StringSubstr(iso, 17, 2);
-   return StringToTime(dateText);
+   datetime naive = StringToTime(dateText);
+   int offsetSec = 0;
+   if(StringLen(iso) >= 25)
+   {
+      string sign = StringSubstr(iso, 19, 1);
+      int hh = (int)StringToInteger(StringSubstr(iso, 20, 2));
+      int mm = (int)StringToInteger(StringSubstr(iso, 23, 2));
+      offsetSec = hh * 3600 + mm * 60;
+      if(sign == "-")
+         offsetSec = -offsetSec;
+   }
+   long utc = (long)naive - (long)offsetSec;
+   long serverDelta = (long)TimeCurrent() - (long)TimeGMT();
+   long serverOffset = (serverDelta / 60) * 60;
+   return (datetime)(utc + serverOffset);
+}
+
+int FfNewsTextWidthPx(const string text)
+{
+   return (13 * StringLen(text)) / 2 + 12;
 }
 
 // Plot PP_NEWS_T_<i> per selected event and PP_NEWS_L_<i> per unique event time.
@@ -129,7 +148,11 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
    uniqueLines = 0;
    datetime uniqueTimes[128];
    int search = 0;
-   double textPrice = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   double priceMax = ChartGetDouble(chartId, CHART_PRICE_MAX, 0);
+   double priceMin = ChartGetDouble(chartId, CHART_PRICE_MIN, 0);
+   int chartHeight = (int)ChartGetInteger(chartId, CHART_HEIGHT_IN_PIXELS, 0);
+   datetime lastEventTime = 0;
+   int stackPx = 6;
    while(true)
    {
       int titlePos = StringFind(json, "\"title\"", search);
@@ -139,13 +162,28 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
       if(FfNewsIncludeImpact(impact, includeMedium))
       {
          string title = FfNewsGetField(json, titlePos, "title");
+         string country = FfNewsGetField(json, titlePos, "country");
          string dateText = FfNewsGetField(json, titlePos, "date");
          datetime eventTime = FfNewsParseDate(dateText);
+         string text = country == "" ? title : country + " " + title;
+         if(eventTime != lastEventTime)
+         {
+            stackPx = 6;
+            lastEventTime = eventTime;
+         }
+         double textPrice = priceMax;
+         if(chartHeight > 0)
+            textPrice = priceMax - (double)stackPx * (priceMax - priceMin) / (double)chartHeight;
          string textName = FfNewsTextName(eventsPlotted);
          if(ObjectFind(chartId, textName) < 0)
             ObjectCreate(chartId, textName, OBJ_TEXT, 0, eventTime, textPrice);
-         ObjectSetString(chartId, textName, OBJPROP_TEXT, title);
+         ObjectMove(chartId, textName, 0, eventTime, textPrice);
+         ObjectSetString(chartId, textName, OBJPROP_TEXT, text);
          ObjectSetInteger(chartId, textName, OBJPROP_COLOR, 15871);
+         ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI Semibold");
+         ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
+         ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 6);
+         stackPx += FfNewsTextWidthPx(text);
          eventsPlotted++;
          bool seen = false;
          for(int k = 0; k < uniqueLines; k++)
@@ -158,6 +196,8 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
             if(ObjectFind(chartId, lineName) < 0)
                ObjectCreate(chartId, lineName, OBJ_VLINE, 0, eventTime, 0);
             ObjectSetInteger(chartId, lineName, OBJPROP_COLOR, 15871);
+            ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 1);
+            ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
             uniqueLines++;
          }
       }

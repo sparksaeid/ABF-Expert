@@ -36,3 +36,4 @@ Theme module owns two palette tables and applies them to chart properties + regi
 ## Decisions and open items
 - No Alert on news failure; no automatic success refetch claim; cache reused per R-32/R-34 observations.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
+- Live 2026-12-22 News: ISO timezone-to-server conversion, country-prefixed text, dashed vlines, Segoe UI Semibold 8 anchor6, and 6px/char-width price stacking per unique time match reference.
