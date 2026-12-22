@@ -171,7 +171,7 @@ void RtToolDrawTrendlinesSlot(const long chartId, const int slot)
       if(ToolTrendlinesShowTouches())
          rowText[side] = ToolTrendlinesRowLabel(resistance, tfName, touches);
    }
-   if(slot != 0 || !ToolTrendlinesShowTouches())
+   if(!ToolTrendlinesShowTouches())
       return;
    int total = 0;
    int w0 = 0, w1 = 0;

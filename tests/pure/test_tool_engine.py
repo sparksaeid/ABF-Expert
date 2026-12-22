@@ -51,7 +51,7 @@ class ToolEngineTest(unittest.TestCase):
             "ToolEngineTrendlines.mqh": ("RtToolDrawTrendlines", "ToolTrendlinePriceAt",
                                          "ToolTrendlineTolerance", "ThemeActiveTimeframeColor",
                                          "i <= lastClosed - TOOL_TL_PIVOT_WING",
-                                         "ABFTL_ROW_", "ToolTrendlinesRowLabel"),
+                                         "ABFTL_ROW_", "ToolTrendlinesRowLabel", "if(!ToolTrendlinesShowTouches())"),
             "ToolEngineEma.mqh": ("RtToolDrawEma", "ToolEmaPeriod", "ToolEmaSegmentName",
                                   "ToolEmaEndLabelName", "ToolEmaBoxName", "int lastBar = n - 1",
                                   'ToolEmaBoxName("BG")', "EmaWindowStartIndex", "EmaNeedsLiveTail",
