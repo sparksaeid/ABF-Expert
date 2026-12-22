@@ -3,7 +3,7 @@
 **Spec:** `specs/014-chart-tools-supply-demand/spec.md` · **Source:** `docs/source/SRS.md` · **Status:** planned (Phase 0 decomposition)
 
 ## Approach
-Implement pure mother/opposite/confirmation and touch engine in helper; module renders `ABFZ_O/R/T_<i>` objects for all eight slots with exact colors/labels; fixture tests decode R-30 rows directly.
+Implement pure mother/opposite/confirmation and touch engine in helper; module renders `ABFZ_O/R/T_<i>` objects for slots with target TF >= current chart TF (live H1: H1/H4/D1/W1); historical fixture tests decode all-eight-TF R-30 rows directly.
 
 ## Interfaces and contracts
 - `SupplyDemand.Detect(slotBars, tf)` applies lookback/age bound, strong-mother gates (body/range/ATR14/avgbody20/avgvol20/volume) and confirmation body gate, grade A/B bounds rules.
@@ -16,7 +16,7 @@ Implement pure mother/opposite/confirmation and touch engine in helper; module r
 - `tests/fixtures/supply-demand/` — sanitized evidence fixtures
 
 ## Data and persistence notes
-- All 8 TF slots M1/M5/M15/M30/H1/H4/D1/W1; prefix `ABFZ`; tool state persists via FR-058.
+- Detection supports all 8 TF slots M1/M5/M15/M30/H1/H4/D1/W1; live renderer selects slots >= current chart TF (H1: H1/H4/D1/W1); prefix `ABFZ`; tool state persists via FR-058.
 
 ## Fixture tolerances
 - Default FR-TST-001 tolerances; all 142 captured instances bounds/grade/state/touch/geometry/colors exact; touch checks 90/90 M1..H1; lookback bounded interval recorded.
@@ -24,7 +24,7 @@ Implement pure mother/opposite/confirmation and touch engine in helper; module r
 ## Risks and mitigations
 - ATR/SMA window off-by-one → pure tests on R-30 rows; include mother bar in simple averages per spec.
 - Touch episode counting wrong → test contiguous overlap episodes before snapshot bar.
-- Too many/few slots drawn → explicit 8-TF loop + label/tooltip exact fixture.
+- Too many/few slots drawn → explicit target-TF >= chart-TF filter (historical 8-TF fixture) + label/tooltip exact fixture.
 
 ## Test strategy
 - `python -m unittest tests.pure.test_sd_rules`
