@@ -41,8 +41,21 @@ class NewsFilterTest(unittest.TestCase):
         self.assertIn("FfNewsCountImpact", src)
         self.assertIn("FfNewsSelectedEvents", src)
         for token in ("FfNewsGetField", "FfNewsParseDate", "FfNewsPlotSelected",
-                      "OBJ_TEXT", "OBJ_VLINE", "PP_NEWS_T_", "PP_NEWS_L_"):
+                      "OBJ_TEXT", "OBJ_VLINE", "PP_NEWS_T_", "PP_NEWS_L_",
+                      "FfNewsTextWidthPx", "return (13 * StringLen(text)) / 2 + 12;",
+                      "serverDelta", "offsetSec", 'country == "" ? title : country + " " + title',
+                      '"Segoe UI Semibold"', "OBJPROP_ANCHOR, 6", "OBJPROP_STYLE, 1"):
             self.assertIn(token, src)
+        width = lambda n: (13 * n) // 2 + 12
+        self.assertEqual(width(12), 90)
+        self.assertEqual(width(17), 122)
+        self.assertEqual(width(19), 135)
+        self.assertEqual(width(21), 148)
+        self.assertEqual(width(26), 181)
+        self.assertEqual(width(27), 187)
+        self.assertEqual(width(29), 200)
+        self.assertEqual(width(32), 220)
+        self.assertEqual(width(34), 233)
         sample = '[{"impact":"High"},{"impact":"Medium"},{"impact":"Low"},{"impact":"High"}]'
         self.assertEqual(sample.count('"impact":"High"'), 2)
         self.assertEqual(sample.count('"impact":"Medium"'), 1)

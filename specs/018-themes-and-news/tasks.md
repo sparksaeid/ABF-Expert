@@ -41,3 +41,14 @@
 - **Requirements**: FR-054
 - **Depends**: T-018-03
 - **Parallel**: no
+
+### T-018-05 - Match live FF News timezone, prefix, styling and label stacking
+- **Status**: done 2026-12-22
+- **Goal**: Convert FF ISO timestamps with offsets to server time, prefix country to titles, set vline style1 and text Segoe UI Semibold 8 anchor6 color15871, and stack same-time labels at 6px + `(13*len)/2+12` px widths converted from chart price range/height.
+- **Files**: `src/news/FfNews.mqh`, `tests/pure/test_news_filter.py`, `specs/018-themes-and-news/{spec,plan,tasks}.md`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live clone NEWS draws 6/6 objects matching reference names/times/texts/style/width/font/anchor and 6/96/296px label offsets; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_news_filter tests.pure.test_news_cache`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-054
+- **Depends**: T-018-03
+- **Parallel**: no
