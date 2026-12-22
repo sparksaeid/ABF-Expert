@@ -28,6 +28,8 @@ Key Levels behavior is timeframe-gated and now captured at M1, H1, H4 and D1 (R-
 - **Source:** 002-C092/C099, C130/C131, live captures C017 (H4) and C018 (D1), 001-C001 tooltip, runtime evidence R-19. **Status:** proven (M1/H1/H4/D1 gating and week/month levels).
 - **Acceptance:** M1 no ABFKL; H1 ten objects/labels/styles match C130; H4 eight lines/six labels and D1 eight lines/five labels match C017/C018; no `ABFKA`/unknown level prefix.
 
+- **Live 2026-12-23 H1 rule:** reference draws 4 lines + 4 labels (`ABFKL_L_0..3` / `ABFKL_T_0..3`) for highs only: PDH, Lon H, NY H, Asia H; line t1 is the exact M15 bar time of that high (prev-day PDH/London/NY, current-day Asia), line/label t2 extends 20 chart-TF bars beyond the current chart bar; line tooltips `Previous day high  <price>` etc with two spaces; labels Segoe UI 8 anchor4 tooltip newline. Lows are not drawn on this build.
+
 ## Acceptance scenarios
 1. Given CANDLE TIMER toggle, when ON/OFF, then `DDH_CTIMER` appears at captured position/text and disappears on OFF; seconds update each second.
 2. Given Key Levels enabled on M1/H1/H4/D1, when drawn, then M1 has no ABFKL objects, H1 has 10 objects matching C130, H4/D1 match C017/C018 labels/colors/styles.

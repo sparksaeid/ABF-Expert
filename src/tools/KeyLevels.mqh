@@ -6,12 +6,12 @@
 
 string KeyLevelsLineName(const ENUM_TIMEFRAMES tf, const int index)
 {
-   return "ABFKL_" + EnumToString(tf) + "_L" + IntegerToString(index);
+   return "ABFKL_L_" + IntegerToString(index);
 }
 
 string KeyLevelsTextName(const ENUM_TIMEFRAMES tf, const int index)
 {
-   return "ABFKL_" + EnumToString(tf) + "_T" + IntegerToString(index);
+   return "ABFKL_T_" + IntegerToString(index);
 }
 
 string KeyLevelsObjectPrefix()

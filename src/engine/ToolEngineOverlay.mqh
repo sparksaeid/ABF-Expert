@@ -34,6 +34,35 @@ double RtKeyLevelSessionPrice(const datetime dayStart, const int fromHour, const
    return best;
 }
 
+double RtKeyLevelSessionHighTime(const datetime dayStart, const int fromHour, const int toHour,
+                                   const double fallback, datetime &outTime)
+{
+   MqlRates rates[];
+   int copied = CopyRates(_Symbol, PERIOD_M15, 0, 960, rates);
+   outTime = dayStart;
+   if(copied <= 0)
+      return fallback;
+   double best = fallback;
+   bool found = false;
+   for(int i = 0; i < copied; i++)
+   {
+      datetime t = rates[i].time;
+      if(t < dayStart || t >= dayStart + 86400)
+         continue;
+      MqlDateTime dt;
+      TimeToStruct(t, dt);
+      if(dt.hour < fromHour || dt.hour >= toHour)
+         continue;
+      if(!found || rates[i].high > best)
+      {
+         best = rates[i].high;
+         outTime = t;
+         found = true;
+      }
+   }
+   return best;
+}
+
 void RtKeyLevelsRanges(double &pmh, double &pwh, double &pdh, double &pwhLow, double &pdl,
                        double &pml)
 {
@@ -114,16 +143,19 @@ void RtToolDrawKeyLevels(const long chartId)
    dt.hour = 0; dt.min = 0; dt.sec = 0;
    datetime today = StructToTime(dt);
    datetime prevDay = today - 86400;
-   double asiaH = RtKeyLevelSessionPrice(prevDay, 2, 11, true, pdh);
-   double lonH = RtKeyLevelSessionPrice(prevDay, 10, 19, true, pdh);
-   double lonL = RtKeyLevelSessionPrice(prevDay, 10, 19, false, pdl);
-   double nyH = RtKeyLevelSessionPrice(prevDay, 15, 24, true, pdh);
-   double asiaL = RtKeyLevelSessionPrice(prevDay, 2, 11, false, pdl);
+   datetime pdhTime = prevDay, lonTime = prevDay, nyTime = prevDay;
+   double pdhM15 = RtKeyLevelSessionHighTime(prevDay, 0, 24, pdh, pdhTime);
+   double lonH = RtKeyLevelSessionHighTime(prevDay, 10, 19, pdhM15, lonTime);
+   double nyH = RtKeyLevelSessionHighTime(prevDay, 15, 24, pdhM15, nyTime);
+   datetime asiaTime = today;
+   double asiaH = RtKeyLevelSessionHighTime(today, 2, 11, pdhM15, asiaTime);
    double prices[8];
    double labelPrices[8];
+   datetime lineTimes[8];
    if(tf == PERIOD_H1)
    {
-      prices[0] = pdh; prices[1] = nyH; prices[2] = lonH; prices[3] = lonL; prices[4] = asiaL;
+      prices[0] = pdhM15; prices[1] = lonH; prices[2] = nyH; prices[3] = asiaH;
+      lineTimes[0] = pdhTime; lineTimes[1] = lonTime; lineTimes[2] = nyTime; lineTimes[3] = asiaTime;
       for(int i = 0; i < labels; i++)
          labelPrices[i] = prices[i];
    }
@@ -131,6 +163,7 @@ void RtToolDrawKeyLevels(const long chartId)
    {
       prices[0] = pmh; prices[1] = pwh; prices[2] = pdh; prices[3] = asiaH;
       prices[4] = lonH; prices[5] = nyH; prices[6] = pwl; prices[7] = pml;
+      for(int i = 0; i < 8; i++) lineTimes[i] = TimeCurrent() - 30 * 86400;
       if(tf == PERIOD_H4)
       {
          labelPrices[0] = pmh; labelPrices[1] = pwh; labelPrices[2] = pdh;
@@ -142,23 +175,33 @@ void RtToolDrawKeyLevels(const long chartId)
          labelPrices[3] = pwl; labelPrices[4] = pml;
       }
    }
-   datetime t1 = TimeCurrent() - 30 * 86400;
-   datetime t2 = TimeCurrent() + 2 * 86400;
+   datetime t2 = iTime(_Symbol, PERIOD_CURRENT, 0) + 20 * PeriodSeconds(PERIOD_CURRENT);
+   string tooltips[4] = {"Previous day high", "Last London session high",
+                         "Last New York session high", "Last Asia session high"};
    for(int i = 0; i < lines; i++)
    {
       string lineName = KeyLevelsLineName(tf, i);
-      RtDrawTrendLine(chartId, lineName, t1, prices[i], t2, prices[i], KeyLevelsColor(tf, i));
+      RtDrawTrendLine(chartId, lineName, lineTimes[i], prices[i], t2, prices[i], KeyLevelsColor(tf, i));
       ObjectSetInteger(chartId, lineName, OBJPROP_RAY_RIGHT, false);
       ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, KeyLevelsStyle(tf, i));
       ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
+      if(tf == PERIOD_H1 && i < 4)
+         ObjectSetString(chartId, lineName, OBJPROP_TOOLTIP,
+                         tooltips[i] + "  " + DoubleToString(prices[i], 2));
    }
    for(int j = 0; j < labels; j++)
    {
       string labelName = KeyLevelsTextName(tf, j);
       string text = KeyLevelsLabel(tf, j);
-      RtDrawTextObj(chartId, labelName, t2 - 86400, labelPrices[j], text, KeyLevelsColor(tf, j));
-      ObjectSetString(chartId, labelName, OBJPROP_FONT, "Arial");
-      ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 9);
+      RtDrawTextObj(chartId, labelName, tf == PERIOD_H1 ? t2 : t2 - 86400, labelPrices[j],
+                    text, KeyLevelsColor(tf, j));
+      ObjectSetString(chartId, labelName, OBJPROP_FONT, tf == PERIOD_H1 ? "Segoe UI" : "Arial");
+      ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, tf == PERIOD_H1 ? 8 : 9);
+      if(tf == PERIOD_H1)
+      {
+         ObjectSetInteger(chartId, labelName, OBJPROP_ANCHOR, 4);
+         ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, "\n");
+      }
    }
 }
 

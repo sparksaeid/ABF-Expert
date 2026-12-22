@@ -34,3 +34,5 @@ Tiny independent overlay modules; `CandleTimer` draws/updates one DDH text; `Key
 ## Decisions and open items
 - Key Levels future-D1/MN1 behavior left unclaimed per SRS R-19 boundary.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
+
+- Live 2026-12-23 H1 Key Levels: `KeyLevelsData` H1=4 highs (PDH/Lon H/NY H/Asia H), object names `ABFKL_L_i/T_i`; M15 session high/time helper; t2=current chart bar+20 chart-TF bars; tooltip/format/labels match live reference.

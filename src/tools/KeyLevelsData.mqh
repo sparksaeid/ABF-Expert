@@ -5,7 +5,7 @@
 int KeyLevelsLineCount(const ENUM_TIMEFRAMES tf)
 {
    if(tf == PERIOD_H1)
-      return 5;
+      return 4;
    if(tf == PERIOD_H4 || tf == PERIOD_D1)
       return 8;
    return 0; // M1 draws no ABFKL objects (C092/C099; live C003)
@@ -14,7 +14,7 @@ int KeyLevelsLineCount(const ENUM_TIMEFRAMES tf)
 int KeyLevelsLabelCount(const ENUM_TIMEFRAMES tf)
 {
    if(tf == PERIOD_H1)
-      return 5;
+      return 4;
    if(tf == PERIOD_H4)
       return 6;
    if(tf == PERIOD_D1)
@@ -34,10 +34,9 @@ string KeyLevelsLabel(const ENUM_TIMEFRAMES tf, const int index)
       switch(index)
       {
          case 0: return "PDH";
-         case 1: return "NY H";
-         case 2: return "Lon H";
-         case 3: return "Lon L";
-         case 4: return "Asia L";
+         case 1: return "Lon H";
+         case 2: return "NY H";
+         case 3: return "Asia H";
       }
    }
    if(tf == PERIOD_H4)

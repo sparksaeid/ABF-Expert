@@ -27,3 +27,10 @@
 
 - Live reference TLH0 (H4) produced `ABFTL_H4_R` (time1/time2/price1/price2/color24535/width2/style0/tooltip exact) plus `ABFTL_ROW_0` label text `H4 res  x3`, Segoe UI Semibold 9, color 24535, anchor2, xdistance806/ydistance8; clone matched ray fields but omitted row label due slot0-only guard.
 - Fixed: row labels draw for every active trendline slot when `InpTLShowTouches=true`; turning any trendline slot off deletes `ABFTL_ROW_*` labels. Clone live after fix matched reference ray + row label exactly; toggling off left zero `ABFTL_*` objects. Compile 0/0; targeted tests/gates green.
+
+## Finding 5 - H1 Key Levels names/highs/times/tooltips (T-016-03)
+
+- Live reference H1 KEY LEVELS draws 8 objects: lines `ABFKL_L_0..3` + labels `ABFKL_T_0..3` for highs only (PDH, Lon H, NY H, Asia H); line t1 is exact M15 bar time of each high (prev-day PDH/London/NY, current-day Asia); line/label t2 = current chart bar + 20 chart-TF bars (`2026.12.23 14:00` at capture); line tooltips `Previous day high  <price>` etc with two spaces; labels PDH/Lon H/NY H/Asia H, Segoe UI 8, anchor4, tooltip newline, colors 31671/8222311 and styles 1/2. No low lines on this build.
+- Clone before fix: names `ABFKL_PERIOD_H1_L0..4/T0..4`, 5 lines+5 labels including lows, t1 30 days back, t2 +2 days, no tooltips, Arial9 labels order PDH/NYH/LonH/LonL/AsiaL.
+- Fixed: H1 counts 4/4 and live label/order/colors; `KeyLevelsLineName/TextName` `ABFKL_L_i/T_i`; M15 session high/time helper; t2 current chart bar +20 chart-TF bars; tooltip/label font/anchor/tooltip fix.
+- Clone live after fix: all 8 objects field-identical to reference (names, times, prices, t2, tooltips, labels, fonts, styles/colors). Compile 0/0; targeted tests/gates green.
