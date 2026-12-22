@@ -32,3 +32,14 @@
 - **Requirements**: FR-050
 - **Depends**: T-016-02
 - **Parallel**: no
+
+### T-016-04 - Match live H1 Key Levels London low, price sorting and chart right-edge t2
+- **Status**: done 2026-12-22
+- **Goal**: Refine live H1 Key Levels to PDH + last completed NY/Asia/London highs + London low when below current price, sorted by price descending, with t2 derived from chart right margin (width bars * shift percent) and exact tooltip/label/style/color mapping; keep H4/D1 behavior unchanged.
+- **Files**: `src/tools/KeyLevelsData.mqh`, `src/engine/ToolEngineOverlay.mqh`, `tests/pure/test_key_levels.py`, `specs/016-chart-tools-candle-timer-key-levels/{spec,plan,tasks}.md`, `docs/verification/evidence/R-19-keylevels-h4.tsv`, `tests/parity/bounded_residuals.json`, `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Acceptance**: Live H1 reference 5 entries at 20:57/21:00 (PDH/NY H/Asia H/Lon H/Lon L sorted desc; t2 right-edge formula) reproduced by clone; 4-entry pre-London-close case covered; compile 0/0, tests/gates green; H4/D1 unchanged.
+- **Test**: `python -m unittest tests.pure.test_key_levels tests.pure.test_tool_engine`
+- **Evidence**: `docs/verification/live-parity-sweep-2026-12-22.md`
+- **Requirements**: FR-050
+- **Depends**: T-016-03
+- **Parallel**: no

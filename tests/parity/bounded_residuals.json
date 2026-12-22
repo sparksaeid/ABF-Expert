@@ -112,6 +112,6 @@
   },
   "key_levels_live_h1_override": {
     "status": "bounded",
-    "evidence": "live 2026-12-22 H1 build6416 4 highs/4 labels overrides archived C130/R-19 H1 5+5 capture; H4/D1 implementation retained prior C017/C018 behavior, live H4/D1 not re-exercised"
+    "evidence": "live 2026-12-22 H1 build6416: 18:40 four highs; 20:57/21:00 five levels PDH/NY H/Asia H/Lon H/Lon L sorted desc with t2 chart-right-edge formula; archived C130 5+5 superseded; H4/D1 retained prior C017/C018 behavior and live H4/D1 not re-exercised; cross-day high-side/hidden-level edge cases remain bounded"
   }
 }
