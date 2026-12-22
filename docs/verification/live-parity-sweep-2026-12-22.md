@@ -35,6 +35,15 @@
 - Fixed: H1 counts 4/4 and live label/order/colors; `KeyLevelsLineName/TextName` `ABFKL_L_i/T_i`; M15 session high/time helper; t2 current chart bar +20 chart-TF bars; tooltip/label font/anchor/tooltip fix.
 - Clone live after fix: all 8 objects field-identical to reference (names, times, prices, t2, tooltips, labels, fonts, styles/colors). Compile 0/0; targeted tests/gates green.
 
+## Finding 7 - EMA higher-TF window count, warmup history and main precision (T-010-09)
+
+- Live reference H1 chart EMA (seeded custom EMA from oldest loaded close, alpha=2/(period+1)):
+  - Main slot0 draws 300 transitions (301 points including current forming H1 bar) and matches historical prices with 1910 loaded H1 bars (`301 + 1609`); built-in full-history `iMA`/clone 2801-bar seeding differed by up to 0.05 on EMA400 and 1e-5 on EMA200.
+  - Higher slots draw last `ceil(InpEMABars*PeriodSeconds(chartTF)/PeriodSeconds(targetTF)) + 3` target bars: H4 78, D1 16 (Dec1..Dec22), W1 5 (Nov22..Dec20); clone before fix clipped by chartStart giving H4 78 (coincidence), D1 13 (Dec4..), W1 3 (Dec6..).
+  - History warmup is `sourceBars + 1609`: H4 1687, D1 1625, W1 1614, main H1 1910; with this count all historical H4/D1/W1/main prices matched reference exactly to 5 decimals.
+- Fixed: `EmaHigherWindowBars` (ceil scaled bars +3), `EmaHistoryBars` (sourceBars+1609), slot-aware source window/startIndex in `RtToolDrawEmaSlot`, keeping slot0 `iTime(PERIOD_CURRENT, InpEMABars)` anchor, higher-slot labels/colors and live tail.
+- Clone live after fix: EMAH0/1/2 counts 402/92/37 objects exact (78/16/5 segments per line + labels/box), names/times/historical prices exact; only current forming target bar EMA/last-segment live tick and label price differed by tick timing between sequential captures. Main EMA 300 segments/period; all historical prices exact; reference capture transiently missed 9-10 line3 objects (clone retains full 300). Compile 0/0; targeted tests/gates green.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.

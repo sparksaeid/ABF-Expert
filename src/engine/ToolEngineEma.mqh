@@ -53,18 +53,13 @@ void RtEmaBoxGrip(const long chartId, const string name)
 }
 void RtToolDrawEmaBox(const long chartId)
 {
-   if(!InpEMALabels)
-   {
-      EmaDeleteBoxObjects(chartId);
-      return;
-   }
+   if(!InpEMALabels) { EmaDeleteBoxObjects(chartId); return; }
    RtEmaBoxBg(chartId, ToolEmaBoxName("BG"), 330, 40, 202, 24, 4997180, 2169368,
               "EMA box - drag it by the dots");
    for(int p = 0; p < 5; p++)
    {
       string bn = ToolEmaBoxName("C" + IntegerToString(p));
-      string ptext = DoubleToString(ToolEmaPeriod(p), 0);
-      RtEmaBoxButton(chartId, bn, 350 + 36 * p, 44, 34, 16, ptext,
+      string ptext = DoubleToString(ToolEmaPeriod(p), 0); RtEmaBoxButton(chartId, bn, 350 + 36 * p, 44, 34, 16, ptext,
                      "EMA " + ptext + ": click to show / hide it on every active timeframe");
       ObjectSetInteger(chartId, bn, OBJPROP_BGCOLOR, g_rtEmaChip[p] ? 7457838 : 4471351);
    }
@@ -73,13 +68,18 @@ void RtToolDrawEmaBox(const long chartId)
 void RtToolDrawEmaSlot(const long chartId, const int slot)
 {
    ENUM_TIMEFRAMES tf = ToolSlotTimeframe(slot);
+   if(InpEMABars < 1) return;
+   int sourceBars = slot <= 0 ? InpEMABars + 1 : EmaHigherWindowBars(InpEMABars, (ENUM_TIMEFRAMES)Period(), tf);
    ToolBar bars[];
-   if(!RtLoadBars(_Symbol, tf, InpEMABars + 2501, bars)) return;
-   int n = ArraySize(bars);
+   if(!RtLoadBars(_Symbol, tf, EmaHistoryBars(sourceBars), bars)) return;
+   int n = ArraySize(bars), startIndex;
    int lastBar = n - 1;
-   if(InpEMABars < 1 || lastBar < 1) return;
-   datetime chartStart = iTime(_Symbol, PERIOD_CURRENT, InpEMABars);
-   int startIndex = EmaWindowStartIndex(chartStart, bars, n);
+   if(n < sourceBars || lastBar < 1) return;
+   if(slot <= 0)
+      startIndex = EmaWindowStartIndex(iTime(_Symbol, PERIOD_CURRENT, InpEMABars), bars, n);
+   else
+      startIndex = lastBar - (sourceBars - 1);
+   if(startIndex < 0) startIndex = 0;
    if(startIndex >= lastBar) return;
    long emaCol = ThemeActiveTimeframeColor(slot, g_rtDarkTheme);
    int periodWidths[5] = {1, 1, 2, 3, 3};
