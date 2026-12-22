@@ -101,7 +101,11 @@ bool RtToolActive(const string name)
    string family = "";
    int slot = 0;
    if(RtMultiToolButtonInfo(name, family, slot))
-      return RtSlotGet(family, slot);
+   {
+      ENUM_TIMEFRAMES chartTf = (ENUM_TIMEFRAMES)Period();
+      bool valid = family == "tfc" ? ToolTfcSlotValid(chartTf, slot) : ToolSubSlotValid(chartTf, slot);
+      return valid && RtSlotGet(family, slot);
+   }
    int tfIndex = -1;
    if(RtTfLineButtonIndex(name, tfIndex))
       return g_rtTfLineOn[tfIndex];

@@ -204,8 +204,7 @@ void RtToolDrawSupplyDemand(const long chartId)
             continue;
          double top = bars[i].high;
          double bottom = bars[i].low;
-         if(top <= bottom)
-            continue;
+         if(top <= bottom) continue;
          string grade = "";
          if(SdGradeA(bars[i + 1].high, bars[i + 1].low, top, bottom))
             grade = "A";

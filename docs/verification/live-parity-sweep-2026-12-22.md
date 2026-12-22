@@ -72,6 +72,18 @@
 - Fixed: FVG/IFVG load PERIOD_CURRENT; FvgDetectAt/IfvgDetect time2 use `PeriodSeconds(PERIOD_CURRENT)`; IFVG engine t2/labelTime use 40/36 current-TF periods; removed M1-tuned `snapshot - c > 260` pattern-age filter that excluded reference H1 IFVG zones.
 - Clone live after fix: FVG reference 5 zones (ids 50/52/56/61/166) are a subset of clone zones with matching names/time1/time2/bounds/state/tooltip template; remaining differences are D/C/S component scores/grade-derived colors and label totals, DASH nearest distance, and 8 extra clone zones from the bounded display filter. DASH xsize differs due text width (`? 136.26 away` vs shorter). IFVG clone zone `2026.12.18 04:00` matches reference geometry/tooltip/retests/label/time2; reference Dec10 H1 zones remain filtered by proxy score/wick/preTouch heuristics. These residual internals remain bounded, not parity-claimed. Compile 0/0; targeted tests/gates green.
 
+## Checked exact - BOS/CHoCH and RSI divergence (2026-12-22)
+
+- Live H1 BOS: 22/22 ABFSTR objects field-identical (lines, labels, styles/colors/tooltips). CHOCH: 4/4 field-identical. RSI 3-PUSH DIV: both reference and clone produced 0 objects in current market snapshot (no active triplet); toggle and cleanup clean.
+
+## Finding 12 - Order Block residual (checked, not fixed)
+
+- Live H1 ORDER BLOCK: both sides draw 18 objects = 6 zones × (zone/mid/text), geometry conventions match (zone type20, MID type2 style2, TEXT type101 anchor8 Tahoma8, active end current chart bar time). Reference and clone selected different 6 zones; reference text scores are large raw values (`BUY | B | 56888 | TOUCHED x2`, `SELL | C | 44872 | TOUCHED x1`, etc.) while clone uses bounded score proxies (`BUY | C | 17 | BROKEN`). This is the previously declared OB score/grade/selection bounded residual (FR-046/R-29/R-35); not parity-claimed. Source scan confirms OB already uses PERIOD_CURRENT and active time extension; no chart-TF/time-base bug found.
+
+## Final live state (2026-12-22)
+
+- Fresh final capture: both reference and clone charts have 0 chart-tool objects (tools off), panels intact, clone magic `990012`, reference untouched; MT5 API reports 0 positions / 0 orders. Raw captures/dialogs remain local-only and uncommitted.
+
 ## Finding 6 - Ichimoku cloud bar-index displacement (T-017-04)
 
 - Live reference H1 default ICHIMOKU draws 652 objects (150 T + 150 K + 176 CA + 176 CB); cloud `ta`/`tb` timestamps are displaced by 26 **bars** on the loaded bar timeline (daily breaks and weekend gaps preserved), extrapolating future display bars from the last bar by chart-TF seconds. Clone before fix added 26 calendar hours, producing impossible weekend timestamps, 96 differing cloud names and shifted prices/colors/times on matching names.
@@ -81,3 +93,7 @@
 ## Checked with no code change - Sessions bands (2026-12-22)
 
 - Live reference vs clone SESSIONS on H1: both 39 objects `PP_SESS_-3..9_0..2` with identical names/times(open-close)/colors/styles/tooltip/type/anchor. Only price1/price2 differed by 240.24 = 0.24*1001, matching Bid movement between sequential captures (ref bid 3596.11, clone bid 3596.35); formula/sentinel geometry already parity.
+
+## Checked with no code change - Candle Timer and panel/DDH offsets (2026-12-22)
+
+- Live reference `DDH_CTIMER` was 1 px above the static R-36 owner-layout fixture (reference `1456,799` vs clone `1456,800`), matching the live reference DDH overlay block also being 1 px above fixture (`DDH_BOX 1442,818` vs fixture/clone `1442,819`). The R-36 owner post-license layout table/fixture is authoritative for clone D-03 geometry, so clone was left on fixture coordinates; text/time update behavior matched. Reference panel/license-row omission and zorder differences remain owner/legacy design differences, not changed.

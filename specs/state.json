@@ -89,11 +89,12 @@
       "date": "2026-12-16"
     },
     "q007_fibonacci_zone": {
-      "decision": "owner accepted live build6410 Fibonacci zone behavior (leg_end + (leg_start-leg_end)*InpFibExtendBars default 25x, filled rectangle) as authoritative for 1.0.0; archived build6380 0.786 discrepancy historical only; SRS archive untouched",
+      "decision": "1.0.0 owner disposition (2026-12-18) selected build6410 25x Fibonacci zone; live 2026-12-22 black-box reference build6416 H1/H4 shows normal 0.618-0.786 filled zone and is authoritative for 1.0.3; fixture fibo_m1_live expectation updated to 0.786 price 3715.56184; SRS archive untouched",
       "authorized_by": "owner",
       "date": "2026-12-18",
       "open_question": "Q-007",
-      "status": "resolved (live behavior)"
+      "status": "resolved live 2026-12-22 (build6416 0.618-0.786 supersedes historical 1.0.0 25x disposition)",
+      "live_sweep_evidence": "docs/verification/live-parity-sweep-2026-12-22.md"
     },
     "q008_fvg_state": {
       "decision": "owner accepted live location-aware FVG state model (Fresh fill<=0, PartiallyFilled while current bid inside zone, Tested after prior touch, removed at fill>=1) as authoritative for 1.0.0; archived R-27 fill cutoffs historical only; SRS archive untouched",
