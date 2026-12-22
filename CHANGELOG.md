@@ -1,8 +1,29 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.2` (clone magic separation
+All notable changes to ABF Expert are recorded here. Releases `1.0.3` (live reference parity sweep patch), `1.0.2` (clone magic separation
 patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.3] - 2026-12-22
+
+### Fixed
+
+- H1 panel sub-button labels now show `H4/D1/W1/-` with chart-aware slot mapping (PR #140; FR-035/FR-037).
+- Higher-TF EMA windows, warmup history (`sourceBars+1609`), TF-prefixed labels and slot role colors match live reference for H4 78, D1 16, W1 5 bars (PR #141/#146; FR-040).
+- FIB/POC time2 extends from the current chart bar by `InpFibExtendBars` chart-TF periods; FIB uses role/soft/legend/zone blended colors, normal 0.618-0.786 golden zone and TF-prefixed labels (PR #142; FR-041/FR-042).
+- Trendlines emit/clean `ABFTL_ROW_*` for every active higher-TF slot; touch window 198 closed bars, wick validity <= tolerance and higher anchor1-price tie-break match live H1/H4/D1/W1 lines (PR #143/#147; FR-039).
+- H1 Key Levels draw four highs `ABFKL_L_0..3/T_0..3` with exact M15 high times, t2+20 chart-TF periods, tooltips and Segoe UI 8 anchor4 labels (PR #144; FR-050).
+- Ichimoku cloud timestamps displace by Kijun bars along the bar timeline with future extrapolation; CB crossing split uses actual segment duration (PR #145; FR-052).
+- FF News converts ISO offset timestamps to server time, prefixes country, uses dashed vlines, Segoe UI Semibold 8 anchor6 text, and stacks same-time labels at 6px + `(13*len)/2+12` pixel intervals (PR #148; FR-054).
+- Supply/Demand filters to current chart TF and higher only and extends zone right edge by 40 current-TF periods (PR #149; FR-047).
+- FVG/IFVG scan the current chart timeframe and scale time2/label extensions by `PeriodSeconds(PERIOD_CURRENT)`; removed M1-tuned 260-bar pattern-age filter (PR #150; FR-044; bounded D/C/S/filter/DASH residuals retained).
+
+### Verification
+
+- Live side-by-side reference sweep evidence: `docs/verification/live-parity-sweep-2026-12-22.md` (reference preset magic 990011 untouched; clone 990012; flat 0 positions / 0 orders; tools off final).
+- Fresh independent non-implementer final re-audit: `docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `b81358a`); first audit FAIL on `91d72ee` (B-1/B-2/N-1..N-6) and re-audit FAIL on `2dc0a1a` (R-1/R-2 documentation residuals) were resolved in PR #151/#152 and preserved as `-first`/`-reaudit-first` history.
+- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.3`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): FVG D/C/S component formulas/display filter/DASH numeric; IFVG proxy display filter; Order Block score/grade/selection; panel/theme/OBJECTS/hotkey interactions not re-exercised in this sweep.
 
 ## [1.0.2] - 2026-12-22
 
