@@ -11,7 +11,7 @@ Implements the three sizing modes, numeric SL/TP/RR boxes and steppers, high-ris
 
 ## Scope
 - LOT/%RISK/$RISK formulas with floor-to-step/clamp behavior; raw typed edits accepted unfiltered; steppers and observed fallbacks.
-- SL/TP point boxes with 10-point steppers and default fallback; independent RR box with 0.5 stepper and quick-default fallback; exact high-risk modal text/Yes/No; magic 990011 and comment formats.
+- SL/TP point boxes with 10-point steppers and default fallback; independent RR box with 0.5 stepper and quick-default fallback; exact high-risk modal text/Yes/No; clone magic default 990012 (reference preset 990011; owner decision 2026-12-22) and comment formats.
 
 ## Requirements
 ### **FR-007** Sizing modes
@@ -47,7 +47,7 @@ Yes proceeds; dismissing the dialog (No) sends no order (verified by absence of 
 - **Source:** 002-C150/C160 manifests, local Experts log 2026-12-09, runtime evidence R-01, preset. **Status:** proven.
 
 ### **FR-011** Magic number and comments
-Orders MUST carry magic `InpMagic` = 990011 (preset and `PPUI_FOOT`). Observed entry comments:
+Orders MUST carry the configured `InpMagic`; clone default is **990012** (owner decision 2026-12-22, separating clone orders from the licensed reference expert's 990011 preset; `PPUI_FOOT` displays `Magic 990012`). The archived reference preset/SRS Appendix A retains 990011 and the input-contract fixture remains the reference baseline. Observed entry comments:
 - market entry: `ABF-Market#<suffix>`
 - pending buy: `ABF-PendBuy#<suffix>`
 - scalp drag: `ABF-Quick#<suffix>`
@@ -71,6 +71,7 @@ The suffix equalled the last four digits of the evidence account. Only one accou
 
 ## Assumptions, residuals and verification notes
 - FR-011 comment suffix equals account last four digits on the observed account; general suffix rule is ASSUMED to generalise (one account observed). `ABF-PendSell#` inherited but not directly exercised.
+- Clone default magic 990012 is an intentional owner-directed deviation from the reference preset 990011 (owner decision 2026-12-22) so clone and reference orders never collide; all filtering still uses `InpMagic` dynamically and treats 990011 as foreign in clone.
 - Sizing formulas rely on broker symbol volume step/min/max and `valuePerPointPerLot` at action time; no invented spread/cost term beyond observed evidence.
 - High-risk threshold observed 2.00% of balance (`InpRiskWarnPct`); dialog emits no separate Alert/journal.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.

@@ -70,7 +70,7 @@ Toggle + percent edit (captured 45). Tooltip contract: at every R level below fi
 - Hedging-net/unobserved broker modes beyond captured single account evidence.
 
 ## Assumptions, residuals and verification notes
-- All exit controls act only on magic 990011 positions on chart symbol; foreign/magic-0 untouched.
+- All exit controls act only on configured `InpMagic` positions (clone default 990012; reference preset 990011 is foreign) on chart symbol; foreign/magic-0 untouched.
 - Auto-close partial uses floor-to-step on current remaining volume; sub-minimum partial sends nothing while stop still moves; level1/level2+ proven live (C260/C261).
 - Trailing updates on favourable ticks, not a fixed timer; `InpCommissionPerLot`/`InpExtraCostPoints` default 0 used in risk-free break-even.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.

@@ -10,9 +10,10 @@ FRAME = ROOT / "src" / "panel" / "PanelFrame.mqh"
 class StateKeysTest(unittest.TestCase):
     def test_key_shapes_match_d10_evidence(self):
         """FR-006: ABF_<symbol>_<account>_<state>, no chart id, account init balance key shape."""
-        symbol, account, magic = "XAUUSD_l", 12345678, 990011
+        symbol, account, magic = "XAUUSD_l", 12345678, 990012
         self.assertEqual(f"ABF_{symbol}_{account}_panelx", "ABF_XAUUSD_l_12345678_panelx")
-        self.assertEqual(f"ABF_ACC_{account}_{magic}_initbal", "ABF_ACC_12345678_990011_initbal")
+        self.assertEqual(f"ABF_ACC_{account}_{magic}_initbal", "ABF_ACC_12345678_990012_initbal")
+        self.assertNotEqual(f"ABF_ACC_{account}_{magic}_initbal", "ABF_ACC_12345678_990011_initbal")
         src = STATE.read_text(encoding="utf-8")
         for token in ("StatePanelKey", "StateAccountInitBalanceKey", '"ABF_" + symbol + "_"',
                       '+ suffix', '"ABF_ACC_" + IntegerToString(account) + "_" + IntegerToString(magic) + "_initbal"',

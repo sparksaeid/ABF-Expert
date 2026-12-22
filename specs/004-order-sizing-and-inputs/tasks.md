@@ -54,10 +54,21 @@
 
 ### T-004-06 - Implement magic number and order comment builder
 - **Status**: done 2026-12-16
-- **Goal**: Build magic 990011 and exact comments `ABF-Market#<suffix>`, `ABF-PendBuy#<suffix>`, `ABF-Quick#<suffix>`; keep close-order comments empty.
+- **Goal**: Build configured `InpMagic` (initial default 990011; changed to clone default 990012 by T-004-07) and exact comments `ABF-Market#<suffix>`, `ABF-PendBuy#<suffix>`, `ABF-Quick#<suffix>`; keep close-order comments empty.
 - **Files**: `src/entry/OrderMeta.mqh`, `tests/pure/test_order_meta.py`, `src/core/Inputs.mqh`
 - **Acceptance**: History entries match three observed patterns; suffix is account-last4 on evidence account; close orders have empty EA comment; assumption documented.
 - **Test**: `python -m unittest tests.pure.test_order_meta` + fixture trace R-03/C001
 - **Requirements**: FR-011
 - **Depends**: T-001-01
+- **Parallel**: no
+
+### T-004-07 - Separate clone default magic from reference expert (990012)
+- **Status**: done 2026-12-22
+- **Goal**: Change clone default `InpMagic` and panel footer to `990012` so clone orders/state never collide with the licensed reference expert preset magic `990011`; keep reference/SRS input fixture baseline unchanged and treat `990011` as foreign in clone filters.
+- **Files**: `src/core/Inputs.mqh`, `src/panel/PanelLayout.mqh`, `tests/fixtures/panel/R-36-layout.tsv`, `docs/verification/evidence/R-36-panel-post-license-layout.tsv`, `tests/pure/test_order_meta.py`, `tests/pure/test_cancel_filter.py`, `tests/pure/test_inputs_contract.py`, `tests/pure/test_state_keys.py`, `tests/pure/test_state_persistence.py`, `tests/pure/test_panel_layout.py`, `specs/004-order-sizing-and-inputs/spec.md`, `specs/005-order-entry-modes/spec.md`, `specs/007-trade-exit-management/spec.md`
+- **Acceptance**: clone input default and panel footer show `990012`; reference preset fixture still matches archived SRS `990011`; clone cancel/position filters select only `990012` and never `990011`/magic-0/foreign; state/account-init key tests use `990012`; compile 0/0, tests and gates green; live clone reload shows `Magic 990012` and account flat.
+- **Test**: `python -m unittest tests.pure.test_order_meta tests.pure.test_cancel_filter tests.pure.test_inputs_contract tests.pure.test_state_keys tests.pure.test_state_persistence tests.pure.test_panel_layout`
+- **Evidence**: `docs/verification/clone-magic-990012-2026-12-22.md`
+- **Requirements**: FR-011, FR-016, FR-ENV-002, SEC-004
+- **Depends**: T-004-06, T-005-06
 - **Parallel**: no

@@ -7,7 +7,7 @@ Tier: T3 (money/order paths). This protocol is a required evidence path for feat
 - [ ] Owner present and explicit per-session authorization recorded (date, scope, allowlisted symbol/side/actions).
 - [ ] Market open for the allowlisted symbol; broker connection healthy; no external activity on the shared account (if seen, pause automation/stop).
 - [ ] Test account/window clean baseline recorded: `positions_total`, `orders_total`, journal file list, screenshot folder list (counts only; no account/ticket/balance secrets in shared notes).
-- [ ] Test sizes only **0.01–0.04 lots**; EA magic **990011** only; never touch magic-0/foreign positions or objects to make a test pass.
+- [ ] Test sizes only **0.01–0.04 lots**; EA magic **990012** (clone default; reference expert preset **990011** is foreign to clone) only; never touch magic-0/foreign positions or objects to make a test pass.
 - [ ] UI automation: verify foreground window/process before each action batch, verify each effect by independent observation (object dump diff, screenshot, journal), prefer clipboard paste under non-Latin keyboard layouts and read values back.
 
 ## Smoke matrix
@@ -15,7 +15,7 @@ Tier: T3 (money/order paths). This protocol is a required evidence path for feat
 | Case | Steps | Expected evidence |
 |---|---|---|
 | Pending fill | SET one pending buy/sell at tiny size; wait fill or controlled market movement | order/position before/after counts; fill deal; exact journal/Alert templates |
-| Market entry | MARKET + DIR + SET tiny size | position count +1; magic 990011; comment pattern per FR-011 |
+| Market entry | MARKET + DIR + SET tiny size | position count +1; magic 990012; comment pattern per FR-011 |
 | Broker-side SL/TP | place tiny position with broker SL/TP | SL/TP recorded on position; close reason `[sl ...]`/`[tp ...]` when hit |
 | Partial deal / partial close | close 25/50/75/100% on tiny position | remaining volume floored to step; exact template; skip below-minimum case |
 | Risk-free / trailing (when in scope) | toggle controls with tiny position | SL movement evidence; exact templates; close resets toggles |

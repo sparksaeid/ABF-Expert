@@ -70,7 +70,7 @@ class InputsContractTest(unittest.TestCase):
         self.assertEqual(len(declared), 88)
 
     def test_mql5_declarations_match_fixture_order_and_defaults(self):
-        """FR-ENV-002: Inputs.mqh declares every input once, in order, with identical defaults."""
+        """FR-ENV-002 + owner Q-013: 88 inputs match fixture except clone-default InpMagic 990012."""
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
         declared = declared_inputs()
         self.assertEqual(len(declared), 88)
@@ -78,6 +78,10 @@ class InputsContractTest(unittest.TestCase):
             self.assertEqual(name, item["name"])
             self.assertEqual(mql_type, item["mql_type"])
             expected_literal = f'"{item["default"]}"' if mql_type == "string" else item["default"]
+            if name == "InpMagic":
+                self.assertEqual(item["default"], "990011")  # reference/SRS baseline preserved
+                self.assertEqual(literal, "990012")  # owner-separated clone default (FR-011)
+                continue
             self.assertEqual(literal, expected_literal)
         self.assertLessEqual(len(INPUTS.read_text(encoding="utf-8").splitlines()), 300)
 

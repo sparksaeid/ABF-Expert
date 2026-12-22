@@ -135,6 +135,7 @@ class PanelLayoutTest(unittest.TestCase):
             self.assertTrue(by_name[f"PPUI_SEC_{i}"]["text"].startswith("\u25bc  "))
         self.assertIn("Chart shift: drag MetaTrader's handle just above this triangle",
                       by_name["ABF_SHIFTMARK"]["tooltip"])
+        self.assertEqual(by_name["PPUI_FOOT"]["text"], "XAUUSD_l  |  Magic 990012")
         frame_src = (ROOT / "src" / "panel" / "PanelFrame.mqh").read_text(encoding="utf-8")
         self.assertIn("ChartGetInteger(0, CHART_WIDTH_IN_PIXELS)", frame_src)
         self.assertIn("ChartGetDouble(0, CHART_SHIFT_SIZE)", frame_src)
