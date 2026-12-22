@@ -29,8 +29,9 @@ void PanelStateReset(PanelState &state)
 
 int PanelClampZoom(const int level)
 {
-   if(level < 0)
-      return 0;
+   // shortcut: enlargement capped at 3 steps (140%) based on live observations 120..140; upgrade when higher levels are captured.
+   if(level < -3)
+      return -3;
    if(level > 5)
       return 5;
    return level;
@@ -38,30 +39,14 @@ int PanelClampZoom(const int level)
 
 int PanelZoomWidth(const int level)
 {
-   switch(PanelClampZoom(level))
-   {
-      case 0: return 312;
-      case 1: return 284;
-      case 2: return 256;
-      case 3: return 227;
-      case 4: return 199;
-      case 5: return 170;
-   }
-   return 312;
+   int widths[9] = {398, 369, 341, 312, 284, 256, 227, 199, 170};
+   return widths[PanelClampZoom(level) + 3];
 }
 
 int PanelZoomHeight(const int level)
 {
-   switch(PanelClampZoom(level))
-   {
-      case 0: return 800;
-      case 1: return 727;
-      case 2: return 654;
-      case 3: return 582;
-      case 4: return 509;
-      case 5: return 436;
-   }
-   return 800;
+   int heights[9] = {1018, 945, 872, 800, 727, 654, 582, 509, 436};
+   return heights[PanelClampZoom(level) + 3];
 }
 
 void PanelZoomStep(PanelState &state, const int delta)
@@ -116,19 +101,37 @@ bool PanelComputeObject(PanelObject &src, PanelState &state, PanelObject &dst)
    int section = PanelSectionOf(src);
    if(section >= 0 && state.collapsed[section])
       return false;
+   if(section < 0 && StringFind(src.name, "PPUI_SEC_") == 0 && StringLen(src.name) == 10)
+   {
+      int secIndex = (int)StringGetCharacter(src.name, 9) - (int)'0';
+      if(secIndex >= 0 && secIndex < 4)
+         dst.text = (state.collapsed[secIndex] ? ShortToString(0x25B6) : ShortToString(0x25BC)) +
+                    StringSubstr(src.text, 1);
+   }
    int shiftY = 0;
    for(int c = 0; c < 4; c++)
-      if(state.collapsed[c] && src.y > PanelSectionHeaderY(c) && section != c)
-         shiftY += PanelSectionShift(c);
+      if(state.collapsed[c] && src.y > PanelSectionHeaderY(c) && section != c &&
+         !PanelIsSectionHeaderObject(src.name, c))
+         shiftY -= PanelSectionShift(c);
+   if(src.name == "ABF_SHIFTMARK")
+   {
+      int chartWidth = (int)ChartGetInteger(0, CHART_WIDTH_IN_PIXELS);
+      double shiftPct = ChartGetDouble(0, CHART_SHIFT_SIZE);
+      int shiftX = (chartWidth > 0 && shiftPct > 0.0)
+         ? (int)MathRound(chartWidth * (1.0 - shiftPct / 100.0)) : src.x;
+      dst.x = shiftX + state.offsetX;
+      dst.y = src.y + state.offsetY;
+      return true;
+   }
    int zoom = PanelClampZoom(state.zoom);
-   double sx = zoom > 0 ? (double)PanelZoomWidth(zoom) / 312.0 : 1.0;
-   double sy = zoom > 0 ? (double)PanelZoomHeight(zoom) / 800.0 : 1.0;
+   double sx = zoom != 0 ? (double)PanelZoomWidth(zoom) / 312.0 : 1.0;
+   double sy = zoom != 0 ? (double)PanelZoomHeight(zoom) / 800.0 : 1.0;
    int outX = src.x;
    int outY = src.y + shiftY;
    int outW = src.width;
    int outH = src.height;
    int outFont = src.fontsize;
-   if(zoom > 0)
+   if(zoom != 0)
    {
       outX = -1 + (int)MathRound((src.x + 1) * sx);
       outY = 8 + (int)MathRound((src.y + shiftY - 8) * sy);
@@ -138,10 +141,10 @@ bool PanelComputeObject(PanelObject &src, PanelState &state, PanelObject &dst)
       if(src.name == "PPUI_BG")
       {
          outW = PanelZoomWidth(zoom);
-         if(!PanelHasAnyCollapsed(state))
-            outH = PanelZoomHeight(zoom);
-         else
+         if(zoom < 0 || PanelHasAnyCollapsed(state))
             outH = MathMax(1, (int)MathRound((785 - PanelCollapsedShiftSum(state)) * sy));
+         else
+            outH = PanelZoomHeight(zoom);
       }
    }
    else if(src.name == "PPUI_BG")

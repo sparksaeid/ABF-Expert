@@ -133,6 +133,17 @@ void RtHandleChartChange()
    datetime current = iTime(_Symbol, PERIOD_CURRENT, 0);
    bool inPast = lastVisible > 0 && current > 0 && lastVisible < current;
    PanelHandleAutoScrollPast(chartId, inPast);
+   if(ObjectFind(chartId, "ABF_SHIFTMARK") >= 0)
+   {
+      int chartPixels = (int)ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS);
+      double shiftPct = ChartGetDouble(chartId, CHART_SHIFT_SIZE);
+      if(chartPixels > 0 && shiftPct > 0.0)
+      {
+         ObjectSetInteger(chartId, "ABF_SHIFTMARK", OBJPROP_XDISTANCE,
+            (int)MathRound(chartPixels * (1.0 - shiftPct / 100.0)) + g_rtPanelState.offsetX);
+         ObjectSetInteger(chartId, "ABF_SHIFTMARK", OBJPROP_YDISTANCE, 10 + g_rtPanelState.offsetY);
+      }
+   }
 }
 
 #endif // ABF_RUNTIME_POINTER_MQH

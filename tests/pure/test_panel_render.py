@@ -23,8 +23,10 @@ class PanelRenderContractTest(unittest.TestCase):
         for prop in ("OBJPROP_XDISTANCE", "OBJPROP_YDISTANCE", "OBJPROP_XSIZE", "OBJPROP_YSIZE",
                      "OBJPROP_ANCHOR", "OBJPROP_FONT", "OBJPROP_FONTSIZE", "OBJPROP_COLOR",
                      "OBJPROP_BGCOLOR", "OBJPROP_STYLE", "OBJPROP_WIDTH", "OBJPROP_TEXT",
-                     "OBJPROP_TOOLTIP", "OBJPROP_CORNER"):
+                     "OBJPROP_TOOLTIP", "OBJPROP_CORNER", "OBJPROP_STATE"):
             self.assertIn(prop, src)
+        self.assertIn("if(type == OBJ_BUTTON)\n      ObjectSetInteger(chartId, obj.name, OBJPROP_STATE, false);", src)
+        self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_STATE, active ? 1 : 0);", src)
         for fn in ("PanelObjectType", "PanelApplyObject", "PanelRenderObjects", "PanelDeleteObject"):
             self.assertIn(fn, src)
 

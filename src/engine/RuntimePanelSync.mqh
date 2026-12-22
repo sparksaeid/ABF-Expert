@@ -17,6 +17,7 @@
 #include "../tools/ToolRegistry.mqh"
 #include "RuntimeTools.mqh"
 #include "../themes/Themes.mqh"
+#include "../entry/LineSetup.mqh"
 
 string RtLayoutText(const string name)
 {
@@ -73,6 +74,17 @@ void RtSetButtonStyle(const string name, const bool active)
    }
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, col);
    ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bg);
+   ObjectSetInteger(chartId, name, OBJPROP_STATE, active ? 1 : 0);
+}
+
+void RtSetModeButtonStyle(const string name, const bool active, const long activeBg, const long activeColor)
+{
+   long chartId = ChartID();
+   if(ObjectFind(chartId, name) < 0)
+      return;
+   ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, active ? activeBg : 4471351);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, active ? activeColor : 12828350);
+   ObjectSetInteger(chartId, name, OBJPROP_STATE, active ? 1 : 0);
 }
 
 bool RtTfLineButtonIndex(const string name, int &index)
@@ -117,7 +129,11 @@ void RtSyncPanelButtons()
       ObjectSetString(chartId, "PPUI_BTN_DIR", OBJPROP_TEXT, EntryDirText(g_rtMarketBuy));
       ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_COLOR, g_rtMarketBuy ? 0 : 16777215);
       ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_BGCOLOR, g_rtMarketBuy ? 7457838 : 3951847);
+      ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_STATE, 0);
    }
+   RtSetModeButtonStyle("PPUI_BTN_PBUY", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PBUY, 7457838, 0);
+   RtSetModeButtonStyle("PPUI_BTN_PSELL", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PSELL, 3951847, 16777215);
+   RtSetModeButtonStyle("PPUI_BTN_MARKET", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_MARKET, 16750848, 16777215);
    RtSetButtonStyle("PPUI_BTN_LOT", g_rtSizeMode == ABF_SIZE_LOT);
    RtSetButtonStyle("PPUI_BTN_PCT", g_rtSizeMode == ABF_SIZE_PCT);
    RtSetButtonStyle("PPUI_BTN_USD", g_rtSizeMode == ABF_SIZE_USD);
@@ -143,7 +159,17 @@ void RtSyncPanelButtons()
    for(int i = 0; i < 5; i++)
       RtSetButtonStyle("PPUI_BTN_TF" + IntegerToString(i), g_rtTfLineOn[i]);
    if(ObjectFind(chartId, "ABF_OBJ_BTN") >= 0)
+   {
       ObjectSetInteger(chartId, "ABF_OBJ_BTN", OBJPROP_BGCOLOR, ObjectVisibilityButtonColor(g_rtObjectsVisible));
+      ObjectSetInteger(chartId, "ABF_OBJ_BTN", OBJPROP_COLOR, g_rtObjectsVisible ? 12828350 : 0);
+      ObjectSetInteger(chartId, "ABF_OBJ_BTN", OBJPROP_STATE, g_rtObjectsVisible ? 0 : 1);
+   }
+   if(ObjectFind(chartId, "ABF_TOGGLE_BTN") >= 0)
+   {
+      ObjectSetInteger(chartId, "ABF_TOGGLE_BTN", OBJPROP_BGCOLOR, 7457838);
+      ObjectSetInteger(chartId, "ABF_TOGGLE_BTN", OBJPROP_COLOR, 0);
+      ObjectSetInteger(chartId, "ABF_TOGGLE_BTN", OBJPROP_STATE, 1);
+   }
    if(ObjectFind(chartId, "ABF_TELEGRAM_TAG") >= 0)
       ObjectSetInteger(chartId, "ABF_TELEGRAM_TAG", OBJPROP_COLOR, g_rtDarkTheme ? 10195084 : 6905434);
 }
@@ -155,7 +181,7 @@ void RtSyncLockIndicators()
       return;
    bool locked = ProfitLimitLocked(_Symbol, RtAccount());
    ObjectSetString(chartId, "PPUI_BTN_PLIMIT", OBJPROP_TEXT, locked ? "LOCKED" : "PROFIT LIMIT");
-   ObjectSetInteger(chartId, "PPUI_BTN_PLIMIT", OBJPROP_STATE, locked ? 1 : 0);
+   ObjectSetInteger(chartId, "PPUI_BTN_PLIMIT", OBJPROP_STATE, (locked || g_rtProfitLimitOn) ? 1 : 0);
    ObjectSetInteger(chartId, "PPUI_BTN_PLIMIT", OBJPROP_BGCOLOR, g_rtProfitLimitOn ? 7457838 : 4471351);
    ObjectSetInteger(chartId, "PPUI_BTN_PLIMIT", OBJPROP_COLOR, g_rtProfitLimitOn ? 0 : 12828350);
 }

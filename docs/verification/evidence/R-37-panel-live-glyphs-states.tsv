@@ -1,0 +1,22 @@
+area	object_or_case	reference_observed	clone_before	required_change	source_capture
+glyph	ABF_SHIFTMARK	text U+25BC (▼); Arial 12; xsize 16; tooltip "Chart shift: drag MetaTrader's handle just above this triangle"	ASCII '?' width 9; empty tooltip	use U+25BC and live tooltip	live reference UI-DIAG-20261222
+glyph	ABF_SHIFTMARK position	chart width 1704, CHART_SHIFT_SIZE 20.23 -> x 1359; unchanged by panel zoom	hardcoded x 1075	compute round(width*(1-shift_size/100)) + panel offset	live reference UI-DIAG-20261222
+glyph	PPUI_SEC_0..3 expanded	text U+25BC + two spaces + title	ASCII '?' + two spaces + title	use U+25BC	live reference UI-DIAG-20261222
+glyph	PPUI_SEC_0..3 collapsed	text U+25B6 (▶) + two spaces + title	stayed '?' text	update arrow on collapse/expand	live reference UI-DIAG-20261222
+glyph	PPUI_BTN_KEYS	text U+2328 (⌨); Segoe UI Symbol 8	ASCII '?'	use U+2328	live reference UI-DIAG-20261222
+glyph	PPUI_BTN_SOUND	text U+1F50A (🔊); Segoe UI Emoji 8	ASCII '??'	use U+1F50A	live reference UI-DIAG-20261222
+glyph	PP_RRLOCK / PP_PFLOCK	text U+1F513 (🔓); Segoe UI Emoji 9	ASCII '??'	use U+1F513	live reference setup UI-DIAG-20261222
+state	active toggle/tool buttons	OBJPROP_STATE=1 (flat/pressed) when active; examples LOT, SOUND, APARTIAL, TLINES, NEWS, TF0, TF1	OBJPROP_STATE always 0 except lock indicator	set state true on active and false on inactive in shared button style/sync	live reference UI-DIAG-20261222 + raw captures C001/C057
+state	standard toggle colors	active bg 7457838 color 0 state 1; inactive bg 4471351 color 12828350 state 0	background updated but state not set	sync all three properties	raw captures C001/C057
+state	ABF_TOGGLE_BTN	h-state1 bg7457838 color0 always; SHOW PANEL on hidden	state0	set state1 and colors in panel sync	raw captures C012/C013
+state	ABF_OBJ_BTN	visible default bg4471351 color12828350 state0; hidden bg7457838 color0 state1	bg updated only; color/state stale	sync color and state from visibility	live reference UI-DIAG-20261222 + raw captures C004/C099/C100
+state	PPUI_BTN_MARKET	inactive bg4471351 color12828350 state0; active bg16750848 color16777215 state1	layout orange state0 always; no mode sync	sync from setup mode	live reference UI-DIAG-20261222
+state	PPUI_BTN_PBUY	active bg7457838 color0 state1; inactive gray state0	no active styling	sync from setup mode	live reference UI-DIAG-20261222 + raw C036
+state	PPUI_BTN_PSELL	active bg3951847 color16777215 state1; inactive gray state0	no active styling	sync from setup mode	live reference UI-DIAG-20261222
+state	PPUI_BTN_DIR	BUY bg7457838 color0 state0; SELL bg3951847 color16777215 state0	colors synced; state stays0	keep state0	live reference UI-DIAG-20261222
+state	PPUI_BTN_TVDARK/TVLIGHT	bg11544476 color16777215 state0 in both themes	state0	keep state0	raw C108/C123-C125 + live theme toggle
+section	reference scale110 baseline	BG312x800; header bars y65/241/365/489; footer y782	BG312x785; headers49/225/349/473; footer766	clone baseline is R-36 shifted layout	live reference UI-DIAG-20261222
+section	reference scale110 all collapsed	BG312x193; header bars y65/93/120/148; footer y175; shifts 148/97/96/266; TV buttons removed	clone shifts 152/100/100/240 added positive; BG633 on one collapse	use shifts 148/97/96/266; subtract shift; remove own header exclusion; include TV buttons in section3	live reference UI-DIAG-20261222
+section	clone R-36 all collapsed	derived from reference transform: BG312x178; header bars y49/77/104/132; footer y159	broken downward shift and stale header text	match derived geometry and collapsed arrows	live reference + R-36 owner transform
+zoom	reference scale key 120	BG341x872; CHART_SHIFT panel scale +10 per plus click	clone zoom index clamped 0..5 (baseline..minimum); plus is no-op at baseline	add enlarge levels: zoom -1 = scale120 (341x872), -2=130 (369x945), -3=140 (398x1018); cap at -3 with shortcut comment	live reference UI-DIAG-20261222
+zoom	clone post-license enlarged geometry	derived from R-36: scale content by width/312 and reference height/800; BG height follows scaled clone height (785-collapse)	not available	preserve reference outer proportions while omitting license row	live reference + R-36 owner transform

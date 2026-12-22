@@ -66,6 +66,14 @@ Button `PPUI_BTN_FREE` (text `=`) MUST toggle chart *Scale fix* ON with Fixed ma
 - Robot sound (FR-060).
 - Reference-observer proof of post-removal layout (R-36 is owner-derived, not captured).
 
+## Live parity corrections (2026-12-22, release 1.0.1 candidate)
+
+- **Glyphs:** live reference stores U+25BC `▼` in `ABF_SHIFTMARK` and expanded section labels, U+25B6 `▶` when a section is collapsed, U+2328 `⌨` for KEYS, U+1F50A `🔊` for SOUND, and U+1F513 `🔓` for the setup lock buttons. The earlier ANSI capture/fixture had replaced these with ASCII `?`/`??`; the clone MUST render the actual glyphs and the live `ABF_SHIFTMARK` tooltip.
+- **Button state:** active buttons MUST use `OBJPROP_STATE=true` (flat/pressed appearance) along with their active colors, and inactive buttons `false`; HIDE PANEL is always state true; OBJECTS uses green/state true only when hidden; P.BUY/P.SELL/MARKET/OBJECTS colors and states follow the live baselines; DIR and TV theme buttons stay state false.
+- **Sections:** live reference scale110 baseline headers are at y 65/241/365/489 with BG 312x800; collapsing removes section content, shifts following objects UP by section-specific heights 148/97/96/266 (total 607; reference all-collapsed BG 193), changes the clicked header arrow to U+25B6, and removes TV DARK/LIGHT with CHART TOOLS. Under the R-36 owner layout (license row removed, height -15) the clone baseline is BG 312x785, headers 49/225/349/473, and all-collapsed BG 178 with headers 49/77/104/132.
+- **Zoom:** live reference scale key 110 is 312x800 and `+` enlarges by 10% steps: 120 -> 341x872, 130 -> 369x945, 140 -> 398x1018. Clone adds enlarge levels -1..-3 (120..140) on top of existing R-17 shrink ladder 0..5; licensing-row removal means clone BG height uses the transformed base height. `ABF_SHIFTMARK` x tracks chart width and CHART_SHIFT_SIZE (`round(width*(1-shift_size/100))`), not a fixed fixture x.
+- **Evidence:** sanitized `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv` from local live reference capture UI-DIAG-20261222 (raw private-data charts/logs remain local-only).
+
 ## Assumptions, residuals and verification notes
 - R-36 Derived layout is owner-decision-derived, not reference-observed post-removal; visual contact sheet at release must be reviewed within tolerances.
 - Panel state keys/mechanism follow D-10 (`ABF_<symbol>_<account>_<state>`, account init balance `ABF_ACC_<account>_<magic>_initbal`); OBJECTS visibility resets visible on restart (FR-056).
