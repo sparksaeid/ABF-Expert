@@ -1,10 +1,10 @@
 # ABF Expert
 
 Clean-room MQL5 clone of the licensed MT5 manual trading assistant described by the
-archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.0` for the scoped
-clean-room parity baseline described here.
+archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.1` for the scoped
+clean-room parity baseline described here (compatible panel parity patch over `1.0.0`).
 
-**Release status:** `released` - `1.0.0` (`VERSION`; annotated tag `v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
+**Release status:** `released` - `1.0.1` (`VERSION`; annotated tag `v1.0.1`; prior `1.0.0` tag `v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
 
 ## What is implemented
 
@@ -56,12 +56,21 @@ historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
-Release `1.0.0` is qualified; evidence and declarations are tracked in
+Releases `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
 `docs/verification/feature-readiness-matrix.md`, `docs/verification/fixture-provenance.tsv`,
 `docs/verification/live-smoke-retry-plan.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
+- Patch `1.0.1` (2026-12-22, T-003-09): PR #134 (`9e2ab94`) restores live panel Unicode
+  glyphs/tooltips, flat pressed button states and mode colors, section collapse geometry/arrows
+  and panel enlarge zoom; live implementer verification is in
+  `docs/verification/live-panel-parity-2026-12-22.md` and
+  `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`; fresh independent
+  non-implementer patch audit on `9e2ab94` returned **PASS / QUALIFIED FOR PATCH RELEASE
+  CLOSURE** (`docs/verification/independent-verification-2026-12-22-patch.md`) with non-blocking
+  M-1..M-4 remediated/synced in closure; PR #134/main CI `50999472384`/`50999579827` green;
+  compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files.
 - 14 sanitized fixture pairs pass (13 full tool pairs plus scoped R12 RSI segment pair); MetaEditor compile 0/0 and automated gates pass on third-audited candidate `a243ad0` (green main CI `50917216975`; 167 pure + 23 process tests, 92 MQL5 source files, all 88 inputs referenced); release closure PR #131 creates VERSION 1.0.0/tag v1.0.0;
 - declared bounded residuals (FVG/IFVG score/filter/DASH, OB score/grade/selection, trendline
   tolerance intervals, RSI recency/selection and scale-dependent label price, R-36 owner

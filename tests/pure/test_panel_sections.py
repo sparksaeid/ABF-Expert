@@ -41,6 +41,7 @@ class PanelSectionsTest(unittest.TestCase):
         self.assertIn("PPUI_BTN_RISKGUARD", sections[2])
         self.assertIn("PPUI_BTN_TLINES", sections[3])
         self.assertIn("PPUI_BTN_TVDARK", sections[3])
+        self.assertIn("PPUI_BTN_FREE", sections[3])
         self.assertNotIn("PPUI_FOOT", sections[3])
         shifts = [148, 97, 96, 266]
         self.assertEqual(sum(shifts), 607)
@@ -50,7 +51,7 @@ class PanelSectionsTest(unittest.TestCase):
         kept = [r["name"] for r in data if not r["name"].startswith("PPUI_") or section_of(r) == -1]
         for header in ("PPUI_SECB_0", "PPUI_SEC_0", "PPUI_SECB_3", "PPUI_SEC_3", "PPUI_FOOT"):
             self.assertIn(header, kept)
-        for content in ("PPUI_BTN_LOT", "PPUI_BTN_CLOSE25", "PPUI_BTN_RISKGUARD", "PPUI_BTN_TLINES", "PPUI_BTN_TVDARK"):
+        for content in ("PPUI_BTN_LOT", "PPUI_BTN_CLOSE25", "PPUI_BTN_RISKGUARD", "PPUI_BTN_TLINES", "PPUI_BTN_TVDARK", "PPUI_BTN_FREE"):
             self.assertNotIn(content, kept)
         # Behavioral mirror: collapsing shifts following content UP and leaves own header fixed.
         headers = [49, 225, 349, 473]

@@ -186,12 +186,13 @@ class Phase0ProcessGatesTest(unittest.TestCase):
             self.assertIn(needle.lower(), agents.lower())
         verification = (ROOT / "docs" / "verification" / "phase0.md").read_text(encoding="utf-8")
         self.assertIn("merged", verification.lower())
-        tags = subprocess.run(["git", "tag", "--list", "v1.0.0"], cwd=ROOT, capture_output=True, text=True)
+        release_tag = f"v{state['release']}"
+        tags = subprocess.run(["git", "tag", "--list", release_tag], cwd=ROOT, capture_output=True, text=True)
         tag_names = tags.stdout.split()
         if state["release_status"] == "released":
-            self.assertIn("v1.0.0", tag_names)
+            self.assertIn(release_tag, tag_names)
         else:
-            self.assertNotIn("v1.0.0", tag_names)
+            self.assertNotIn(release_tag, tag_names)
 
     def test_spec_kit_scaffold_and_ci_wiring(self):
         """FR-PRC-011, FR-PRC-012, FR-PRC-015: Spec Kit scaffold, AGENTS and CI wiring exist."""
