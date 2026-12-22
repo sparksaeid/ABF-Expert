@@ -1,10 +1,10 @@
 # ABF Expert
 
 Clean-room MQL5 clone of the licensed MT5 manual trading assistant described by the
-archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.1` for the scoped
-clean-room parity baseline described here (compatible panel parity patch over `1.0.0`).
+archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.2` for the scoped
+clean-room parity baseline described here (clone magic separation patch over `1.0.1`/`1.0.0`).
 
-**Release status:** `released` - `1.0.1` (`VERSION`; annotated tag `v1.0.1`; prior `1.0.0` tag `v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
+**Release status:** `released` - `1.0.2` (`VERSION`; annotated tag `v1.0.2`; prior `1.0.1`/`1.0.0` tags `v1.0.1`/`v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
 
 ## What is implemented
 
@@ -56,12 +56,19 @@ historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
-Releases `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
+Releases `1.0.2`, `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
 `docs/verification/feature-readiness-matrix.md`, `docs/verification/fixture-provenance.tsv`,
 `docs/verification/live-smoke-retry-plan.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
+- Patch `1.0.2` (2026-12-22, T-004-07): clone default `InpMagic` and footer changed to
+  `990012` so clone orders/state never mix with the licensed reference preset `990011`; live
+  reload verification in `docs/verification/clone-magic-990012-2026-12-22.md`; fresh independent
+  patch audit on `4008ebd` returned **PASS / QUALIFIED FOR PATCH RELEASE CLOSURE**
+  (`docs/verification/independent-verification-2026-12-22-magic-patch.md`); PR #137/main CI
+  `51005340658`/`51005471376` green; compile 0/0; 167 pure + 23 process tests; 14 fixture
+  pairs / 0 diffs; source policy 92 files.
 - Patch `1.0.1` (2026-12-22, T-003-09): PR #134 (`9e2ab94`) restores live panel Unicode
   glyphs/tooltips, flat pressed button states and mode colors, section collapse geometry/arrows
   and panel enlarge zoom; live implementer verification is in

@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.1",
+  "current_feature": "release-1.0.2",
   "phase_status": "complete",
-  "release": "1.0.1",
+  "release": "1.0.2",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.1 closed and tagged. T-003-09 live panel parity fix PR #134 (branch d10e46f, merge 9e2ab94) restores Unicode glyphs/tooltips, flat active button states/mode colors, section collapse shifts/arrows/FREE membership, dynamic shift marker and enlarge zoom 120/130/140; PR CI 50999472384 and main CI 50999579827 succeeded. Fresh independent non-implementer patch audit on 9e2ab94 returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-patch.md); non-blocking minor findings M-1..M-4 remediated/synced in closure. Release closure PR #135 merged as 96267bf with annotated tag v1.0.1 -> release commit 45ade1d; release-commit PR CI 51002073457 and post-merge main CI 51002169155 succeeded. VERSION 1.0.1, CHANGELOG [1.0.1], README/BOARD/state released and tag agree; deployment remains not_deployed (separate gate). No further release action pending.",
+  "next_action": "Patch release 1.0.2 prepared for closure. T-004-07 clone magic separation fix PR #137 (branch ce87858, merge 4008ebd) sets clone default InpMagic and PPUI_FOOT to 990012 while archived SRS/reference input fixture keep 990011; clone filters treat 990011/magic-0/foreign as foreign. Live reload verification recorded (docs/verification/clone-magic-990012-2026-12-22.md; properties InpMagic=990012, footer Magic 990012, new 990012 init-balance global, MT5 flat 0 positions/0 orders, reference untouched); PR CI 51005340658 and main CI 51005471376 succeeded. Fresh independent non-implementer patch audit on 4008ebd returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE (docs/verification/independent-verification-2026-12-22-magic-patch.md); non-blocking M-1 graph/PR/CI metadata and M-2 scope note synced in closure; O-1 old 990011 clone globals untouched. VERSION 1.0.2, CHANGELOG [1.0.2], README/BOARD/state released and annotated tag v1.0.2 agree; release-closure PR CI/main post-merge metadata follows in docs sync. Deployment remains not_deployed (separate gate).",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -180,6 +180,12 @@
       "date": "2026-12-22",
       "task": "T-004-07",
       "evidence": "docs/verification/clone-magic-990012-2026-12-22.md"
+    },
+    "patch_release_1_0_2": {
+      "decision": "owner directed clone default magic 990012 to avoid mixing with licensed reference 990011; release 1.0.2 closes T-004-07 after independent patch audit PASS with bounded disclosures retained",
+      "authorized_by": "owner",
+      "date": "2026-12-22",
+      "release_closure_scope": "release 1.0.2 docs/state/VERSION/CHANGELOG and annotated tag v1.0.2 after fresh independent magic-patch audit PASS and green CI on release commit; deployment not performed"
     }
   },
   "environment": {
@@ -189,10 +195,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-22T07:21:49Z",
-    "codebase_memory_generation": "2026-12-22T07:21:49Z",
-    "codebase_memory_nodes": 3659,
-    "codebase_memory_edges": 8115,
+    "codebase_memory_indexed_at": "2026-12-22T07:56:31Z",
+    "codebase_memory_generation": "2026-12-22T07:56:31Z",
+    "codebase_memory_nodes": 3712,
+    "codebase_memory_edges": 8257,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -1012,6 +1018,18 @@
         "merge_commit": "96267bf",
         "title": "release(1.0.1): close live panel parity patch after independent audit PASS (FR-001, FR-002, FR-003, FR-004, FR-PRC-016, FR-PRC-017)",
         "merged_at": "2026-12-22T07:38:25Z"
+      },
+      {
+        "number": 136,
+        "merge_commit": "e2ec218",
+        "title": "docs(release): record 1.0.1 closure PR #135 CI and tag metadata",
+        "merged_at": "2026-12-22T07:41:00Z"
+      },
+      {
+        "number": 137,
+        "merge_commit": "4008ebd",
+        "title": "fix(inputs): set clone default magic to 990012 to separate from reference expert",
+        "merged_at": "2026-12-22T07:58:17Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1073,7 +1091,7 @@
         "T-004-07"
       ],
       "verification": "docs/verification/phase1.md; docs/verification/clone-magic-990012-2026-12-22.md",
-      "note": "contract/compile/live verification closed; T-004-07 separates clone default magic to 990012 (reference preset/SRS baseline 990011 unchanged); runtime fixture/contact-sheet residuals remain bounded"
+      "note": "contract/compile/live verification closed; T-004-07 separates clone default magic to 990012 (reference preset/SRS baseline 990011 unchanged); task span 24 docs/fixture/test files noted; runtime fixture/contact-sheet residuals remain bounded"
     },
     "feature_005": {
       "status": "done",
@@ -1332,14 +1350,14 @@
       "state": "released",
       "tag_absent": false,
       "verified_date": "2026-12-22",
-      "note": "check_state.py enforces matching release status markers and [1.0.1] changelog with VERSION 1.0.1 and v1.0.1 tag when released; contradiction blocks tagging. Historical [1.0.0]/v1.0.0 remains as prior release.",
-      "tag": "v1.0.1"
+      "note": "check_state.py enforces matching release status markers and [1.0.2] changelog with VERSION 1.0.2 and v1.0.2 tag when released; contradiction blocks tagging. Historical [1.0.1]/v1.0.1 and [1.0.0]/v1.0.0 remain as prior releases.",
+      "tag": "v1.0.2"
     },
     "codebase_memory_last_verified": {
       "project": "abf-expert",
-      "indexed_at": "2026-12-22T07:21:49Z",
+      "indexed_at": "2026-12-22T07:56:31Z",
       "checked_at": "2026-12-22",
-      "coverage": "index_status/check_index_coverage: project ready, 3659 nodes/8115 edges, generation 2026-12-22T07:21:49Z; refreshed after T-003-09 panel parity fix and verified by independent patch audit on 9e2ab94; changed MQL5 paths no_recorded_issue / freshness not_tracked / read_source_and_reindex; source read fallback required; docs/, tools/ and scripts/ excluded; parse_partial non-MQL5 common.ps1 lines 421/425",
+      "coverage": "index_status/check_index_coverage: project ready, 3712 nodes/8257 edges, generation 2026-12-22T07:56:31Z; refreshed after T-004-07 magic separation fix; changed MQL5 paths no_recorded_issue / freshness not_tracked / read_source_and_reindex; pure-test paths metadata_match; source read fallback required; docs/, tools/ and scripts/ excluded; parse_partial non-MQL5 common.ps1 lines 421/425; independent auditor MCP unavailable so implementer graph evidence audited with source fallback",
       "limitations": "docs/, scripts/ and generated/tool dirs excluded by design; MQL5 parser limitation; coverage best-effort signal not proof of completeness"
     },
     "rsi_scoped_fixture": {
@@ -1489,6 +1507,15 @@
         "M-2": "test_panel_zoom.py parses widths/heights arrays and clamp bounds then independently steps enlarge/restore geometry; test_panel_input_options.py asserts exact mode-button branch signatures and active/inactive color/state mirror; negative zoom clone BG heights 856/927/999 covered",
         "M-3": "R-37/live record clarify PPUI_BTN_FREE membership in CHART TOOLS, static R-36 fixture MARKET colors vs runtime override, and ABF_* header wording",
         "M-4": "release 1.0.1 metadata/version/tag closure prepared; T-003-09/PR #133/#134, CI runs and Codebase Memory generation 2026-12-22T07:21:49Z / 3659 nodes / 8115 edges synced"
+      },
+      "magic_patch_audit_report": "docs/verification/independent-verification-2026-12-22-magic-patch.md",
+      "magic_patch_audit_commit": "4008ebd",
+      "magic_patch_audit_date": "2026-12-22",
+      "magic_patch_audit_verdict": "PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on audited merge commit 4008ebd (PR #137); non-blocking M-1 graph/PR/CI sync and M-2 scope note addressed in 1.0.2 closure; O-1 old 990011 clone globals left untouched",
+      "magic_patch_audit_minor_findings_remediated": {
+        "M-1": "state/BOARD/open-questions/evidence synced to Codebase Memory generation 2026-12-22T07:56:31Z / 3712 nodes / 8257 edges, PR #136/#137 merges and CI runs recorded, 1.0.2 closure metadata/tag prepared",
+        "M-2": "T-004-07 scope note recorded (two semantic MQL5 lines plus coordinated fixture/tests/specs/docs across 24 files; no unrelated behavior change)",
+        "O-1": "old 990011 clone globals left untouched to avoid disturbing reference expert; 990012 state starts fresh as intended"
       }
     },
     "main_ci_run_pr101": "https://github.com/sparksaeid/ABF-Expert/actions/runs/50741776019 (success, merge commit a385332)",
@@ -1718,11 +1745,39 @@
     "clone_magic_990012_2026_12_22": {
       "artifact": "docs/verification/clone-magic-990012-2026-12-22.md",
       "task": "T-004-07",
-      "status": "implementer live verification recorded; 1.0.2 patch candidate",
+      "status": "implementer live verification recorded; task T-004-07; 1.0.2 patch closure",
       "owner_direction": "clone default InpMagic=990012; reference preset 990011 remains foreign/baseline untouched",
       "live": "Expert properties Inputs tab showed InpMagic=990012 after reattach; PPUI_FOOT shows Magic 990012; ABF_ACC_<account>_990012_initbal key present; MT5 API 0 positions / 0 orders; reference untouched",
       "fixture_baseline": "tests/fixtures/inputs/asfound-inputs.json still matches archived SRS Appendix A InpMagic=990011; test_inputs_contract allows only InpMagic clone-default override 990012 and asserts all other 87 inputs equal",
-      "gates": "compile 0/0; targeted contract tests green; full gates recorded on fix PR"
+      "gates": "compile 0/0; 167 pure + 23 process tests; 14 fixture pairs/0 diffs; source policy 92 files; traceability/state/constitution/redaction-tree clean",
+      "pr": 137,
+      "branch_commit": "ce87858",
+      "merge_commit": "4008ebd",
+      "live_checks": [
+        "Expert properties Inputs tab displayed InpMagic=990012; OK loaded rebuilt EA",
+        "PPUI_FOOT metadata text XAUUSD_l  |  Magic 990012",
+        "account-scoped ABF_ACC_<account>_990012_initbal global created; prior 990011 globals left untouched",
+        "clone panel/sections loaded; MT5 API 0 positions / 0 orders; reference chart untouched"
+      ],
+      "audit": "docs/verification/independent-verification-2026-12-22-magic-patch.md (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on 4008ebd)"
+    },
+    "pr_ci_run_pr136": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002457772 (success, PR head 687ffa2)",
+    "main_ci_run_pr136": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51002597865 (success, merge commit e2ec218)",
+    "pr_ci_run_pr137": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51005340658 (success, PR head ce87858)",
+    "main_ci_run_pr137": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51005471376 (success, merge commit 4008ebd)",
+    "patch_release_closure_1_0_2": {
+      "version": "1.0.2",
+      "date": "2026-12-22",
+      "status": "released",
+      "tag": "v1.0.2",
+      "tag_target": "annotated tag v1.0.2 -> release closure PR head (hash/CI recorded in follow-up post-merge sync)",
+      "authorization": "owner 2026-12-22 direction to set clone default magic 990012 plus owner blanket authorization 2026-12-19 for release-closure steps",
+      "independent_verification": "docs/verification/independent-verification-2026-12-22-magic-patch.md (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on 4008ebd; minor M-1/M-2 addressed; O-1 disclosed)",
+      "source_fix": "PR #137 (branch ce87858, merge 4008ebd) task T-004-07; live record docs/verification/clone-magic-990012-2026-12-22.md",
+      "release_commit_ci": "recorded in follow-up post-merge docs sync",
+      "main_ci_after_merge": "recorded in follow-up post-merge docs sync",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0/1.0.1 disclosures/residuals retained; archived SRS/reference input fixture baseline 990011 unchanged; historical 1.0.0/1.0.1 evidence retains 990011 as recorded; raw dialogs/screenshots local-only; Q-013 recorded"
     }
   }
 }

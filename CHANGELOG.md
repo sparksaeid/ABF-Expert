@@ -1,8 +1,36 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.1` (compatible panel parity
-patch) and `1.0.0` are qualified under SRS 16.3 with declared bounded/disclosed residuals;
-annotated tags `v1.0.1` and `v1.0.0`.
+All notable changes to ABF Expert are recorded here. Releases `1.0.2` (clone magic separation
+patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
+declared bounded/disclosed residuals; annotated tags `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.2] - 2026-12-22
+
+### Changed
+
+- Clone default `InpMagic` changed from `990011` to `990012` (T-004-07; FR-011/FR-016) so clone
+  orders and account-scoped state never mix with the licensed reference expert preset magic
+  `990011`; `PPUI_FOOT` now shows `Magic 990012` and clone filters treat `990011`, magic-0 and
+  foreign orders as foreign.
+- Archived SRS/reference input fixture baseline remains `990011`; the input-contract test permits
+  only the documented `InpMagic` clone-default override and continues enforcing all other 87
+  defaults, names, types and order.
+- Updated current specs/plans/tasks for features 004/005/007, ADR-0002 note, Q-013, live-smoke
+  protocol, R-36 fixture/evidence footer row and state/account-init key tests for `990012`.
+
+### Verification
+
+- Live implementer reload verification: `docs/verification/clone-magic-990012-2026-12-22.md`
+  (Expert properties displayed `InpMagic = 990012`; footer `Magic 990012`; new `990012`
+  init-balance global; MT5 API flat `0 positions / 0 orders`; reference untouched; raw dialogs
+  local-only).
+- Fresh independent non-implementer patch audit on `4008ebd`:
+  `docs/verification/independent-verification-2026-12-22-magic-patch.md` returned **PASS /
+  QUALIFIED FOR PATCH RELEASE CLOSURE**; non-blocking M-1 metadata/graph sync and M-2 scope note
+  addressed in this closure; old `990011` clone globals left untouched (O-1).
+- PR #137 CI run `51005340658` and main CI run `51005471376` succeeded; MetaEditor compile
+  `0 errors, 0 warnings`; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source
+  policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean.
 
 ## [1.0.1] - 2026-12-22
 
