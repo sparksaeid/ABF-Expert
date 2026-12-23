@@ -14,7 +14,7 @@ declared bounded/disclosed residuals; annotated tags `v1.0.5`, `v1.0.4`, `v1.0.3
 
 - Live pixel comparison record: `docs/verification/live-panel-flat-controls-2026-12-23.md` (reference uniform border RGB 60,64,76; clone before 3D light/dark bevel; clone after flat border/EMA state match; final tools off, 0 positions / 0 orders).
 - Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-flat-borders-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `a6cfc64`).
-- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.5`; PR/main CI and tag target recorded in post-release sync.
+- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.5` -> release commit `a86e784`; PR #160 CI `51264600843` and post-merge main CI `51264717352` succeeded; closure PR merged as `b2344b6`.
 - Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.4 residuals plus untested setup-lock live visuals; flat border fix exact for tested controls.
 
 ## [1.0.4] - 2026-12-22

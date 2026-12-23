@@ -25,7 +25,7 @@
 
 1. **Owner-reported visual parity fix:** PR #159 (T-003-10) sets `OBJPROP_BORDER_COLOR=4997180` on all `OBJ_BUTTON`/`OBJ_EDIT` controls (panel, setup locks, EMA chips), `OBJPROP_BORDER_TYPE=BORDER_FLAT` on all `OBJ_RECTANGLE_LABEL` backgrounds (panel BG/headers/separators, EMA box, DDH box), and synchronizes active EMA chip `OBJPROP_STATE=1`. Live evidence: `docs/verification/live-panel-flat-controls-2026-12-23.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `a6cfc64` (`docs/verification/independent-verification-2026-12-23-flat-borders-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with bounded residuals recorded.
-3. **Release closure:** sets `VERSION` `1.0.5`, `CHANGELOG [1.0.5]`, README/BOARD/state released and annotated tag `v1.0.5` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.5`, `CHANGELOG [1.0.5]`, README/BOARD/state released and annotated tag `v1.0.5` -> release commit `a86e784`; PR #160 merged as `b2344b6`; PR CI `51264600843` and post-merge main CI `51264717352` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.4 closure status
 
