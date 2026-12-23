@@ -1207,6 +1207,12 @@
         "number": 171,
         "merge_commit": "d667f75",
         "title": "fix(panel): justify expert panel content and widen tight labels (FR-001)"
+      },
+      {
+        "number": 172,
+        "merge_commit": "13dd423",
+        "title": "release(1.0.9): close owner panel justification and readable labels patch after independent audit PASS",
+        "merged_at": "2026-12-23T14:20:35Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -2175,12 +2181,20 @@
       "date": "2026-12-23",
       "status": "released",
       "tag": "v1.0.9",
-      "tag_target": "annotated tag v1.0.9 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.9 -> release commit d07058c (release closure PR #172 head)",
       "authorization": "owner 2026-12-23 panel justification/readable-label request, Q-015/ADR-0004 and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-23-panel-justify-patch.md",
       "source_fix": "PR #171 T-003-13 owner Q-015/ADR-0004 panel content justification and readable labels; live record docs/verification/live-panel-owner-justify-2026-12-23.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.8 disclosures retained; 1.0.9 owner justification is a clone-only layout deviation authorized by Q-015/ADR-0004 with historical R-36/R-37/R-31/SRS and nominal label widths retained; live verification covers default InpTFStyle=1 and did not re-sweep zoom levels; alternate TFStyle row source/tests only; OBJ_LABEL widths auto-managed by MT5"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.8 disclosures retained; 1.0.9 owner justification is a clone-only layout deviation authorized by Q-015/ADR-0004 with historical R-36/R-37/R-31/SRS and nominal label widths retained; live verification covers default InpTFStyle=1 and did not re-sweep zoom levels; alternate TFStyle row source/tests only; OBJ_LABEL widths auto-managed by MT5",
+      "closure_pr": 172,
+      "release_commit": "d07058c",
+      "merge_commit": "13dd423",
+      "merged_at": "2026-12-23T14:20:35Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51354429680 (success, head d07058c, tag v1.0.9)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51354547919 (success, merge commit 13dd423)"
+    },
+    "pr_ci_run_pr172": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51354429680 (success, head d07058c, tag v1.0.9)",
+    "main_ci_run_pr172": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51354547919 (success, merge commit 13dd423)"
   }
 }
