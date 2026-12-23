@@ -25,7 +25,7 @@
 
 1. **Owner-reported dynamic timeframe buttons fix:** PR #165 (T-009-06) floors the chart TF to standard ladder M1/M5/M15/M30/H1/H4/D1/W1 and shows the next four higher TFs on all five rows (`-` beyond W1); EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to displayed TFs with invalid slots no-op; base panel labels stay synced across render/collapse-expand. Live evidence: `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md` + `R-39-dynamic-tf-subbuttons.tsv`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `5b7ca05` (`docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with bounded residuals recorded.
-3. **Release closure:** sets `VERSION` `1.0.7`, `CHANGELOG [1.0.7]`, README/BOARD/state released and annotated tag `v1.0.7` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.7`, `CHANGELOG [1.0.7]`, README/BOARD/state released and annotated tag `v1.0.7` -> release commit `86c1076`; PR #166 merged as `2b89733`; PR CI `51303399401` and post-merge main CI `51303538998` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.6 closure status
 

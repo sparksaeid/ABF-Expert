@@ -5,7 +5,7 @@
   "release": "1.0.7",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.7 closed and tagged. Follow-up owner-reported dynamic sub-button labels per chart timeframe fixed in PR #165 (T-009-06): sub-buttons on TLH/EMAH/FIBH/POCH/TFC derive from the standard ladder M1/M5/M15/M30/H1/H4/D1/W1 after flooring the chart TF by period seconds, show the next four higher TFs and \"-\" beyond W1; EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to displayed TFs with invalid slots no-op; RtSyncSubButtonLabels refreshes g_rtPanelBase for collapse/expand. Live record docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md + R-39 21-chart-TF table; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md PASS; VERSION 1.0.7, CHANGELOG [1.0.7], README/BOARD/state released and annotated tag v1.0.7 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, OBJECTS/SHIFTMARK probes, H4/D1 Key Levels, theme display tools-off, theme persistence unchanged; dynamic labels verified 21 TFs, click mapping sampled M10/M15/H4 plus prior H1, active-tool refresh during TF switch not re-exercised).",
+  "next_action": "Patch release 1.0.7 closed and tagged. Release closure PR #166 merged as 2b89733 with annotated tag v1.0.7 -> release commit 86c1076 (PR CI 51303399401 and post-merge main CI 51303538998 succeeded). Follow-up owner-reported dynamic sub-button labels per chart timeframe fixed in PR #165 (T-009-06): sub-buttons on TLH/EMAH/FIBH/POCH/TFC derive from the standard ladder M1/M5/M15/M30/H1/H4/D1/W1 after flooring the chart TF by period seconds, show the next four higher TFs and \"-\" beyond W1; EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to displayed TFs with invalid slots no-op; RtSyncSubButtonLabels refreshes g_rtPanelBase for collapse/expand. Live record docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md + R-39 21-chart-TF table; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md PASS; VERSION 1.0.7, CHANGELOG [1.0.7], README/BOARD/state released and annotated tag v1.0.7 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, OBJECTS/SHIFTMARK probes, H4/D1 Key Levels, theme display tools-off, theme persistence unchanged; dynamic labels verified 21 TFs, click mapping sampled M10/M15/H4 plus prior H1, active-tool refresh during TF switch not re-exercised). No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -1168,6 +1168,12 @@
         "number": 165,
         "merge_commit": "5b7ca05",
         "title": "fix(tools): derive sub-button labels and slots dynamically from chart timeframe (FR-035, FR-037)"
+      },
+      {
+        "number": 166,
+        "merge_commit": "2b89733",
+        "title": "release(1.0.7): close dynamic chart-TF sub-buttons patch after independent audit PASS",
+        "merged_at": "2026-12-23T09:57:20Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -2076,12 +2082,20 @@
       "date": "2026-12-23",
       "status": "released",
       "tag": "v1.0.7",
-      "tag_target": "annotated tag v1.0.7 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.7 -> release commit 86c1076 (release closure PR #166 head)",
       "authorization": "owner 2026-12-23 dynamic timeframe button report and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md",
       "source_fix": "PR #165 T-009-06 dynamic chart-TF sub-button labels and slot mapping; live record docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.6 disclosures retained; 1.0.7 labels verified across 21 chart TFs and click mapping sampled M10/M15/H4 plus prior H1; active-tool refresh during chart-TF switches, all-21-TF clicking and prior residuals remain bounded and disclosed"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.6 disclosures retained; 1.0.7 labels verified across 21 chart TFs and click mapping sampled M10/M15/H4 plus prior H1; active-tool refresh during chart-TF switches, all-21-TF clicking and prior residuals remain bounded and disclosed",
+      "closure_pr": 166,
+      "release_commit": "86c1076",
+      "merge_commit": "2b89733",
+      "merged_at": "2026-12-23T09:57:20Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51303399401 (success, head 86c1076, tag v1.0.7)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51303538998 (success, merge commit 2b89733)"
+    },
+    "pr_ci_run_pr166": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51303399401 (success, head 86c1076, tag v1.0.7)",
+    "main_ci_run_pr166": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51303538998 (success, merge commit 2b89733)"
   }
 }
