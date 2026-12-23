@@ -25,7 +25,7 @@
 
 1. **Owner-requested panel justification and readable labels:** PR #171 (T-003-13, Q-015/ADR-0004) keeps `PPUI_BG` (312x785) and all 137 names/order/y/heights/texts/fonts/colors, justifies clone content to x=10..300 with symmetric 11px margins, every interactive row ending at x=300 with equal column grids, widened tight buttons (`HIDE PANEL` 76, `TRAIL STOP` 74, `PROFIT TRAIL` 78, `RISK GUARD` 75, `PROFIT LIMIT` 77, `AUTO CLOSE` 80), chart-tool sub-buttons 45px, TFStyle alternate row 5x54px and footer buttons 44px; derived R-40 clone fixture/evidence; historical R-36/R-37/R-31/SRS untouched. Live evidence: `docs/verification/live-panel-owner-justify-2026-12-23.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `d667f75` (`docs/verification/independent-verification-2026-12-23-panel-justify-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with non-blocking notes recorded.
-3. **Release closure:** sets `VERSION` `1.0.9`, `CHANGELOG [1.0.9]`, README/BOARD/state released and annotated tag `v1.0.9` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.9`, `CHANGELOG [1.0.9]`, README/BOARD/state released and annotated tag `v1.0.9` -> release commit `d07058c`; PR #172 merged as `13dd423`; PR CI `51354429680` and post-merge main CI `51354547919` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.8 closure status
 
