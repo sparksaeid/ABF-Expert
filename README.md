@@ -1,10 +1,10 @@
 # ABF Expert
 
 Clean-room MQL5 clone of the licensed MT5 manual trading assistant described by the
-archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.7` for the scoped
-clean-room parity baseline described here (dynamic chart-TF sub-buttons patch over `1.0.6`/`1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0`).
+archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.8` for the scoped
+clean-room parity baseline described here (owner-requested spread/sound removal and expert panel top-layer patch over `1.0.7`/`1.0.6`/`1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0`).
 
-**Release status:** `released` - `1.0.7` (`VERSION`; annotated tag `v1.0.7`; prior `1.0.6`/`1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0` tags `v1.0.6`/`v1.0.5`/`v1.0.4`/`v1.0.3`/`v1.0.2`/`v1.0.1`/`v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
+**Release status:** `released` - `1.0.8` (`VERSION`; annotated tag `v1.0.8`; prior `1.0.7`/`1.0.6`/`1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0` tags `v1.0.7`/`v1.0.6`/`v1.0.5`/`v1.0.4`/`v1.0.3`/`v1.0.2`/`v1.0.1`/`v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
 
 ## What is implemented
 
@@ -56,12 +56,13 @@ historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
-Releases `1.0.7`, `1.0.6`, `1.0.5`, `1.0.4`, `1.0.3`, `1.0.2`, `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
+Releases `1.0.8`, `1.0.7`, `1.0.6`, `1.0.5`, `1.0.4`, `1.0.3`, `1.0.2`, `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
 `docs/verification/feature-readiness-matrix.md`, `docs/verification/fixture-provenance.tsv`,
 `docs/verification/live-smoke-retry-plan.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
+- Patch `1.0.8` (2026-12-23, PR #168): owner-directed clone-only removal of `PPUI_SPREAD` ("42 pts") and robot `PPUI_BTN_SOUND` plus sound input/state/persistence/subsystem (`InpSoundOnSessions`, `g_rtSoundOn`, `src/diag/Sound.mqh`; 137-row clone layout/87 inputs derived from historical R-36 139 rows/88-input reference fixture), and top-layer expert placement (`OBJPROP_ZORDER` 100000/100001/100050 including `ABF_SHIFTMARK` 100000; chart tool drawings `OBJPROP_BACK=true` so indicator/tool lines stay behind the panel). Live report `docs/verification/live-panel-owner-removals-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-owner-removals-zorder-patch.md`; compile 0/0; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 91 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.7` (2026-12-23, PR #165): dynamic chart-TF sub-button labels/slots on all five rows derived from the standard ladder M1/M5/M15/M30/H1/H4/D1/W1 after flooring the chart TF, next four higher TFs or `-` beyond W1, EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 mapped to displayed TFs (invalid no-op) and base labels synced across render. Live report `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md`; compile 0/0; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.6` (2026-12-23, PR #162): owner-reported TV LIGHT/DARK selected-button state and applied-theme mismatch fixed by marking the selected theme button border `16777215` (other `4997180`), setting candle bull/bear fills to theme up/down colors (13 theme color properties), hiding grid/volume (`CHART_VOLUME_HIDE`) and showing bid/ask lines. Live report `docs/verification/live-theme-parity-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md`; compile 0/0; 168 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.5` (2026-12-23, PR #159): owner-reported flat reference controls vs clone 3D bevels fixed by setting `OBJPROP_BORDER_COLOR=4997180` on buttons/edits and `OBJPROP_BORDER_TYPE=BORDER_FLAT` on rectangle labels (panel, setup locks, EMA/DDH), plus active EMA chip pressed state. Live pixel record `docs/verification/live-panel-flat-controls-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-flat-borders-patch.md`; compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
