@@ -37,9 +37,8 @@ void RtDrawTrendLine(const long chartId, const string name, const datetime t1, c
       ObjectCreate(chartId, name, OBJ_TREND, 0, t1, p1, t2, p2);
    ObjectMove(chartId, name, 0, t1, p1);
    ObjectMove(chartId, name, 1, t2, p2);
-   ObjectSetInteger(chartId, name, OBJPROP_RAY_RIGHT, false);
-   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
-   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(chartId, name, OBJPROP_RAY_RIGHT, false); ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
+   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1); ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
 void RtDrawTextObj(const long chartId, const string name, const datetime t, const double p,
                    const string text, const long lineColor)
@@ -48,8 +47,8 @@ void RtDrawTextObj(const long chartId, const string name, const datetime t, cons
       ObjectCreate(chartId, name, OBJ_TEXT, 0, t, p);
    ObjectMove(chartId, name, 0, t, p);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
-   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor);
-   ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 8);
+   ObjectSetInteger(chartId, name, OBJPROP_COLOR, lineColor); ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 8);
+   ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
 void RtDrawRectObj(const long chartId, const string name, const datetime t1, const double p1,
                    const datetime t2, const double p2, const long lineColor, const bool fill)

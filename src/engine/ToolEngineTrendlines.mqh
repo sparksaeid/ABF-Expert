@@ -132,7 +132,7 @@ void RtRowLabel(const long chartId, const string name, const int x, const string
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 9);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, col);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
-   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n");
+   ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "\n"); ObjectSetInteger(chartId, name, OBJPROP_BACK, true);
 }
 void RtToolDrawTrendlinesSlot(const long chartId, const int slot)
 {

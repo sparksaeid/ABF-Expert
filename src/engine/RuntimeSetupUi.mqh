@@ -84,6 +84,7 @@ void RtSetupButtonObj(const long chartId, const string name, const int x, const 
    ObjectSetInteger(chartId, name, OBJPROP_BORDER_COLOR, 4997180);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
    ObjectSetInteger(chartId, name, OBJPROP_STATE, false);
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
 }
 
 void RtSetupRender()
@@ -187,6 +188,7 @@ void RtSetupRender()
    ObjectSetString(chartId, "PP_RRLBL", OBJPROP_FONT, "Segoe UI Semibold");
    ObjectSetInteger(chartId, "PP_RRLBL", OBJPROP_FONTSIZE, 9);
    ObjectSetInteger(chartId, "PP_RRLBL", OBJPROP_COLOR, 3417635);
+   ObjectSetInteger(chartId, "PP_RRLBL", OBJPROP_ZORDER, 100000);
    ObjectSetString(chartId, "PP_RRLBL", OBJPROP_TEXT, LineSetupRrLabel(g_rtSetup, live));
    long lockBg = g_rtRrState.locked ? 7457838 : 4471351;
    RtSetupButtonObj(chartId, "PP_RRLOCK", 1491, 0, 20, 18, "🔓", "Segoe UI Emoji", 9, lockBg,

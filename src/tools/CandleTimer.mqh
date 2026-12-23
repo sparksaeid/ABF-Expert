@@ -38,6 +38,7 @@ void CandleTimerRender(const long chartId, const bool enabled, const int remaini
    ObjectSetString(chartId, name, OBJPROP_FONT, "Segoe UI");
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 9);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, 2234131);
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
    ObjectSetString(chartId, name, OBJPROP_TEXT, CandleTimerText(remainingSeconds));
 }
 

@@ -43,11 +43,22 @@
 - **Parallel**: no
 
 ### T-020-05 - Implement sound toggle/state with no robot audio emulation
-- **Status**: done 2026-12-16
+- **Status**: done 2026-12-16 (superseded by owner removal T-020-06, 2026-12-23)
 - **Goal**: Keep sound button/state/tooltip and InpSoundOnSessions behavior; ship no sound emulation or assets per owner D-04; verify no trigger audit claim.
 - **Files**: `src/diag/Sound.mqh`, `src/core/State.mqh`, `tests/pure/test_sound_state.py`
 - **Acceptance**: Sound toggle state persists and tooltip/color match; no audio emulation/assets shipped; D-04 waiver noted in verification.
 - **Test**: `python -m unittest tests.pure.test_sound_state` + evidence C018/C019/preset/D-04
 - **Requirements**: FR-060
 - **Depends**: none
+- **Parallel**: no
+
+### T-020-06 - Remove robot sound button, input and subsystem per owner Q-014
+- **Status**: done 2026-12-23
+- **Goal**: Owner does not want robot sound; remove `PPUI_BTN_SOUND`, `InpSoundOnSessions`, `g_rtSoundOn`/sound state persistence/handler/sync and `src/diag/Sound.mqh` from clone with no audio; update tests to assert removal while archived reference evidence remains historical.
+- **Files**: `src/diag/Sound.mqh` (removed), `src/core/Inputs.mqh`, `src/engine/RuntimePanel.mqh`, `src/engine/RuntimePanelSync.mqh`, `src/engine/RuntimePersist.mqh`, `src/engine/RuntimeState.mqh`, `src/ABFExpert.mq5`, `src/panel/PanelLayout.mqh`, `tests/pure/test_sound_state.py`, `test_inputs_contract.py`, `specs/020-diagnostics-hotkeys-persistence-sound/{spec,plan,tasks}.md`, `docs/adr/0003-owner-remove-spread-and-sound-controls.md`, `docs/open-questions.md`
+- **Acceptance**: no sound button/input/module/state/emulation in clone; archived R-36/R-37/C018/C019 references untouched; clone 87 inputs referenced; live clone panel lacks sound button; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_sound_state tests.pure.test_inputs_contract tests.pure.test_panel_input_options tests.pure.test_runtime_integration`
+- **Evidence**: `docs/verification/live-panel-owner-removals-2026-12-23.md`
+- **Requirements**: FR-060
+- **Depends**: T-020-05
 - **Parallel**: no

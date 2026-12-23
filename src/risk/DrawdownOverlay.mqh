@@ -76,6 +76,7 @@ void DdOverlayApplyObject(const long chartId, const string name, const ENUM_OBJE
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, textColor);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
 }
 
 void DdOverlayRender(const long chartId, const double dailyPct, const double totalPct,

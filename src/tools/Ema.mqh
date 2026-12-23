@@ -108,11 +108,10 @@ void EmaDrawEndLabel(const long chartId, const string labelName, const datetime 
       ObjectCreate(chartId, labelName, OBJ_TEXT, 0, t, price);
    ObjectMove(chartId, labelName, 0, t, price);
    ObjectSetString(chartId, labelName, OBJPROP_TEXT, labelText);
-   ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI");
-   ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);
+   ObjectSetString(chartId, labelName, OBJPROP_FONT, "Segoe UI"); ObjectSetInteger(chartId, labelName, OBJPROP_FONTSIZE, 7);
    ObjectSetInteger(chartId, labelName, OBJPROP_COLOR, textColor);
    ObjectSetInteger(chartId, labelName, OBJPROP_ANCHOR, 1);
-   ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(chartId, labelName, OBJPROP_WIDTH, 1); ObjectSetInteger(chartId, labelName, OBJPROP_BACK, true);
    ObjectSetString(chartId, labelName, OBJPROP_TOOLTIP, "\n");
 }
 

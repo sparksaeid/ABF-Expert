@@ -18,6 +18,7 @@ void RtEmaBoxBg(const long chartId, const string name, const int x, const int y,
    ObjectSetInteger(chartId, name, OBJPROP_STYLE, 0);
    ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1); ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
 }
 void RtEmaBoxButton(const long chartId, const string name, const int x, const int y, const int w,
                     const int h, const string text, const string tooltip)
@@ -36,6 +37,7 @@ void RtEmaBoxButton(const long chartId, const string name, const int x, const in
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
    ObjectSetInteger(chartId, name, OBJPROP_STATE, false);
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
 }
 void RtEmaBoxGrip(const long chartId, const string name)
 {
@@ -50,6 +52,7 @@ void RtEmaBoxGrip(const long chartId, const string name)
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, 12828350);
    ObjectSetString(chartId, name, OBJPROP_TEXT, "::");
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, "Drag to move the box");
+   ObjectSetInteger(chartId, name, OBJPROP_ZORDER, 100000);
 }
 void RtToolDrawEmaBox(const long chartId)
 {

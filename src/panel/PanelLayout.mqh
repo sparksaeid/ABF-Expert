@@ -1,5 +1,5 @@
 // ABF Expert - post-license panel layout table (FR-001, D-03/D-13, R-36 owner layout ADR).
-// Derived fixture: 139 surviving static panel + DD objects from R-36-panel-post-license-layout.tsv.
+// Derived fixture: 137 R-36 rows minus owner-excluded spread label and sound button (2026-12-23).
 // This table is owner-decision-derived, not reference-observed post-removal behavior.
 #ifndef ABF_PANEL_LAYOUT_MQH
 #define ABF_PANEL_LAYOUT_MQH
@@ -28,7 +28,7 @@ struct PanelObject
 
 int PanelLayoutCount()
 {
-   return 139;
+   return 137;
 }
 
 void AddPanelObject(PanelObject &objects[], int index, string name, int type, int anchor,
@@ -75,7 +75,7 @@ void PanelApplySubButtonLabels(PanelObject &objects[])
 }
 void BuildPanelLayout(PanelObject &objects[])
 {
-   ArrayResize(objects, 139);
+   ArrayResize(objects, 137);
    AddPanelObject(objects, 0, "ABF_OBJ_BTN", 103, 0, 175, 10, 66, 24, "OBJECTS", "Show / hide ALL chart objects of the chart tools at once (FVG, IFVG, BOS, CHOCH, key levels, order blocks, supply/demand, sessions, session-close lines, news, ", "Segoe UI", 8, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 1, "ABF_SHIFTMARK", 102, 7, 1075, 10, 16, 18, "▼", "Chart shift: drag MetaTrader's handle just above this triangle", "Arial", 12, 39167, 0, 0, 1);
    AddPanelObject(objects, 2, "ABF_TELEGRAM_TAG", 102, 6, 10, 22, 120, 13, "Telegram: @abf_expert", "ABF Expert - https://t.me/abf_expert", "Segoe UI Semibold", 8, 6905434, 0, 0, 1);
@@ -135,92 +135,88 @@ void BuildPanelLayout(PanelObject &objects[])
    AddPanelObject(objects, 56, "PPUI_BTN_SESSIONS", 103, 0, 154, 714, 142, 22, "SESSIONS", "", "Segoe UI", 9, 12828350, 4471351, 0, 1);
    AddPanelObject(objects, 57, "PPUI_BTN_SET", 103, 0, 84, 194, 212, 24, "SET (place order from lines)", "Place the order from the lines (entry, SL, TP, lot size).\nShortcut: E   (keyboard shortcuts are OFF - click the keyboard button)", "Segoe UI", 10, 16777215, 16750848, 0, 1);
    AddPanelObject(objects, 58, "PPUI_BTN_SHOT", 103, 0, 107, 689, 92, 22, "SCREENSHOT", "ON: a screenshot of the chart is saved at every trade ENTRY and EXIT, for your journal.\nFolder (inside MQL5\\Files): ABF_Journal", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 59, "PPUI_BTN_SOUND", 103, 0, 144, 764, 26, 17, "🔊", "Robot voice ON (green) / OFF (grey = silent)", "Segoe UI Emoji", 8, 0, 7457838, 0, 1);
-   AddPanelObject(objects, 60, "PPUI_BTN_TFC0", 103, 0, 107, 593, 44, 22, "M5", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 61, "PPUI_BTN_TFC1", 103, 0, 155, 593, 44, 22, "M15", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 62, "PPUI_BTN_TFC2", 103, 0, 204, 593, 44, 22, "M30", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 63, "PPUI_BTN_TFC3", 103, 0, 252, 593, 44, 22, "H1", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 64, "PPUI_BTN_TLH0", 103, 0, 107, 496, 44, 22, "M5", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 65, "PPUI_BTN_TLH1", 103, 0, 155, 496, 44, 22, "M15", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 66, "PPUI_BTN_TLH2", 103, 0, 204, 496, 44, 22, "M30", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 67, "PPUI_BTN_TLH3", 103, 0, 252, 496, 44, 22, "H1", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 68, "PPUI_BTN_TLINES", 103, 0, 10, 496, 92, 22, "TRENDLINES", "Automatic trendlines (resistance through swing highs, support through swing lows) on the CURRENT timeframe.", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 69, "PPUI_BTN_TRAIL", 103, 0, 10, 321, 66, 22, "TRAIL STOP", "Trailing stop ON / OFF (the distance is in the box).\nShortcut: T   (keyboard shortcuts are OFF - click the keyboard button)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 70, "PPUI_BTN_TVDARK", 103, 0, 10, 738, 131, 22, "TV DARK THEME", "TradingView dark chart theme", "Segoe UI", 9, 16777215, 11544476, 0, 1);
-   AddPanelObject(objects, 71, "PPUI_BTN_TVLIGHT", 103, 0, 165, 738, 131, 22, "TV LIGHT THEME", "TradingView light chart theme (lines, bands and texts switch to light-friendly colors)", "Segoe UI", 9, 16777215, 11544476, 0, 1);
-   AddPanelObject(objects, 72, "PPUI_BTN_USD", 103, 0, 138, 72, 59, 22, "$ RISK", "", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 73, "PPUI_BTN_ZM", 103, 0, 118, 10, 24, 24, "-", "Make the whole panel smaller", "Segoe UI", 11, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 74, "PPUI_BTN_ZONES", 103, 0, 10, 665, 140, 22, "SUPPLY/DEMAND", "Mother-candle zones on this timeframe and ALL higher ones: a strong candle, then an opposite-color candle fully inside it (grade A) or slightly out of it (grad", "Segoe UI", 9, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 75, "PPUI_BTN_ZP", 103, 0, 144, 10, 24, 24, "+", "Make the whole panel bigger", "Segoe UI", 11, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 76, "PPUI_EDIT_APARTIAL", 107, 0, 200, 297, 77, 22, "45", "Auto close: the % of the position closed at EVERY R level (1R, 2R ...) below the final TP; the stop of the rest follows (1R -> break-even, 2R -> 1R ...)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 77, "PPUI_EDIT_AUTOCLOSE", 107, 0, 161, 444, 117, 22, "4.8", "Allowed daily loss (%). When reached: everything is closed and no new trade can be opened until the next day.", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 78, "PPUI_EDIT_DD_DAILY", 107, 0, 108, 396, 37, 22, "5.0", "", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 79, "PPUI_EDIT_DD_MAX", 107, 0, 233, 396, 37, 22, "12.0", "", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 80, "PPUI_EDIT_INITBAL", 107, 0, 148, 373, 130, 22, "<runtime_initial_balance>", "", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 81, "PPUI_EDIT_PLIMIT", 107, 0, 241, 420, 33, 22, "0.5", "Allowed daily PROFIT (%). When reached: everything is closed and no new trade can be opened until the next day.", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 82, "PPUI_EDIT_PTRAIL", 107, 0, 241, 321, 33, 22, "300", "Profit trail: start after this profit (points)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 83, "PPUI_EDIT_QR", 107, 0, 194, 125, 84, 22, "2.0", "SCALP DRAG: take profit in R (2 = the TP is 2 x the distance between the entry and the stop)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 84, "PPUI_EDIT_RISKPCT", 107, 0, 97, 420, 33, 22, "3.0", "Risk Guard: when the TOTAL floating loss of the open trades (or a single trade) reaches this % of the balance, the trades are closed", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 85, "PPUI_EDIT_SIZE", 107, 0, 220, 72, 57, 22, "0.01", "Lot size / % risk / $ risk (depends on the selected mode)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 86, "PPUI_EDIT_SL", 107, 0, 53, 96, 70, 22, "100", "", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 87, "PPUI_EDIT_TP", 107, 0, 194, 96, 84, 22, "1000", "", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 88, "PPUI_EDIT_TRAIL", 107, 0, 97, 321, 33, 22, "150", "Trailing stop distance (points)", "Segoe UI", 9, 0, 16777215, 0, 1);
-   AddPanelObject(objects, 89, "PPUI_FOOT", 102, 0, 10, 766, 136, 13, "XAUUSD_l  |  Magic 990012", "", "Segoe UI", 8, 10195084, 0, 0, 1);
-   AddPanelObject(objects, 90, "PPUI_HEAD", 110, 0, -1, 8, 312, 29, "", "", "", 0, 4997180, 2169368, 0, 1);
-   AddPanelObject(objects, 91, "PPUI_L2A", 102, 0, 10, 100, 15, 15, "SL:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 92, "PPUI_L2B", 102, 0, 151, 100, 16, 15, "TP:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 93, "PPUI_L3", 102, 0, 10, 151, 218, 15, "ORDER ENTRY   (drag the lines, then SET)", "", "Segoe UI Semibold", 9, 10195084, 0, 0, 1);
-   AddPanelObject(objects, 94, "PPUI_L6A", 102, 0, 10, 399, 69, 15, "Daily limit %:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 95, "PPUI_L6B", 102, 0, 171, 399, 39, 15, "Max %:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 96, "PPUI_L6C", 102, 0, 10, 376, 76, 15, "Initial balance:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 97, "PPUI_L_QR", 102, 0, 151, 128, 17, 15, "RR:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 98, "PPUI_L_TFC", 102, 0, 14, 596, 51, 15, "CANDLES", "", "Segoe UI", 9, 10195084, 0, 0, 1);
-   AddPanelObject(objects, 99, "PPUI_SECB_0", 103, 0, 10, 49, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
-   AddPanelObject(objects, 100, "PPUI_SECB_1", 103, 0, 10, 225, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
-   AddPanelObject(objects, 101, "PPUI_SECB_2", 103, 0, 10, 349, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
-   AddPanelObject(objects, 102, "PPUI_SECB_3", 103, 0, 10, 473, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
-   AddPanelObject(objects, 103, "PPUI_SECX_CLOSE", 103, 0, 252, 764, 44, 17, "- ALL", "Collapse every section (only the headers stay)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 104, "PPUI_SECX_OPEN", 103, 0, 206, 764, 44, 17, "+ ALL", "Expand every section", "Segoe UI", 8, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 105, "PPUI_SEC_0", 102, 0, 17, 52, 177, 15, "▼  SIZE + SL/TP + ORDER ENTRY", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 106, "PPUI_SEC_1", 102, 0, 17, 228, 80, 15, "▼  TRADE EXIT", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 107, "PPUI_SEC_2", 102, 0, 17, 353, 165, 15, "▼  DRAWDOWN PROTECTION", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 108, "PPUI_SEC_3", 102, 0, 17, 476, 95, 15, "▼  CHART TOOLS", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
-   AddPanelObject(objects, 109, "PPUI_SEP0", 110, 0, 10, 45, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
-   AddPanelObject(objects, 110, "PPUI_SEP1", 110, 0, 10, 121, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
-   AddPanelObject(objects, 111, "PPUI_SPREAD", 102, 0, 206, 42, 31, 15, "42 pts", "", "Segoe UI", 9, 10195084, 0, 0, 1);
-   AddPanelObject(objects, 112, "PPUI_STP_AC_M", 103, 0, 142, 444, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 113, "PPUI_STP_AC_P", 103, 0, 280, 444, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 114, "PPUI_STP_AP_M", 103, 0, 182, 297, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 115, "PPUI_STP_AP_P", 103, 0, 280, 297, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 116, "PPUI_STP_BAL_M", 103, 0, 129, 373, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 117, "PPUI_STP_BAL_P", 103, 0, 280, 373, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 118, "PPUI_STP_DDD_M", 103, 0, 89, 396, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 119, "PPUI_STP_DDD_P", 103, 0, 148, 396, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 120, "PPUI_STP_DDM_M", 103, 0, 215, 396, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 121, "PPUI_STP_DDM_P", 103, 0, 273, 396, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 122, "PPUI_STP_PL_M", 103, 0, 222, 420, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 123, "PPUI_STP_PL_P", 103, 0, 276, 420, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 124, "PPUI_STP_PTRAIL_M", 103, 0, 222, 321, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 125, "PPUI_STP_PTRAIL_P", 103, 0, 276, 321, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 126, "PPUI_STP_QR_M", 103, 0, 175, 125, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 127, "PPUI_STP_QR_P", 103, 0, 280, 125, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 128, "PPUI_STP_RISK_M", 103, 0, 78, 420, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 129, "PPUI_STP_RISK_P", 103, 0, 132, 420, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 130, "PPUI_STP_SIZE_M", 103, 0, 201, 72, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 131, "PPUI_STP_SIZE_P", 103, 0, 280, 72, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 132, "PPUI_STP_SL_M", 103, 0, 34, 96, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 133, "PPUI_STP_SL_P", 103, 0, 126, 96, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 134, "PPUI_STP_TP_M", 103, 0, 175, 96, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 135, "PPUI_STP_TP_P", 103, 0, 280, 96, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 136, "PPUI_STP_TRAIL_M", 103, 0, 78, 321, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 137, "PPUI_STP_TRAIL_P", 103, 0, 132, 321, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
-   AddPanelObject(objects, 138, "PPUI_TITLE", 102, 0, 10, 16, 87, 21, "ABF EXPERT", "", "Segoe UI Semibold", 12, 1688816, 0, 0, 1);
+   AddPanelObject(objects, 59, "PPUI_BTN_TFC0", 103, 0, 107, 593, 44, 22, "M5", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 60, "PPUI_BTN_TFC1", 103, 0, 155, 593, 44, 22, "M15", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 61, "PPUI_BTN_TFC2", 103, 0, 204, 593, 44, 22, "M30", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 62, "PPUI_BTN_TFC3", 103, 0, 252, 593, 44, 22, "H1", "The candles of this higher timeframe drawn over the chart (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 63, "PPUI_BTN_TLH0", 103, 0, 107, 496, 44, 22, "M5", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 64, "PPUI_BTN_TLH1", 103, 0, 155, 496, 44, 22, "M15", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 65, "PPUI_BTN_TLH2", 103, 0, 204, 496, 44, 22, "M30", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 66, "PPUI_BTN_TLH3", 103, 0, 252, 496, 44, 22, "H1", "Show the trendlines of this higher timeframe (independent of the others)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 67, "PPUI_BTN_TLINES", 103, 0, 10, 496, 92, 22, "TRENDLINES", "Automatic trendlines (resistance through swing highs, support through swing lows) on the CURRENT timeframe.", "Segoe UI", 9, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 68, "PPUI_BTN_TRAIL", 103, 0, 10, 321, 66, 22, "TRAIL STOP", "Trailing stop ON / OFF (the distance is in the box).\nShortcut: T   (keyboard shortcuts are OFF - click the keyboard button)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 69, "PPUI_BTN_TVDARK", 103, 0, 10, 738, 131, 22, "TV DARK THEME", "TradingView dark chart theme", "Segoe UI", 9, 16777215, 11544476, 0, 1);
+   AddPanelObject(objects, 70, "PPUI_BTN_TVLIGHT", 103, 0, 165, 738, 131, 22, "TV LIGHT THEME", "TradingView light chart theme (lines, bands and texts switch to light-friendly colors)", "Segoe UI", 9, 16777215, 11544476, 0, 1);
+   AddPanelObject(objects, 71, "PPUI_BTN_USD", 103, 0, 138, 72, 59, 22, "$ RISK", "", "Segoe UI", 9, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 72, "PPUI_BTN_ZM", 103, 0, 118, 10, 24, 24, "-", "Make the whole panel smaller", "Segoe UI", 11, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 73, "PPUI_BTN_ZONES", 103, 0, 10, 665, 140, 22, "SUPPLY/DEMAND", "Mother-candle zones on this timeframe and ALL higher ones: a strong candle, then an opposite-color candle fully inside it (grade A) or slightly out of it (grad", "Segoe UI", 9, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 74, "PPUI_BTN_ZP", 103, 0, 144, 10, 24, 24, "+", "Make the whole panel bigger", "Segoe UI", 11, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 75, "PPUI_EDIT_APARTIAL", 107, 0, 200, 297, 77, 22, "45", "Auto close: the % of the position closed at EVERY R level (1R, 2R ...) below the final TP; the stop of the rest follows (1R -> break-even, 2R -> 1R ...)", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 76, "PPUI_EDIT_AUTOCLOSE", 107, 0, 161, 444, 117, 22, "4.8", "Allowed daily loss (%). When reached: everything is closed and no new trade can be opened until the next day.", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 77, "PPUI_EDIT_DD_DAILY", 107, 0, 108, 396, 37, 22, "5.0", "", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 78, "PPUI_EDIT_DD_MAX", 107, 0, 233, 396, 37, 22, "12.0", "", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 79, "PPUI_EDIT_INITBAL", 107, 0, 148, 373, 130, 22, "<runtime_initial_balance>", "", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 80, "PPUI_EDIT_PLIMIT", 107, 0, 241, 420, 33, 22, "0.5", "Allowed daily PROFIT (%). When reached: everything is closed and no new trade can be opened until the next day.", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 81, "PPUI_EDIT_PTRAIL", 107, 0, 241, 321, 33, 22, "300", "Profit trail: start after this profit (points)", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 82, "PPUI_EDIT_QR", 107, 0, 194, 125, 84, 22, "2.0", "SCALP DRAG: take profit in R (2 = the TP is 2 x the distance between the entry and the stop)", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 83, "PPUI_EDIT_RISKPCT", 107, 0, 97, 420, 33, 22, "3.0", "Risk Guard: when the TOTAL floating loss of the open trades (or a single trade) reaches this % of the balance, the trades are closed", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 84, "PPUI_EDIT_SIZE", 107, 0, 220, 72, 57, 22, "0.01", "Lot size / % risk / $ risk (depends on the selected mode)", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 85, "PPUI_EDIT_SL", 107, 0, 53, 96, 70, 22, "100", "", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 86, "PPUI_EDIT_TP", 107, 0, 194, 96, 84, 22, "1000", "", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 87, "PPUI_EDIT_TRAIL", 107, 0, 97, 321, 33, 22, "150", "Trailing stop distance (points)", "Segoe UI", 9, 0, 16777215, 0, 1);
+   AddPanelObject(objects, 88, "PPUI_FOOT", 102, 0, 10, 766, 136, 13, "XAUUSD_l  |  Magic 990012", "", "Segoe UI", 8, 10195084, 0, 0, 1);
+   AddPanelObject(objects, 89, "PPUI_HEAD", 110, 0, -1, 8, 312, 29, "", "", "", 0, 4997180, 2169368, 0, 1);
+   AddPanelObject(objects, 90, "PPUI_L2A", 102, 0, 10, 100, 15, 15, "SL:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 91, "PPUI_L2B", 102, 0, 151, 100, 16, 15, "TP:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 92, "PPUI_L3", 102, 0, 10, 151, 218, 15, "ORDER ENTRY   (drag the lines, then SET)", "", "Segoe UI Semibold", 9, 10195084, 0, 0, 1);
+   AddPanelObject(objects, 93, "PPUI_L6A", 102, 0, 10, 399, 69, 15, "Daily limit %:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 94, "PPUI_L6B", 102, 0, 171, 399, 39, 15, "Max %:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 95, "PPUI_L6C", 102, 0, 10, 376, 76, 15, "Initial balance:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 96, "PPUI_L_QR", 102, 0, 151, 128, 17, 15, "RR:", "", "Segoe UI", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 97, "PPUI_L_TFC", 102, 0, 14, 596, 51, 15, "CANDLES", "", "Segoe UI", 9, 10195084, 0, 0, 1);
+   AddPanelObject(objects, 98, "PPUI_SECB_0", 103, 0, 10, 49, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
+   AddPanelObject(objects, 99, "PPUI_SECB_1", 103, 0, 10, 225, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
+   AddPanelObject(objects, 100, "PPUI_SECB_2", 103, 0, 10, 349, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
+   AddPanelObject(objects, 101, "PPUI_SECB_3", 103, 0, 10, 473, 286, 21, "", "Click to expand / collapse this section", "Segoe UI", 9, 14802140, 2169368, 0, 1);
+   AddPanelObject(objects, 102, "PPUI_SECX_CLOSE", 103, 0, 252, 764, 44, 17, "- ALL", "Collapse every section (only the headers stay)", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 103, "PPUI_SECX_OPEN", 103, 0, 206, 764, 44, 17, "+ ALL", "Expand every section", "Segoe UI", 8, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 104, "PPUI_SEC_0", 102, 0, 17, 52, 177, 15, "▼  SIZE + SL/TP + ORDER ENTRY", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 105, "PPUI_SEC_1", 102, 0, 17, 228, 80, 15, "▼  TRADE EXIT", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 106, "PPUI_SEC_2", 102, 0, 17, 353, 165, 15, "▼  DRAWDOWN PROTECTION", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 107, "PPUI_SEC_3", 102, 0, 17, 476, 95, 15, "▼  CHART TOOLS", "Click to expand / collapse this section", "Segoe UI Semibold", 9, 14802140, 0, 0, 1);
+   AddPanelObject(objects, 108, "PPUI_SEP0", 110, 0, 10, 45, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
+   AddPanelObject(objects, 109, "PPUI_SEP1", 110, 0, 10, 121, 286, 1, "", "", "", 0, 4997180, 4997180, 0, 1);
+   AddPanelObject(objects, 110, "PPUI_STP_AC_M", 103, 0, 142, 444, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 111, "PPUI_STP_AC_P", 103, 0, 280, 444, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 112, "PPUI_STP_AP_M", 103, 0, 182, 297, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 113, "PPUI_STP_AP_P", 103, 0, 280, 297, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 114, "PPUI_STP_BAL_M", 103, 0, 129, 373, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 115, "PPUI_STP_BAL_P", 103, 0, 280, 373, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 116, "PPUI_STP_DDD_M", 103, 0, 89, 396, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 117, "PPUI_STP_DDD_P", 103, 0, 148, 396, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 118, "PPUI_STP_DDM_M", 103, 0, 215, 396, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 119, "PPUI_STP_DDM_P", 103, 0, 273, 396, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 120, "PPUI_STP_PL_M", 103, 0, 222, 420, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 121, "PPUI_STP_PL_P", 103, 0, 276, 420, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 122, "PPUI_STP_PTRAIL_M", 103, 0, 222, 321, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 123, "PPUI_STP_PTRAIL_P", 103, 0, 276, 321, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 124, "PPUI_STP_QR_M", 103, 0, 175, 125, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 125, "PPUI_STP_QR_P", 103, 0, 280, 125, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 126, "PPUI_STP_RISK_M", 103, 0, 78, 420, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 127, "PPUI_STP_RISK_P", 103, 0, 132, 420, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 128, "PPUI_STP_SIZE_M", 103, 0, 201, 72, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 129, "PPUI_STP_SIZE_P", 103, 0, 280, 72, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 130, "PPUI_STP_SL_M", 103, 0, 34, 96, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 131, "PPUI_STP_SL_P", 103, 0, 126, 96, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 132, "PPUI_STP_TP_M", 103, 0, 175, 96, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 133, "PPUI_STP_TP_P", 103, 0, 280, 96, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 134, "PPUI_STP_TRAIL_M", 103, 0, 78, 321, 17, 22, "-", "Decrease", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 135, "PPUI_STP_TRAIL_P", 103, 0, 132, 321, 17, 22, "+", "Increase", "Segoe UI", 10, 12828350, 4471351, 0, 1);
+   AddPanelObject(objects, 136, "PPUI_TITLE", 102, 0, 10, 16, 87, 21, "ABF EXPERT", "", "Segoe UI Semibold", 12, 1688816, 0, 0, 1);
    if(!InpIconButtons)
    {
       objects[36].text = "KEYS";
       objects[36].font = "Segoe UI";
-      objects[59].text = "SOUND";
-      objects[59].font = "Segoe UI";
    }
    PanelApplyTfStyle(objects);
    PanelApplySubButtonLabels(objects);

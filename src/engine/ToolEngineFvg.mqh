@@ -154,8 +154,7 @@ void RtToolDrawFvg(const long chartId)
    if(ObjectFind(chartId, dashName) < 0)
       ObjectCreate(chartId, dashName, OBJ_LABEL, 0, 0, 0);
    int chartWidth = (int)ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS, 0);
-   ObjectSetInteger(chartId, dashName, OBJPROP_CORNER, CORNER_LEFT_UPPER);
-   ObjectSetInteger(chartId, dashName, OBJPROP_XDISTANCE, chartWidth > 0 ? chartWidth - 12 : 1645);
+   ObjectSetInteger(chartId, dashName, OBJPROP_CORNER, CORNER_LEFT_UPPER); ObjectSetInteger(chartId, dashName, OBJPROP_XDISTANCE, chartWidth > 0 ? chartWidth - 12 : 1645);
    ObjectSetInteger(chartId, dashName, OBJPROP_YDISTANCE, 12);
    ObjectSetInteger(chartId, dashName, OBJPROP_ANCHOR, 6);
    ObjectSetString(chartId, dashName, OBJPROP_FONT, "Consolas");
@@ -163,7 +162,7 @@ void RtToolDrawFvg(const long chartId)
    ObjectSetInteger(chartId, dashName, OBJPROP_COLOR, 16777215);
    string dashText = nearestAbove > 0.0 ? FvgDashText(nearestAbove) : "None active";
    ObjectSetString(chartId, dashName, OBJPROP_TEXT, dashText);
-   ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, "");
+   ObjectSetString(chartId, dashName, OBJPROP_TOOLTIP, ""); ObjectSetInteger(chartId, dashName, OBJPROP_BACK, true);
 }
 
 void RtToolDrawIfvg(const long chartId)

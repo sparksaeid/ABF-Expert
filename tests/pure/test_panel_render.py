@@ -37,6 +37,18 @@ class PanelRenderContractTest(unittest.TestCase):
         dd = (ROOT / "src" / "risk" / "DrawdownOverlay.mqh").read_text(encoding="utf-8")
         self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);", dd)
         self.assertIn("if(type == OBJ_RECTANGLE_LABEL)\n      ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_TYPE, BORDER_FLAT);", src)
+        for token in ("long PanelObjectZOrder(", "return 100050;", "return 100001;",
+                      "return 100000;", "ObjectSetInteger(chartId, obj.name, OBJPROP_ZORDER, PanelObjectZOrder(obj.name, type));"):
+            self.assertIn(token, src)
+        for rel in ("src/risk/DrawdownOverlay.mqh", "src/engine/ToolEngineEma.mqh",
+                    "src/engine/RuntimeSetupUi.mqh", "src/tools/CandleTimer.mqh",
+                    "src/engine/Runtime.mqh"):
+            zsrc = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("OBJPROP_ZORDER, 100000", zsrc, rel)
+        for rel in ("src/engine/ToolEngine.mqh", "src/tools/Ema.mqh",
+                    "src/engine/ToolEngineFvg.mqh", "src/engine/ToolEngineTrendlines.mqh",
+                    "src/news/FfNews.mqh"):
+            self.assertIn("OBJPROP_BACK, true", (ROOT / rel).read_text(encoding="utf-8"), rel)
         for fn in ("PanelObjectType", "PanelApplyObject", "PanelRenderObjects", "PanelDeleteObject"):
             self.assertIn(fn, src)
 
@@ -46,7 +58,7 @@ class PanelRenderContractTest(unittest.TestCase):
         for token in ("BuildPanelLayout(base)", "PanelLoadState", "PanelRender(chartId, base, state)",
                       "PanelComputeObject", "PanelCollapseAll", "PanelExpandAll"):
             self.assertIn(token, frame)
-        self.assertIn("return 139;", LAYOUT.read_text(encoding="utf-8"))
+        self.assertIn("return 137;", LAYOUT.read_text(encoding="utf-8"))
         for path in (CONTROLS, FRAME):
             self.assertLess(len(path.read_text(encoding="utf-8").splitlines()), 300)
 
