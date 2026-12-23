@@ -1,8 +1,22 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.8` (owner-excluded spread/sound removal and expert panel top-layer patch), `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.8`, `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.8] - 2026-12-23
+
+### Fixed
+
+- Owner-directed clone-only panel cleanup: remove `PPUI_SPREAD` ("42 pts") and robot `PPUI_BTN_SOUND` from `PanelLayout.mqh` (137-row clone layout derived from historical R-36 139 rows without coordinate shifts) and remove the robot sound input/state/persistence/handler/subsystem (`InpSoundOnSessions`, `g_rtSoundOn`, `src/diag/Sound.mqh`); clone declares 87 inputs while archived SRS/reference fixture remains 88 (PR #168; T-003-11/T-020-06; Q-014/ADR-0003; FR-001/FR-060).
+- Owner-requested expert top-layer placement: panel/DDH/EMA-box/setup controls use `OBJPROP_ZORDER=100000` (edits `100001`; header `ABF_OBJ_BTN`/`ABF_TOGGLE_BTN` `100050`; `ABF_SHIFTMARK`/`ABF_TELEGRAM_TAG` `100000`) and chart tool drawings use `OBJPROP_BACK=true` at zorder 0 so indicator/tool lines render behind the foreground expert panel (PR #168; T-003-12; FR-001).
+
+### Verification
+
+- Live record `docs/verification/live-panel-owner-removals-2026-12-23.md`: clone live reload confirms `PPUI` 129 without spread/sound vs reference 134 untouched; panel/DD/header 138 objects at 123x100000 + 13x100001 + 2x100050 with `DDH_SESS` 100000; active EMA test 1505 background lines (zorder 0/back 1) + 7 foreground box controls, 0 differing panel pixels outside active EMA button, chart area 74406 active pixels; EMA off returns 690 objects and pixel-identical panel; both charts M5 light tools off, 0 positions / 0 orders.
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-owner-removals-zorder-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `5ca2b29`; non-blocking notes N-1..N-3 recorded).
+- Compile 0 errors/0 warnings; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 91 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.8`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): owner removals are clone-only deviations authorized by Q-014/ADR-0003 (archived 139-row/88-input references kept); prior 1.0.0-1.0.7 residuals remain; live pixel/zorder evidence is implementer-recorded for active EMA tool, other chart-tool families not individually re-swept, and static-token tests + compile + live record form the MQL5 verification boundary.
 
 ## [1.0.7] - 2026-12-23
 
