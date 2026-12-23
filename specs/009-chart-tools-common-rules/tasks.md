@@ -52,3 +52,14 @@
 - **Requirements**: FR-035, FR-037
 - **Depends**: T-009-01, T-009-02, T-009-03
 - **Parallel**: no
+
+### T-009-06 - Match dynamic sub-button labels and slot mappings for every chart timeframe
+- **Status**: done 2026-12-23
+- **Goal**: Replace the H1-special/static M1 mapping with the live-derived floor-ladder rule: on any chart TF, the four sub-buttons show the next four standard ladder TFs after the chart-TF floor (`M1,M5,M15,M30,H1,H4,D1,W1`; `-` beyond W1), and EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to those displayed TFs with out-of-range slots rejected; keep base panel labels synced across render/collapse-expand.
+- **Files**: `src/tools/ToolNaming.mqh`, `src/tools/ToolBase.mqh`, `src/engine/RuntimePanelSync.mqh`, `tests/pure/test_tool_naming.py`, `tests/pure/test_tool_engine.py`, `tests/pure/test_tf_subbuttons.py`, `tests/pure/test_tfc_objects.py`, `specs/009-chart-tools-common-rules/{spec,plan,tasks}.md`, `docs/verification/evidence/R-39-dynamic-tf-subbuttons.tsv`, `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md`
+- **Acceptance**: Reference and clone labels match R-39 across all 21 tested chart timeframes (standard and exotic); live reference M10 click proof EMAH0->M15 (`ABFEMA_1`, 1015 segs/15-min), EMAH3->H4 (`ABFEMA_4`, 85 segs/4h), TFC3->H4 (`ABFTFC_3`, 90 objects) and clean toggle-off; live reloaded clone M10/M15 click mappings match (M15 `ABFEMA_1` 1015, M30 `ABFEMA_1` 765, D1 `ABFTFC_3` 90), H4 `-` clicks no-op, collapse/expand retains `D1/W1/-/-`; final both charts M5 light tools off, 0 positions / 0 orders; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_tool_naming tests.pure.test_tool_engine tests.pure.test_tf_subbuttons tests.pure.test_tfc_objects`
+- **Evidence**: `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md`
+- **Requirements**: FR-035, FR-037
+- **Depends**: T-009-05
+- **Parallel**: no

@@ -1,0 +1,22 @@
+chart_tf	period_enum	period_seconds	anchor	emah0	emah1	emah2	emah3	tfc0	tfc1	tfc2	tfc3	live_evidence
+M1	1	60	M1	M5	M15	M30	H1	M5	M15	M30	H1	live reference UI dump 2026-12-23
+M2	2	120	M1	M5	M15	M30	H1	M5	M15	M30	H1	live reference UI dump 2026-12-23
+M3	3	180	M1	M5	M15	M30	H1	M5	M15	M30	H1	live reference UI dump 2026-12-23
+M4	4	240	M1	M5	M15	M30	H1	M5	M15	M30	H1	live reference UI dump 2026-12-23
+M5	5	300	M5	M15	M30	H1	H4	M15	M30	H1	H4	live reference UI dump 2026-12-23
+M6	6	360	M5	M15	M30	H1	H4	M15	M30	H1	H4	live reference UI dump 2026-12-23
+M10	10	600	M5	M15	M30	H1	H4	M15	M30	H1	H4	live reference UI dump 2026-12-23; click proof EMAH0->ABFEMA_1 M15 1015 segs/15-min transitions, EMAH3->ABFEMA_4 H4 85 segs/4h transitions, TFC3->ABFTFC_3 90 objects; toggled off back to 691
+M12	12	720	M5	M15	M30	H1	H4	M15	M30	H1	H4	live reference UI dump 2026-12-23
+M15	15	900	M15	M30	H1	H4	D1	M30	H1	H4	D1	live reference UI dump 2026-12-23
+M20	20	1200	M15	M30	H1	H4	D1	M30	H1	H4	D1	live reference UI dump 2026-12-23
+M30	30	1800	M30	H1	H4	D1	W1	H1	H4	D1	W1	live reference UI dump 2026-12-23
+H1	16385	3600	H1	H4	D1	W1	-	H4	D1	W1	-	live reference UI dump 2026-12-23; click mapping recorded in live-parity-sweep-2026-12-22
+H2	16386	7200	H1	H4	D1	W1	-	H4	D1	W1	-	live reference UI dump 2026-12-23
+H3	16387	10800	H1	H4	D1	W1	-	H4	D1	W1	-	live reference UI dump 2026-12-23
+H4	16388	14400	H4	D1	W1	-	-	D1	W1	-	-	live reference UI dump 2026-12-23
+H6	16390	21600	H4	D1	W1	-	-	D1	W1	-	-	live reference UI dump 2026-12-23
+H8	16392	28800	H4	D1	W1	-	-	D1	W1	-	-	live reference UI dump 2026-12-23
+H12	16396	43200	H4	D1	W1	-	-	D1	W1	-	-	live reference UI dump 2026-12-23
+D1	16408	86400	D1	W1	-	-	-	W1	-	-	-	live reference UI dump 2026-12-23
+W1	32769	604800	W1	-	-	-	-	-	-	-	-	live reference UI dump 2026-12-23
+MN1	49153	2592000	W1	-	-	-	-	-	-	-	-	live reference UI dump 2026-12-23
