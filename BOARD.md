@@ -25,7 +25,7 @@
 
 1. **Owner-requested live DD and session countdown sync:** PR #174 (T-008-08/T-017-05, Q-016/ADR-0005) recomputes/redraws Daily/Total DD on tick and 1s timer, seeds/adopts documented reference initbal read-only when clone initbal is missing or equals the auto-seeded day balance so Total DD matches the main expert, and computes session countdown from full server seconds with per-second timer updates and `DDH_SESS` deletion when hidden/outside the final threshold window. Live evidence: `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `1134aa3` (`docs/verification/independent-verification-2026-12-23-dd-session-sync-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with non-blocking notes recorded.
-3. **Release closure:** sets `VERSION` `1.0.10`, `CHANGELOG [1.0.10]`, README/BOARD/state released and annotated tag `v1.0.10` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.10`, `CHANGELOG [1.0.10]`, README/BOARD/state released and annotated tag `v1.0.10` -> release commit `77d617f`; PR #175 merged as `1a6bfde`; PR CI `51360829121` and post-merge main CI `51361010074` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.9 closure status
 
