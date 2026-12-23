@@ -32,9 +32,9 @@ class FeatureReadinessMatrixTest(unittest.TestCase):
         status = state["release_status"]
         self.assertIn(status, {"unreleased", "candidate", "released"})
         if status == "released":
-            for needle in ("Status: **released 1.0.9", "v1.0.9",
-                           "independent-verification-2026-12-23-panel-justify-patch.md",
-                           "live-panel-owner-justify-2026-12-23.md", "170 pure + 23 process"):
+            for needle in ("Status: **released 1.0.10", "v1.0.10",
+                           "independent-verification-2026-12-23-dd-session-sync-patch.md",
+                           "live-dd-drawdown-session-sync-2026-12-23.md", "175 pure + 23 process"):
                 self.assertIn(needle, text)
         else:
             for needle in ("not independent verification or sign-off", "unreleased candidate",

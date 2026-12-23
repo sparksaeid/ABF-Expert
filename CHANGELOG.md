@@ -1,8 +1,22 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.9` (owner-justified panel content and readable labels patch), `1.0.8` (owner-excluded spread/sound removal and expert panel top-layer patch), `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.10` (live Daily/Total DD sync and session countdown patch), `1.0.9` (owner-justified panel content and readable labels patch), `1.0.8` (owner-excluded spread/sound removal and expert panel top-layer patch), `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.9`, `v1.0.8`, `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.10`, `v1.0.9`, `v1.0.8`, `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.10] - 2026-12-23
+
+### Fixed
+
+- Owner-requested live Daily/Total DD sync (Q-016/ADR-0005): `RtRefreshDdState()` recomputes DAYBAL/DAYKEY rollover, Total/Daily DD and redraws DDH overlay on every tick and 1-second timer (`RtTradeUiSync`), using `TimeTradeServer` fallback `TimeCurrent`; clone initbal key missing or still equal to auto-seeded day balance seeds/adopts documented reference `ABF_ACC_<account>_990011_initbal` read-only so Total DD matches the main expert while reference key/state stay untouched; explicit values/absent ref key preserved; `PPUI_EDIT_INITBAL` refreshed on adoption (PR #174; T-008-08; FR-029).
+- Owner-requested live session countdown (Q-016/ADR-0005): remaining seconds computed from full server seconds with 86400 wrap; `DDH_SESS` visible only when enabled and `0 < remainingSeconds <= InpSessionCountdownMin*60`, updated every 1s timer second and deleted when hidden/outside final window so it reappears for the next session end; `<Session> closes in  MM:SS` format preserved (PR #174; T-017-05; FR-051).
+
+### Verification
+
+- Live record `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`: final clone 689/PPUI 129 vs reference 694/PPUI 134 untouched; clone/ref Daily DD and Total DD texts exactly match after read-only initbal adoption; clone initial-balance field matches reference; stale `DDH_SESS` removed/absent outside window; temporary threshold probe (restored default 5) showed live decrement `London closes in  146:50` -> `146:29` over 24.05s; both M5 light tools off, 0 positions / 0 orders.
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-dd-session-sync-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `1134aa3`; non-blocking notes recorded).
+- Compile 0 errors/0 warnings; 175 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 91 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.10`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.9 residuals remain; reference initial-balance fallback is read-only and skipped for `InpMagic=990011` or explicit/non-auto clone values; default-5 real close-boundary was not observed live (temporary threshold probe restored); DD values are static while flat (equity=balance) and live refresh is evidenced by migration/timer actions.
 
 ## [1.0.9] - 2026-12-23
 
