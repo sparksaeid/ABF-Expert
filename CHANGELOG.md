@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.8` (owner-excluded spread/sound removal and expert panel top-layer patch), `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.9` (owner-justified panel content and readable labels patch), `1.0.8` (owner-excluded spread/sound removal and expert panel top-layer patch), `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.8`, `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.9`, `v1.0.8`, `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.9] - 2026-12-23
+
+### Fixed
+
+- Owner-directed clone panel justification and readable labels (Q-015/ADR-0004): kept `PPUI_BG` (-1,8,312,785) and all 137 row names/order/y/heights/texts/tooltips/fonts/colors; adjusted x/width only on 98 rows so content spans 10..300 with symmetric 11px margins, every interactive row right edge at 300, equal column grids across order/close/tool/theme/footer rows, chart-tool sub-buttons 45px and TFStyle alternate row 5x54px; widened tight text buttons (`HIDE PANEL` 76, `TRAIL STOP` 74, `PROFIT TRAIL` 78, `RISK GUARD` 75, `PROFIT LIMIT` 77, `AUTO CLOSE` 80) and derived R-40 clone fixture/evidence while historical R-36/R-37/R-31/SRS remain untouched (PR #171; T-003-13; FR-001).
+
+### Verification
+
+- Live record `docs/verification/live-panel-owner-justify-2026-12-23.md`: clone live reload confirms 690 objects/PPUI 129 vs reference 694/PPUI 134 untouched; 30 interactive row groups end at x=300, min x=10, button/edit/rect geometry matches R-40; tight-button text margins improved (PROFIT LIMIT 2->5, PROFIT TRAIL 2->5, RISK GUARD 2->6, AUTO CLOSE 5->7, TRAIL STOP 3->7, HIDE PANEL 3->8); EMA toggles cleanly with 0 panel diff outside active button; both charts M5 light tools off, 0 positions / 0 orders.
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-panel-justify-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `d667f75`; non-blocking notes recorded).
+- Compile 0 errors/0 warnings; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 91 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.9`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.8 residuals remain; owner justification is a clone-only layout deviation with historical R-36 fixture and nominal label widths retained; live verification covers default InpTFStyle=1 (alternate row source/test only) and did not re-sweep zoom levels; OBJ_LABEL widths are MT5 auto-managed.
 
 ## [1.0.8] - 2026-12-23
 
