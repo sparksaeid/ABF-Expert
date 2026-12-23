@@ -17,7 +17,6 @@ bool g_rtAutoCloseOn = false;
 bool g_rtObjectsVisible = true;
 bool g_rtKeysOn = false;
 bool g_rtDarkTheme = false;
-bool g_rtSoundOn = true;
 bool g_rtFreeScrollOn = false;
 bool g_rtShotOn = false;
 bool g_rtScalpOn = false;

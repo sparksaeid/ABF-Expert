@@ -17,11 +17,11 @@ def row_names():
 class PanelVisibilityTest(unittest.TestCase):
     def test_hide_leaves_four_headers_and_ddh_untouched(self):
         """FR-004: hide removes panel objects except 4 headers; DDH overlay untouched; show restores."""
-        names = row_names()
-        self.assertEqual(len(names), 139)
+        names = [n for n in row_names() if n not in {"PPUI_SPREAD", "PPUI_BTN_SOUND"}]
+        self.assertEqual(len(names), 137)
         panel = [n for n in names if n.startswith("PPUI_") or n in HEADERS]
         ddh = [n for n in names if n.startswith("DDH_")]
-        self.assertEqual(len(panel), 135)
+        self.assertEqual(len(panel), 133)
         self.assertEqual(len(ddh), 4)
         hidden_panel = [n for n in panel if n in HEADERS]
         self.assertEqual(set(hidden_panel), HEADERS)

@@ -85,6 +85,7 @@ class PanelLayoutTest(unittest.TestCase):
         self.assertEqual((by_name["PPUI_BG"]["x"], by_name["PPUI_BG"]["y"],
                           by_name["PPUI_BG"]["width"], by_name["PPUI_BG"]["height"]), (-1, 8, 312, 785))
         self.assertEqual((by_name["PPUI_SPREAD"]["x"], by_name["PPUI_SPREAD"]["y"]), (206, 42))
+        self.assertEqual(by_name["PPUI_BTN_SOUND"]["text"], "\U0001f50a")
         self.assertEqual((by_name["DDH_BOX"]["x"], by_name["DDH_BOX"]["y"],
                           by_name["DDH_BOX"]["width"], by_name["DDH_BOX"]["height"]), (1442, 819, 170, 62))
         app = appendix_b()
@@ -100,17 +101,22 @@ class PanelLayoutTest(unittest.TestCase):
             row = by_name[name]
             self.assertEqual((row["x"], row["y"], row["width"], row["height"]), (x, y, w, h), name)
 
-    def test_mql5_layout_table_matches_fixture_exactly(self):
-        """FR-001: PanelLayout.mqh encodes all 139 fixture rows (fields/order exact)."""
+    def test_mql5_layout_table_matches_clone_rows_exactly(self):
+        """FR-001 + owner Q-014: PanelLayout.mqh encodes 137 R-36 rows minus spread/sound (fields/order exact)."""
         fixture = read_fixture()
+        removed = {"PPUI_SPREAD", "PPUI_BTN_SOUND"}
+        clone_fixture = [r for r in fixture if r["name"] not in removed]
+        self.assertEqual(len(clone_fixture), 137)
         source = LAYOUT.read_text(encoding="utf-8")
         self.assertLessEqual(len(source.splitlines()), 300)
         for decl in ("struct PanelObject", "int PanelLayoutCount()", "void AddPanelObject(",
                      "void BuildPanelLayout("):
             self.assertIn(decl, source)
-        self.assertIn("return 139;", source)
+        self.assertIn("return 137;", source)
+        self.assertNotIn('"PPUI_SPREAD"', source)
+        self.assertNotIn('"PPUI_BTN_SOUND"', source)
         matches = ADD_RE.findall(source)
-        self.assertEqual(len(matches), 139)
+        self.assertEqual(len(matches), 137)
         fields = ("name", "type", "anchor", "x", "y", "width", "height", "text", "tooltip",
                   "font", "fontsize", "color", "bgcolor", "style", "width_px")
         for idx, match in enumerate(matches):
@@ -124,13 +130,14 @@ class PanelLayoutTest(unittest.TestCase):
                 "font": ast.literal_eval(font), "fontsize": int(fontsize), "color": int(color),
                 "bgcolor": int(bgcolor), "style": int(style), "width_px": int(width_px),
             }
-            self.assertEqual({k: got[k] for k in fields}, fixture[idx], f"row {idx}")
-        self.assertIn("\nShortcut: C", fixture[12]["tooltip"])
-        self.assertNotIn("\\n", fixture[12]["tooltip"])
-        by_name = {r["name"]: r for r in fixture}
+            self.assertEqual({k: got[k] for k in fields}, clone_fixture[idx], f"row {idx}")
+        self.assertIn("\nShortcut: C", clone_fixture[12]["tooltip"])
+        self.assertNotIn("\\n", clone_fixture[12]["tooltip"])
+        by_name = {r["name"]: r for r in clone_fixture}
         self.assertEqual(by_name["ABF_SHIFTMARK"]["text"], "\u25bc")
         self.assertEqual(by_name["PPUI_BTN_KEYS"]["text"], "\u2328")
-        self.assertEqual(by_name["PPUI_BTN_SOUND"]["text"], "\U0001f50a")
+        self.assertNotIn("PPUI_BTN_SOUND", by_name)
+        self.assertNotIn("PPUI_SPREAD", by_name)
         for i in range(4):
             self.assertTrue(by_name[f"PPUI_SEC_{i}"]["text"].startswith("\u25bc  "))
         self.assertIn("Chart shift: drag MetaTrader's handle just above this triangle",

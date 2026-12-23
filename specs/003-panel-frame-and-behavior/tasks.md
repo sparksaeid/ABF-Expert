@@ -103,3 +103,25 @@
 - **Requirements**: FR-001
 - **Depends**: T-003-02, T-003-09
 - **Parallel**: no
+
+### T-003-11 - Remove owner-excluded spread label and sound button
+- **Status**: done 2026-12-23
+- **Goal**: Owner directed removing the "42 pts" label (`PPUI_SPREAD`) and robot sound on/off button (`PPUI_BTN_SOUND`) from the clone because no robot sound is wanted; remove sound input/state/subsystem too, keep all other panel geometry unchanged (137-row clone layout derived from historical R-36 139 rows), and verify live.
+- **Files**: `src/panel/PanelLayout.mqh`, `src/core/Inputs.mqh`, `src/engine/RuntimePanel.mqh`, `src/engine/RuntimePanelSync.mqh`, `src/engine/RuntimePersist.mqh`, `src/engine/RuntimeState.mqh`, `src/ABFExpert.mq5`, `src/diag/Sound.mqh` (removed), `tests/pure/test_panel_layout.py`, `test_panel_render.py`, `test_panel_visibility.py`, `test_panel_input_options.py`, `test_runtime_integration.py`, `test_inputs_contract.py`, `test_sound_state.py`, `specs/003-panel-frame-and-behavior/{spec,plan,tasks}.md`, `specs/020-diagnostics-hotkeys-persistence-sound/{spec,plan,tasks}.md`, `docs/adr/0003-owner-remove-spread-and-sound-controls.md`, `docs/open-questions.md`, `docs/verification/live-panel-owner-removals-2026-12-23.md`
+- **Acceptance**: Live clone has no `PPUI_SPREAD`/`PPUI_BTN_SOUND`, no sound input/state/module, panel renders remaining controls with geometry unchanged and object count reduced by 2; historical R-36 fixture/evidence/R-37 remain untouched 139-row history; clone 87 inputs referenced; compile 0/0, tests/gates green; final live state tools off, 0 positions / 0 orders.
+- **Test**: `python -m unittest tests.pure.test_panel_layout tests.pure.test_panel_render tests.pure.test_panel_visibility tests.pure.test_panel_input_options tests.pure.test_inputs_contract tests.pure.test_sound_state tests.pure.test_runtime_integration`
+- **Evidence**: `docs/verification/live-panel-owner-removals-2026-12-23.md`
+- **Requirements**: FR-001, FR-060
+- **Depends**: T-003-02, T-020-05
+- **Parallel**: no
+
+### T-003-12 - Raise expert panel and overlays above chart/indicator lines
+- **Status**: done 2026-12-23
+- **Goal**: Owner requested the expert be on the highest layer so indicator/chart lines cannot cover it; set panel/DDH/EMA-box/setup controls zorder 100000, edits 100001, header controls 100050, ABF_SHIFTMARK 100000; keep chart tools at zorder 0 below the panel and verify live pixels/zorder.
+- **Files**: `src/panel/PanelControls.mqh`, `src/risk/DrawdownOverlay.mqh`, `src/engine/ToolEngineEma.mqh`, `src/engine/RuntimeSetupUi.mqh`, `src/engine/Runtime.mqh`, `src/tools/CandleTimer.mqh`, `tests/pure/test_panel_render.py`, `specs/003-panel-frame-and-behavior/{spec,plan,tasks}.md`, `docs/verification/live-panel-owner-removals-2026-12-23.md`
+- **Acceptance**: Live clone panel/DD/header/EMA/setup controls carry zorder 100000/100001/100050 (shiftmark 100000), chart tool objects remain zorder 0, and with an indicator/tool drawn across the chart panel pixels remain uncovered/clickable; compile 0/0, tests/gates green; final clean state 0 positions / 0 orders.
+- **Test**: `python -m unittest tests.pure.test_panel_render tests.pure.test_ema_names tests.pure.test_runtime_integration`
+- **Evidence**: `docs/verification/live-panel-owner-removals-2026-12-23.md`
+- **Requirements**: FR-001
+- **Depends**: T-003-02, T-003-10
+- **Parallel**: no

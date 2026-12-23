@@ -6,7 +6,7 @@
 Represent Appendix B/R-36 layout as data, render chart label objects from a geometry model, keep zoom/section/hide/drag transforms pure where possible, and persist state in `src/core/State.mqh` using D-10 keys.
 
 ## Interfaces and contracts
-- `PanelLayout.mqh` exposes the R-36 139-object table + tooltip/text metadata; `PanelFrame.mqh` applies zoom/hide/drag/section transforms.
+- `PanelLayout.mqh` exposes the 137-row clone table derived from R-36 minus owner Q-014 exclusions (`PPUI_SPREAD`/`PPUI_BTN_SOUND`) + tooltip/text metadata; `PanelFrame.mqh` applies zoom/hide/drag/section transforms.
 - `State.mqh`: `ReadGlobal/WriteGlobal` keyed `ABF_<symbol>_<account>_<state>` and `ABF_ACC_<account>_<magic>_initbal`.
 - `FreeScroll`: toggles chart Scale fix (Fixed max/min from `InpFreeScrollMax/Min`) and auto-scroll-off-in-past per `InpAutoScrollOffInPast`.
 
@@ -22,7 +22,7 @@ Represent Appendix B/R-36 layout as data, render chart label objects from a geom
 
 ## Fixture tolerances
 - Default FR-TST-001 tolerances; panel geometry/colors/fonts/texts/tooltips exact against Appendix B/R-36 fixture at zoom 1.0.
-- R-36 139-object fixture is owner-derived exception for license removal: omit PPUI_LIC/LIC_BIG/LIC_DIM, PPUI_BG 312×785, PPUI_* y>42 shift up 15px, PPUI_SPREAD y42 unchanged, DDH/header unchanged; contact-sheet release gate remains.
+- R-36 139-object fixture is historical owner-derived exception for license removal: omit PPUI_LIC/LIC_BIG/LIC_DIM, PPUI_BG 312×785, PPUI_* y>42 shift up 15px, PPUI_SPREAD y42 in R-36 history, DDH/header unchanged; clone omits `PPUI_SPREAD`/`PPUI_BTN_SOUND` per Q-014 → 137 rows with all other geometry unchanged; contact-sheet release gate remains.
 - Zoom ladder exact: 312×800→284×727→256×654→227×582→199×509→170×436; no-op at 170×436; five `+` restore exact (R-17).
 
 ## Risks and mitigations
@@ -36,7 +36,7 @@ Represent Appendix B/R-36 layout as data, render chart label objects from a geom
 - Contact sheet review at release (not Phase 0).
 
 ## Decisions and open items
-- R-36 owner layout ADR is recorded in SRS D-03/D-13 and mirrored in `docs/verification/evidence/R-36-panel-post-license-layout-adr.md`; no reference-proven claim post-removal.
+- R-36 owner layout ADR is recorded in SRS D-03/D-13 and mirrored in `docs/verification/evidence/R-36-panel-post-license-layout-adr.md`; Q-014/`docs/adr/0003-owner-remove-spread-and-sound-controls.md` records the owner removal of spread/sound controls (137-row clone layout); no reference-proven claim post-removal.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.
 
 ## Live parity correction plan (2026-12-22, release 1.0.1 candidate)
@@ -45,3 +45,5 @@ Represent Appendix B/R-36 layout as data, render chart label objects from a geom
 - Extend `PanelFrame.mqh` zoom ladder with enlarge levels -1..-3 while preserving baseline 0..5 and persistence; update pure contract tests and sanitized evidence.
 - Verify live against the two open MT5 charts (no orders), reload clone, compare object dumps/screenshots, restore reference/clone states; record result in live remediation/readiness docs and release 1.0.1 after independent/gates per workflow.
 - Flat control borders (2026-12-23, owner report): set `OBJPROP_BORDER_COLOR = 4997180` on all `OBJ_BUTTON`/`OBJ_EDIT` creations (`PanelControls.mqh`, `RuntimeSetupUi.mqh`, `ToolEngineEma.mqh`) and `OBJPROP_BORDER_TYPE = BORDER_FLAT` on `OBJ_RECTANGLE_LABEL` backgrounds (`PanelControls.mqh`, `ToolEngineEma.mqh`, `DrawdownOverlay.mqh`); sync active EMA chip state 1; add contract tests, live-compare clone border pixels against reference and record sanitized evidence.
+- Owner Q-014 removals (2026-12-23): remove `PPUI_SPREAD` ("42 pts") and `PPUI_BTN_SOUND` from clone layout with no coordinate shifts; derive 137-row tests from historical R-36 minus those two; remove sound handler/sync/persist/state/input/module; live reload confirms both absent and remaining panel works.
+- Owner top-layer request (2026-12-23): set panel/DDH/EMA-box/setup-control objects to zorder 100000 (edits 100001, header 100050; ABF_SHIFTMARK 100000) so chart/indicator lines (zorder 0) cannot cover the expert; add contract tests and live pixel/zorder verification with an indicator drawn.

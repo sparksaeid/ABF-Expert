@@ -127,16 +127,19 @@ class PanelInputOptionsTest(unittest.TestCase):
         self.assertEqual(rows[0]["bg_color"], "7457838")
         self.assertEqual(rows[2]["bg_color"], "4471351")
         layout = LAYOUT.read_text(encoding="utf-8")
-        for token in ("InpIconButtons", 'objects[36].text = "KEYS"', 'objects[59].text = "SOUND"',
-                      'objects[36].font = "Segoe UI"', 'objects[59].font = "Segoe UI"',
+        for token in ("InpIconButtons", 'objects[36].text = "KEYS"',
+                      'objects[36].font = "Segoe UI"',
                       "InpTFStyle == 1", "PanelApplyTfStyle(objects)", "PPUI_BTN_TF0",
                       "PPUI_BTN_TF4", "objects[k].y = 593", "objects[k].width = 53",
                       "objects[k].height = 22", 'texts[5] = {"M5", "M15", "M30", "H1", "H4"}',
                       "i < 2 ? 0 : 12828350", "i < 2 ? 7457838 : 4471351",
                       "A vertical line at the close of every M5 candle",
-                      "\u25bc", "\u2328", "\U0001f50a",
+                      "\u25bc", "\u2328",
                       "Chart shift: drag MetaTrader's handle just above this triangle"):
             self.assertIn(token, layout)
+        for removed in ('objects[59].text = "SOUND"', 'objects[59].font = "Segoe UI"',
+                        "PPUI_BTN_SOUND", "PPUI_SPREAD", "\U0001f50a"):
+            self.assertNotIn(removed, layout)
         self.assertIn("\U0001f513", SETUP_UI.read_text(encoding="utf-8"))
         pointer_src = (ROOT / "src" / "engine" / "RuntimePointer.mqh").read_text(encoding="utf-8")
         for token in ('"ABF_SHIFTMARK"', "ChartGetInteger(chartId, CHART_WIDTH_IN_PIXELS)",

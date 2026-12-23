@@ -12,7 +12,6 @@
 #include "../risk/ProfitLimit.mqh"
 #include "../risk/DrawdownOverlay.mqh"
 #include "../diag/Hotkeys.mqh"
-#include "../diag/Sound.mqh"
 #include "../objects/ObjectVisibility.mqh"
 #include "../tools/ToolRegistry.mqh"
 #include "RuntimeTools.mqh"
@@ -169,7 +168,6 @@ void RtSyncPanelButtons()
    RtSetButtonStyle("PPUI_BTN_PLIMIT", g_rtProfitLimitOn);
    RtSetButtonStyle("PPUI_BTN_KEYS", g_rtKeysOn);
    RtSetButtonStyle("PPUI_BTN_SHOT", g_rtShotOn);
-   RtSetButtonStyle("PPUI_BTN_SOUND", g_rtSoundOn);
    RtSetButtonStyle("PPUI_BTN_FREE", g_rtFreeScrollOn);
    string toolButtons[] = {"PPUI_BTN_TLINES", "PPUI_BTN_TLH0", "PPUI_BTN_TLH1", "PPUI_BTN_TLH2", "PPUI_BTN_TLH3",
                            "PPUI_BTN_EMA", "PPUI_BTN_EMAH0", "PPUI_BTN_EMAH1", "PPUI_BTN_EMAH2", "PPUI_BTN_EMAH3",

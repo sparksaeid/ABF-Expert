@@ -16,6 +16,15 @@ ENUM_OBJECT PanelObjectType(const int code)
    return (ENUM_OBJECT)(-1);
 }
 
+long PanelObjectZOrder(const string name, const ENUM_OBJECT type)
+{
+   if(name == "ABF_OBJ_BTN" || name == "ABF_TOGGLE_BTN")
+      return 100050;
+   if(type == OBJ_EDIT)
+      return 100001;
+   return 100000;
+}
+
 void PanelCopyObject(PanelObject &src, PanelObject &dst)
 {
    dst.name = src.name;
@@ -74,8 +83,7 @@ bool PanelApplyObject(const long chartId, PanelObject &obj)
       ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_TYPE, BORDER_FLAT);
    if(type == OBJ_BUTTON)
       ObjectSetInteger(chartId, obj.name, OBJPROP_STATE, false);
-   if(type != OBJ_RECTANGLE_LABEL)
-      ObjectSetInteger(chartId, obj.name, OBJPROP_ZORDER, 100);
+   ObjectSetInteger(chartId, obj.name, OBJPROP_ZORDER, PanelObjectZOrder(obj.name, type));
    return true;
 }
 

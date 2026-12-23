@@ -183,6 +183,7 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
          ObjectSetString(chartId, textName, OBJPROP_FONT, "Segoe UI Semibold");
          ObjectSetInteger(chartId, textName, OBJPROP_FONTSIZE, 8);
          ObjectSetInteger(chartId, textName, OBJPROP_ANCHOR, 6);
+         ObjectSetInteger(chartId, textName, OBJPROP_BACK, true);
          stackPx += FfNewsTextWidthPx(text);
          eventsPlotted++;
          bool seen = false;
@@ -198,6 +199,7 @@ int FfNewsPlotSelected(const long chartId, const string json, const bool include
             ObjectSetInteger(chartId, lineName, OBJPROP_COLOR, 15871);
             ObjectSetInteger(chartId, lineName, OBJPROP_STYLE, 1);
             ObjectSetInteger(chartId, lineName, OBJPROP_WIDTH, 1);
+            ObjectSetInteger(chartId, lineName, OBJPROP_BACK, true);
             uniqueLines++;
          }
       }

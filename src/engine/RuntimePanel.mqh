@@ -224,13 +224,6 @@ void RtHandlePanelClick(const string name)
       RtApplyTheme(name == "PPUI_BTN_TVDARK");
       return;
    }
-   if(name == "PPUI_BTN_SOUND")
-   {
-      g_rtSoundOn = !g_rtSoundOn;
-      SoundSetEnabled(_Symbol, RtAccount(), g_rtSoundOn);
-      PanelSetButtonActiveColor(ChartID(), name, g_rtSoundOn);
-      return;
-   }
    if(name == "PPUI_BTN_KEYS")
    {
       g_rtKeysOn = !g_rtKeysOn;

@@ -61,7 +61,6 @@ input bool InpShowTradeSLTP = true;
 // Sessions
 input int InpSessionStyle = 0;
 input bool InpTLShowTouches = true;
-input bool InpSoundOnSessions = true;
 input bool InpSessionCountdown = true;
 input int InpSessionCountdownMin = 5;
 input bool InpSessionLocalDST = true;

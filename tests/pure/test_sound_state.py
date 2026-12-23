@@ -1,27 +1,31 @@
-"""Sound toggle/state/no-audio-emulation contract tests (FR-060; C018/C019/D-04)."""
+"""Owner removal of robot sound button/input/subsystem contract (2026-12-23; FR-060 override)."""
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SND = ROOT / "src" / "diag" / "Sound.mqh"
+SOUND = ROOT / "src" / "diag" / "Sound.mqh"
 INPUTS = ROOT / "src" / "core" / "Inputs.mqh"
+LAYOUT = ROOT / "src" / "panel" / "PanelLayout.mqh"
 QUESTIONS = ROOT / "docs" / "open-questions.md"
+SRC = ROOT / "src"
 
 
 class SoundStateTest(unittest.TestCase):
-    def test_sound_toggle_state_and_no_emulation(self):
-        """FR-060: toggle/state/tooltip persisted; InpSoundOnSessions; zero sound emulation/assets (D-04)."""
-        src = SND.read_text(encoding="utf-8")
-        for token in ("SoundToggleEnabled", "SoundSetEnabled", 'StatePanelKey(symbol, account, "sound")',
-                      "InpSoundOnSessions", "SoundButtonColor", "7457838", "4471351",
-                      "SoundTooltip", "Robot voice ON (green) / OFF (grey = silent)",
-                      "SoundEmulationShipped", "return false;"):
-            self.assertIn(token, src)
+    def test_sound_control_input_and_subsystem_removed(self):
+        """Owner direction 2026-12-23: no robot sound button/state/input/subsystem in clone."""
+        self.assertFalse(SOUND.exists())
         inputs = INPUTS.read_text(encoding="utf-8")
-        self.assertIn("input bool InpSoundOnSessions = true;", inputs)
-        self.assertNotIn("PlaySound", src)
-        self.assertNotIn("WaveFile", src)
-        self.assertIn("D-04", src)
+        self.assertNotIn("InpSoundOnSessions", inputs)
+        layout = LAYOUT.read_text(encoding="utf-8")
+        for token in ("PPUI_BTN_SOUND", "PPUI_SPREAD", "Robot voice", "42 pts"):
+            self.assertNotIn(token, layout)
+        self.assertIn("PPUI_BTN_KEYS", layout)
+        texts = "\n".join(p.read_text(encoding="utf-8", errors="replace")
+                          for p in SRC.rglob("*") if p.suffix.lower() in (".mqh", ".mq5"))
+        for token in ("PlaySound", "WaveFile", "SoundToggleEnabled", "SoundSetEnabled",
+                      "g_rtSoundOn", "InpSoundOnSessions", "diag/Sound.mqh"):
+            self.assertNotIn(token, texts)
+        self.assertIn("Q-014", QUESTIONS.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

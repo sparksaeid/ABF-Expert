@@ -39,7 +39,7 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "PPUI_BTN_CLOSEWIN", "PPUI_BTN_RISKFREE", "PPUI_BTN_TRAIL",
                       "PPUI_BTN_PTRAIL", "PPUI_BTN_APARTIAL", "PPUI_BTN_PLIMIT",
                       "PPUI_BTN_RISKGUARD", "PPUI_BTN_AUTOCLOSE", "PPUI_BTN_FREE",
-                      "PPUI_BTN_TVDARK", "PPUI_BTN_SOUND", "PPUI_BTN_KEYS", "PPUI_BTN_SHOT",
+                      "PPUI_BTN_TVDARK", "PPUI_BTN_KEYS", "PPUI_BTN_SHOT",
                       "RtHandleToolButton", "RtHandleHotkeyAction", "RtRuntimeTick",
                       "RtRuntimeTimer", "RtRuntimeChartEvent", "ObjectVisibilitySetAll",
                       "OrderGatewayValidateRequest", "OrderGatewayRiskLockAllows",
@@ -58,6 +58,8 @@ class RuntimeIntegrationTest(unittest.TestCase):
                       "RtScalpHandleMouseMove", "RtScalpHandlePendingDrag", "RtScalpHandleClick",
                       "RtScalpCancelDrag", "RtScalpResetInteraction"):
             self.assertIn(token, rt)
+        for removed in ("PPUI_BTN_SOUND", "PPUI_SPREAD", "g_rtSoundOn", "SoundSetEnabled"):
+            self.assertNotIn(removed, rt)
         for path in (RT, RT_STATE, RT_PANEL):
             self.assertLessEqual(len(path.read_text(encoding="utf-8").splitlines()), 300)
 

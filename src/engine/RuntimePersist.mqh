@@ -9,7 +9,6 @@
 #include "../entry/Sizing.mqh"
 #include "../entry/EntryModes.mqh"
 #include "../diag/Hotkeys.mqh"
-#include "../diag/Sound.mqh"
 #include "../tools/ToolRegistry.mqh"
 
 double RtBoxState(const string objectName, const string key)
@@ -97,7 +96,6 @@ void RtLoadRuntimeState()
    g_rtPtrailOn = StateGetBool(RtKey("ptrailon"), false);
    g_rtKeysOn = StateGetBool(RtKey("keyson"), StateGetBool(RtKey("keys"), InpKeysDefaultOn));
    g_rtShotOn = StateGetBool(RtKey("shoton"), false);
-   g_rtSoundOn = SoundToggleEnabled(_Symbol, account);
    g_rtFreeScrollOn = StateGetBool(RtKey("freescroll"), false);
    g_rtScalpOn = StateGetBool(RtKey("scalp"), false);
    g_rtBosOn = StateGetBool(RtKey("bos"), false);
@@ -165,7 +163,6 @@ void RtSaveRuntimeState()
    StateSetBool(RtKey("ptrailon"), g_rtPtrailOn);
    StateSetBool(RtKey("keyson"), g_rtKeysOn);
    StateSetBool(RtKey("shoton"), g_rtShotOn);
-   StateSetBool(RtKey("sound"), g_rtSoundOn);
    StateSetBool(RtKey("freescroll"), g_rtFreeScrollOn);
    StateSetBool(RtKey("scalp"), g_rtScalpOn);
    StateSetBool(RtKey("bos"), g_rtBosOn);

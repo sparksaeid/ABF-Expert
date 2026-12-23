@@ -7,11 +7,11 @@
 - **Feature split:** `docs/adr/0001-phase0-feature-split.md`
 
 ## Why
-Completes cross-cutting behavior: KEYS toggle/hotkey mapping/modifier/repeat semantics, terminal-global state persistence for all panel/tool/risk values, verbatim journal template registry and owner-waived no-sound-emulation contract.
+Completes cross-cutting behavior: KEYS toggle/hotkey mapping/modifier/repeat semantics, terminal-global state persistence for all panel/tool/risk values, verbatim journal template registry, and owner-removed robot sound control/input/subsystem (no sound).
 
 ## Scope
 - Hotkeys active only with KEYS ON; exact key map including plain keys; tested `InpHotkeyMod` matrix 0 disabled,1 Ctrl+Shift,2 Alt,>=3 unmodified-only; each WM_KEYDOWN activates including repeats; untested values unclaimed.
-- State persistence keys `ABF_<symbol>_<account>_<state>` and `ABF_ACC_<account>_<magic>_initbal`; verbatim journal template registry for all verified events; sound button/tooltip/state persists while no audio emulation ships (D-04 waived).
+- State persistence keys `ABF_<symbol>_<account>_<state>` and `ABF_ACC_<account>_<magic>_initbal`; verbatim journal template registry for all verified events; robot sound button/input/state/subsystem removed from clone per owner Q-014 (no sound).
 
 ## Requirements
 ### **FR-057** Hotkeys
@@ -45,15 +45,15 @@ ABF Expert screenshot saved: <ABF_Journal>\<file>.png
 - **Acceptance:** generated messages use these exact templates for the same events.
 - **Source:** runtime evidence R-01/R-02/R-04/R-10; 002-C126/C127/C137/C140 journals. **Status:** proven.
 
-### **FR-060** Sound
-`InpSoundOnSessions=true` and the sound button/tooltip exist (C018/C019 toggled the button only). Audio assets are unrecoverable; per D-04 the clone ships no sound emulation. The optional trigger audit is waived by the owner decision and is not a release blocker.
-- **Acceptance:** no sound emulation shipped; sound button state persists; no release claim about audio.
-- **Source:** preset, 001-C001, C018/C019, D-04. **Status:** owner decision D-04 / waived.
+### **FR-060** Sound (owner removal override, Q-014)
+Archived reference behavior: `InpSoundOnSessions=true` and the sound button/tooltip exist (C018/C019 toggled only); audio assets are unrecoverable and D-04 waived emulation. Owner direction 2026-12-23 (Q-014/ADR-0003): the clone MUST NOT show a robot sound on/off button or `PPUI_SPREAD` label and MUST have no sound input, state, handler, persistence key or subsystem (remove `InpSoundOnSessions`, `PPUI_BTN_SOUND`, `g_rtSoundOn`/sound persistence, `src/diag/Sound.mqh`). Clone declares 87 inputs while archived SRS/reference fixture keeps 88.
+- **Acceptance:** no sound button/input/module/emulation shipped; clone 87 inputs reference-clean; 137-row clone layout derives from historical R-36 minus `PPUI_SPREAD`/`PPUI_BTN_SOUND`; no release claim about audio.
+- **Source:** preset, 001-C001, C018/C019, D-04, owner direction 2026-12-23/Q-014. **Status:** owner override applied (archived reference evidence retained).
 
 ## Acceptance scenarios
 1. Given KEYS ON/OFF and modifier/input settings, when keys/repeats are sent, then exact tooltip actions toggle/act and untested modifier values remain unclaimed; KEYS OFF ignores plain keys.
 2. Given re-attach/terminal restart, when EA initializes, then panel/tool/risk state restores from account-scoped terminal globals; OBJECTS visibility resets visible.
-3. Given any listed event, when logged, then exact verbatim journal template appears; sound toggle persists state but no robot audio is simulated.
+3. Given any listed event, when logged, then exact verbatim journal template appears; clone has no sound button/input/state/subsystem (Q-014) and emits no robot audio.
 
 ## Success criteria
 - R-14/R-31 hotkey matrix, R-05 state dump evidence, exact templates and D-04 sound decision verified; no unproven modifier/auto-repeat claim outside tested set.
@@ -64,6 +64,6 @@ ABF Expert screenshot saved: <ABF_Journal>\<file>.png
 
 ## Assumptions, residuals and verification notes
 - Tested InpHotkeyMod values 0,1,2 and >=3 tested subset (3,4,5,6,7,8,16,17,31) behave as observed; outside tested set unclaimed.
-- Sound emulation not shipped; sound button state/color/tooltip and `InpSoundOnSessions` input remain present and persisted; trigger audit waived by owner D-04.
+- Sound removed from clone per owner Q-014 (button, `InpSoundOnSessions`, state/persistence and `src/diag/Sound.mqh`); archived reference C018/C019/D-04 evidence retained; no audio assets/emulation.
 - MODIFY/state keying follows D-10; no chart id in keys; init balance key account+magic scoped.
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.

@@ -50,6 +50,12 @@ void RtRuntimeInit()
       RtFetchAndPlotNews();
    if(g_rtFreeScrollOn)
       PanelApplyScaleFix(ChartID(), true);
+   for(int i = ObjectsTotal(ChartID()) - 1; i >= 0; i--)
+   {
+      string objname = ObjectName(ChartID(), i);
+      if(StringFind(objname, "DDH_") == 0)
+         ObjectSetInteger(ChartID(), objname, OBJPROP_ZORDER, 100000);
+   }
    g_rtLastBarTime = iTime(_Symbol, PERIOD_CURRENT, 0);
    ChartSetInteger(ChartID(), CHART_EVENT_MOUSE_MOVE, true);
    EventSetTimer(1);
@@ -142,6 +148,7 @@ void RtRuntimeTimer()
       ObjectSetString(ChartID(), cname, OBJPROP_FONT, "Segoe UI Semibold");
       ObjectSetInteger(ChartID(), cname, OBJPROP_FONTSIZE, 9);
       ObjectSetInteger(ChartID(), cname, OBJPROP_COLOR, 16742697);
+      ObjectSetInteger(ChartID(), cname, OBJPROP_ZORDER, 100000);
       ObjectSetString(ChartID(), cname, OBJPROP_TEXT,
                       SessionWindowText(s, SessionRemainingSeconds(s, serverNow)));
       break;

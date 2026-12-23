@@ -1,4 +1,4 @@
-"""Input contract tests for the 88 expert inputs (FR-ENV-002).
+"""Input contract tests for the archived 88 reference inputs (FR-ENV-002; clone declares 87 after owner sound removal).
 
 The sanctioned fixture holds only names/defaults/order/types derived from SRS Appendix A;
 no preset file or account-bound data is copied into the repository.
@@ -59,7 +59,7 @@ class InputsContractTest(unittest.TestCase):
             self.assertNotIn(forbidden, fixture_text)
 
     def test_all_inputs_are_referenced_outside_declarations(self):
-        """R-2/FR-ENV-002: every one of the 88 inputs has at least one runtime/module reference."""
+        """R-2/FR-ENV-002: every one of the 87 clone inputs has at least one runtime/module reference."""
         root = ROOT / "src"
         sources = [p for p in root.rglob("*") if p.suffix.lower() in (".mqh", ".mq5") and p.name != "Inputs.mqh"]
         texts = {p: p.read_text(encoding="utf-8") for p in sources}
@@ -67,14 +67,17 @@ class InputsContractTest(unittest.TestCase):
         unreferenced = [name for name in declared
                         if not any(re.search(r"\b" + re.escape(name) + r"\b", text) for text in texts.values())]
         self.assertEqual(unreferenced, [])
-        self.assertEqual(len(declared), 88)
+        self.assertEqual(len(declared), 87)
+        self.assertNotIn("InpSoundOnSessions", declared)
 
     def test_mql5_declarations_match_fixture_order_and_defaults(self):
-        """FR-ENV-002 + owner Q-013: 88 inputs match fixture except clone-default InpMagic 990012."""
+        """FR-ENV-002 + owner Q-013/Q-014: fixture keeps 88 archived inputs; clone omits InpSoundOnSessions and sets InpMagic 990012."""
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
         declared = declared_inputs()
-        self.assertEqual(len(declared), 88)
-        for item, (mql_type, name, literal) in zip(data["inputs"], declared):
+        self.assertEqual(len(declared), 87)
+        expected_items = [item for item in data["inputs"] if item["name"] != "InpSoundOnSessions"]
+        self.assertEqual(len(expected_items), 87)
+        for item, (mql_type, name, literal) in zip(expected_items, declared):
             self.assertEqual(name, item["name"])
             self.assertEqual(mql_type, item["mql_type"])
             expected_literal = f'"{item["default"]}"' if mql_type == "string" else item["default"]
