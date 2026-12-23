@@ -101,7 +101,7 @@ class LineSetupTest(unittest.TestCase):
         state = (ROOT / "src" / "engine" / "RuntimeState.mqh").read_text(encoding="utf-8")
         self.assertIn("bool g_rtMarketBuy = false;", state)
         panel = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
-        self.assertIn('"PPUI_BTN_DIR", 103, 0, 228, 169, 68, 22, "SELL"', panel)
+        self.assertIn('"PPUI_BTN_DIR", 103, 0, 232, 169, 68, 22, "SELL"', panel)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
-// ABF Expert - 88 expert inputs in SRS Appendix A declaration order (FR-ENV-002).
+// ABF Expert - 87 clone inputs in SRS Appendix A declaration order (FR-ENV-002).
+// Archived SRS/reference fixture keeps 88 inputs; the sound session input is removed in clone per owner Q-014.
 // Names, defaults and order MUST match presets/CAP-20261210-asfound.set.
 // Types are MQL5 implementation types inferred from the preset literal forms.
 #ifndef ABF_INPUTS_MQH
