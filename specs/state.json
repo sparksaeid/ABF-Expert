@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.8",
+  "current_feature": "release-1.0.9",
   "phase_status": "complete",
-  "release": "1.0.8",
+  "release": "1.0.9",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.8 closed and tagged. Owner-directed clone-only removal of PPUI_SPREAD (\"42 pts\") and robot PPUI_BTN_SOUND plus sound input/state/persistence/subsystem (InpSoundOnSessions, g_rtSoundOn, src/diag/Sound.mqh) per Q-014/ADR-0003, and expert panel top-layer z-order/background layering, delivered in PR #168 (T-003-11/T-003-12/T-020-06): clone layout 137 rows derived from historical R-36 139 rows with no coordinate shifts; clone declares 87 inputs vs archived reference 88; panel/DDH/EMA-box/setup controls zorder 100000/100001/100050 (ABF_SHIFTMARK/DDH_SESS 100000) and chart tool drawings OBJPROP_BACK=true so indicator/tool lines stay behind the panel. Live record docs/verification/live-panel-owner-removals-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-owner-removals-zorder-patch.md PASS on 5ca2b29 (non-blocking N-1/N-2/N-3 recorded); VERSION 1.0.8, CHANGELOG [1.0.8], README/BOARD/state released and annotated tag v1.0.8 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior 1.0.0-1.0.7 residuals; owner spread/sound exclusions are clone-only deviations not reference parity; live pixel/zorder evidence is implementer-recorded for active EMA only, other chart-tool families not individually re-swept; cosmetic stale 88-input/139-row comments and footer spacing transcription noted by audit remain non-blocking). No further release action pending.",
+  "next_action": "Patch release 1.0.9 closed and tagged. Owner-directed clone panel justification/readable labels per Q-015/ADR-0004 delivered in PR #171 (T-003-13): PPUI_BG (-1,8,312,785) and all 137 names/order/y/heights/texts/tooltips/fonts/colors preserved; x/width adjusted on 98 rows to content bounds x=10..300 (width 290, symmetric 11px margins), every interactive row ends at x=300 with equal column grids, widened tight text buttons (HIDE PANEL 76, TRAIL STOP 74, PROFIT TRAIL 78, RISK GUARD 75, PROFIT LIMIT 77, AUTO CLOSE 80), chart-tool sub-buttons 45px, TFStyle alternate row 5x54px and footer buttons 44px; derived R-40 clone fixture/evidence while historical R-36/R-37/R-31/SRS remain untouched. Live record docs/verification/live-panel-owner-justify-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-panel-justify-patch.md PASS on d667f75 (non-blocking notes recorded); VERSION 1.0.9, CHANGELOG [1.0.9], README/BOARD/state released and annotated tag v1.0.9 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior 1.0.0-1.0.8 residuals; owner justification is a clone-only layout deviation not reference parity; live verification covers default InpTFStyle=1 and did not re-sweep zoom; alternate TFStyle row source/test only; OBJ_LABEL widths auto-managed by MT5). No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -203,6 +203,14 @@
       "open_question": "Q-014",
       "adr": "docs/adr/0003-owner-remove-spread-and-sound-controls.md",
       "status": "implemented and released in 1.0.8 (PR #168)"
+    },
+    "q015_owner_justify_panel_content": {
+      "decision": "owner directed 2026-12-23 justification/polish of clone expert UI on both sides for symmetry and fully visible button labels (right side had indentations while left buttons aligned): clone content x=10..300 (width 290, symmetric 11px margins in PPUI_BG), every interactive row right edge x=300 with equal column grids/gaps, widened tight text buttons (HIDE PANEL/TRAIL STOP/PROFIT TRAIL/RISK GUARD/PROFIT LIMIT/AUTO CLOSE), chart-tool sub-buttons 45px, TFStyle alternate row 5x54px and footer 44px buttons; preserved all 137 names/order/y/heights/texts/tooltips/fonts/colors; historical R-36/R-37/R-31/SRS untouched; derived R-40 clone fixture/evidence",
+      "authorized_by": "owner",
+      "date": "2026-12-23",
+      "open_question": "Q-015",
+      "adr": "docs/adr/0004-owner-justify-panel-content-and-readable-labels.md",
+      "status": "implemented and released in 1.0.9 (PR #171)"
     }
   },
   "environment": {
@@ -212,10 +220,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-23T13:49:07Z",
-    "codebase_memory_generation": "2026-12-23T13:49:07Z",
-    "codebase_memory_nodes": 3937,
-    "codebase_memory_edges": 8953,
+    "codebase_memory_indexed_at": "2026-12-23T14:10:07Z",
+    "codebase_memory_generation": "2026-12-23T14:10:07Z",
+    "codebase_memory_nodes": 3955,
+    "codebase_memory_edges": 8986,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -1194,6 +1202,11 @@
         "merge_commit": "2e9fe56",
         "title": "release(1.0.8): close owner panel spread/sound removal and top-layer z-order patch after independent audit PASS",
         "merged_at": "2026-12-23T13:51:49Z"
+      },
+      {
+        "number": 171,
+        "merge_commit": "d667f75",
+        "title": "fix(panel): justify expert panel content and widen tight labels (FR-001)"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1956,10 +1969,10 @@
       "specify_integration": "generic",
       "codebase_memory_project": "abf-expert",
       "codebase_memory_status": "ready",
-      "codebase_memory_indexed_at": "2026-12-23T13:49:07Z",
-      "codebase_memory_generation": "2026-12-23T13:49:07Z",
-      "codebase_memory_nodes": 3937,
-      "codebase_memory_edges": 8953,
+      "codebase_memory_indexed_at": "2026-12-23T14:10:07Z",
+      "codebase_memory_generation": "2026-12-23T14:10:07Z",
+      "codebase_memory_nodes": 3955,
+      "codebase_memory_edges": 8986,
       "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
     },
     "live_parity_sweep_2026_12_22": {
@@ -2145,6 +2158,29 @@
       "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348621801 (success, merge commit 2e9fe56)"
     },
     "pr_ci_run_pr169": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348520882 (success, head fe8c76b, tag v1.0.8)",
-    "main_ci_run_pr169": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348621801 (success, merge commit 2e9fe56)"
+    "main_ci_run_pr169": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348621801 (success, merge commit 2e9fe56)",
+    "live_panel_owner_justify_2026_12_23": {
+      "artifact": "docs/verification/live-panel-owner-justify-2026-12-23.md",
+      "audit": "docs/verification/independent-verification-2026-12-23-panel-justify-patch.md",
+      "fixture": "tests/fixtures/panel/R-40-owner-justified-clone-layout.tsv",
+      "evidence_fixture": "docs/verification/evidence/R-40-owner-justified-clone-layout.tsv",
+      "status": "implementer live comparison recorded; PR #171 fix; independent patch audit PASS on d667f75; release 1.0.9 closure",
+      "finding": "owner Q-015/ADR-0004 keeps PPUI_BG (-1,8,312,785) and 137 row names/order/y/heights/texts/fonts/colors; 98 rows adjusted x/width to content x=10..300 (symmetric 11px margins), every interactive row right edge 300 with equal column grids, widened tight buttons (HIDE PANEL 76, TRAIL STOP 74, PROFIT TRAIL 78, RISK GUARD 75, PROFIT LIMIT 77, AUTO CLOSE 80), chart-tool sub-buttons 45px, TFStyle alternate row 5x54px, footer 44px; R-40 clone fixture/evidence derived from R-36 minus Q-014 exclusions, R-36/R-37/R-31/SRS history untouched",
+      "final_state": "both charts XAUUSD_l M5 light tools off; clone 690 objects/PPUI 129 vs reference 694/PPUI 134 including 3 external autotrade-history objects; 0 positions / 0 orders; raw captures local-only",
+      "adr": "docs/adr/0004-owner-justify-panel-content-and-readable-labels.md",
+      "open_question": "Q-015"
+    },
+    "patch_release_closure_1_0_9": {
+      "version": "1.0.9",
+      "date": "2026-12-23",
+      "status": "released",
+      "tag": "v1.0.9",
+      "tag_target": "annotated tag v1.0.9 -> release closure PR head (recorded in post-release sync)",
+      "authorization": "owner 2026-12-23 panel justification/readable-label request, Q-015/ADR-0004 and owner blanket authorization 2026-12-19 release-closure scope",
+      "independent_verification": "docs/verification/independent-verification-2026-12-23-panel-justify-patch.md",
+      "source_fix": "PR #171 T-003-13 owner Q-015/ADR-0004 panel content justification and readable labels; live record docs/verification/live-panel-owner-justify-2026-12-23.md",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.8 disclosures retained; 1.0.9 owner justification is a clone-only layout deviation authorized by Q-015/ADR-0004 with historical R-36/R-37/R-31/SRS and nominal label widths retained; live verification covers default InpTFStyle=1 and did not re-sweep zoom levels; alternate TFStyle row source/tests only; OBJ_LABEL widths auto-managed by MT5"
+    }
   }
 }
