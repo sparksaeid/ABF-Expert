@@ -5,7 +5,7 @@
   "release": "1.0.6",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.6 closed and tagged. Follow-up owner-reported TV LIGHT/DARK selected-button state and applied-theme mismatch fixed in PR #162 (T-018-06): selected theme button uses OBJPROP_BORDER_COLOR 16777215 (white) vs other 4997180 while state/color/bg unchanged (default light selects TVLIGHT); ThemeApplyChart sets CHART_COLOR_CANDLE_BULL/BEAR to theme up/down colors (solid candles), CHART_SHOW_GRID=false, CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE, bid/ask lines true. Live property/pixel comparison recorded in docs/verification/live-theme-parity-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md PASS; VERSION 1.0.6, CHANGELOG [1.0.6], README/BOARD/state released and annotated tag v1.0.6 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, reference OBJECTS/SHIFTMARK probes, H4/D1 live non-reexercise, cross-day Key Levels edges; theme display verified tools off and theme persistence unchanged).",
+  "next_action": "Patch release 1.0.6 closed and tagged. Release closure PR #163 merged as 5417c18 with annotated tag v1.0.6 -> release commit c6801c3 (PR CI 51280378913 and post-merge main CI 51280505513 succeeded). Follow-up owner-reported TV LIGHT/DARK selected-button state and applied-theme mismatch fixed in PR #162 (T-018-06): selected theme button uses OBJPROP_BORDER_COLOR 16777215 (white) vs other 4997180 while state/color/bg unchanged (default light selects TVLIGHT); ThemeApplyChart sets CHART_COLOR_CANDLE_BULL/BEAR to theme up/down colors (solid candles), CHART_SHOW_GRID=false, CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE, bid/ask lines true. Live property/pixel comparison recorded in docs/verification/live-theme-parity-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md PASS; VERSION 1.0.6, CHANGELOG [1.0.6], README/BOARD/state released and annotated tag v1.0.6 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, reference OBJECTS/SHIFTMARK probes, H4/D1 live non-reexercise, cross-day Key Levels edges; theme display verified tools off and theme persistence unchanged). No further release action pending.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -1157,6 +1157,12 @@
         "number": 162,
         "merge_commit": "ed74f77",
         "title": "fix(themes): match live TV theme candle fills, display flags and selected button border (FR-053)"
+      },
+      {
+        "number": 163,
+        "merge_commit": "5417c18",
+        "title": "release(1.0.6): close theme chart display and selected border patch after independent audit PASS",
+        "merged_at": "2026-12-23T07:53:28Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -2038,12 +2044,20 @@
       "date": "2026-12-23",
       "status": "released",
       "tag": "v1.0.6",
-      "tag_target": "annotated tag v1.0.6 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.6 -> release commit c6801c3 (release closure PR #163 head)",
       "authorization": "owner 2026-12-23 visual parity report and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md",
       "source_fix": "PR #162 T-018-06 TV theme selected border, candle fills and chart display flags; live record docs/verification/live-theme-parity-2026-12-23.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.5 disclosures retained; 1.0.6 fix is exact live chart property/pixel parity for tested theme display and selected button border with tools off; theme state persistence across reload and prior FVG/IFVG/OB/OBJECTS/SHIFTMARK/H4-D1/cross-day residuals remain bounded and disclosed"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.5 disclosures retained; 1.0.6 fix is exact live chart property/pixel parity for tested theme display and selected button border with tools off; theme state persistence across reload and prior FVG/IFVG/OB/OBJECTS/SHIFTMARK/H4-D1/cross-day residuals remain bounded and disclosed",
+      "closure_pr": 163,
+      "release_commit": "c6801c3",
+      "merge_commit": "5417c18",
+      "merged_at": "2026-12-23T07:53:28Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280378913 (success, head c6801c3, tag v1.0.6)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280505513 (success, merge commit 5417c18)"
+    },
+    "pr_ci_run_pr163": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280378913 (success, head c6801c3, tag v1.0.6)",
+    "main_ci_run_pr163": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280505513 (success, merge commit 5417c18)"
   }
 }

@@ -14,7 +14,7 @@ declared bounded/disclosed residuals; annotated tags `v1.0.6`, `v1.0.5`, `v1.0.4
 
 - Live property/pixel comparison record: `docs/verification/live-theme-parity-2026-12-23.md` (13 theme colors + 11 display flags match reference in light/dark; selected border property/pixels match; clone/reference TV button rows pixel-identical; solid candles, 0 grid/volume pixels; final light tools off, 0 positions / 0 orders).
 - Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `ed74f77`).
-- Compile 0 errors/0 warnings; 168 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.6`; PR/main CI and tag target recorded in post-release sync.
+- Compile 0 errors/0 warnings; 168 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.6` -> release commit `c6801c3`; PR #163 CI `51280378913` and post-merge main CI `51280505513` succeeded; closure PR merged as `5417c18`.
 - Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.5 residuals plus theme display verified with tools off; theme state persistence across reload unchanged/unclaimed.
 
 ## [1.0.5] - 2026-12-23
