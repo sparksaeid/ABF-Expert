@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.7` (dynamic chart-TF sub-buttons patch), `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.7`, `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.7] - 2026-12-23
+
+### Fixed
+
+- Owner-reported dynamic chart-TF sub-button labels/slots: floor the chart TF by period seconds to standard ladder `M1/M5/M15/M30/H1/H4/D1/W1`, show the next four higher TFs on all five rows (`-` beyond W1; exotic M2-M4/M6/M10/M12/M20/H2/H3/H6/H8/H12/MN1 floor to the same buckets); EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to displayed TFs, invalid slots no-op, and base labels stay synced across render/collapse-expand (PR #165; T-009-06; FR-035/FR-037).
+
+### Verification
+
+- Live record `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md` + `docs/verification/evidence/R-39-dynamic-tf-subbuttons.tsv`: 21 chart-TF label table; reference M10 click proof EMAH0->M15 (1015 segs), EMAH3->H4 (85 segs) and TFC3->H4 (90 objects); clone M10/M15 click mappings, H4 invalid no-op, collapse/expand retention, UI M5<->M15 labels; final both charts M5 light tools off, clone 689/reference 691, 0 positions / 0 orders.
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `5b7ca05`).
+- Compile 0 errors/0 warnings; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.7`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.6 residuals plus click mapping sampled on M10/M15/H4 and prior H1 (not all 21 TFs clicked); active-tool refresh during chart-TF switches not re-exercised.
 
 ## [1.0.6] - 2026-12-23
 

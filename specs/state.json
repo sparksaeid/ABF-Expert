@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.6",
+  "current_feature": "release-1.0.7",
   "phase_status": "complete",
-  "release": "1.0.6",
+  "release": "1.0.7",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.6 closed and tagged. Release closure PR #163 merged as 5417c18 with annotated tag v1.0.6 -> release commit c6801c3 (PR CI 51280378913 and post-merge main CI 51280505513 succeeded). Follow-up owner-reported TV LIGHT/DARK selected-button state and applied-theme mismatch fixed in PR #162 (T-018-06): selected theme button uses OBJPROP_BORDER_COLOR 16777215 (white) vs other 4997180 while state/color/bg unchanged (default light selects TVLIGHT); ThemeApplyChart sets CHART_COLOR_CANDLE_BULL/BEAR to theme up/down colors (solid candles), CHART_SHOW_GRID=false, CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE, bid/ask lines true. Live property/pixel comparison recorded in docs/verification/live-theme-parity-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md PASS; VERSION 1.0.6, CHANGELOG [1.0.6], README/BOARD/state released and annotated tag v1.0.6 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, reference OBJECTS/SHIFTMARK probes, H4/D1 live non-reexercise, cross-day Key Levels edges; theme display verified tools off and theme persistence unchanged). No further release action pending.",
+  "next_action": "Patch release 1.0.7 closed and tagged. Follow-up owner-reported dynamic sub-button labels per chart timeframe fixed in PR #165 (T-009-06): sub-buttons on TLH/EMAH/FIBH/POCH/TFC derive from the standard ladder M1/M5/M15/M30/H1/H4/D1/W1 after flooring the chart TF by period seconds, show the next four higher TFs and \"-\" beyond W1; EMA/FIB/POC/TL slots 1..4 and TFC slots 0..3 map to displayed TFs with invalid slots no-op; RtSyncSubButtonLabels refreshes g_rtPanelBase for collapse/expand. Live record docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md + R-39 21-chart-TF table; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md PASS; VERSION 1.0.7, CHANGELOG [1.0.7], README/BOARD/state released and annotated tag v1.0.7 agree; deployment remains not_deployed. Bounded residuals retained honestly (prior FVG/IFVG/OB, OBJECTS/SHIFTMARK probes, H4/D1 Key Levels, theme display tools-off, theme persistence unchanged; dynamic labels verified 21 TFs, click mapping sampled M10/M15/H4 plus prior H1, active-tool refresh during TF switch not re-exercised).",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -203,10 +203,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-23T07:45:12Z",
-    "codebase_memory_generation": "2026-12-23T07:45:12Z",
-    "codebase_memory_nodes": 3859,
-    "codebase_memory_edges": 8709,
+    "codebase_memory_indexed_at": "2026-12-23T09:47:59Z",
+    "codebase_memory_generation": "2026-12-23T09:47:59Z",
+    "codebase_memory_nodes": 3896,
+    "codebase_memory_edges": 8838,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -1163,6 +1163,11 @@
         "merge_commit": "5417c18",
         "title": "release(1.0.6): close theme chart display and selected border patch after independent audit PASS",
         "merged_at": "2026-12-23T07:53:28Z"
+      },
+      {
+        "number": 165,
+        "merge_commit": "5b7ca05",
+        "title": "fix(tools): derive sub-button labels and slots dynamically from chart timeframe (FR-035, FR-037)"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1925,10 +1930,10 @@
       "specify_integration": "generic",
       "codebase_memory_project": "abf-expert",
       "codebase_memory_status": "ready",
-      "codebase_memory_indexed_at": "2026-12-23T07:45:12Z",
-      "codebase_memory_generation": "2026-12-23T07:45:12Z",
-      "codebase_memory_nodes": 3859,
-      "codebase_memory_edges": 8709,
+      "codebase_memory_indexed_at": "2026-12-23T09:47:59Z",
+      "codebase_memory_generation": "2026-12-23T09:47:59Z",
+      "codebase_memory_nodes": 3896,
+      "codebase_memory_edges": 8838,
       "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
     },
     "live_parity_sweep_2026_12_22": {
@@ -2058,6 +2063,25 @@
       "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280505513 (success, merge commit 5417c18)"
     },
     "pr_ci_run_pr163": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280378913 (success, head c6801c3, tag v1.0.6)",
-    "main_ci_run_pr163": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280505513 (success, merge commit 5417c18)"
+    "main_ci_run_pr163": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51280505513 (success, merge commit 5417c18)",
+    "live_dynamic_tf_subbuttons_2026_12_23": {
+      "artifact": "docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md",
+      "table": "docs/verification/evidence/R-39-dynamic-tf-subbuttons.tsv",
+      "status": "implementer live comparison recorded; PR #165 fix; release 1.0.7 closure",
+      "finding": "reference/clone labels dynamics: floor chart TF to M1/M5/M15/M30/H1/H4/D1/W1 ladder; next four higher TFs or \"-\" beyond W1; M1 M5/M15/M30/H1, M5/M10 M15/M30/H1/H4, H1 H4/D1/W1/-, H4 D1/W1/-/-, D1 W1/-/-/-, W1/MN1 -/-/-/-; slot mapping verified M10/M15/H4+prior H1",
+      "final_state": "both charts M5 light tools off; clone 689 objects/reference 691 (D-03 license row); 0 positions / 0 orders; raw screenshots local-only"
+    },
+    "patch_release_closure_1_0_7": {
+      "version": "1.0.7",
+      "date": "2026-12-23",
+      "status": "released",
+      "tag": "v1.0.7",
+      "tag_target": "annotated tag v1.0.7 -> release closure PR head (recorded in post-release sync)",
+      "authorization": "owner 2026-12-23 dynamic timeframe button report and owner blanket authorization 2026-12-19 release-closure scope",
+      "independent_verification": "docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md",
+      "source_fix": "PR #165 T-009-06 dynamic chart-TF sub-button labels and slot mapping; live record docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.6 disclosures retained; 1.0.7 labels verified across 21 chart TFs and click mapping sampled M10/M15/H4 plus prior H1; active-tool refresh during chart-TF switches, all-21-TF clicking and prior residuals remain bounded and disclosed"
+    }
   }
 }
