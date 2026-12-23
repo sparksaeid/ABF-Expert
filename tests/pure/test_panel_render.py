@@ -23,10 +23,20 @@ class PanelRenderContractTest(unittest.TestCase):
         for prop in ("OBJPROP_XDISTANCE", "OBJPROP_YDISTANCE", "OBJPROP_XSIZE", "OBJPROP_YSIZE",
                      "OBJPROP_ANCHOR", "OBJPROP_FONT", "OBJPROP_FONTSIZE", "OBJPROP_COLOR",
                      "OBJPROP_BGCOLOR", "OBJPROP_STYLE", "OBJPROP_WIDTH", "OBJPROP_TEXT",
-                     "OBJPROP_TOOLTIP", "OBJPROP_CORNER", "OBJPROP_STATE"):
+                     "OBJPROP_TOOLTIP", "OBJPROP_CORNER", "OBJPROP_STATE", "OBJPROP_BORDER_COLOR"):
             self.assertIn(prop, src)
+        self.assertIn("if(type == OBJ_BUTTON || type == OBJ_EDIT)\n      ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_COLOR, 4997180);", src)
         self.assertIn("if(type == OBJ_BUTTON)\n      ObjectSetInteger(chartId, obj.name, OBJPROP_STATE, false);", src)
         self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_STATE, active ? 1 : 0);", src)
+        for rel in ("src/engine/RuntimeSetupUi.mqh", "src/engine/ToolEngineEma.mqh"):
+            other = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_BORDER_COLOR, 4997180);", other, rel)
+        ema = (ROOT / "src" / "engine" / "ToolEngineEma.mqh").read_text(encoding="utf-8")
+        self.assertIn("ObjectSetInteger(chartId, bn, OBJPROP_STATE, g_rtEmaChip[p] ? 1 : 0);", ema)
+        self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);", ema)
+        dd = (ROOT / "src" / "risk" / "DrawdownOverlay.mqh").read_text(encoding="utf-8")
+        self.assertIn("ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);", dd)
+        self.assertIn("if(type == OBJ_RECTANGLE_LABEL)\n      ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_TYPE, BORDER_FLAT);", src)
         for fn in ("PanelObjectType", "PanelApplyObject", "PanelRenderObjects", "PanelDeleteObject"):
             self.assertIn(fn, src)
 

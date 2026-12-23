@@ -81,6 +81,7 @@ void RtSetupButtonObj(const long chartId, const string name, const int x, const 
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, fontsize);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, 12828350);
    ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bgCol);
+   ObjectSetInteger(chartId, name, OBJPROP_BORDER_COLOR, 4997180);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
    ObjectSetInteger(chartId, name, OBJPROP_STATE, false);
 }

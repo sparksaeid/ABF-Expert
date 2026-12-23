@@ -16,7 +16,7 @@ void RtEmaBoxBg(const long chartId, const string name, const int x, const int y,
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, col);
    ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bg);
    ObjectSetInteger(chartId, name, OBJPROP_STYLE, 0);
-   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(chartId, name, OBJPROP_WIDTH, 1); ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);
    ObjectSetString(chartId, name, OBJPROP_TOOLTIP, tooltip);
 }
 void RtEmaBoxButton(const long chartId, const string name, const int x, const int y, const int w,
@@ -30,7 +30,7 @@ void RtEmaBoxButton(const long chartId, const string name, const int x, const in
    ObjectSetInteger(chartId, name, OBJPROP_XSIZE, w);
    ObjectSetInteger(chartId, name, OBJPROP_YSIZE, h);
    ObjectSetInteger(chartId, name, OBJPROP_COLOR, 0);
-   ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, 7457838);
+   ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, 7457838); ObjectSetInteger(chartId, name, OBJPROP_BORDER_COLOR, 4997180);
    ObjectSetString(chartId, name, OBJPROP_FONT, "Segoe UI");
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, 7);
    ObjectSetString(chartId, name, OBJPROP_TEXT, text);
@@ -62,6 +62,7 @@ void RtToolDrawEmaBox(const long chartId)
       string ptext = DoubleToString(ToolEmaPeriod(p), 0); RtEmaBoxButton(chartId, bn, 350 + 36 * p, 44, 34, 16, ptext,
                      "EMA " + ptext + ": click to show / hide it on every active timeframe");
       ObjectSetInteger(chartId, bn, OBJPROP_BGCOLOR, g_rtEmaChip[p] ? 7457838 : 4471351);
+      ObjectSetInteger(chartId, bn, OBJPROP_STATE, g_rtEmaChip[p] ? 1 : 0);
    }
    RtEmaBoxGrip(chartId, ToolEmaBoxName("GRIP"));
 }

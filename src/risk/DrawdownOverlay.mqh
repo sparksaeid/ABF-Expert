@@ -68,6 +68,8 @@ void DdOverlayApplyObject(const long chartId, const string name, const ENUM_OBJE
       ObjectSetInteger(chartId, name, OBJPROP_XSIZE, width);
       ObjectSetInteger(chartId, name, OBJPROP_YSIZE, height);
       ObjectSetInteger(chartId, name, OBJPROP_BGCOLOR, bgColor);
+      if(type == OBJ_RECTANGLE_LABEL)
+         ObjectSetInteger(chartId, name, OBJPROP_BORDER_TYPE, BORDER_FLAT);
    }
    ObjectSetString(chartId, name, OBJPROP_FONT, font);
    ObjectSetInteger(chartId, name, OBJPROP_FONTSIZE, fontSize);
