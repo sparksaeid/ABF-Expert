@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.5] - 2026-12-23
+
+### Fixed
+
+- Reference flat controls vs clone 3D bevel mismatch (owner report): `OBJ_BUTTON`/`OBJ_EDIT` now use flat border `OBJPROP_BORDER_COLOR=4997180` across panel buttons, setup lock buttons and EMA box chips; `OBJ_RECTANGLE_LABEL` panel/header/separator/EMA/DDH backgrounds use `OBJPROP_BORDER_TYPE=BORDER_FLAT` with flat 4997180 border; active EMA box chips sync `OBJPROP_STATE=1` (pressed interior matches reference) (PR #159; T-003-10; FR-001).
+
+### Verification
+
+- Live pixel comparison record: `docs/verification/live-panel-flat-controls-2026-12-23.md` (reference uniform border RGB 60,64,76; clone before 3D light/dark bevel; clone after flat border/EMA state match; final tools off, 0 positions / 0 orders).
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-flat-borders-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `a6cfc64`).
+- Compile 0 errors/0 warnings; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.5`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.4 residuals plus untested setup-lock live visuals; flat border fix exact for tested controls.
 
 ## [1.0.4] - 2026-12-22
 
