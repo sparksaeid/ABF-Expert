@@ -132,15 +132,17 @@ class ToolEngineTest(unittest.TestCase):
         naming = (ROOT / "src" / "tools" / "ToolNaming.mqh").read_text(encoding="utf-8")
         for token in ("ToolSlotTimeframe", "ToolTfcSlotTimeframe", "ToolSlotTimeframeForChart",
                       "ToolTfcSlotTimeframeForChart", "ToolSubSlotValid", "ToolTfcSlotValid",
-                      "chartTf == PERIOD_H1", "case 1: return PERIOD_H4;", "case 2: return PERIOD_D1;",
-                      "case 3: return PERIOD_W1;", "case 1: return PERIOD_M5;", "case 4: return PERIOD_H1;"):
+                      "ToolStandardTfIndexForChart", "ToolStandardTimeframeForIndex",
+                      "seconds >= 300", "seconds >= 900", "seconds >= 1800", "seconds >= 3600",
+                      "seconds >= 14400", "seconds >= 86400", "seconds >= 604800"):
             self.assertIn(token, naming)
-        slot_valid_h1 = lambda slot: 0 <= slot <= 3
-        tfc_valid_h1 = lambda slot: 0 <= slot <= 2
-        self.assertTrue(slot_valid_h1(0) and slot_valid_h1(3))
-        self.assertFalse(slot_valid_h1(4))
-        self.assertTrue(tfc_valid_h1(0) and tfc_valid_h1(2))
-        self.assertFalse(tfc_valid_h1(3))
+        # Floor-index validity model: M1 base0 .. W1 base7; sub slots and TFC slots consume higher steps.
+        slot_valid = lambda base, slot: 0 <= slot <= 4 and (slot == 0 or base + slot <= 7)
+        tfc_valid = lambda base, slot: 0 <= slot <= 3 and base + 1 + slot <= 7
+        self.assertTrue(slot_valid(0, 4) and slot_valid(4, 3) and slot_valid(5, 2) and slot_valid(6, 1))
+        self.assertFalse(slot_valid(4, 4) or slot_valid(5, 3) or slot_valid(6, 2) or slot_valid(7, 1))
+        self.assertTrue(tfc_valid(0, 3) and tfc_valid(4, 2) and tfc_valid(5, 1) and tfc_valid(6, 0))
+        self.assertFalse(tfc_valid(4, 3) or tfc_valid(5, 2) or tfc_valid(6, 1) or tfc_valid(7, 0))
 
 
 if __name__ == "__main__":

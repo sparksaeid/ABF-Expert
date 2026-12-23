@@ -9,7 +9,7 @@ INPUTS = ROOT / "src" / "core" / "Inputs.mqh"
 
 class TfcObjectsTest(unittest.TestCase):
     def test_triplet_counts_and_slots(self):
-        """FR-043: 3 objects per candle (B/L/U); 30->10 candles gives 90->30 objects; slots 0..3 M5/M15/M30/H1."""
+        """FR-043: 3 objects per candle (B/L/U); 30->10 candles gives 90->30 objects; M1 baseline slots M5/M15/M30/H1."""
         count = lambda candles: 3 * candles
         self.assertEqual(count(30), 90)
         self.assertEqual(count(10), 30)

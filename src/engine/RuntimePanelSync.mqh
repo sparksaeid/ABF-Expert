@@ -129,6 +129,7 @@ void RtSyncSubButtonLabels()
 {
    string labels[];
    ToolSubButtonLabels((ENUM_TIMEFRAMES)Period(), labels);
+   PanelApplySubButtonLabels(g_rtPanelBase);
    long chartId = ChartID();
    string prefixes[5] = {"PPUI_BTN_TLH", "PPUI_BTN_EMAH", "PPUI_BTN_FIBH",
                          "PPUI_BTN_POCH", "PPUI_BTN_TFC"};

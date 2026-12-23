@@ -18,74 +18,81 @@ string ToolTfName(const ENUM_TIMEFRAMES tf)
    return "";
 }
 
-// Chart-TF-aware sub-button validity. On H1 the four sub-buttons are H4/D1/W1/-:
-// the fourth '-' slot is a no-op (no MN1 observed), while M1-family has four usable slots.
-bool ToolSubSlotValid(const ENUM_TIMEFRAMES chartTf, const int slot)
+// Standard reference ladder M1..W1; chart TFs between ladder steps floor to the lower step.
+int ToolStandardTfIndexForChart(const ENUM_TIMEFRAMES chartTf)
 {
-   if(slot < 0)
-      return false;
-   if(chartTf == PERIOD_H1)
-      return slot <= 3;
-   return slot <= 4;
+   int seconds = PeriodSeconds(chartTf);
+   if(seconds >= 604800)
+      return 7;
+   if(seconds >= 86400)
+      return 6;
+   if(seconds >= 14400)
+      return 5;
+   if(seconds >= 3600)
+      return 4;
+   if(seconds >= 1800)
+      return 3;
+   if(seconds >= 900)
+      return 2;
+   if(seconds >= 300)
+      return 1;
+   return 0;
 }
 
-bool ToolTfcSlotValid(const ENUM_TIMEFRAMES chartTf, const int slot)
+ENUM_TIMEFRAMES ToolStandardTimeframeForIndex(const int index)
 {
-   if(slot < 0)
-      return false;
-   if(chartTf == PERIOD_H1)
-      return slot <= 2;
-   return slot <= 3;
-}
-
-// EMA/FIB/POC/TL sub-buttons: on H1 slots 1..3 = H4/D1/W1 (slot 4 '-' invalid);
-// otherwise slots 1..4 = M5/M15/M30/H1. Slot 0 is always the current chart TF.
-ENUM_TIMEFRAMES ToolSlotTimeframeForChart(const ENUM_TIMEFRAMES chartTf, const int slot)
-{
-   if(slot <= 0)
-      return chartTf;
-   if(chartTf == PERIOD_H1)
+   switch(index)
    {
-      switch(slot)
-      {
-         case 1: return PERIOD_H4;
-         case 2: return PERIOD_D1;
-         case 3: return PERIOD_W1;
-      }
-      return chartTf;
-   }
-   switch(slot)
-   {
+      case 0: return PERIOD_M1;
       case 1: return PERIOD_M5;
       case 2: return PERIOD_M15;
       case 3: return PERIOD_M30;
       case 4: return PERIOD_H1;
+      case 5: return PERIOD_H4;
+      case 6: return PERIOD_D1;
+      case 7: return PERIOD_W1;
    }
-   return chartTf;
+   return PERIOD_CURRENT;
 }
 
-// Higher-TF candles slots: on H1 slots 0..2 = H4/D1/W1 (slot 3 '-' invalid);
-// otherwise slots 0..3 = M5/M15/M30/H1.
+// Sub-buttons 1..4 = next four standard higher TFs after the chart-TF floor (e.g. M1: M5/M15/M30/H1,
+// M5/M6/M10/M12: M15/M30/H1/H4, H1: H4/D1/W1, H4: D1/W1, D1: W1; beyond W1 invalid).
+bool ToolSubSlotValid(const ENUM_TIMEFRAMES chartTf, const int slot)
+{
+   if(slot < 0 || slot > 4)
+      return false;
+   if(slot == 0)
+      return true;
+   return ToolStandardTfIndexForChart(chartTf) + slot <= 7;
+}
+
+bool ToolTfcSlotValid(const ENUM_TIMEFRAMES chartTf, const int slot)
+{
+   if(slot < 0 || slot > 3)
+      return false;
+   return ToolStandardTfIndexForChart(chartTf) + 1 + slot <= 7;
+}
+
+ENUM_TIMEFRAMES ToolSlotTimeframeForChart(const ENUM_TIMEFRAMES chartTf, const int slot)
+{
+   if(slot <= 0)
+      return chartTf;
+   if(slot > 4)
+      return chartTf;
+   int index = ToolStandardTfIndexForChart(chartTf) + slot;
+   if(index > 7)
+      return chartTf;
+   return ToolStandardTimeframeForIndex(index);
+}
+
 ENUM_TIMEFRAMES ToolTfcSlotTimeframeForChart(const ENUM_TIMEFRAMES chartTf, const int slot)
 {
-   if(chartTf == PERIOD_H1)
-   {
-      switch(slot)
-      {
-         case 0: return PERIOD_H4;
-         case 1: return PERIOD_D1;
-         case 2: return PERIOD_W1;
-      }
-      return PERIOD_H4;
-   }
-   switch(slot)
-   {
-      case 0: return PERIOD_M5;
-      case 1: return PERIOD_M15;
-      case 2: return PERIOD_M30;
-      case 3: return PERIOD_H1;
-   }
-   return PERIOD_M5;
+   if(slot < 0 || slot > 3)
+      return chartTf;
+   int index = ToolStandardTfIndexForChart(chartTf) + 1 + slot;
+   if(index > 7)
+      return chartTf;
+   return ToolStandardTimeframeForIndex(index);
 }
 
 ENUM_TIMEFRAMES ToolSlotTimeframe(const int slot)

@@ -12,14 +12,25 @@ PANEL = ROOT / "src" / "panel" / "PanelControls.mqh"
 
 
 class ToolNamingTest(unittest.TestCase):
-    def test_button_colors_and_h1_sub_labels(self):
-        """FR-035: active 7457838 / inactive 4471351; H1 sub-buttons H4, D1, W1, - (no MN1)."""
+    def test_button_colors_and_dynamic_sub_labels(self):
+        """FR-035: active 7457838 / inactive 4471351; sub-labels derive from chart-TF floor ladder."""
         base = BASE.read_text(encoding="utf-8")
         for token in ("ToolButtonColor", "7457838", "4471351", "ToolSubButtonLabels",
-                      "chartTf == PERIOD_H1",
-                      '"H4"', '"D1"', '"W1"', '"M5"', '"M15"', '"M30"', '"H1"'):
+                      '#include "ToolNaming.mqh"', "ToolStandardTfIndexForChart(chartTf)",
+                      "ToolStandardTimeframeForIndex(idx)",
+                      'labels[i] = idx <= 7 ? ToolTfName(ToolStandardTimeframeForIndex(idx)) : "-";'):
             self.assertIn(token, base)
+        self.assertNotIn("chartTf == PERIOD_H1", base)
         self.assertNotIn('"MN1"', base)
+        naming = NAMING.read_text(encoding="utf-8")
+        for token in ('"M1"', '"M5"', '"M15"', '"M30"', '"H1"', '"H4"', '"D1"', '"W1"',
+                      "ToolStandardTfIndexForChart", "PeriodSeconds(chartTf)",
+                      "seconds >= 300", "seconds >= 900", "seconds >= 1800", "seconds >= 3600",
+                      "seconds >= 14400", "seconds >= 86400", "seconds >= 604800",
+                      "ToolStandardTimeframeForIndex", "ToolSlotTimeframeForChart",
+                      "ToolTfcSlotTimeframeForChart", "ToolSubSlotValid", "ToolTfcSlotValid"):
+            self.assertIn(token, naming)
+        self.assertNotIn('"MN1"', naming)
         panel = PANEL.read_text(encoding="utf-8")
         self.assertIn("PanelSetButtonActiveColor", panel)
         layout = (ROOT / "src" / "panel" / "PanelLayout.mqh").read_text(encoding="utf-8")
@@ -31,6 +42,7 @@ class ToolNamingTest(unittest.TestCase):
         self.assertEqual(h1_labels[3], "-")
         sync = (ROOT / "src" / "engine" / "RuntimePanelSync.mqh").read_text(encoding="utf-8")
         self.assertIn("void RtSyncSubButtonLabels()", sync)
+        self.assertIn("PanelApplySubButtonLabels(g_rtPanelBase);", sync)
         self.assertIn("RtSyncSubButtonLabels();", (ROOT / "src" / "engine" / "RuntimePersist.mqh").read_text(encoding="utf-8"))
         self.assertIn("RtSyncSubButtonLabels();", (ROOT / "src" / "engine" / "RuntimePointer.mqh").read_text(encoding="utf-8"))
 

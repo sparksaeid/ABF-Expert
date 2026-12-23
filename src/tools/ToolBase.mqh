@@ -2,6 +2,8 @@
 #ifndef ABF_TOOL_BASE_MQH
 #define ABF_TOOL_BASE_MQH
 
+#include "ToolNaming.mqh"
+
 struct ToolBar
 {
    datetime time;
@@ -17,22 +19,16 @@ long ToolButtonColor(const bool active)
    return active ? 7457838 : 4471351;
 }
 
-// FR-035: four sub-button texts; on H1 chart they are H4/D1/W1/- (no MN1 observed).
+// FR-035: four dynamic sub-button texts = next four standard higher TFs after the chart-TF floor ("-" beyond W1).
 void ToolSubButtonLabels(const ENUM_TIMEFRAMES chartTf, string &labels[])
 {
    ArrayResize(labels, 4);
-   if(chartTf == PERIOD_H1)
+   int base = ToolStandardTfIndexForChart(chartTf);
+   for(int i = 0; i < 4; i++)
    {
-      labels[0] = "H4";
-      labels[1] = "D1";
-      labels[2] = "W1";
-      labels[3] = "-";
-      return;
+      int idx = base + 1 + i;
+      labels[i] = idx <= 7 ? ToolTfName(ToolStandardTimeframeForIndex(idx)) : "-";
    }
-   labels[0] = "M5";
-   labels[1] = "M15";
-   labels[2] = "M30";
-   labels[3] = "H1";
 }
 
 void ToolApplyButtonColor(const long chartId, const string name, const bool active)
