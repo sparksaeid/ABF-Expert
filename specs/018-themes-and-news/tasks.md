@@ -52,3 +52,14 @@
 - **Requirements**: FR-054
 - **Depends**: T-018-03
 - **Parallel**: no
+
+### T-018-06 - Match live theme candle fills and chart display flags
+- **Status**: done 2026-12-23
+- **Goal**: Match reference TV DARK/LIGHT theme result: set `CHART_COLOR_CANDLE_BULL`/`CHART_COLOR_CANDLE_BEAR` to theme up/down colors (solid candle bodies), hide grid/volume (`CHART_SHOW_GRID=false`, `CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE`), show bid/ask lines (`CHART_SHOW_BID_LINE`/`CHART_SHOW_ASK_LINE=true`), mark the selected theme button `OBJPROP_BORDER_COLOR=16777215` and the other `4997180` (state0/bg11544476/color16777215 unchanged), and verify live.
+- **Files**: `src/themes/Themes.mqh`, `src/engine/RuntimePanelSync.mqh`, `tests/pure/test_theme_palettes.py`, `specs/018-themes-and-news/{spec,plan,tasks}.md`, `docs/verification/evidence/R-21-theme-palettes.tsv`, `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`, `docs/verification/evidence/R-38-theme-chart-display.tsv`, `docs/verification/live-theme-parity-2026-12-23.md`
+- **Acceptance**: Live clone/reference chart properties match for all 13 theme colors and display flags in light/dark; sanitized screenshot pixel counts show solid candle fills, no grid/volume, bid/ask lines; selected TV DARK/LIGHT border white vs unselected 4997180 including initial default light TVLIGHT; buttons state0/bg11544476/color16777215 both themes; final live state light tools off, 0 positions / 0 orders; compile 0/0, tests/gates green.
+- **Test**: `python -m unittest tests.pure.test_theme_palettes`
+- **Evidence**: `docs/verification/live-theme-parity-2026-12-23.md`
+- **Requirements**: FR-053
+- **Depends**: T-018-02
+- **Parallel**: no

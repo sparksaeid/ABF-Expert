@@ -151,6 +151,10 @@ void RtSyncPanelButtons()
       ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_BGCOLOR, g_rtMarketBuy ? 7457838 : 3951847);
       ObjectSetInteger(chartId, "PPUI_BTN_DIR", OBJPROP_STATE, 0);
    }
+   if(ObjectFind(chartId, "PPUI_BTN_TVDARK") >= 0)
+      ObjectSetInteger(chartId, "PPUI_BTN_TVDARK", OBJPROP_BORDER_COLOR, g_rtDarkTheme ? 16777215 : 4997180);
+   if(ObjectFind(chartId, "PPUI_BTN_TVLIGHT") >= 0)
+      ObjectSetInteger(chartId, "PPUI_BTN_TVLIGHT", OBJPROP_BORDER_COLOR, g_rtDarkTheme ? 4997180 : 16777215);
    RtSetModeButtonStyle("PPUI_BTN_PBUY", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PBUY, 7457838, 0);
    RtSetModeButtonStyle("PPUI_BTN_PSELL", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_PSELL, 3951847, 16777215);
    RtSetModeButtonStyle("PPUI_BTN_MARKET", g_rtSetup.active && g_rtSetup.mode == ABF_ENTRY_MARKET, 16750848, 16777215);

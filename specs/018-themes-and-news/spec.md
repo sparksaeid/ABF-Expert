@@ -10,12 +10,12 @@
 Implements exact TV Dark/Light chart/object role palettes with cloud opacity blending, and the single allowlisted FF News fetch/filter/plot/failure-retry/cache behavior with no Alert on failure.
 
 ## Scope
-- TV DARK/LIGHT 11 chart colors, all tool/text/panel role recolor pairs from R-21, cloud opacity blend against current background, terminal default = light set.
+- TV DARK/LIGHT 13 chart colors (including candle bull/bear body fills), reference chart display flags (grid/volume hidden, bid/ask lines shown), all tool/text/panel role recolor pairs from R-21, cloud opacity blend against current background, terminal default = light set.
 - FF News WebRequest to the single allowlisted URL, JSON field parsing, High-only default vs High+Medium filter, PP_NEWS_T/L objects, exact success/failure/cache logs, ~301s retry, no Alert, shared-cache reload behavior.
 
 ## Requirements
 ### **FR-053** Themes
-TV DARK THEME / TV LIGHT THEME apply chart color sets instantly. Captured values (11 chartinfo properties including `color_stop_level`):
+TV DARK THEME / TV LIGHT THEME apply chart color sets instantly. Captured values (13 chart color properties including `color_stop_level` and candle body fills):
 
 | Property | Dark | Light |
 |---|---|---|
@@ -24,6 +24,8 @@ TV DARK THEME / TV LIGHT THEME apply chart color sets instantly. Captured values
 | chart_line | 12498354 | 8813432 |
 | up | 10135078 | 8493320 |
 | down | 5264367 | 4536050 |
+| candle_bull | 10135078 | 8493320 |
+| candle_bear | 5264367 | 4536050 |
 | grid | 2957854 | 16446448 |
 | volume | 7890010 | 13153450 |
 | bid | 5264367 | 4536050 |
@@ -31,8 +33,10 @@ TV DARK THEME / TV LIGHT THEME apply chart color sets instantly. Captured values
 | last | 16777215 | 2234131 |
 | stop_level | 5264367 | 4536050 |
 
+Live 2026-12-23 reference chart display configuration observed in both themes: `show_grid=0`, `show_volumes=0`, `show_bid_line=1`, `show_ask_line=1`, `show_last_line=0`, `show_period_sep=0`, `show_ohlc=0`, `show_trade_levels=1`, `show_date_scale=1`, `show_price_scale=1`, `show_one_click=0`. Candle bull/bear bodies equal chart up/down colors in both themes (solid candles); the clone previously left MT5 default `candle_bull=0`/`candle_bear=16777215` (hollow black/white bodies), `show_grid=1`, `show_volumes=1`, `show_ask_line=0`. The selected theme button is marked by a white border: reference `PPUI_BTN_TVDARK`/`PPUI_BTN_TVLIGHT` `OBJPROP_BORDER_COLOR` is `16777215` for the active theme and `4997180` for the other (default light selects TVLIGHT), while `state=0`, `color=16777215`, `bgcolor=11544476` remain in both themes; clone previously left both borders `4997180`. Evidence: `docs/verification/evidence/R-21-theme-palettes.tsv`, `R-38-theme-chart-display.tsv`, `R-37-panel-live-glyphs-states.tsv`, `docs/verification/live-theme-parity-2026-12-23.md`.
+
 The terminal default theme equals the TV Light set (C108/C124/C125). Under R-21 all tool/text/panel families recolor with the theme; complete light/dark pairs are in `docs/verification/evidence/R-21-theme-palettes.tsv` (e.g. active timeframe `14440985?16742697`, `24535?37375`, `13107360?16466144`, `3309568?5490688`, `2954440?4462591`; `ABFSTR` bull `8493320?7457838`, bear `4536050?3951847`; `ABFZ` 16 role pairs; `PP_SESS` 3; `PP_RSIDIV`/FVG/IFVG/EMA/TL/FIB/POC/TFC/ICH; panel/DD roles; families constant across themes recorded e.g. `PP_NEWS` 15871). Cloud opacity blend exact: `round(alpha*input+(1-alpha)*background)` per channel (dark background2234131, light16777215), explicit line colors unblended.
-- **Acceptance:** 11 chart color keys match dark/light; all tool/text palettes match R-21; cloud opacity blend exact against current background.
+- **Acceptance:** 13 chart color keys (including candle fills) and chart display flags match dark/light reference; all tool/text palettes match R-21; cloud opacity blend exact against current background; selected TV theme button has white border `16777215` and other `4997180`, with state/color/bg unchanged across theme clicks.
 - **Source:** 002-C108/C123?C125, live theme captures C022/C023/C032?C035/C057, runtime evidence R-21. **Status:** proven.
 
 ### **FR-054** FF News
@@ -45,11 +49,11 @@ The toggle fetches `https://nfs.faireconomy.media/ff_calendar_thisweek.json` via
 - **Source:** 002-C126?C128/C047/C048, journal-news/feed JSON, runtime evidence R-06/R-32/R-34 + `R-34-news-feed-cadence.tsv`. **Status:** proven fetch/retry/filter/cache/log behavior (no Alert, no observed success timer refetch).
 
 ## Acceptance scenarios
-1. Given theme button, when applied, then chartinfo 11 values and all family role colors match R-21; cloud opacity blend matches exact per-channel rounding; default matches light.
+1. Given theme button, when applied, then chartinfo 13 color values, display flags and all family role colors match R-21/R-38; cloud opacity blend matches exact per-channel rounding; default matches light; selected TV theme button border is white `16777215` with other `4997180`, state0/bg11544476/color16777215 preserved.
 2. Given NEWS ON/fetch failure, when fetch runs, then High-only 33 objects / High+Medium 56 objects match JSON counts; failure logs exact 4014 message and retries ~301s without Alert; cache reload logs cache age.
 
 ## Success criteria
-- R-21/R-34 TSVs and C047/C048/C123–C129 fixtures pass; only single outbound URL exists (SEC-002).
+- R-21/R-34/R-38 TSVs and C047/C048/C123–C129 fixtures pass; only single outbound URL exists (SEC-002).
 
 ## Out of scope
 - Other news sources/filters or extra network calls (SEC-002 prohibits).
@@ -58,5 +62,5 @@ The toggle fetches `https://nfs.faireconomy.media/ff_calendar_thisweek.json` via
 ## Assumptions, residuals and verification notes
 - News success/failure behavior: fresh reload after toggle/preset uses shared cache when fresh; no automatic success timer refetch observed during ~10min live session; prior assumed timer corrected.
 - Failure retry ~301s (min300.76/max302.33s, mean301.47s) with exact log line and zero Alert lines; Low96 always excluded.
-- Default chart theme equals TV Light set (C108/C124/C125); palette roles constant families recorded in R-21.
+- Default chart theme equals TV Light set (C108/C124/C125); palette roles constant families recorded in R-21. Live 2026-12-23 theme display verified from reference/clone chart properties and sanitized pixel color counts; candle body fill and grid/volume/ask-line flags are observed reference-only baseline properties (not claimed from archived fixtures).
 - Full authoritative text and citations remain in `docs/source/SRS.md`; bounded residuals remain bounded and are not parity-proven.

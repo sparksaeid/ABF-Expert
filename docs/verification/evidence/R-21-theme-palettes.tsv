@@ -4,6 +4,8 @@ chartinfo	color_foreground	2234131	12498354			yes	1
 chartinfo	color_chart_line	8813432	12498354			yes	1
 chartinfo	color_chart_up	8493320	10135078			yes	1
 chartinfo	color_chart_down	4536050	5264367			yes	1
+chartinfo	color_candle_bull	8493320	10135078			yes	1
+chartinfo	color_candle_bear	4536050	5264367			yes	1
 chartinfo	color_grid	16446448	2957854			yes	1
 chartinfo	color_volume	13153450	7890010			yes	1
 chartinfo	color_bid	4536050	5264367			yes	1
