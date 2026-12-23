@@ -25,7 +25,7 @@
 
 1. **Owner-reported theme visual parity fix:** PR #162 (T-018-06) marks the selected TV DARK/LIGHT theme button border `16777215` (white) and the other `4997180`, sets `CHART_COLOR_CANDLE_BULL`/`CHART_COLOR_CANDLE_BEAR` to theme up/down colors (13 theme colors; solid candles), hides grid/volume (`CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE`) and shows bid/ask lines; button state/color/bg stay unchanged. Live evidence: `docs/verification/live-theme-parity-2026-12-23.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `ed74f77` (`docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with bounded residuals recorded.
-3. **Release closure:** sets `VERSION` `1.0.6`, `CHANGELOG [1.0.6]`, README/BOARD/state released and annotated tag `v1.0.6` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.6`, `CHANGELOG [1.0.6]`, README/BOARD/state released and annotated tag `v1.0.6` -> release commit `c6801c3`; PR #163 merged as `5417c18`; PR CI `51280378913` and post-merge main CI `51280505513` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.5 closure status
 
