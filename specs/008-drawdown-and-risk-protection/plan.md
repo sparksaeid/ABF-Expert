@@ -6,7 +6,7 @@
 Pure DD/risk math in `MoneyMath`; `DrawdownOverlay` renders/drags DDH objects; lock controllers (`ProfitLimit`, `RiskGuard`, `AutoCloseDD`) share `RiskLocks` state queried by order gateway; `DdLimits` owns persisted non-enforcing edits.
 
 ## Interfaces and contracts
-- `MoneyMath.DailyDD(equity, dayBal)`, `TotalDD(equity, initBal)`; `DrawdownOverlay` uses D-10 keys and formats `Daily DD:  +0.00%` / `Total DD:  -9.97%` with two spaces.
+- `MoneyMath.DailyDD(equity, dayBal)`, `TotalDD(equity, initBal)`; `DrawdownOverlay` uses D-10 keys and formats `Daily DD:  +0.00%` / `Total DD:  -9.97%` with two spaces. `RtRefreshDdState()` computes live values on tick and 1s timer; missing/auto-seeded clone initbal adopts documented reference initbal read-only for Total DD sync (Q-016/ADR-0005).
 - `RiskLocks.IsEntryBlocked()` + exact refusal templates for profit/daily-loss locks; `OrderGateway` calls it before any order send.
 - `ProfitLimit`, `RiskGuard`, `AutoCloseDD` evaluate on tick and invoke close-all/log templates; `DdLimits` persists `ddd`/`ddm` per symbol+magic.
 
@@ -15,7 +15,7 @@ Pure DD/risk math in `MoneyMath`; `DrawdownOverlay` renders/drags DDH objects; l
 - `src/risk/DrawdownOverlay.mqh` — DDH objects/text/colors/drag
 - `src/risk/ProfitLimit.mqh`, `RiskGuard.mqh`, `AutoCloseDD.mqh` — locks/triggers/templates
 - `src/risk/RiskLocks.mqh`, `DdLimits.mqh` — entry blocking and persisted daily/max edits
-- `tests/pure/test_dd_math.py`, `test_dd_limits.py` — pure tests
+- `tests/pure/test_dd_math.py`, `test_dd_live_sync.py`, `test_dd_limits.py` — pure tests
 
 ## Data and persistence notes
 - Persist per symbol+magic in terminal globals: panel states (`ABF_<symbol>_<account>_<state>`), daily DD limits `ddd`/`ddm`, DAYBAL/DAYKEY and account init balance (`ABF_ACC_<account>_<magic>_initbal`).
@@ -34,4 +34,5 @@ Pure DD/risk math in `MoneyMath`; `DrawdownOverlay` renders/drags DDH objects; l
 
 ## Decisions and open items
 - FR-034 non-enforcement is final observed behavior; no blocking claim on Daily/Max controls.
+- Live DD sync (owner Q-016/ADR-0005): recalc/redraw tick+timer; read-only reference initbal fallback only when clone key missing or still equals auto-seeded day balance; reference untouched.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.

@@ -71,3 +71,14 @@
 - **Requirements**: FR-034
 - **Depends**: none
 - **Parallel**: no
+
+### T-008-08 - Make Daily/Total DD overlay refresh live and sync Total DD baseline
+- **Status**: done 2026-12-23
+- **Goal**: Owner Q-016/ADR-0005: recompute/redraw DD overlay on tick and 1s timer (server clock) so Daily/Total DD stay live; seed/adopt documented reference initbal read-only when clone initbal key missing or still equals auto-seeded day balance so Total DD matches the main expert without touching reference key/state; refresh panel initial balance display when adopted.
+- **Files**: `src/risk/DrawdownOverlay.mqh`, `src/engine/Runtime.mqh`, `src/engine/RuntimePersist.mqh`, `tests/pure/test_dd_live_sync.py`, `docs/adr/0005-live-dd-overlay-and-session-countdown-sync.md`, `docs/open-questions.md`, `specs/008-drawdown-and-risk-protection/{spec,plan,tasks}.md`, `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`
+- **Acceptance**: DD recalculates on tick/timer; clone/ref Daily+Total DD match and update live; clone initbal migration read-only (reference key never written); absent ref/explicit override preserved; live 0 positions/0 orders clean.
+- **Test**: `python -m unittest tests.pure.test_dd_live_sync tests.pure.test_dd_math tests.pure.test_dd_overlay_text tests.pure.test_runtime_integration`
+- **Evidence**: `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`
+- **Requirements**: FR-029
+- **Depends**: T-008-01, T-008-02
+- **Parallel**: no

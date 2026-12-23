@@ -42,3 +42,14 @@
 - **Requirements**: FR-052
 - **Depends**: T-017-03
 - **Parallel**: no
+
+### T-017-05 - Make session countdown seconds live and hide outside final window
+- **Status**: done 2026-12-23
+- **Goal**: Owner Q-016/ADR-0005: compute session remaining from full server seconds, show DDH_SESS only when enabled and 0<remaining<=InpSessionCountdownMin*60, update text every 1s timer second, delete DDH_SESS when not visible so it hides at 0/outside window and reappears for next session end.
+- **Files**: `src/tools/Sessions.mqh`, `src/engine/Runtime.mqh`, `tests/pure/test_session_countdown.py`, `docs/adr/0005-live-dd-overlay-and-session-countdown-sync.md`, `docs/open-questions.md`, `specs/017-chart-tools-sessions-ichimoku/{spec,plan,tasks}.md`, `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`
+- **Acceptance**: remaining seconds tick 05:00->00:01 in final threshold window, hidden/deleted at 0 and outside window, recreated next window; format `<Session> closes in  MM:SS` preserved; live stale DDH_SESS removed while reference untouched.
+- **Test**: `python -m unittest tests.pure.test_session_countdown tests.pure.test_sessions tests.pure.test_runtime_integration`
+- **Evidence**: `docs/verification/live-dd-drawdown-session-sync-2026-12-23.md`
+- **Requirements**: FR-051
+- **Depends**: T-017-01, T-017-02
+- **Parallel**: no

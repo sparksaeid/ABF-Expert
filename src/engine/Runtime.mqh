@@ -69,6 +69,34 @@ void RtRuntimeDeinit()
    GlobalVariablesFlush();
 }
 
+datetime RtServerNow()
+{
+   datetime now = TimeTradeServer();
+   return now > 0 ? now : TimeCurrent();
+}
+
+double RtRefreshDdState()
+{
+   long account = RtAccount();
+   double equity = AccountInfoDouble(ACCOUNT_EQUITY);
+   double balance = AccountInfoDouble(ACCOUNT_BALANCE);
+   MqlDateTime dt;
+   TimeToStruct(RtServerNow(), dt);
+   long dayKey = (long)dt.year * 10000 + dt.mon * 100 + dt.day;
+   double dayBal = balance;
+   long storedKey = 0;
+   DdUpdateDayBalance(account, dayKey, balance, dayBal, storedKey);
+   bool initChanged = false;
+   double initBal = DdResolveInitialBalance(account, InpMagic, dayBal, initChanged);
+   if(initChanged)
+      RtSetTextIfPresent("PPUI_EDIT_INITBAL", DoubleToString(initBal, 2));
+   double total = TotalDdPercent(equity, initBal);
+   double daily = DailyDdPercent(equity, dayBal);
+   g_rtLastDailyDd = daily;
+   g_rtLastTotalDd = total;
+   return daily;
+}
+
 void RtRuntimeTick()
 {
    datetime barTime = iTime(_Symbol, PERIOD_CURRENT, 0);
@@ -76,21 +104,10 @@ void RtRuntimeTick()
       RtToolEngineRefreshAll(ChartID());
    if(barTime > 0)
       g_rtLastBarTime = barTime;
+   double daily = RtRefreshDdState();
    long account = RtAccount();
    double equity = AccountInfoDouble(ACCOUNT_EQUITY);
    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
-   double initBal = StateGetDouble(StateAccountInitBalanceKey(account, InpMagic),
-                                  InpInitialBalance > 0.0 ? InpInitialBalance : balance);
-   MqlDateTime dt;
-   TimeToStruct(TimeCurrent(), dt);
-   long dayKey = (long)dt.year * 10000 + dt.mon * 100 + dt.day;
-   double dayBal = balance;
-   long storedKey = 0;
-   DdUpdateDayBalance(account, dayKey, balance, dayBal, storedKey);
-   double total = TotalDdPercent(equity, initBal);
-   double daily = DailyDdPercent(equity, dayBal);
-   g_rtLastDailyDd = daily;
-   g_rtLastTotalDd = total;
    RtTradeUiSync();
    RtSetupUpdateLiveLabel();
    if(g_rtProfitLimitOn)
@@ -125,20 +142,23 @@ void RtRuntimeTick()
 
 void RtRuntimeTimer()
 {
+   RtRefreshDdState();
+   RtTradeUiSync();
    if(ToolRegistryIsEnabled("news") && g_rtNewsRetryPending && g_rtNewsLastFetch > 0 &&
       FfNewsRetryDue((int)(TimeCurrent() - g_rtNewsLastFetch)))
       RtFetchAndPlotNews();
    int periodSec = PeriodSeconds(PERIOD_CURRENT);
    datetime barTime = iTime(_Symbol, PERIOD_CURRENT, 0);
-   int remaining = periodSec - (int)(TimeCurrent() - barTime);
+   int remaining = periodSec - (int)(RtServerNow() - barTime);
    if(remaining < 0) remaining = 0;
    CandleTimerRender(ChartID(), ToolRegistryIsEnabled("candletimer"), remaining);
    MqlDateTime dt;
-   TimeToStruct(TimeCurrent(), dt);
-   int serverNow = dt.hour * 60 + dt.min;
+   TimeToStruct(RtServerNow(), dt);
+   int serverNowSeconds = dt.hour * 3600 + dt.min * 60 + dt.sec;
+   bool sessionShown = false;
    for(int s = 0; s < 3; s++)
    {
-      if(!SessionCountdownVisible(s, serverNow))
+      if(!SessionCountdownVisible(s, serverNowSeconds))
          continue;
       string cname = SessionCountdownName();
       if(ObjectFind(ChartID(), cname) < 0)
@@ -150,9 +170,12 @@ void RtRuntimeTimer()
       ObjectSetInteger(ChartID(), cname, OBJPROP_COLOR, 16742697);
       ObjectSetInteger(ChartID(), cname, OBJPROP_ZORDER, 100000);
       ObjectSetString(ChartID(), cname, OBJPROP_TEXT,
-                      SessionWindowText(s, SessionRemainingSeconds(s, serverNow)));
+                      SessionWindowText(s, SessionRemainingSeconds(s, serverNowSeconds)));
+      sessionShown = true;
       break;
    }
+   if(!sessionShown && ObjectFind(ChartID(), SessionCountdownName()) >= 0)
+      ObjectDelete(ChartID(), SessionCountdownName());
 }
 
 void RtHandleTradeTransaction(const MqlTradeTransaction &trans)

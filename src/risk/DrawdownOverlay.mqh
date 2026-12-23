@@ -48,6 +48,60 @@ void DdUpdateDayBalance(const long account, const long currentDayKey, const doub
    }
 }
 
+// Owner Q-016/ADR-0005: when the clone magic key is missing or still equals the auto-seeded
+// day balance, seed/adopt the documented reference magic initial balance read-only so Total DD
+// matches the main expert; the reference key itself is never written.
+bool DdShouldAdoptReferenceInitBal(const double ownInitBal, const double dayBalance,
+                                   const double referenceInitBal, const bool hasReferenceInitBal)
+{
+   if(!hasReferenceInitBal || ownInitBal <= 0.0 || dayBalance <= 0.0 || referenceInitBal <= 0.0)
+      return false;
+   if(MathAbs(referenceInitBal - ownInitBal) < 0.005)
+      return false;
+   return MathAbs(ownInitBal - dayBalance) < 0.005;
+}
+
+double DdSeedInitialBalance(const long account, const long magic, const double balance)
+{
+   if(InpInitialBalance > 0.0)
+      return InpInitialBalance;
+   if(magic != 990011)
+   {
+      string refKey = StateAccountInitBalanceKey(account, 990011);
+      if(GlobalVariableCheck(refKey) && GlobalVariableGet(refKey) > 0.0)
+         return GlobalVariableGet(refKey);
+   }
+   return balance;
+}
+
+double DdResolveInitialBalance(const long account, const long magic, const double dayBalance,
+                               bool &changed)
+{
+   changed = false;
+   string ownKey = StateAccountInitBalanceKey(account, magic);
+   if(!GlobalVariableCheck(ownKey))
+   {
+      double seed = DdSeedInitialBalance(account, magic, AccountInfoDouble(ACCOUNT_BALANCE));
+      StateSetDouble(ownKey, seed);
+      changed = true;
+      return seed;
+   }
+   double own = GlobalVariableGet(ownKey);
+   if(magic != 990011)
+   {
+      string refKey = StateAccountInitBalanceKey(account, 990011);
+      bool hasRef = GlobalVariableCheck(refKey);
+      double refBal = hasRef ? GlobalVariableGet(refKey) : 0.0;
+      if(DdShouldAdoptReferenceInitBal(own, dayBalance, refBal, hasRef))
+      {
+         own = refBal;
+         StateSetDouble(ownKey, own);
+         changed = true;
+      }
+   }
+   return own;
+}
+
 void DdOverlayShiftOffsets(int &offsetX, int &offsetY, const int dx, const int dy)
 {
    offsetX += dx;
