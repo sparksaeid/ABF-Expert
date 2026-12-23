@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to ABF Expert are recorded here. Releases `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
+All notable changes to ABF Expert are recorded here. Releases `1.0.6` (theme display and selected-border visual parity patch), `1.0.5` (flat control borders visual parity patch), `1.0.4` (H1 Key Levels live refinement patch), `1.0.3` (live reference parity sweep
 patch), `1.0.2` (clone magic separation patch), `1.0.1` (compatible panel parity patch) and `1.0.0` are qualified under SRS 16.3 with
-declared bounded/disclosed residuals; annotated tags `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+declared bounded/disclosed residuals; annotated tags `v1.0.6`, `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`.
+
+## [1.0.6] - 2026-12-23
+
+### Fixed
+
+- Owner-reported TV DARK/LIGHT selected-button state and applied-theme mismatch: selected theme button now uses white border `OBJPROP_BORDER_COLOR=16777215` (other `4997180`; default light selects TVLIGHT) while state/color/bg remain `0/16777215/11544476`; `CHART_COLOR_CANDLE_BULL`/`CHART_COLOR_CANDLE_BEAR` now match theme up/down colors (solid candles), grid/volume hidden (`CHART_SHOW_GRID=false`, `CHART_SHOW_VOLUMES=CHART_VOLUME_HIDE`) and bid/ask lines shown (PR #162; T-018-06; FR-053).
+
+### Verification
+
+- Live property/pixel comparison record: `docs/verification/live-theme-parity-2026-12-23.md` (13 theme colors + 11 display flags match reference in light/dark; selected border property/pixels match; clone/reference TV button rows pixel-identical; solid candles, 0 grid/volume pixels; final light tools off, 0 positions / 0 orders).
+- Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `ed74f77`).
+- Compile 0 errors/0 warnings; 168 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.6`; PR/main CI and tag target recorded in post-release sync.
+- Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.5 residuals plus theme display verified with tools off; theme state persistence across reload unchanged/unclaimed.
 
 ## [1.0.5] - 2026-12-23
 
