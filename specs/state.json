@@ -1226,6 +1226,12 @@
         "number": 174,
         "merge_commit": "1134aa3",
         "title": "fix(runtime): sync Daily/Total DD with reference and live seconds session countdown (FR-029, FR-051)"
+      },
+      {
+        "number": 175,
+        "merge_commit": "1a6bfde",
+        "title": "release(1.0.10): close live DD and session countdown sync patch after independent audit PASS",
+        "merged_at": "2026-12-23T14:51:16Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -2223,12 +2229,20 @@
       "date": "2026-12-23",
       "status": "released",
       "tag": "v1.0.10",
-      "tag_target": "annotated tag v1.0.10 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.10 -> release commit 77d617f (release closure PR #175 head)",
       "authorization": "owner 2026-12-23 live DD/session countdown request, Q-016/ADR-0005 and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-23-dd-session-sync-patch.md",
       "source_fix": "PR #174 T-008-08/T-017-05 owner Q-016/ADR-0005 live DD overlay refresh/reference initbal read-only sync and live seconds session countdown hide; live record docs/verification/live-dd-drawdown-session-sync-2026-12-23.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.9 disclosures retained; 1.0.10 reference initbal fallback is read-only and skipped for InpMagic=990011/explicit value/absent ref; live default-5 real close boundary not observed (temporary threshold probe restored); DD static while flat (equity=balance), timer/load migration and stale DDH_SESS deletion observed; static-contract/live evidence boundary noted."
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.9 disclosures retained; 1.0.10 reference initbal fallback is read-only and skipped for InpMagic=990011/explicit value/absent ref; live default-5 real close boundary not observed (temporary threshold probe restored); DD static while flat (equity=balance), timer/load migration and stale DDH_SESS deletion observed; static-contract/live evidence boundary noted.",
+      "closure_pr": 175,
+      "release_commit": "77d617f",
+      "merge_commit": "1a6bfde",
+      "merged_at": "2026-12-23T14:51:16Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51360829121 (success, head 77d617f, tag v1.0.10)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51361010074 (success, merge commit 1a6bfde)"
+    },
+    "pr_ci_run_pr175": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51360829121 (success, head 77d617f, tag v1.0.10)",
+    "main_ci_run_pr175": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51361010074 (success, merge commit 1a6bfde)"
   }
 }
