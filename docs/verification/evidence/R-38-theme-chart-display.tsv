@@ -1,0 +1,15 @@
+property	reference_light	reference_dark	clone_before_light	clone_before_dark	clone_after_verified
+color_candle_bull	8493320	10135078	0	0	8493320 / 10135078 (same as chart up)
+color_candle_bear	4536050	5264367	16777215	16777215	4536050 / 5264367 (same as chart down)
+show_grid	0	0	1	1	0
+show_volumes	0	0	1	1	0 (CHART_VOLUME_HIDE)
+show_bid_line	1	1	1	1	1
+show_ask_line	1	1	0	0	1
+show_last_line	0	0	0	0	0
+show_period_sep	0	0	0	0	0
+show_ohlc	0	0	0	0	0
+show_trade_levels	1	1	1	1	1
+show_date_scale	1	1	1	1	1
+show_price_scale	1	1	1	1	1
+show_one_click	0	0	0	0	0
+mode	1	1	1	1	1

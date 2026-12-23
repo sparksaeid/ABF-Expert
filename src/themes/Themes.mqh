@@ -10,7 +10,9 @@ long ThemeChartColor(const string property, const bool dark)
       if(property == "foreground") return 12498354;
       if(property == "chart_line") return 12498354;
       if(property == "up") return 10135078;
+      if(property == "candle_bull") return 10135078;
       if(property == "down") return 5264367;
+      if(property == "candle_bear") return 5264367;
       if(property == "grid") return 2957854;
       if(property == "volume") return 7890010;
       if(property == "bid") return 5264367;
@@ -23,7 +25,9 @@ long ThemeChartColor(const string property, const bool dark)
    if(property == "foreground") return 2234131;
    if(property == "chart_line") return 8813432;
    if(property == "up") return 8493320;
+   if(property == "candle_bull") return 8493320;
    if(property == "down") return 4536050;
+   if(property == "candle_bear") return 4536050;
    if(property == "grid") return 16446448;
    if(property == "volume") return 13153450;
    if(property == "bid") return 4536050;
@@ -35,7 +39,7 @@ long ThemeChartColor(const string property, const bool dark)
 
 int ThemeChartPropertyCount()
 {
-   return 11;
+   return 13;
 }
 
 long ThemeBlendColor(const long c0, const long c1, const double t)
@@ -84,12 +88,19 @@ void ThemeApplyChart(const long chartId, const bool dark)
    ChartSetInteger(chartId, CHART_COLOR_CHART_LINE, ThemeChartColor("chart_line", dark));
    ChartSetInteger(chartId, CHART_COLOR_CHART_UP, ThemeChartColor("up", dark));
    ChartSetInteger(chartId, CHART_COLOR_CHART_DOWN, ThemeChartColor("down", dark));
+   ChartSetInteger(chartId, CHART_COLOR_CANDLE_BULL, ThemeChartColor("candle_bull", dark));
+   ChartSetInteger(chartId, CHART_COLOR_CANDLE_BEAR, ThemeChartColor("candle_bear", dark));
    ChartSetInteger(chartId, CHART_COLOR_GRID, ThemeChartColor("grid", dark));
    ChartSetInteger(chartId, CHART_COLOR_VOLUME, ThemeChartColor("volume", dark));
    ChartSetInteger(chartId, CHART_COLOR_BID, ThemeChartColor("bid", dark));
    ChartSetInteger(chartId, CHART_COLOR_ASK, ThemeChartColor("ask", dark));
    ChartSetInteger(chartId, CHART_COLOR_LAST, ThemeChartColor("last", dark));
    ChartSetInteger(chartId, CHART_COLOR_STOP_LEVEL, ThemeChartColor("stop_level", dark));
+   // Live reference chart display: grid/volume hidden, bid/ask lines shown (no hollow default candles).
+   ChartSetInteger(chartId, CHART_SHOW_GRID, false);
+   ChartSetInteger(chartId, CHART_SHOW_VOLUMES, CHART_VOLUME_HIDE);
+   ChartSetInteger(chartId, CHART_SHOW_BID_LINE, true);
+   ChartSetInteger(chartId, CHART_SHOW_ASK_LINE, true);
    ChartRedraw(chartId);
 }
 
