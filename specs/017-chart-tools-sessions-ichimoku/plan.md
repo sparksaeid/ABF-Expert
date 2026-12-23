@@ -14,7 +14,7 @@ Pure server-time/DST/countdown math in `TimeMath.mqh`; session bands/countdown r
 - `src/core/TimeMath.mqh` — server/DST day-boundary/countdown pure math
 - `src/tools/Sessions.mqh` — 39 bands, DST/input shifts, countdown
 - `src/tools/Ichimoku.mqh`, `IchimokuMath.mqh` — Ichimoku formulas/displacement/blend/render
-- `tests/pure/test_sessions.py`, `test_ichimoku.py` — pure R-23/R-24 tests
+- `tests/pure/test_sessions.py`, `test_session_countdown.py`, `test_ichimoku.py` — pure R-23/R-24 tests
 - `tests/fixtures/overlays/` — sanitized R-23/R-24 fixtures
 
 ## Data and persistence notes
@@ -34,5 +34,6 @@ Pure server-time/DST/countdown math in `TimeMath.mqh`; session bands/countdown r
 
 ## Decisions and open items
 - Live 2026-12-22 Ichimoku displacement: use `RtIchimokuShiftedTime` bar-index displacement for cloud A/B times and CB crossing split span; live H1 reference spans daily/weekend gaps exactly.
+- Live 2026-12-23 session countdown (owner Q-016/ADR-0005): full server seconds, visible in final threshold window only, updated every timer second, `DDH_SESS` deleted when outside window/disabled; format and R-23 rules unchanged.
 - Malformed C102 CB rows with seconds excluded per R-24; no invented fix to imported fixture.
 - Global assumptions/decisions: `docs/open-questions.md`, `docs/constitution.md`, `docs/adr/`.

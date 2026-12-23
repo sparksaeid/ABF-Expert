@@ -50,7 +50,7 @@ string SessionWindowText(const int sessionIndex, const int remainingSeconds)
                                remainingSeconds);
 }
 
-int SessionRemainingSeconds(const int sessionIndex, const int serverNowMinutes)
+int SessionRemainingSeconds(const int sessionIndex, const int serverNowSeconds)
 {
    int closeInput = InpTokyoClose;
    if(sessionIndex == 1)
@@ -58,17 +58,21 @@ int SessionRemainingSeconds(const int sessionIndex, const int serverNowMinutes)
    else if(sessionIndex == 2)
       closeInput = InpNYClose;
    int closeMinutes = SessionServerCloseMinutes(sessionIndex, closeInput, InpSessionLocalDST);
-   int diff = closeMinutes - serverNowMinutes;
+   int closeSeconds = closeMinutes * 60;
+   int diff = closeSeconds - serverNowSeconds;
    if(diff < 0)
-      diff += 1440;
-   return diff * 60;
+      diff += 86400;
+   return diff;
 }
 
-bool SessionCountdownVisible(const int sessionIndex, const int serverNowMinutes)
+bool SessionCountdownVisible(const int sessionIndex, const int serverNowSeconds)
 {
    if(!InpSessionCountdown)
       return false;
-   return ShouldShowCountdown(SessionRemainingSeconds(sessionIndex, serverNowMinutes), InpSessionCountdownMin);
+   int remainingSeconds = SessionRemainingSeconds(sessionIndex, serverNowSeconds);
+   if(remainingSeconds <= 0)
+      return false;
+   return ShouldShowCountdown(remainingSeconds, InpSessionCountdownMin);
 }
 
 #endif // ABF_SESSIONS_MQH

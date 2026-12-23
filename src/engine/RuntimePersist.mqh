@@ -46,7 +46,7 @@ void RtSyncPanelTexts()
    RtSetTextIfPresent("PPUI_EDIT_DD_DAILY", RtFormatNumber(RtLayoutText("PPUI_EDIT_DD_DAILY"), RtBoxState("PPUI_EDIT_DD_DAILY", "ddd")));
    RtSetTextIfPresent("PPUI_EDIT_DD_MAX", RtFormatNumber(RtLayoutText("PPUI_EDIT_DD_MAX"), RtBoxState("PPUI_EDIT_DD_MAX", "ddm")));
    string initKey = StateAccountInitBalanceKey(account, InpMagic);
-   double initFallback = InpInitialBalance > 0.0 ? InpInitialBalance : AccountInfoDouble(ACCOUNT_BALANCE);
+   double initFallback = DdSeedInitialBalance(account, InpMagic, AccountInfoDouble(ACCOUNT_BALANCE));
    RtSetTextIfPresent("PPUI_EDIT_INITBAL", DoubleToString(StateGetDouble(initKey, initFallback), 2));
    RtSetTextIfPresent("PPUI_BTN_DIR", EntryDirText(g_rtMarketBuy));
    RtSyncSubButtonLabels();
@@ -116,7 +116,7 @@ void RtLoadRuntimeState()
       g_rtTfLineOn[s] = StateGetBool(RtKey("tfl" + IntegerToString(s)), tfDefaults[s]);
    string initKey = StateAccountInitBalanceKey(account, InpMagic);
    if(!GlobalVariableCheck(initKey))
-      StateSetDouble(initKey, InpInitialBalance > 0.0 ? InpInitialBalance : AccountInfoDouble(ACCOUNT_BALANCE));
+      StateSetDouble(initKey, DdSeedInitialBalance(account, InpMagic, AccountInfoDouble(ACCOUNT_BALANCE)));
 }
 
 void RtStoreBox(const string objectName, const string key)
