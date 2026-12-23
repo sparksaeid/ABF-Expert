@@ -1,11 +1,11 @@
 {
   "phase": 5,
-  "current_feature": "release-1.0.4",
+  "current_feature": "release-1.0.5",
   "phase_status": "complete",
-  "release": "1.0.4",
+  "release": "1.0.5",
   "release_status": "released",
   "deployment_status": "not_deployed",
-  "next_action": "Patch release 1.0.4 closed and tagged. Release closure PR #157 merged as 5d76b1b with annotated tag v1.0.4 -> release commit d5a0281 (PR CI 51150307397 and post-merge main CI 51150508086 succeeded). Follow-up owner-authorized live side-by-side sweep refined H1 Key Levels to the observed dynamic rule (PDH + last completed NY/Asia/London highs + London low below current bid, sorted by price descending, dynamic chart right-edge t2) in PR #155 (T-016-04) and recorded additional live theme/section/hotkey/OBJECTS/residual probe notes in PR #156. Live record docs/verification/live-parity-sweep-2026-12-22.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md PASS; VERSION 1.0.4, CHANGELOG [1.0.4], README/BOARD/state released and annotated tag v1.0.4 agree; deployment remains not_deployed. Bounded residuals retained honestly (FVG/IFVG/OB score/selection/filter, reference OBJECTS probe, SHIFTMARK tooltip probe, H4/D1 live non-reexercise, cross-day Key Levels edge cases); not claimed exact parity. No further release action pending.",
+  "next_action": "Patch release 1.0.5 closed and tagged. Follow-up owner-reported visual mismatch (reference flat controls vs clone 3D bevels) fixed in PR #159 (T-003-10): OBJ_BUTTON/OBJ_EDIT use OBJPROP_BORDER_COLOR 4997180 and OBJ_RECTANGLE_LABEL uses OBJPROP_BORDER_TYPE=BORDER_FLAT across panel, setup lock buttons, EMA box/DDH; active EMA box chips sync OBJPROP_STATE=1. Live pixel comparison recorded in docs/verification/live-panel-flat-controls-2026-12-23.md; fresh independent non-implementer audit docs/verification/independent-verification-2026-12-23-flat-borders-patch.md PASS; VERSION 1.0.5, CHANGELOG [1.0.5], README/BOARD/state released and annotated tag v1.0.5 agree; deployment remains not_deployed. Bounded residuals retained honestly (FVG/IFVG/OB score/selection/filter, reference OBJECTS/SHIFTMARK probes, H4/D1 live non-reexercise, cross-day Key Levels edges); not claimed exact parity.",
   "repository": {
     "remote": "origin",
     "url": "https://github.com/sparksaeid/ABF-Expert",
@@ -203,10 +203,10 @@
     "specify_integration": "generic",
     "codebase_memory_project": "abf-expert",
     "codebase_memory_status": "ready",
-    "codebase_memory_indexed_at": "2026-12-22T19:28:14Z",
-    "codebase_memory_generation": "2026-12-22T19:28:14Z",
-    "codebase_memory_nodes": 3814,
-    "codebase_memory_edges": 8587,
+    "codebase_memory_indexed_at": "2026-12-23T06:12:35Z",
+    "codebase_memory_generation": "2026-12-23T06:12:35Z",
+    "codebase_memory_nodes": 3833,
+    "codebase_memory_edges": 8640,
     "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
   },
   "evidence": {
@@ -1141,6 +1141,11 @@
         "merge_commit": "5d76b1b",
         "title": "release(1.0.4): close H1 Key Levels live refinement patch after independent audit PASS",
         "merged_at": "2026-12-22T19:34:19Z"
+      },
+      {
+        "number": 159,
+        "merge_commit": "a6cfc64",
+        "title": "fix(panel): match live flat control borders and EMA chip pressed state (FR-001)"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -1903,10 +1908,10 @@
       "specify_integration": "generic",
       "codebase_memory_project": "abf-expert",
       "codebase_memory_status": "ready",
-      "codebase_memory_indexed_at": "2026-12-22T19:28:14Z",
-      "codebase_memory_generation": "2026-12-22T19:28:14Z",
-      "codebase_memory_nodes": 3814,
-      "codebase_memory_edges": 8587,
+      "codebase_memory_indexed_at": "2026-12-23T06:12:35Z",
+      "codebase_memory_generation": "2026-12-23T06:12:35Z",
+      "codebase_memory_nodes": 3833,
+      "codebase_memory_edges": 8640,
       "codebase_memory_limitations": "docs/, tools/ and scripts/ excluded; MQL5 parser limitation documented; parse_partial non-MQL5 .specify/scripts/powershell/common.ps1 lines 421/425; coverage best-effort (MQL5 paths not_tracked); source read fallback required."
     },
     "live_parity_sweep_2026_12_22": {
@@ -1984,6 +1989,24 @@
       "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150508086 (success, merge commit 5d76b1b)"
     },
     "pr_ci_run_pr157": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150307397 (success, head d5a0281, tag v1.0.4)",
-    "main_ci_run_pr157": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150508086 (success, merge commit 5d76b1b)"
+    "main_ci_run_pr157": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51150508086 (success, merge commit 5d76b1b)",
+    "live_panel_flat_controls_2026_12_23": {
+      "artifact": "docs/verification/live-panel-flat-controls-2026-12-23.md",
+      "status": "implementer live pixel comparison recorded; PR #159 fix; release 1.0.5 closure",
+      "finding": "reference OBJ_BUTTON/OBJ_EDIT border RGB(60,64,76)=4997180 and OBJ_RECTANGLE_LABEL BORDER_FLAT; clone default 3D bevel/raised; active EMA chip state1 pressed interior 26,184,93",
+      "final_state": "clone/reference tools off; 0 positions / 0 orders; raw screenshots local-only"
+    },
+    "patch_release_closure_1_0_5": {
+      "version": "1.0.5",
+      "date": "2026-12-23",
+      "status": "released",
+      "tag": "v1.0.5",
+      "tag_target": "annotated tag v1.0.5 -> release closure PR head (recorded in post-release sync)",
+      "authorization": "owner 2026-12-23 visual parity report and owner blanket authorization 2026-12-19 release-closure scope",
+      "independent_verification": "docs/verification/independent-verification-2026-12-23-flat-borders-patch.md",
+      "source_fix": "PR #159 T-003-10 flat control borders and active EMA chip state; live record docs/verification/live-panel-flat-controls-2026-12-23.md",
+      "deployment_status": "not_deployed (separate gate; no deployment performed)",
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.4 disclosures retained; 1.0.5 fix is exact live pixel-border/state parity for tested controls; untested setup-lock live visual/tooltips and prior FVG/IFVG/OB/OBJECTS/SHIFTMARK/H4-D1 residuals remain bounded and disclosed; independent audit non-blocking N-2 pre-existing EMA-chip click-reset edge and N-3 task Files-list precision recorded for follow-up"
+    }
   }
 }

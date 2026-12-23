@@ -96,7 +96,7 @@
 ### T-003-10 - Match reference flat control borders (no 3D bevel)
 - **Status**: done 2026-12-23
 - **Goal**: Owner reported reference buttons appear flat while clone buttons look 3D; match reference flat borders on all buttons/edits (`OBJPROP_BORDER_COLOR=4997180`: panel, setup lock controls, EMA box chips) and rectangle labels (`OBJPROP_BORDER_TYPE=BORDER_FLAT`: panel background/headers/separators, EMA box, DDH box), fix observed active EMA chip `OBJPROP_STATE=1` pressed state, and verify live.
-- **Files**: `src/panel/PanelControls.mqh`, `src/engine/RuntimeSetupUi.mqh`, `src/engine/ToolEngineEma.mqh`, `src/risk/DrawdownOverlay.mqh`, `tests/pure/test_panel_render.py`, `tests/pure/test_setup_style.py`, `specs/003-panel-frame-and-behavior/{spec,plan,tasks}.md`, `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`, `docs/verification/live-panel-flat-controls-2026-12-23.md`
+- **Files**: `src/panel/PanelControls.mqh`, `src/engine/RuntimeSetupUi.mqh`, `src/engine/ToolEngineEma.mqh`, `src/risk/DrawdownOverlay.mqh`, `tests/pure/test_panel_render.py`, `specs/003-panel-frame-and-behavior/{spec,plan,tasks}.md`, `docs/verification/evidence/R-37-panel-live-glyphs-states.tsv`, `docs/verification/live-panel-flat-controls-2026-12-23.md`
 - **Acceptance**: Reference pixel border uniform RGB 60,64,76 (4997180); clone border pixels/UI match on panel buttons/edits and rectangle labels with no 3D light/dark bevel; EMA chip active state/pressed interior matches reference; compile 0/0, tests/gates green; final live state clean flat 0 positions / 0 orders.
 - **Test**: `python -m unittest tests.pure.test_panel_render tests.pure.test_setup_style tests.pure.test_ema_names`
 - **Evidence**: `docs/verification/live-panel-flat-controls-2026-12-23.md`
