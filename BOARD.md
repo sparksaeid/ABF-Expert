@@ -25,7 +25,7 @@
 
 1. **Owner-requested clone panel removals + top-layer panel:** PR #168 (T-003-11/T-003-12/T-020-06, Q-014/ADR-0003) removes `PPUI_SPREAD` ("42 pts") and robot `PPUI_BTN_SOUND` (137-row clone layout/87 inputs derived from historical R-36 139 rows/88-input reference), removes sound input/state/persistence/subsystem (`src/diag/Sound.mqh` deleted), sets expert panel/DDH/EMA-box/setup controls to zorder 100000/100001/100050 (`ABF_SHIFTMARK` 100000) and renders chart tool drawings `OBJPROP_BACK=true` so indicator/tool lines stay behind the panel. Live evidence: `docs/verification/live-panel-owner-removals-2026-12-23.md`.
 2. **Independent patch audit:** fresh non-implementer read-only audit on `5ca2b29` (`docs/verification/independent-verification-2026-12-23-owner-removals-zorder-patch.md`) returned PASS / QUALIFIED FOR PATCH RELEASE CLOSURE with non-blocking notes (N-1 post-audit 1.0.8 metadata sync, N-2 stale comments/transcription, N-3 static-contract/live-evidence boundary).
-3. **Release closure:** sets `VERSION` `1.0.8`, `CHANGELOG [1.0.8]`, README/BOARD/state released and annotated tag `v1.0.8` -> release closure PR head; `deployment_status` remains `not_deployed`; PR/main CI and tag metadata recorded in the post-release sync.
+3. **Release closure:** sets `VERSION` `1.0.8`, `CHANGELOG [1.0.8]`, README/BOARD/state released and annotated tag `v1.0.8` -> release commit `fe8c76b`; PR #169 merged as `2e9fe56`; PR CI `51348520882` and post-merge main CI `51348621801` succeeded; `deployment_status` remains `not_deployed`.
 
 ## Patch release 1.0.7 closure status
 

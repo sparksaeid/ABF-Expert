@@ -1188,6 +1188,12 @@
         "number": 168,
         "merge_commit": "5ca2b29",
         "title": "fix(panel): remove owner-excluded spread/sound controls and keep panel on top (FR-001, FR-060)"
+      },
+      {
+        "number": 169,
+        "merge_commit": "2e9fe56",
+        "title": "release(1.0.8): close owner panel spread/sound removal and top-layer z-order patch after independent audit PASS",
+        "merged_at": "2026-12-23T13:51:49Z"
       }
     ],
     "main_ci_run_pr12": "https://github.com/sparksaeid/ABF-Expert/actions/runs/49738877381 (success, 78e4861)",
@@ -2125,12 +2131,20 @@
       "date": "2026-12-23",
       "status": "released",
       "tag": "v1.0.8",
-      "tag_target": "annotated tag v1.0.8 -> release closure PR head (recorded in post-release sync)",
+      "tag_target": "annotated tag v1.0.8 -> release commit fe8c76b (release closure PR #169 head)",
       "authorization": "owner 2026-12-23 spread/sound removal + panel top-layer request, Q-014/ADR-0003 and owner blanket authorization 2026-12-19 release-closure scope",
       "independent_verification": "docs/verification/independent-verification-2026-12-23-owner-removals-zorder-patch.md",
       "source_fix": "PR #168 T-003-11/T-003-12/T-020-06 owner Q-014 spread/sound control removal and expert top-layer z-order/background layering; live record docs/verification/live-panel-owner-removals-2026-12-23.md",
       "deployment_status": "not_deployed (separate gate; no deployment performed)",
-      "bounded_disclosures": "all previously accepted 1.0.0-1.0.7 disclosures retained; 1.0.8 owner removals are clone-only deviations authorized by Q-014/ADR-0003 with archived 139-row R-36/88-input reference fixtures retained; live zorder/background pixel proof uses active EMA tool (other 21 tool families not individually re-swept); static-token tests + compile + live record form MQL5 verification boundary; audit N-2 cosmetic stale comments/footer spacing noted as non-blocking"
-    }
+      "bounded_disclosures": "all previously accepted 1.0.0-1.0.7 disclosures retained; 1.0.8 owner removals are clone-only deviations authorized by Q-014/ADR-0003 with archived 139-row R-36/88-input reference fixtures retained; live zorder/background pixel proof uses active EMA tool (other 21 tool families not individually re-swept); static-token tests + compile + live record form MQL5 verification boundary; audit N-2 cosmetic stale comments/footer spacing noted as non-blocking",
+      "closure_pr": 169,
+      "release_commit": "fe8c76b",
+      "merge_commit": "2e9fe56",
+      "merged_at": "2026-12-23T13:51:49Z",
+      "release_commit_ci": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348520882 (success, head fe8c76b, tag v1.0.8)",
+      "main_ci_after_merge": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348621801 (success, merge commit 2e9fe56)"
+    },
+    "pr_ci_run_pr169": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348520882 (success, head fe8c76b, tag v1.0.8)",
+    "main_ci_run_pr169": "https://github.com/sparksaeid/ABF-Expert/actions/runs/51348621801 (success, merge commit 2e9fe56)"
   }
 }
