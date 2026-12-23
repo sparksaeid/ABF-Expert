@@ -125,3 +125,14 @@
 - **Requirements**: FR-001
 - **Depends**: T-003-02, T-003-10
 - **Parallel**: no
+
+### T-003-13 - Justify owner panel content and widen tight labels
+- **Status**: done 2026-12-23
+- **Goal**: Owner requested both-side justification of expert UI content and fully visible button labels (right side had recessed edges while left buttons aligned). Set clone panel content bounds x=10..300 (width 290, symmetric 11px margins in PPUI_BG), right-align every interactive row to x=300 with equal column grids/gaps, widen tight text buttons (HIDE PANEL w76, TRAIL STOP w74, PROFIT TRAIL w78, RISK GUARD w75, PROFIT LIMIT w77, AUTO CLOSE w80), chart-tool sub-buttons 45px, TFStyle alternate row 5x54px, footer 44px buttons; preserve all 137 names/order/y/heights/texts/fonts/colors and historical R-36/R-37/R-31/SRS; derive R-40 clone fixture.
+- **Files**: `src/panel/PanelLayout.mqh`, `tests/pure/test_panel_layout.py`, `test_line_setup.py`, `test_panel_input_options.py`, `tests/fixtures/panel/R-40-owner-justified-clone-layout.tsv`, `docs/verification/evidence/R-40-owner-justified-clone-layout.tsv`, `docs/adr/0004-owner-justify-panel-content-and-readable-labels.md`, `docs/open-questions.md`, `specs/003-panel-frame-and-behavior/{spec,plan,tasks}.md`, `docs/verification/live-panel-owner-justify-2026-12-23.md`
+- **Acceptance**: clone table matches R-40 owner-justified fixture exactly; every button/edit row ends at x=300 and section backgrounds/separators span x=10..300; tight labels have widened buttons/minimum padding; historical fixtures unchanged; live reload dump/screenshot shows even right edge and full button texts with debug off; compile 0/0, tests/gates green; final state tools off 0 positions / 0 orders.
+- **Test**: `python -m unittest tests.pure.test_panel_layout tests.pure.test_line_setup tests.pure.test_panel_input_options tests.pure.test_panel_render tests.pure.test_panel_visibility tests.pure.test_panel_sections tests.pure.test_panel_geometry tests.pure.test_panel_zoom`
+- **Evidence**: `docs/verification/live-panel-owner-justify-2026-12-23.md`
+- **Requirements**: FR-001
+- **Depends**: T-003-12
+- **Parallel**: no

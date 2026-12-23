@@ -1,19 +1,22 @@
-"""Panel layout contract tests for the R-36 post-license table (FR-001).
+"""Panel layout contract tests for R-36 history and the owner-justified clone layout (FR-001).
 
-Verifies the copied fixture, the SRS Appendix B -> R-36 transform (remove 3 license objects,
-PPUI_BG height 785, PPUI_* y>42 shift up 15px, header/DDH unchanged) and that the MQL5
-PanelLayout table encodes all 139 fixture rows exactly. R-36 is owner-derived, not
-reference-observed post-removal behavior.
+Verifies the historical R-36 fixture/evidence/transform (remove 3 license objects, PPUI_BG height 785,
+PPUI_* y>42 shift up 15px, header/DDH unchanged, 139 rows) and the derived R-40 clone fixture
+(R-36 minus owner-excluded spread/sound plus owner Q-015 x/width justification 10..300; 137 rows).
+R-36 is owner-derived, not reference-observed post-removal behavior.
 """
 import ast
 import csv
 import re
 import unittest
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "tests" / "fixtures" / "panel" / "R-36-layout.tsv"
 EVIDENCE = ROOT / "docs" / "verification" / "evidence" / "R-36-panel-post-license-layout.tsv"
+CLONE_FIXTURE = ROOT / "tests" / "fixtures" / "panel" / "R-40-owner-justified-clone-layout.tsv"
+CLONE_EVIDENCE = ROOT / "docs" / "verification" / "evidence" / "R-40-owner-justified-clone-layout.tsv"
 SRS = ROOT / "docs" / "source" / "SRS.md"
 LAYOUT = ROOT / "src" / "panel" / "PanelLayout.mqh"
 
@@ -44,8 +47,8 @@ def fixture_logical(value):
     return "".join(out)
 
 
-def read_fixture():
-    with FIXTURE.open(encoding="utf-8", newline="") as f:
+def read_fixture(path=FIXTURE):
+    with path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     ints = {"type", "anchor", "x", "y", "width", "height", "fontsize", "color", "bgcolor", "style", "width_px"}
     decoded = []
@@ -101,12 +104,54 @@ class PanelLayoutTest(unittest.TestCase):
             row = by_name[name]
             self.assertEqual((row["x"], row["y"], row["width"], row["height"]), (x, y, w, h), name)
 
-    def test_mql5_layout_table_matches_clone_rows_exactly(self):
-        """FR-001 + owner Q-014: PanelLayout.mqh encodes 137 R-36 rows minus spread/sound (fields/order exact)."""
+    def test_mql5_layout_table_matches_owner_justified_clone_rows_exactly(self):
+        """FR-001 + Q-014/Q-015: 137 R-36 rows minus spread/sound with justified geometry 10..300; fields exact."""
         fixture = read_fixture()
         removed = {"PPUI_SPREAD", "PPUI_BTN_SOUND"}
-        clone_fixture = [r for r in fixture if r["name"] not in removed]
-        self.assertEqual(len(clone_fixture), 137)
+        base = [r for r in fixture if r["name"] not in removed]
+        self.assertEqual(len(base), 137)
+        self.assertEqual(CLONE_FIXTURE.read_text(encoding="utf-8"),
+                         CLONE_EVIDENCE.read_text(encoding="utf-8"))
+        clone_fixture = read_fixture(CLONE_FIXTURE)
+        self.assertEqual([r["name"] for r in clone_fixture], [r["name"] for r in base])
+        base_by_name = {r["name"]: r for r in base}
+        clone_by_name = {r["name"]: r for r in clone_fixture}
+        for name, row in base_by_name.items():
+            for key, value in row.items():
+                if key in ("x", "width"):
+                    continue
+                self.assertEqual(clone_by_name[name][key], value, f"{name}.{key}")
+        bg = clone_by_name["PPUI_BG"]
+        self.assertEqual((bg["x"], bg["y"], bg["width"], bg["height"]), (-1, 8, 312, 785))
+        self.assertEqual(10 - bg["x"], bg["x"] + bg["width"] - 300)  # 11px margins both sides
+        for row in clone_fixture:
+            if row["name"].startswith("PPUI_") and row["name"] not in ("PPUI_BG", "PPUI_HEAD"):
+                self.assertGreaterEqual(row["x"], 10, row["name"])
+                self.assertLessEqual(row["x"] + row["width"], 300, row["name"])
+        rows_by_y = defaultdict(list)
+        for row in clone_fixture:
+            if row["type"] in (103, 107) and row["y"] < 764:
+                rows_by_y[row["y"]].append(row)
+        for y, row in rows_by_y.items():
+            self.assertEqual(max(r["x"] + r["width"] for r in row), 300, f"row y={y}")
+        for y in (10, 764):
+            self.assertEqual(max(r["x"] + r["width"] for r in clone_fixture
+                                 if r["type"] == 103 and r["y"] == y), 300, f"row y={y}")
+        for name in ("PPUI_SECB_0", "PPUI_SECB_1", "PPUI_SECB_2", "PPUI_SECB_3",
+                     "PPUI_SEP0", "PPUI_SEP1"):
+            self.assertEqual((clone_by_name[name]["x"], clone_by_name[name]["width"]), (10, 290))
+        for name in ("ABF_TOGGLE_BTN", "PPUI_BTN_ZM", "PPUI_BTN_ZP", "PPUI_BTN_DIR",
+                     "PPUI_BTN_FREE", "PPUI_BTN_TVLIGHT", "PPUI_SECX_CLOSE"):
+            row = clone_by_name[name]
+            self.assertLessEqual(row["x"] + row["width"], 300, name)
+        self.assertEqual(clone_by_name["ABF_TOGGLE_BTN"]["width"], 76)
+        self.assertEqual(clone_by_name["PPUI_BTN_KEYS"]["x"] + clone_by_name["PPUI_BTN_KEYS"]["width"], 204)
+        self.assertEqual(clone_by_name["PPUI_SECX_OPEN"]["x"], 208)
+        self.assertEqual(clone_by_name["PPUI_SECX_CLOSE"]["x"] + clone_by_name["PPUI_SECX_CLOSE"]["width"], 300)
+        for name, minimum in {"ABF_TOGGLE_BTN": 74, "PPUI_BTN_TRAIL": 72,
+                              "PPUI_BTN_PTRAIL": 76, "PPUI_BTN_RISKGUARD": 74,
+                              "PPUI_BTN_PLIMIT": 76, "PPUI_BTN_APARTIAL": 78}.items():
+            self.assertGreaterEqual(clone_by_name[name]["width"], minimum, name)
         source = LAYOUT.read_text(encoding="utf-8")
         self.assertLessEqual(len(source.splitlines()), 300)
         for decl in ("struct PanelObject", "int PanelLayoutCount()", "void AddPanelObject(",
@@ -115,6 +160,8 @@ class PanelLayoutTest(unittest.TestCase):
         self.assertIn("return 137;", source)
         self.assertNotIn('"PPUI_SPREAD"', source)
         self.assertNotIn('"PPUI_BTN_SOUND"', source)
+        self.assertIn("int xs[5] = {10, 69, 128, 187, 246};", source)
+        self.assertIn("objects[k].width = 54;", source)
         matches = ADD_RE.findall(source)
         self.assertEqual(len(matches), 137)
         fields = ("name", "type", "anchor", "x", "y", "width", "height", "text", "tooltip",
@@ -131,18 +178,17 @@ class PanelLayoutTest(unittest.TestCase):
                 "bgcolor": int(bgcolor), "style": int(style), "width_px": int(width_px),
             }
             self.assertEqual({k: got[k] for k in fields}, clone_fixture[idx], f"row {idx}")
-        self.assertIn("\nShortcut: C", clone_fixture[12]["tooltip"])
-        self.assertNotIn("\\n", clone_fixture[12]["tooltip"])
-        by_name = {r["name"]: r for r in clone_fixture}
-        self.assertEqual(by_name["ABF_SHIFTMARK"]["text"], "\u25bc")
-        self.assertEqual(by_name["PPUI_BTN_KEYS"]["text"], "\u2328")
-        self.assertNotIn("PPUI_BTN_SOUND", by_name)
-        self.assertNotIn("PPUI_SPREAD", by_name)
+        self.assertIn("\nShortcut: C", clone_by_name["PPUI_BTN_CANCELP"]["tooltip"])
+        self.assertNotIn("\\n", clone_by_name["PPUI_BTN_CANCELP"]["tooltip"])
+        self.assertEqual(clone_by_name["ABF_SHIFTMARK"]["text"], "\u25bc")
+        self.assertEqual(clone_by_name["PPUI_BTN_KEYS"]["text"], "\u2328")
+        self.assertNotIn("PPUI_BTN_SOUND", clone_by_name)
+        self.assertNotIn("PPUI_SPREAD", clone_by_name)
         for i in range(4):
-            self.assertTrue(by_name[f"PPUI_SEC_{i}"]["text"].startswith("\u25bc  "))
+            self.assertTrue(clone_by_name[f"PPUI_SEC_{i}"]["text"].startswith("\u25bc  "))
         self.assertIn("Chart shift: drag MetaTrader's handle just above this triangle",
-                      by_name["ABF_SHIFTMARK"]["tooltip"])
-        self.assertEqual(by_name["PPUI_FOOT"]["text"], "XAUUSD_l  |  Magic 990012")
+                      clone_by_name["ABF_SHIFTMARK"]["tooltip"])
+        self.assertEqual(clone_by_name["PPUI_FOOT"]["text"], "XAUUSD_l  |  Magic 990012")
         frame_src = (ROOT / "src" / "panel" / "PanelFrame.mqh").read_text(encoding="utf-8")
         self.assertIn("ChartGetInteger(0, CHART_WIDTH_IN_PIXELS)", frame_src)
         self.assertIn("ChartGetDouble(0, CHART_SHIFT_SIZE)", frame_src)
