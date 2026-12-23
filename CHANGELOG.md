@@ -14,7 +14,7 @@ declared bounded/disclosed residuals; annotated tags `v1.0.7`, `v1.0.6`, `v1.0.5
 
 - Live record `docs/verification/live-dynamic-tf-subbuttons-2026-12-23.md` + `docs/verification/evidence/R-39-dynamic-tf-subbuttons.tsv`: 21 chart-TF label table; reference M10 click proof EMAH0->M15 (1015 segs), EMAH3->H4 (85 segs) and TFC3->H4 (90 objects); clone M10/M15 click mappings, H4 invalid no-op, collapse/expand retention, UI M5<->M15 labels; final both charts M5 light tools off, clone 689/reference 691, 0 positions / 0 orders.
 - Fresh independent non-implementer patch audit: `docs/verification/independent-verification-2026-12-23-dynamic-tf-subbuttons-patch.md` (PASS / QUALIFIED FOR PATCH RELEASE CLOSURE on `5b7ca05`).
-- Compile 0 errors/0 warnings; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.7`; PR/main CI and tag target recorded in post-release sync.
+- Compile 0 errors/0 warnings; 170 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 MQL5 files; traceability/state/constitution/redaction-tree gates clean; annotated tag `v1.0.7` -> release commit `86c1076`; PR #166 CI `51303399401` and post-merge main CI `51303538998` succeeded; closure PR merged as `2b89733`.
 - Bounded residuals retained and disclosed (not parity-claimed): prior 1.0.0-1.0.6 residuals plus click mapping sampled on M10/M15/H4 and prior H1 (not all 21 TFs clicked); active-tool refresh during chart-TF switches not re-exercised.
 
 ## [1.0.6] - 2026-12-23
