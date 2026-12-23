@@ -1,10 +1,10 @@
 # ABF Expert
 
 Clean-room MQL5 clone of the licensed MT5 manual trading assistant described by the
-archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.5` for the scoped
-clean-room parity baseline described here (flat control borders patch over `1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0`).
+archived SRS v3.13 (`docs/source/SRS.md`). The project is released as `1.0.6` for the scoped
+clean-room parity baseline described here (theme display and selected-border patch over `1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0`).
 
-**Release status:** `released` - `1.0.5` (`VERSION`; annotated tag `v1.0.5`; prior `1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0` tags `v1.0.4`/`v1.0.3`/`v1.0.2`/`v1.0.1`/`v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
+**Release status:** `released` - `1.0.6` (`VERSION`; annotated tag `v1.0.6`; prior `1.0.5`/`1.0.4`/`1.0.3`/`1.0.2`/`1.0.1`/`1.0.0` tags `v1.0.5`/`v1.0.4`/`v1.0.3`/`v1.0.2`/`v1.0.1`/`v1.0.0`), qualified under SRS 16.3 with declared bounded/disclosed residuals.
 
 ## What is implemented
 
@@ -56,12 +56,13 @@ historical image blobs in commit `fd2759d`); do not rewrite history.
 
 ## Qualification status and disclosures
 
-Releases `1.0.5`, `1.0.4`, `1.0.3`, `1.0.2`, `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
+Releases `1.0.6`, `1.0.5`, `1.0.4`, `1.0.3`, `1.0.2`, `1.0.1` and `1.0.0` are qualified; evidence and declarations are tracked in
 `docs/verification/feature-readiness-matrix.md`, `docs/verification/fixture-provenance.tsv`,
 `docs/verification/live-smoke-retry-plan.md`, `BOARD.md`,
 `docs/verification/release-candidate-1.0.0.md` and
 `docs/verification/verification-packet-1.0.0.md`:
 
+- Patch `1.0.6` (2026-12-23, PR #162): owner-reported TV LIGHT/DARK selected-button state and applied-theme mismatch fixed by marking the selected theme button border `16777215` (other `4997180`), setting candle bull/bear fills to theme up/down colors (13 theme color properties), hiding grid/volume (`CHART_VOLUME_HIDE`) and showing bid/ask lines. Live report `docs/verification/live-theme-parity-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-theme-chart-display-patch.md`; compile 0/0; 168 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.5` (2026-12-23, PR #159): owner-reported flat reference controls vs clone 3D bevels fixed by setting `OBJPROP_BORDER_COLOR=4997180` on buttons/edits and `OBJPROP_BORDER_TYPE=BORDER_FLAT` on rectangle labels (panel, setup locks, EMA/DDH), plus active EMA chip pressed state. Live pixel record `docs/verification/live-panel-flat-controls-2026-12-23.md`; independent audit `docs/verification/independent-verification-2026-12-23-flat-borders-patch.md`; compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.4` (2026-12-22, PRs #155-#156): follow-up live side-by-side sweep refined H1 Key Levels to PDH + last completed NY/Asia/London highs + London low below current bid (price-descending, dynamic chart right-edge t2) and recorded theme/section-collapse/hotkey/OBJECTS and residual probe notes. Live record `docs/verification/live-parity-sweep-2026-12-22.md`; independent audit `docs/verification/independent-verification-2026-12-22-keylevels-live-patch.md`; compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals disclosed and not parity-claimed.
 - Patch `1.0.3` (2026-12-22, live parity sweep PRs #140-#152): owner-authorized side-by-side live reference sweep fixed H1 sub-button/slot mapping, FIB/POC endpoints/colors/labels/zone, higher-TF trendline row labels and live touch/validity/tie-break rules, EMA higher-TF windows/warmup/labels, H1 Key Levels, Ichimoku bar-index cloud times, FF News timezone/prefix/styling/stacking, Supply/Demand current+higher TF filter/right edge, and FVG/IFVG chart-TF scanning/time extensions. Live record `docs/verification/live-parity-sweep-2026-12-22.md`; fresh independent final re-audit `docs/verification/independent-verification-2026-12-22-live-sweep-patch-reaudit.md` PASS on `b81358a` (prior FAIL reports `-first`/`-reaudit-first` preserved); compile 0/0; 167 pure + 23 process tests; 14 fixture pairs / 0 diffs; source policy 92 files; bounded residuals (FVG/IFVG/OB internals) disclosed and not parity-claimed.
