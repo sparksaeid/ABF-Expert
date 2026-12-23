@@ -67,6 +67,11 @@ bool PanelApplyObject(const long chartId, PanelObject &obj)
    ObjectSetInteger(chartId, obj.name, OBJPROP_WIDTH, obj.widthPx);
    ObjectSetString(chartId, obj.name, OBJPROP_TEXT, obj.text);
    ObjectSetString(chartId, obj.name, OBJPROP_TOOLTIP, obj.tooltip);
+   // Live reference flat control borders: uniform 4997180 (#3C404C), no MT5 default 3D bevel.
+   if(type == OBJ_BUTTON || type == OBJ_EDIT)
+      ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_COLOR, 4997180);
+   if(type == OBJ_RECTANGLE_LABEL)
+      ObjectSetInteger(chartId, obj.name, OBJPROP_BORDER_TYPE, BORDER_FLAT);
    if(type == OBJ_BUTTON)
       ObjectSetInteger(chartId, obj.name, OBJPROP_STATE, false);
    if(type != OBJ_RECTANGLE_LABEL)
